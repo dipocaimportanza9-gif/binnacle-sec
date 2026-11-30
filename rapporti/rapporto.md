@@ -1,0 +1,308 @@
+# Rapporto laboratorio — 2026-11-30
+Aziende: 141 · 10-K letti: 1390
+
+## Voce con sezioni diverse nel catalogo (432)
+- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: finanziamento=1085, investimenti=42, operativa=32, None=5
+- cf us-gaap_NetIncomeLoss: operativa=601, None=8
+- cf us-gaap_ShareBasedCompensation: operativa=1008, None=6
+- cf us-gaap_OtherNoncashIncomeExpense: operativa=831, None=6
+- cf us-gaap_IncreaseDecreaseInAccountsReceivable: operativa=643, finanziamento=10
+- cf us-gaap_IncreaseDecreaseInInventories: operativa=1130, finanziamento=10
+- cf us-gaap_PaymentsToAcquireAvailableForSaleSecurities: investimenti=69, operativa=3
+- cf us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities: investimenti=185, operativa=23
+- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities: investimenti=59, operativa=3
+- cf us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired: investimenti=822, operativa=9, finanziamento=5
+- cf us-gaap_PaymentsToAcquirePropertyPlantAndEquipment: investimenti=1152, operativa=1
+- cf us-gaap_PaymentsForProceedsFromOtherInvestingActivities: investimenti=1309, operativa=29
+- cf us-gaap_ProceedsFromIssuanceOfCommonStock: finanziamento=478, operativa=6
+- cf us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities: finanziamento=74, operativa=3
+- cf us-gaap_PaymentsRelatedToTaxWithholdingForShareBasedCompensation: finanziamento=354, operativa=4
+- cf us-gaap_PaymentsOfDividends: finanziamento=491, operativa=15, investimenti=12
+- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=1031, operativa=24, investimenti=6
+- cf us-gaap_ProceedsFromIssuanceOfLongTermDebt: finanziamento=1048, investimenti=8, operativa=7
+- cf us-gaap_RepaymentsOfLongTermDebt: finanziamento=1000, operativa=17, investimenti=8
+- cf us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease: finanziamento=441, investimenti=16, operativa=11
+- cf us-gaap_IncomeTaxesPaidNet: finanziamento=571, operativa=47, investimenti=35
+- cf us-gaap_InterestPaid: finanziamento=101, investimenti=7, operativa=3, None=1
+- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1124, attivo=361, None=43, patrimonio=11
+- bs us-gaap_AvailableForSaleSecuritiesCurrent: attivo_corrente=32, attivo=4
+- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=965, attivo=181, None=8, patrimonio=4
+- bs us-gaap_InventoryNet: attivo_corrente=725, attivo=249, None=13, patrimonio=4
+- bs us-gaap_OtherAssetsCurrent: attivo_corrente=701, attivo=181, None=13, patrimonio=2
+- bs us-gaap_AssetsCurrent: attivo_corrente=1231, attivo=259, None=12, patrimonio=2
+- bs us-gaap_AvailableForSaleSecuritiesNoncurrent: attivo=14, attivo_corrente=1
+- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1236, attivo_corrente=33, None=16, patrimonio=2
+- bs us-gaap_Goodwill: attivo=1119, attivo_corrente=68, None=27, patrimonio=16
+- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=731, attivo_corrente=12, patrimonio=2, None=1
+- bs us-gaap_OtherAssetsNoncurrent: attivo=1233, attivo_corrente=185, passivo_corrente=4, patrimonio=3
+- bs us-gaap_Assets: attivo=1529, attivo_corrente=184, None=49, patrimonio=30, passivo=1
+- bs us-gaap_AccountsPayableCurrent: passivo_corrente=954, passivo=115, patrimonio=113
+- bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=414, patrimonio=58, passivo=52
+- bs us-gaap_DeferredRevenueCurrent: passivo_corrente=132, patrimonio=12, None=1
+- bs us-gaap_CommercialPaper: passivo_corrente=58, passivo=1
+- bs us-gaap_LongTermDebtCurrent: passivo_corrente=444, passivo=42, patrimonio=31, attivo_corrente=8
+- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1213, passivo=157, patrimonio=134
+- bs us-gaap_DeferredRevenueNoncurrent: passivo=60, passivo_corrente=1
+- bs us-gaap_LongTermDebtNoncurrent: passivo=696, passivo_corrente=135, patrimonio=40
+- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1111, passivo_corrente=155
+- bs us-gaap_Liabilities: passivo=1051, passivo_corrente=102, patrimonio=64
+- bs us-gaap_CommonStocksIncludingAdditionalPaidInCapital: patrimonio=167, passivo_corrente=1
+- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1586, passivo=7, passivo_corrente=2
+- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1545, passivo=7, passivo_corrente=2
+- bs us-gaap_StockholdersEquity: patrimonio=1419, passivo=7, passivo_corrente=2
+- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=1661, passivo=25, passivo_corrente=3
+- cf us-gaap_DepreciationDepletionAndAmortization: operativa=744, None=6
+- cf us-gaap_InterestPaidNet: finanziamento=713, operativa=66, investimenti=56
+- bs us-gaap_AssetsNoncurrent: attivo_corrente=92, attivo=61
+- bs us-gaap_OtherLiabilitiesCurrent: passivo_corrente=739, passivo=91, patrimonio=86
+- bs us-gaap_LiabilitiesNoncurrent: passivo_corrente=131, passivo=108
+- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents: finanziamento=2058, operativa=117, investimenti=87, None=8
+- cf us-gaap_PaymentsToAcquireAvailableForSaleSecuritiesDebt: investimenti=120, operativa=20
+- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt: investimenti=129, operativa=20
+- cf us-gaap_ProceedsFromPaymentsForOtherFinancingActivities: finanziamento=1300, operativa=30, investimenti=17
+- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect: finanziamento=962, operativa=48, investimenti=35, None=4
+- bs us-gaap_MarketableSecuritiesCurrent: attivo_corrente=149, attivo=20
+- … altre 372
+
+## Sezione investimenti NON quadra col totale (404)
+- ABBV 2016: somma righe -2151M vs totale -6074M
+- ABBV 2018: somma righe 422M vs totale -1006M
+- ABBV 2020: somma righe -13578M vs totale -37557M
+- ABT 2016: somma righe 2042M vs totale -248M
+- ABT 2018: somma righe -15835M vs totale -1356M
+- ABT 2019: somma righe 889M vs totale -1815M
+- ADBE 2017: somma righe -352M vs totale -443M
+- AEP 2016: somma righe -7332M vs totale -594M
+- AEP 2017: somma righe -8934M vs totale -221M
+- AEP 2018: somma righe -12050M vs totale -529M
+- AEP 2019: somma righe -12980M vs totale -330M
+- AEP 2020: somma righe -11825M vs totale -393M
+- AEP 2021: somma righe -9424M vs totale -921M
+- AEP 2022: somma righe -13949M vs totale -1085M
+- AEP 2023: somma righe -12819M vs totale -777M
+- AMD 2017: somma righe -14M vs totale -114M
+- AMD 2018: somma righe 1264M vs totale -170M
+- AMD 2019: somma righe 2075M vs totale -149M
+- AMD 2020: somma righe 1047M vs totale -952M
+- AMD 2021: somma righe 4745M vs totale -686M
+- AMD 2022: somma righe 18494M vs totale 1999M
+- AMD 2023: somma righe 7084M vs totale 1423M
+- AMD 2024: somma righe 9133M vs totale -1101M
+- AMD 2025: somma righe 8845M vs totale -5533M
+- AVGO 2022: somma righe -267M vs totale -667M
+- AVGO 2023: somma righe 3M vs totale -689M
+- AVGO 2025: somma righe 614M vs totale -580M
+- AWK 2016: somma righe -1416M vs totale -1587M
+- AWK 2017: somma righe -1435M vs totale -1672M
+- AWK 2018: somma righe -1855M vs totale -2036M
+- AWK 2019: somma righe -1710M vs totale -1945M
+- AWK 2020: somma righe -1840M vs totale -2061M
+- AWK 2021: somma righe -449M vs totale -1536M
+- AWK 2022: somma righe -1797M vs totale -2127M
+- AWK 2023: somma righe -2416M vs totale -2815M
+- AWK 2024: somma righe -3032M vs totale -3379M
+- AWK 2025: somma righe -2921M vs totale -3309M
+- BA 2017: somma righe -1800M vs totale -2062M
+- BA 2021: somma righe 9915M vs totale 9324M
+- BAC 2016: somma righe 0M vs totale -63143M
+- BAC 2017: somma righe 0M vs totale -52007M
+- BAC 2018: somma righe 0M vs totale -71468M
+- BAC 2019: somma righe 0M vs totale -80630M
+- BRK-B 2016: somma righe -89525M vs totale -84267M
+- BRK-B 2017: somma righe -46349M vs totale -41091M
+- C 2016: somma righe -62223M vs totale -79588M
+- C 2017: somma righe -52215M vs totale -58228M
+- C 2018: somma righe -68767M vs totale -73118M
+- C 2019: somma righe -17874M vs totale -23374M
+- C 2021: somma righe -98660M vs totale -124905M
+- C 2022: somma righe -14662M vs totale -79455M
+- C 2023: somma righe 3053M vs totale -8459M
+- C 2024: somma righe 91785M vs totale 86250M
+- C 2025: somma righe -101664M vs totale -108282M
+- CCI 2020: somma righe 1721M vs totale -1741M
+- CCI 2021: somma righe 1348M vs totale -1332M
+- CCI 2022: somma righe 1338M vs totale -1352M
+- CMCSA 2016: somma righe -20629M vs totale -2244M
+- CMCSA 2017: somma righe -15580M vs totale -1876M
+- CMCSA 2018: somma righe -56194M vs totale -5340M
+- … altre 344
+
+## Righe contate come capex ma dal nome dubbie (266)
+- AAPL 2017: us-gaap_PaymentsToAcquireOtherInvestments
+- AAPL 2018: us-gaap_PaymentsToAcquireOtherInvestments
+- AAPL 2019: us-gaap_PaymentsToAcquireOtherInvestments
+- AAPL 2020: us-gaap_PaymentsToAcquireOtherInvestments
+- AAPL 2021: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2016: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2017: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2018: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2019: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2020: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2021: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2022: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2023: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2024: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2025: us-gaap_PaymentsToAcquireOtherInvestments
+- ADM 2022: us-gaap_PaymentsToAcquireOtherInvestments
+- AEP 2016: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2017: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2018: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2019: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2020: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2021: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2022: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2023: us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsForNuclearFuel
+- AEP 2024: us-gaap_PaymentsForNuclearFuel
+- AEP 2025: us-gaap_PaymentsForNuclearFuel
+- AMD 2024: us-gaap_PaymentsToAcquireOtherInvestments
+- AMD 2025: us-gaap_PaymentsToAcquireOtherInvestments
+- BA 2024: ba_PurchaseOfDistributionRights
+- BA 2025: ba_PurchaseOfDistributionRights
+- C 2023: c_NetCashDivestedFromDeconsolidation
+- CMCSA 2018: cmcsa_PaymentsForConstructionOfThemePark, cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2019: cmcsa_PaymentsForConstructionOfThemePark, cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2020: cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2021: cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2022: cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2023: cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2024: cmcsa_PaymentsForConstructionOfThemePark
+- CMCSA 2025: cmcsa_PaymentsForConstructionOfThemePark
+- COP 2016: cop_Increasedecreaseincapitalaccrual
+- COP 2018: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2019: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2020: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- CRM 2017: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
+- CRM 2018: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies, crm_NonCashEquityLiability
+- CRM 2019: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
+- CRM 2020: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
+- CSCO 2017: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2018: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2019: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2020: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2021: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2022: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2023: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2024: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2025: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- D 2016: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel
+- D 2017: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
+- D 2018: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
+- D 2019: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
+- … altre 206
+
+## Voce spostata di sezione fra due anni (cambio schema) (66)
+- ADM 2021->2022: us-gaap_InterestPaidNet
+- AEP 2016->2017: us-gaap_IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest, us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTax
+- AEP 2020->2021: us-gaap_ProfitLoss
+- AEP 2021->2022: us-gaap_ProfitLoss
+- AEP 2022->2023: us-gaap_ProfitLoss
+- AEP 2023->2024: us-gaap_ProfitLoss
+- AMD 2016->2017: us-gaap_StockIssued1
+- AMD 2021->2022: us-gaap_OtherDepreciationAndAmortization
+- APD 2025->2026: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- AWK 2017->2018: us-gaap_ProfitLoss
+- AWK 2019->2020: us-gaap_ProfitLoss
+- BA 2021->2022: us-gaap_AssetImpairmentCharges, us-gaap_DepreciationDepletionAndAmortization, us-gaap_GainLossOnDispositionOfAssets, us-gaap_OtherNoncashIncomeExpense, us-gaap_ProfitLoss, us-gaap_ShareBasedCompensation
+- BAC 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_IncreaseDecreaseInDeposits, us-gaap_IncreaseDecreaseInFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchaseNet, us-gaap_InterestPaidNet, us-gaap_PaymentsForProceedsFromOtherInvestingActivities, us-gaap_PaymentsForProceedsFromOtherLoansAndLeases, us-gaap_PaymentsForRepurchaseOfCommonStock, us-gaap_PaymentsForRepurchaseOfPreferredStockAndPreferenceStock, us-gaap_PaymentsOfOrdinaryDividends, us-gaap_PaymentsToAcquireHeldToMaturitySecurities, us-gaap_PaymentsToAcquireLoansAndLeasesHeldForInvestment, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock, us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfHeldToMaturitySecurities, us-gaap_ProceedsFromPaymentsForFederalFundsSoldAndSecuritiesPurchasedUnderAgreementsToResellNet, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_ProceedsFromSaleOfLoansAndLeasesHeldForInvestment, us-gaap_RepaymentsOfLongTermDebt
+- DD 2022->2023: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsDisposalGroupIncludingDiscontinuedOperations, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations
+- DIS 2024->2025: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations, us-gaap_IncomeTaxesPaid, us-gaap_InterestPaidNet
+- DLR 2018->2019: us-gaap_BusinessCombinationConsiderationTransferred1, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedBuildings, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCashAndEquivalents, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentAssetsReceivables, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentLiabilitiesAccountsPayable, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentLiabilitiesLongTermDebt, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIndefiniteLivedIntangibleAssets, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles, us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedLand, us-gaap_Goodwill, us-gaap_IncreaseDecreaseInOtherCurrentAssets, us-gaap_IncreaseDecreaseInOtherCurrentLiabilities, us-gaap_MinorityInterestInJointVentures, us-gaap_PaymentsToAcquireRealEstateAndRealEstateJointVentures, us-gaap_StockIssuedDuringPeriodValueAcquisitions
+- DOW 2021->2022: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_RestrictedCashAndCashEquivalents
+- ED 2020->2021: us-gaap_CapitalExpendituresIncurredButNotYetPaid, us-gaap_ProceedsFromRepaymentsOfShortTermDebt
+- ED 2021->2022: us-gaap_ProceedsFromRepaymentsOfShortTermDebt
+- ED 2022->2023: us-gaap_CapitalExpendituresIncurredButNotYetPaid
+- EXC 2016->2017: us-gaap_IncreaseDecreaseDueFromAffiliates
+- F 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- F 2020->2021: us-gaap_IncreaseDecreaseInAccountsAndOtherReceivables
+- FCX 2019->2020: us-gaap_ProceedsFromDivestitureOfBusinessesAndInterestsInAffiliates
+- FCX 2020->2021: us-gaap_ProceedsFromPaymentsToMinorityShareholders
+- GIS 2018->2019: us-gaap_GainLossOnSaleOfBusiness
+- HSY 2018->2019: us-gaap_InterestPaid
+- HSY 2019->2020: us-gaap_ProfitLoss
+- ISRG 2020->2021: us-gaap_ProfitLoss
+- JNJ 2017->2018: us-gaap_NetIncomeLoss
+- JPM 2016->2017: us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease, us-gaap_CashAndDueFromBanks, us-gaap_EffectOfExchangeRateOnCashAndCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_IncreaseDecreaseInDeposits, us-gaap_IncreaseDecreaseInFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchaseNet, us-gaap_InterestPaid, us-gaap_PaymentsForProceedsFromLoansAndLeases, us-gaap_PaymentsForProceedsFromOtherInvestingActivities, us-gaap_PaymentsOfDividends, us-gaap_PaymentsToAcquireAvailableForSaleSecurities, us-gaap_PaymentsToAcquireHeldToMaturitySecurities, us-gaap_ProceedsFromIssuanceOfLongTermDebtAndCapitalSecuritiesNet, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock, us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities, us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfHeldToMaturitySecurities, us-gaap_ProceedsFromPaymentsForFederalFundsSoldAndSecuritiesPurchasedUnderAgreementsToResellNet, us-gaap_ProceedsFromPaymentsForInInterestBearingDepositsInBanks, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities, us-gaap_ProceedsFromSaleOfLoansAndLeasesHeldForInvestment, us-gaap_RepaymentsOfLongTermDebtAndCapitalSecurities
+- KHC 2016->2017: us-gaap_IncomeTaxesPaid, us-gaap_InterestPaid
+- KHC 2020->2021: us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet
+- KMB 2022->2023: us-gaap_BusinessCombinationStepAcquisitionEquityInterestInAcquireeRemeasurementGain
+- LIN 2017->2018: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_EffectOfExchangeRateOnCashAndCashEquivalents
+- LIN 2021->2022: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_IncomeTaxesPaid, us-gaap_InterestPaidNet
+- LRCX 2024->2025: us-gaap_NetIncomeLoss
+- META 2021->2022: us-gaap_RestrictedCashAndCashEquivalents
+- META 2022->2023: us-gaap_RestrictedCashAndCashEquivalents
+- MKC 2016->2017: us-gaap_PaymentsToAcquireInterestInJointVenture
+- MO 2021->2022: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_RestrictedCashCurrent, us-gaap_RestrictedCashNoncurrent
+- MO 2024->2025: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_RestrictedCashCurrent, us-gaap_RestrictedCashNoncurrent
+- MRK 2020->2021: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- MRK 2023->2024: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- MS 2016->2017: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease, us-gaap_CashAndDueFromBanks, us-gaap_EffectOfExchangeRateOnCashAndCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_IncreaseDecreaseInDeposits, us-gaap_InterestBearingDepositsInBanks, us-gaap_PaymentsForDerivativeInstrumentFinancingActivities, us-gaap_PaymentsForProceedsFromLoansReceivable, us-gaap_PaymentsForProceedsFromOtherInvestingActivities, us-gaap_PaymentsForProceedsFromProductiveAssets, us-gaap_PaymentsOfDividends, us-gaap_PaymentsOfDividendsMinorityInterest, us-gaap_PaymentsToAcquireMarketableSecurities, us-gaap_ProceedsFromDerivativeInstrumentFinancingActivities, us-gaap_ProceedsFromDivestitureOfBusinessesNetOfCashDivested, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities
+- MS 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_IncreaseDecreaseInDeposits, us-gaap_InterestPaidNet, us-gaap_PaymentsOfDividends, us-gaap_ProceedsFromIssuanceOfDebt, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_RepaymentsOfDebt
+- MS 2020->2021: us-gaap_CashAcquiredFromAcquisition, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_IncreaseDecreaseInDeposits, us-gaap_InterestPaidNet, us-gaap_PaymentsForProceedsFromLoansReceivable, us-gaap_PaymentsForProceedsFromOtherInvestingActivities, us-gaap_PaymentsForProceedsFromProductiveAssets, us-gaap_PaymentsOfDividends, us-gaap_PaymentsToAcquireMarketableSecurities, us-gaap_ProceedsFromIssuanceOfDebt, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_RepaymentsOfDebt
+- MU 2019->2020: us-gaap_CapitalExpendituresIncurredButNotYetPaid
+- NEM 2017->2018: us-gaap_CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations, us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTax
+- O 2019->2020: us-gaap_AmortizationOfDebtDiscountPremium
+- OXY 2018->2019: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_PaymentsForRepurchaseOfCommonStock, us-gaap_PaymentsOfDividendsCommonStock, us-gaap_PaymentsToAcquirePropertyPlantAndEquipment, us-gaap_ProceedsFromIssuanceOfCommonStock, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_RepaymentsOfLongTermDebt
+- OXY 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_CashProvidedByUsedInFinancingActivitiesDiscontinuedOperations, us-gaap_CashProvidedByUsedInInvestingActivitiesDiscontinuedOperations, us-gaap_PaymentsForRepurchaseOfCommonStock, us-gaap_PaymentsOfDividendsCommonStock, us-gaap_PaymentsToAcquirePropertyPlantAndEquipment, us-gaap_PaymentsToMinorityShareholders, us-gaap_ProceedsFromIssuanceOfCommonStock, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_RepaymentsOfLongTermDebt
+- PG 2018->2019: us-gaap_IncomeTaxesPaid
+- RTX 2018->2019: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_CashAndCashEquivalentsAtCarryingValueIncludingDiscontinuedOperations, us-gaap_EffectOfExchangeRateOnCashAndCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet, us-gaap_RestrictedCashAndCashEquivalents
+- RTX 2019->2020: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_CashAndCashEquivalentsAtCarryingValueIncludingDiscontinuedOperations, us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet
+- RTX 2023->2024: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet, us-gaap_RestrictedCash
+- SO 2017->2018: us-gaap_CapitalExpendituresIncurredButNotYetPaid, us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet, us-gaap_PaymentsForRepurchaseOfPreferredStockAndPreferenceStock, us-gaap_PaymentsOfDividendsCommonStock, us-gaap_ProceedsFromContributionsFromParent, us-gaap_ProceedsFromIssuanceOfOtherLongTermDebt, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock, us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt, us-gaap_ProceedsFromPaymentsForOtherFinancingActivities, us-gaap_ProceedsFromPollutionControlBond, us-gaap_RepaymentsOfPollutionControlBond, us-gaap_RepaymentsOfSeniorDebt
+- SRE 2023->2024: us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet
+- TMUS 2017->2018: us-gaap_CapitalLeaseObligationsIncurred, us-gaap_NoncashOrPartNoncashAcquisitionDebtAssumed1, us-gaap_NoncashOrPartNoncashAcquisitionFixedAssetsAcquired1, us-gaap_NoncashOrPartNoncashAcquisitionInventoryAcquired1
+- TMUS 2018->2019: us-gaap_ConsiderationReceivedForBeneficialInterestObtainedForTransferringFinancialAsset
+- … altre 6
+
+## Capex = 0 / nessuna riga (49)
+- AMZN 2017
+- BAC 2016
+- BAC 2017
+- BAC 2018
+- BAC 2019
+- BAC 2020
+- BAC 2021
+- BAC 2022
+- BAC 2023
+- BAC 2024
+- BAC 2025
+- CCI 2020
+- CCI 2021
+- CCI 2022
+- ED 2025
+- JPM 2017
+- JPM 2018
+- JPM 2019
+- JPM 2020
+- JPM 2021
+- JPM 2022
+- JPM 2023
+- JPM 2024
+- JPM 2025
+- MS 2016
+- MS 2017
+- MS 2018
+- MS 2019
+- MS 2020
+- MS 2021
+- MS 2022
+- MS 2023
+- MS 2024
+- MS 2025
+- OXY 2019
+- RTX 2016
+- RTX 2017
+- RTX 2018
+- RTX 2019
+- WFC 2016
+- WFC 2017
+- WFC 2018
+- WFC 2019
+- WFC 2020
+- WFC 2021
+- WFC 2022
+- WFC 2023
+- WFC 2024
+- WFC 2025
+
+## Totale investimenti non trovato (1)
+- LIN 2017
