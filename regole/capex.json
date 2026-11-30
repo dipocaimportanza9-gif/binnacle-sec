@@ -1,6 +1,6 @@
 {
  "_nota": "Regole GENERALI (decidono). Capex = righe della sezione INVESTING con effetto cassa negativo il cui tag NON corrisponde a 'escludi'. Si modificano solo qui, mai per singola azienda.",
- "escludi_tag": "dividend|repurchase|repaymentsof|issuanceof|financing|business|acquisition|receivable|leasesheldforinvestment|inprocess|creditsupport|loan|notesreceivable|advance|affiliat|subsidiar|equitymethod|marketable|securit|availableforsale|heldtomaturity|fund|deposit|restrictedcash|derivative|hedg|collateral|otherinvesting|investingactivitiesother|^paymentstoacquireinvestments|^paymentsforproceedsfrominvestments|^paymentstoacquireshortterm|^paymentstoacquirelongterm|^additionalinvestments|^purchase(s)?ofinvestment|^investmentsin|discontinued|proceeds|sale|disposal|maturit",
+ "escludi_tag": "dividend|repurchase|repaymentsof|issuanceof|financing|business|acquisition|receivable|leasesheldforinvestment|inprocess|creditsupport|loan|notesreceivable|advance|affiliat|subsidiar|equitymethod|marketable|securit|availableforsale|heldtomaturity|fund|deposit|restrictedcash|derivative|hedg|collateral|otherinvesting|investingactivitiesother|^paymentstoacquireinvestments|^paymentsforproceedsfrominvestments|^paymentstoacquireshortterm|^paymentstoacquirelongterm|^additionalinvestments|^purchase(s)?ofinvestment|^investmentsin|discontinued|proceeds|sale|disposal|maturit|otherinvestments|interestinsubsidiar|removalcosts",
  "tolleranza_assoluta_mln": 75,
  "tolleranza_relativa": 0.03
 }
