@@ -1,0 +1,20 @@
+{
+ "_nota": "Come si riconosce la sezione di una riga dal titolo (regex sul testo del titolo, minuscolo).",
+ "rendiconto": {
+  "operativa": "operating activities|operations",
+  "investimenti": "investing activities|investing",
+  "finanziamento": "financing activities|financing"
+ },
+ "bilancio": {
+  "attivo_corrente": "current assets",
+  "attivo": "^assets$|^assets \\(",
+  "passivo_corrente": "current liabilities",
+  "passivo": "^liabilities$|liabilities and",
+  "patrimonio": "equity|stockholders|shareholders"
+ },
+ "totali_rendiconto": {
+  "operativa": "^netcashprovidedbyusedinoperatingactivities",
+  "investimenti": "^netcashprovidedbyusedininvestingactivities",
+  "finanziamento": "^netcashprovidedbyusedinfinancingactivities"
+ }
+}
