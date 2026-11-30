@@ -1,70 +1,71 @@
 # Rapporto laboratorio — 2026-11-30
 Aziende: 141 · 10-K letti: 1390
 
-## Voce con sezioni diverse nel catalogo (320)
-- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: riepilogo=970, finanziamento=49, operativa=22, investimenti=5
-- cf us-gaap_NetIncomeLoss: operativa=502, None=7
-- cf us-gaap_ShareBasedCompensation: operativa=891, None=6
-- cf us-gaap_OtherNoncashIncomeExpense: operativa=734, None=5, finanziamento=3
-- cf us-gaap_IncreaseDecreaseInAccountsReceivable: operativa=567, riepilogo=10, finanziamento=5
-- cf us-gaap_IncreaseDecreaseInInventories: operativa=982, riepilogo=10, finanziamento=5
-- cf us-gaap_IncreaseDecreaseInOtherOperatingAssets: operativa=376, finanziamento=2
-- cf us-gaap_IncreaseDecreaseInAccountsPayable: operativa=760, finanziamento=3
-- cf us-gaap_IncreaseDecreaseInOtherOperatingLiabilities: operativa=304, finanziamento=2
-- cf us-gaap_PaymentsToAcquireAvailableForSaleSecurities: investimenti=52, riepilogo=1
-- cf us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities: investimenti=167, riepilogo=8
-- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities: investimenti=54, riepilogo=1
-- cf us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired: investimenti=700, riepilogo=6
-- cf us-gaap_PaymentsToAcquirePropertyPlantAndEquipment: investimenti=991, riepilogo=10
-- cf us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities: finanziamento=59, riepilogo=1
-- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=905, riepilogo=1
-- cf us-gaap_ProceedsFromIssuanceOfLongTermDebt: finanziamento=892, riepilogo=4
-- cf us-gaap_RepaymentsOfLongTermDebt: finanziamento=865, riepilogo=8
-- cf us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease: riepilogo=406, operativa=5
-- cf us-gaap_IncomeTaxesPaidNet: riepilogo=491, investimenti=19, operativa=15, finanziamento=4
-- cf us-gaap_InterestPaid: riepilogo=90, investimenti=4, operativa=1, None=1
-- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1089, attivo=109, None=30, patrimonio=10
-- bs us-gaap_InventoryNet: attivo_corrente=821, attivo=14
-- bs us-gaap_OtherAssetsCurrent: attivo_corrente=704, attivo=3
-- bs us-gaap_AvailableForSaleSecuritiesNoncurrent: attivo=11, attivo_corrente=1
-- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=928, attivo_corrente=40, None=11
-- bs us-gaap_Goodwill: attivo=908, attivo_corrente=59, None=24, patrimonio=13
-- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=607, attivo_corrente=11
-- bs us-gaap_OtherAssetsNoncurrent: attivo=1002, attivo_corrente=130, patrimonio=3, passivo_corrente=2
-- bs us-gaap_Assets: attivo=1229, attivo_corrente=131, None=38, patrimonio=12, passivo=1
-- bs us-gaap_AccountsPayableCurrent: passivo_corrente=813, patrimonio=78, passivo=14
-- bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=333, patrimonio=33, passivo=2
-- bs us-gaap_DeferredRevenueCurrent: passivo_corrente=113, patrimonio=9, attivo_corrente=1
-- bs us-gaap_LongTermDebtCurrent: passivo_corrente=399, patrimonio=28
-- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1117, patrimonio=96
-- bs us-gaap_DeferredRevenueNoncurrent: passivo=51, passivo_corrente=1
-- bs us-gaap_LongTermDebtNoncurrent: passivo=575, passivo_corrente=70, patrimonio=38
-- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=906, passivo_corrente=99, patrimonio=1
-- bs us-gaap_Liabilities: passivo=789, patrimonio=51, passivo_corrente=48
-- bs us-gaap_CommonStocksIncludingAdditionalPaidInCapital: patrimonio=153, passivo_corrente=1
-- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1270, passivo=6, passivo_corrente=2
-- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1282, passivo=6, passivo_corrente=2
-- bs us-gaap_StockholdersEquity: patrimonio=1150, passivo=6, passivo_corrente=2
-- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=1339, passivo=22, passivo_corrente=3
-- cf us-gaap_DepreciationDepletionAndAmortization: operativa=630, None=6
-- cf us-gaap_InterestPaidNet: riepilogo=613, investimenti=38, operativa=28, finanziamento=4
-- bs us-gaap_AssetsNoncurrent: attivo=52, attivo_corrente=38
-- bs us-gaap_OtherLiabilitiesCurrent: passivo_corrente=622, patrimonio=69
-- bs us-gaap_LiabilitiesNoncurrent: passivo=101, passivo_corrente=75
-- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents: riepilogo=1801, operativa=74, finanziamento=31, investimenti=7
-- cf us-gaap_IncreaseDecreaseInContractWithCustomerLiability: operativa=144, finanziamento=1
-- cf us-gaap_PaymentsToAcquireAvailableForSaleSecuritiesDebt: investimenti=103, riepilogo=7
-- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt: investimenti=112, riepilogo=7
-- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect: riepilogo=853, operativa=29
-- bs us-gaap_MarketableSecuritiesNoncurrent: attivo=71, attivo_corrente=8
-- bs us-gaap_ContractWithCustomerLiabilityCurrent: passivo_corrente=175, patrimonio=29
-- bs us-gaap_CommonStockSharesOutstanding: patrimonio=18, passivo=1
-- bs us-gaap_CommonStockSharesIssued: patrimonio=53, passivo=2, None=1
-- bs us-gaap_ShortTermInvestments: attivo_corrente=239, None=10, attivo=3
-- bs us-gaap_LongTermInvestments: attivo=193, attivo_corrente=1
-- … altre 260
+## Voce con sezioni diverse nel catalogo (368)
+- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: riepilogo=1052, finanziamento=49, operativa=25, investimenti=6
+- cf us-gaap_NetIncomeLoss: operativa=583, None=9
+- cf us-gaap_ShareBasedCompensation: operativa=1005, None=6
+- cf us-gaap_OtherNoncashIncomeExpense: operativa=818, None=5, finanziamento=3
+- cf us-gaap_IncreaseDecreaseInAccountsReceivable: operativa=632, riepilogo=10, finanziamento=5
+- cf us-gaap_IncreaseDecreaseInInventories: operativa=1095, riepilogo=10, finanziamento=5
+- cf us-gaap_IncreaseDecreaseInOtherOperatingAssets: operativa=441, finanziamento=2
+- cf us-gaap_IncreaseDecreaseInAccountsPayable: operativa=823, finanziamento=3
+- cf us-gaap_IncreaseDecreaseInOtherOperatingLiabilities: operativa=360, finanziamento=2
+- cf us-gaap_PaymentsToAcquireAvailableForSaleSecurities: investimenti=55, riepilogo=2
+- cf us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities: investimenti=194, riepilogo=14
+- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities: investimenti=57, riepilogo=2
+- cf us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired: investimenti=795, riepilogo=7
+- cf us-gaap_PaymentsToAcquirePropertyPlantAndEquipment: investimenti=1113, riepilogo=10
+- cf us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities: finanziamento=64, riepilogo=1
+- cf us-gaap_PaymentsOfDividends: finanziamento=508, riepilogo=2
+- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=1036, riepilogo=1
+- cf us-gaap_ProceedsFromIssuanceOfLongTermDebt: finanziamento=1013, riepilogo=6
+- cf us-gaap_RepaymentsOfLongTermDebt: finanziamento=973, riepilogo=16
+- cf us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease: riepilogo=439, operativa=5
+- cf us-gaap_IncomeTaxesPaidNet: riepilogo=578, operativa=25, investimenti=19, finanziamento=4
+- cf us-gaap_InterestPaid: riepilogo=102, investimenti=4, operativa=1, None=1
+- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1359, attivo=127, None=37, patrimonio=10
+- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=1139, attivo=9, patrimonio=4, None=1
+- bs us-gaap_InventoryNet: attivo_corrente=943, attivo=39, patrimonio=4, None=1
+- bs us-gaap_OtherAssetsCurrent: attivo_corrente=888, attivo=3, patrimonio=2
+- bs us-gaap_AssetsCurrent: attivo_corrente=1496, patrimonio=2
+- bs us-gaap_AvailableForSaleSecuritiesNoncurrent: attivo=13, attivo_corrente=1
+- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1215, attivo_corrente=42, None=12, patrimonio=2
+- bs us-gaap_Goodwill: attivo=1110, attivo_corrente=68, None=27, patrimonio=15
+- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=728, attivo_corrente=12, patrimonio=2, None=1
+- bs us-gaap_OtherAssetsNoncurrent: attivo=1229, attivo_corrente=185, passivo_corrente=4, patrimonio=3
+- bs us-gaap_Assets: attivo=1521, attivo_corrente=189, None=46, patrimonio=28, passivo=1
+- bs us-gaap_AccountsPayableCurrent: passivo_corrente=1046, patrimonio=113, passivo=17
+- bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=458, patrimonio=58, passivo=2
+- bs us-gaap_DeferredRevenueCurrent: passivo_corrente=132, patrimonio=12, attivo_corrente=1
+- bs us-gaap_CommercialPaper: passivo_corrente=58, passivo=1
+- bs us-gaap_LongTermDebtCurrent: passivo_corrente=475, patrimonio=31, attivo_corrente=8
+- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1364, patrimonio=134
+- bs us-gaap_DeferredRevenueNoncurrent: passivo=60, passivo_corrente=1
+- bs us-gaap_LongTermDebtNoncurrent: passivo=694, passivo_corrente=135, patrimonio=40
+- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1107, passivo_corrente=155, patrimonio=1
+- bs us-gaap_Liabilities: passivo=1038, passivo_corrente=106, patrimonio=65
+- bs us-gaap_CommonStocksIncludingAdditionalPaidInCapital: patrimonio=167, passivo_corrente=1
+- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1580, passivo=6, passivo_corrente=2
+- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1541, passivo=6, passivo_corrente=2
+- bs us-gaap_StockholdersEquity: patrimonio=1414, passivo=6, passivo_corrente=2
+- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=1656, passivo=24, passivo_corrente=3
+- cf us-gaap_DepreciationDepletionAndAmortization: operativa=719, None=6
+- cf us-gaap_InterestPaidNet: riepilogo=719, operativa=39, investimenti=38, finanziamento=4
+- bs us-gaap_AssetsNoncurrent: attivo_corrente=92, attivo=61
+- bs us-gaap_OtherLiabilitiesCurrent: passivo_corrente=824, patrimonio=86, passivo=3
+- bs us-gaap_LiabilitiesNoncurrent: passivo_corrente=131, passivo=108
+- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents: riepilogo=2103, operativa=83, finanziamento=43, investimenti=9
+- cf us-gaap_IncreaseDecreaseInContractWithCustomerLiability: operativa=155, finanziamento=1
+- cf us-gaap_PaymentsToAcquireAvailableForSaleSecuritiesDebt: investimenti=128, riepilogo=12
+- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt: investimenti=137, riepilogo=12
+- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect: riepilogo=1005, operativa=31
+- bs us-gaap_MarketableSecuritiesNoncurrent: attivo=73, attivo_corrente=8
+- bs us-gaap_ContractWithCustomerLiabilityCurrent: passivo_corrente=184, patrimonio=38
+- … altre 308
 
-## Sezione investimenti NON quadra col totale (271)
+## Sezione investimenti NON quadra col totale (316)
+- ABBV 2016: somma righe -2151M vs totale -6074M
 - ABBV 2020: somma righe -13578M vs totale -37557M
 - ADBE 2017: somma righe -352M vs totale -443M
 - AEP 2016: somma righe -7332M vs totale -594M
@@ -76,6 +77,7 @@ Aziende: 141 · 10-K letti: 1390
 - AEP 2022: somma righe -13949M vs totale -1085M
 - AEP 2023: somma righe -12819M vs totale -777M
 - AMD 2017: somma righe -14M vs totale -114M
+- AMD 2018: somma righe 1264M vs totale -170M
 - AMD 2019: somma righe 2075M vs totale -149M
 - AMD 2020: somma righe 1047M vs totale -952M
 - AMD 2021: somma righe 4745M vs totale -686M
@@ -101,38 +103,37 @@ Aziende: 141 · 10-K letti: 1390
 - BAC 2017: somma righe -28009M vs totale -52007M
 - BAC 2018: somma righe -16542M vs totale -71468M
 - BAC 2019: somma righe -43544M vs totale -80630M
+- C 2016: somma righe -62223M vs totale -79588M
+- C 2017: somma righe -52215M vs totale -58228M
+- C 2018: somma righe -68767M vs totale -73118M
+- C 2019: somma righe -17874M vs totale -23374M
 - C 2021: somma righe -98660M vs totale -124905M
+- C 2022: somma righe -14662M vs totale -79455M
+- C 2023: somma righe 3053M vs totale -8459M
+- C 2024: somma righe 91785M vs totale 86250M
+- C 2025: somma righe -101664M vs totale -108282M
+- CCI 2020: somma righe 1721M vs totale -1741M
+- CCI 2021: somma righe 1348M vs totale -1332M
+- CCI 2022: somma righe 1338M vs totale -1352M
 - CMCSA 2016: somma righe -20629M vs totale -2244M
 - CMCSA 2017: somma righe -15580M vs totale -1876M
 - CMCSA 2018: somma righe -56194M vs totale -5340M
 - CMCSA 2019: somma righe -21969M vs totale -7128M
 - COST 2018: somma righe -2584M vs totale -2947M
 - COST 2019: somma righe -2579M vs totale -2865M
+- CRM 2017: somma righe -1423M vs totale -2684M
 - CRM 2019: somma righe -3113M vs totale -5308M
-- D 2016: somma righe -13540M vs totale -855M
-- D 2020: somma righe -6319M vs totale -3403M
-- D 2021: somma righe -10001M vs totale -3754M
-- D 2022: somma righe -11941M vs totale -5195M
-- D 2023: somma righe -14495M vs totale -7288M
-- D 2024: somma righe -13229M vs totale -10046M
-- D 2025: somma righe -23668M vs totale -10711M
-- DD 2019: somma righe -3805M vs totale -2313M
-- DLR 2016: somma righe 1583M vs totale -1299M
-- DLR 2017: somma righe -3113M vs totale -1357M
-- DLR 2021: somma righe 397M vs totale -1062M
-- DLR 2022: somma righe -9399M vs totale -4699M
-- DLR 2023: somma righe -2230M vs totale -1115M
-- DLR 2024: somma righe -981M vs totale -1906M
-- DLR 2025: somma righe -1280M vs totale -2230M
-- DUK 2016: somma righe -21619M vs totale -729M
-- … altre 211
+- CRM 2020: somma righe 12608M vs totale -2980M
+- CRM 2022: somma righe -3267M vs totale -14536M
+- … altre 256
 
-## Righe contate come capex ma dal nome dubbie (205)
+## Righe contate come capex ma dal nome dubbie (249)
 - AAPL 2017: us-gaap_PaymentsToAcquireOtherInvestments
 - AAPL 2018: us-gaap_PaymentsToAcquireOtherInvestments
 - AAPL 2019: us-gaap_PaymentsToAcquireOtherInvestments
 - AAPL 2020: us-gaap_PaymentsToAcquireOtherInvestments
 - AAPL 2021: us-gaap_PaymentsToAcquireOtherInvestments
+- ABBV 2016: us-gaap_PaymentsToAcquireOtherInvestments
 - ABBV 2017: us-gaap_PaymentsToAcquireOtherInvestments
 - ABBV 2018: us-gaap_PaymentsToAcquireOtherInvestments
 - ABBV 2019: us-gaap_PaymentsToAcquireOtherInvestments
@@ -157,6 +158,7 @@ Aziende: 141 · 10-K letti: 1390
 - AMD 2025: us-gaap_PaymentsToAcquireOtherInvestments
 - BA 2024: ba_PurchaseOfDistributionRights
 - BA 2025: ba_PurchaseOfDistributionRights
+- C 2023: c_NetCashDivestedFromDeconsolidation
 - CMCSA 2018: cmcsa_PaymentsForConstructionOfThemePark, cmcsa_PaymentsForConstructionOfThemePark
 - CMCSA 2019: cmcsa_PaymentsForConstructionOfThemePark, cmcsa_PaymentsForConstructionOfThemePark
 - CMCSA 2020: cmcsa_PaymentsForConstructionOfThemePark
@@ -165,7 +167,14 @@ Aziende: 141 · 10-K letti: 1390
 - CMCSA 2023: cmcsa_PaymentsForConstructionOfThemePark
 - CMCSA 2024: cmcsa_PaymentsForConstructionOfThemePark
 - CMCSA 2025: cmcsa_PaymentsForConstructionOfThemePark
+- COP 2016: cop_Increasedecreaseincapitalaccrual
+- COP 2018: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2019: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2020: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- CRM 2017: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
+- CRM 2018: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies, crm_NonCashEquityLiability
 - CRM 2019: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
+- CRM 2020: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
 - CSCO 2017: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
 - CSCO 2018: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
 - CSCO 2019: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
@@ -176,84 +185,12 @@ Aziende: 141 · 10-K letti: 1390
 - CSCO 2024: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
 - CSCO 2025: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
 - D 2016: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel
-- D 2020: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
-- D 2021: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
-- D 2022: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
-- D 2023: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
-- D 2024: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel
-- D 2025: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel
-- DLR 2016: dlr_ChangeInNetAssetsRelatedToForeignCurrencyTranslationAdjustments, us-gaap_PartnersCapitalAccountExchangesAndConversions, dlr_SupplementalAcquiredBelowMarketLeases, dlr_SupplementalCapitalLeaseObligationsIncurred, dlr_SupplementalAccountsPayable, dlr_ChangeInNetAssetsRelatedToForeignCurrencyTranslationAdjustments, dlr_SupplementalAcquiredBelowMarketLeases, dlr_SupplementalCapitalLeaseObligationsIncurred, dlr_SupplementalAccountsPayable
-- DLR 2017: dlr_NonCashAllocationOfInvestmentInPartnershipAccountsPayableAndOtherAccruedLiabilities, dlr_SupplementalAcquiredBelowMarketLeases, us-gaap_StockIssuedDuringPeriodValueNewIssues, dlr_NonCashAllocationOfInvestmentInPartnershipAccountsPayableAndOtherAccruedLiabilities, dlr_SupplementalAcquiredBelowMarketLeases, us-gaap_StockIssuedDuringPeriodValueNewIssues
-- DLR 2022: us-gaap_PaymentsToAcquireInterestInJointVenture, us-gaap_PaymentsToAcquireInterestInJointVenture
-- DLR 2023: us-gaap_PaymentsToAcquireInterestInJointVenture, us-gaap_PaymentsToAcquireInterestInJointVenture
-- DUK 2016: us-gaap_PaymentsToAcquireInterestInJointVenture
-- ED 2016: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsToAcquireProjects
-- … altre 145
+- D 2017: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
+- D 2018: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
+- D 2019: us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireProjects
+- … altre 189
 
-## Totale investimenti non trovato (194)
-- ABBV 2016
-- AMD 2018
-- AXP 2022
-- AXP 2023
-- AXP 2024
-- AXP 2025
-- C 2016
-- C 2017
-- C 2018
-- C 2019
-- C 2020
-- C 2022
-- C 2023
-- C 2024
-- C 2025
-- CCI 2018
-- CCI 2020
-- CCI 2021
-- CCI 2022
-- CCI 2024
-- CCI 2025
-- CL 2020
-- CL 2021
-- CL 2022
-- CL 2023
-- CLX 2019
-- CLX 2020
-- CLX 2021
-- CMG 2018
-- COP 2016
-- COP 2018
-- COP 2019
-- COP 2020
-- COP 2024
-- CRM 2017
-- CRM 2018
-- CRM 2020
-- CRM 2021
-- CRM 2022
-- CRM 2023
-- CRM 2024
-- CRM 2025
-- CRM 2026
-- CSX 2024
-- CVX 2018
-- D 2017
-- D 2018
-- D 2019
-- DD 2017
-- DD 2020
-- DLR 2018
-- DLR 2019
-- DLR 2020
-- DOW 2019
-- DOW 2020
-- DUK 2022
-- EOG 2016
-- EOG 2017
-- EOG 2018
-- EOG 2019
-- … altre 134
-
-## Voce spostata di sezione fra due anni (cambio schema) (79)
+## Voce spostata di sezione fra due anni (cambio schema) (97)
 - ABT 2017->2018: us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets
 - ABT 2019->2020: us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets
 - ADM 2021->2022: us-gaap_InterestPaidNet
@@ -275,6 +212,7 @@ Aziende: 141 · 10-K letti: 1390
 - CVS 2022->2023: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect
 - DD 2017->2018: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalents
 - DD 2018->2019: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalents, us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet
+- DD 2020->2021: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
 - DD 2022->2023: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsDisposalGroupIncludingDiscontinuedOperations, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations
 - DIS 2024->2025: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations, us-gaap_IncomeTaxesPaid, us-gaap_InterestPaidNet
 - DLR 2017->2018: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
@@ -288,6 +226,7 @@ Aziende: 141 · 10-K letti: 1390
 - ED 2020->2021: us-gaap_CapitalExpendituresIncurredButNotYetPaid, us-gaap_ProceedsFromRepaymentsOfShortTermDebt
 - ED 2021->2022: us-gaap_ProceedsFromRepaymentsOfShortTermDebt
 - ED 2022->2023: us-gaap_CapitalExpendituresIncurredButNotYetPaid
+- EOG 2020->2021: us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt
 - EXC 2016->2017: us-gaap_IncreaseDecreaseDueFromAffiliates
 - F 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
 - F 2020->2021: us-gaap_IncreaseDecreaseInAccountsAndOtherReceivables
@@ -300,23 +239,21 @@ Aziende: 141 · 10-K letti: 1390
 - JNJ 2017->2018: us-gaap_NetIncomeLoss
 - JPM 2016->2017: us-gaap_PaymentsToAcquireHeldToMaturitySecurities, us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfHeldToMaturitySecurities, us-gaap_ProceedsFromPaymentsForFederalFundsSoldAndSecuritiesPurchasedUnderAgreementsToResellNet, us-gaap_ProceedsFromPaymentsForInInterestBearingDepositsInBanks
 - JPM 2017->2018: us-gaap_IncreaseDecreaseInDeposits, us-gaap_IncreaseDecreaseInFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchaseNet
+- JPM 2020->2021: us-gaap_ProceedsFromShortTermDebt
 - KHC 2016->2017: us-gaap_IncomeTaxesPaid, us-gaap_InterestPaid
 - KHC 2020->2021: us-gaap_IncomeTaxesPaidNet, us-gaap_InterestPaidNet
 - KMB 2022->2023: us-gaap_BusinessCombinationStepAcquisitionEquityInterestInAcquireeRemeasurementGain
+- KMB 2024->2025: us-gaap_PaymentsOfDividendsMinorityInterest
 - LIN 2017->2018: us-gaap_CashAndCashEquivalentsAtCarryingValue, us-gaap_NetIncomeLoss
 - LIN 2021->2022: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_IncomeTaxesPaid, us-gaap_InterestPaidNet
+- LRCX 2024->2025: us-gaap_NetIncomeLoss
 - META 2021->2022: us-gaap_RestrictedCashAndCashEquivalents
 - META 2022->2023: us-gaap_RestrictedCashAndCashEquivalents
 - MKC 2016->2017: us-gaap_PaymentsToAcquireInterestInJointVenture
-- MRK 2020->2021: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
-- MRK 2023->2024: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect, us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
-- MS 2016->2017: us-gaap_IncreaseDecreaseInDeposits, us-gaap_PaymentsForProceedsFromLoansReceivable, us-gaap_PaymentsForProceedsFromProductiveAssets, us-gaap_PaymentsOfDividendsMinorityInterest, us-gaap_ProceedsFromDerivativeInstrumentFinancingActivities, us-gaap_ProceedsFromDivestitureOfBusinessesNetOfCashDivested, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock
-- MS 2019->2020: us-gaap_IncreaseDecreaseInDeposits, us-gaap_ProceedsFromIssuanceOfDebt, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock
-- MS 2020->2021: us-gaap_CashAcquiredFromAcquisition, us-gaap_PaymentsForProceedsFromLoansReceivable, us-gaap_PaymentsForProceedsFromProductiveAssets
-- MS 2022->2023: us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired
-- … altre 19
+- MO 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- … altre 37
 
-## Capex = 0 / nessuna riga (38)
+## Capex = 0 / nessuna riga (49)
 - AMZN 2017
 - BAC 2016
 - BAC 2017
@@ -328,11 +265,16 @@ Aziende: 141 · 10-K letti: 1390
 - BAC 2023
 - BAC 2024
 - BAC 2025
+- CCI 2020
+- CCI 2021
+- CCI 2022
 - ED 2025
 - JPM 2016
 - JPM 2017
 - JPM 2018
 - JPM 2019
+- JPM 2020
+- JPM 2021
 - JPM 2022
 - JPM 2023
 - JPM 2024
@@ -351,7 +293,30 @@ Aziende: 141 · 10-K letti: 1390
 - RTX 2017
 - RTX 2018
 - RTX 2019
+- WFC 2016
 - WFC 2017
+- WFC 2018
 - WFC 2019
+- WFC 2020
 - WFC 2021
 - WFC 2022
+- WFC 2023
+- WFC 2024
+- WFC 2025
+
+## Totale investimenti non trovato (15)
+- CLX 2019
+- CLX 2020
+- CLX 2021
+- DD 2017
+- DD 2020
+- DLR 2018
+- DLR 2019
+- DLR 2020
+- DOW 2019
+- DOW 2020
+- GE 2016
+- LIN 2017
+- MO 2020
+- MO 2022
+- MO 2023
