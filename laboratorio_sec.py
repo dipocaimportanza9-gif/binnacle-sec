@@ -75,17 +75,22 @@ def tagp(tag):
     return r.lower(), p.lower() not in ("us-gaap", "ifrs-full")
 
 def sezione_rendiconto(righe):
-    out, cur = [], None
+    out, cur, chiuse = [], None, set()
     rx = {k: re.compile(v) for k, v in REG_SEZ["rendiconto"].items()}
     tot = {k: re.compile(v) for k, v in REG_SEZ["totali_rendiconto"].items()}
     for lab, tag, v in righe:
         t, _ = tagp(tag)
-        if v is None and tag is None or (v is None):
+        if v is None:
             l = lab.lower()
-            for k in ("investimenti", "finanziamento", "operativa"):
-                if rx[k].search(l) and ("activit" in l or "cash flow" in l or len(l) < 60): cur = k; break
+            if re.search(r"supplemental|non-?cash|disclosure|reconcil", l): cur = "riepilogo"
+            else:
+                for k in ("investimenti", "finanziamento", "operativa"):
+                    if k in chiuse: continue
+                    if rx[k].search(l) and ("activit" in l or "cash flow" in l or len(l) < 60): cur = k; break
         out.append([cur, lab, tag, v])
-        if v is not None and any(r.match(t) for r in tot.values()): cur = "riepilogo"
+        if v is not None:
+            for k, r in tot.items():
+                if r.match(t): chiuse.add(k); cur = "riepilogo"
     # righe-totali: assegna sezione dal totale, e riempi all'indietro le righe senza sezione
     for i, (s, lab, tag, v) in enumerate(out):
         t, _ = tagp(tag)
@@ -146,7 +151,16 @@ def capex(rows):
     cap = sum(x[1] for x in ris) if ris else None
     somma = -(cap or 0) + sum(v for _, v in esc)
     tol = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
-    quadra = None if tot is None else (abs(somma - tot) <= tol or abs(somma - tot) <= tol + 0)
+    quadra = None if tot is None else abs(somma - tot) <= tol
+    if quadra is False:   # totali parziali (es. 'continuing operations'): la somma deve quadrare con uno dei totali
+        corr = 0.0; ok = False
+        for r in inv:
+            if r in totrow:
+                if abs(corr - r[3]) <= tol: ok = True
+                corr = r[3]
+            elif not any(r is x for x in totrow):
+                corr += r[3]
+        quadra = ok
     dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
     return {"capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
             "voci": [x[0] for x in ris], "escluse": [e[0] for e in esc], "dubbie": dubbie}
@@ -185,12 +199,12 @@ def lavora(tk, cik):
     imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
     nuovi = 0
     for rd, acc in lista_10k(cik):
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 4: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 5: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 4, "fine_esercizio": rd, "report": rp}
+        e = {"v": 5, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
