@@ -17,7 +17,7 @@ def P(*a): return os.path.join(HERE, *a)
 REG_CAPEX = json.load(open(P("regole", "capex.json")))
 REG_SEZ = json.load(open(P("regole", "sezioni.json")))
 RE_ESCL = re.compile(REG_CAPEX["escludi_tag"])
-RE_CAPEX_OK = re.compile(r"propertyplant|capitalexpend|productiveassets|software|intangible|plantandequipment|propertyandequipment|capitalizedcomputer|developmentofrealestate|realestate|constructioninprogress|utilityplant|oilandgas|explorationanddevelopment|vessels|aircraft|rentalequipment|equipment|capitalimprovements|additionstoproperty|property")
+RE_CAPEX_OK = re.compile(r"construction|nuclear|projects|rights|themepark|propertyplant|capitalexpend|productiveassets|software|intangible|plantandequipment|propertyandequipment|capitalizedcomputer|developmentofrealestate|realestate|constructioninprogress|utilityplant|oilandgas|explorationanddevelopment|vessels|aircraft|rentalequipment|equipment|capitalimprovements|additionstoproperty|property")
 _last = [0.0]
 
 def get(url, testo=True):
@@ -62,7 +62,7 @@ def parse_r(h):
         m = re.search(r"defref_([A-Za-z0-9\-_.]+)", tds[0][1])
         tag = m.group(1) if m else None
         val = None
-        celle = [c for c in tds[1:] if not re.search(r'class="[^"]*\bfn\b|<sup', c[0] + c[1][:40])]   # salta le colonne note [1]
+        celle = [c for c in tds[1:] if not (re.search(r'class="[^"]*\bfn\b', c[0]) or re.fullmatch(r"(\[\d+\]\s*,?\s*)+", html.unescape(re.sub(r"<[^>]+>", "", c[1])).strip()))]   # salta le colonne note [1]
         if celle and re.search(r'class="nu', celle[0][0]):
             val = num(celle[0][1])   # solo la PRIMA colonna di valori (esercizio piu' recente): mai saltare le celle vuote
         righe.append((lab, tag, None if val is None else val * mult))
@@ -199,12 +199,12 @@ def lavora(tk, cik):
     imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
     nuovi = 0
     for rd, acc in lista_10k(cik):
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 5: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 6: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 5, "fine_esercizio": rd, "report": rp}
+        e = {"v": 6, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
