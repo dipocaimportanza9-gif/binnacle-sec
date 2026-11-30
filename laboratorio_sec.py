@@ -53,18 +53,25 @@ def parse_r(h):
     if "in millions" in head: mult = 1e6
     elif "in thousands" in head: mult = 1e3
     elif "in billions" in head: mult = 1e9
-    righe = []
+    brut = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S | re.I):
         tds = re.findall(r"<t[dh]([^>]*)>(.*?)</t[dh]>", tr, re.S | re.I)
         if not tds: continue
         lab = html.unescape(re.sub(r"<[^>]+>", "", tds[0][1])).strip()
         if not lab: continue
         m = re.search(r"defref_([A-Za-z0-9\-_.]+)", tds[0][1])
-        tag = m.group(1) if m else None
+        cel = tds[1:]
+        lead = next((i for i, (a_, c_) in enumerate(cel) if re.search(r'class="nu', a_)), None)
+        brut.append((lab, m.group(1) if m else None, cel, lead))
+    # quante celle non numeriche (colonna note/vuota) precedono i valori: la scelta piu' frequente fra le righe
+    cont = {}
+    for _, _, _, ld in brut:
+        if ld is not None: cont[ld] = cont.get(ld, 0) + 1
+    skip = max(cont, key=lambda k: (cont[k], -k)) if cont else 0
+    righe = []
+    for lab, tag, cel, ld in brut:
         val = None
-        celle = [c for c in tds[1:] if not (re.search(r'class="[^"]*\bfn\b', c[0]) or re.fullmatch(r"(\[\d+\]\s*,?\s*)+", html.unescape(re.sub(r"<[^>]+>", "", c[1])).strip()))]   # salta le colonne note [1]
-        if celle and re.search(r'class="nu', celle[0][0]):
-            val = num(celle[0][1])   # solo la PRIMA colonna di valori (esercizio piu' recente): mai saltare le celle vuote
+        if len(cel) > skip and re.search(r'class="nu', cel[skip][0]): val = num(cel[skip][1])
         righe.append((lab, tag, None if val is None else val * mult))
     return mult, righe
 
@@ -82,7 +89,7 @@ def sezione_rendiconto(righe):
         t, _ = tagp(tag)
         if v is None:
             l = lab.lower()
-            if re.search(r"supplemental|non-?cash|disclosure|reconcil", l): cur = "riepilogo"
+            if re.search(r"supplemental|non-?cash (investing|financing)|disclosure", l): cur = "riepilogo"
             else:
                 for k in ("investimenti", "finanziamento", "operativa"):
                     if k in chiuse: continue
@@ -255,12 +262,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 8: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 9: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 8, "fine_esercizio": rd, "report": rp}
+        e = {"v": 9, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
