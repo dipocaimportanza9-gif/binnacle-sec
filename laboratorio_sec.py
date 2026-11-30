@@ -62,9 +62,8 @@ def parse_r(h):
         m = re.search(r"defref_([A-Za-z0-9\-_.]+)", tds[0][1])
         tag = m.group(1) if m else None
         val = None
-        for a, c in tds[1:]:
-            if re.search(r'class="nu', a):
-                val = num(c); break
+        if len(tds) > 1 and re.search(r'class="nu', tds[1][0]):
+            val = num(tds[1][1])   # solo la PRIMA colonna (esercizio piu' recente): mai saltare le celle vuote
         righe.append((lab, tag, None if val is None else val * mult))
     return mult, righe
 
@@ -85,6 +84,7 @@ def sezione_rendiconto(righe):
             for k in ("investimenti", "finanziamento", "operativa"):
                 if rx[k].search(l) and ("activit" in l or "cash flow" in l or len(l) < 60): cur = k; break
         out.append([cur, lab, tag, v])
+        if v is not None and any(r.match(t) for r in tot.values()): cur = "riepilogo"
     # righe-totali: assegna sezione dal totale, e riempi all'indietro le righe senza sezione
     for i, (s, lab, tag, v) in enumerate(out):
         t, _ = tagp(tag)
@@ -92,7 +92,7 @@ def sezione_rendiconto(righe):
             if r.match(t):
                 out[i][0] = k
                 j = i - 1
-                while j >= 0 and out[j][0] is None and out[j][3] is not None:
+                while j >= 0 and out[j][0] in (None, 'riepilogo') and out[j][3] is not None and not any(r.match(tagp(out[j][2])[0]) for r in tot.values()):
                     out[j][0] = k; j -= 1
     return out
 
@@ -114,6 +114,13 @@ def sezione_bilancio(righe):
         else: cur_next = None
         out.append([cur, lab, tag, v])
         if cur_next and v is not None: cur = cur_next
+    # rilettura all'indietro: le righe prima del totale 'corrente' stanno nella parte corrente
+    for fine, da, a in (("assetscurrent", "attivo", "attivo_corrente"), ("liabilitiescurrent", "passivo", "passivo_corrente")):
+        for i, r in enumerate(out):
+            if tagp(r[2])[0] == fine and r[3] is not None:
+                j = i
+                while j >= 0 and out[j][0] in (da, None, a):
+                    out[j][0] = a; j -= 1
     return out
 
 def capex(rows):
@@ -177,12 +184,12 @@ def lavora(tk, cik):
     imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
     nuovi = 0
     for rd, acc in lista_10k(cik):
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 2: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 3: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 2, "fine_esercizio": rd, "report": rp}
+        e = {"v": 3, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
