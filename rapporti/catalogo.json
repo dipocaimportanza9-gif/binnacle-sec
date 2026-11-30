@@ -3801,25 +3801,26 @@
 "attivo_corrente": 4
 },
 "cf|abbv_ImpactsRelatedToU.S.TaxReform": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|abbv_NonCashLitigationReserveAdjustmentsNetOfCashPayments": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|abbv_OtherChargesRelatedToCollaborations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|abbv_UpfrontCostsRelatedToCollaborations": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|abt_AmortizationOfInventoryStepUp": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|abt_BusinessAcquisitionContingentConsiderationAndOtherConsiderationCashPaid": {
 "finanziamento": 2
 },
 "cf|abt_InvestingAndFinancingGainsLossesNet": {
-"operativa": 10
+"riepilogo": 6,
+"operativa": 4
 },
 "cf|abt_PaymentsToAcquireBusinessesNetOfCashAcquiredAndResearchAndDevelopmentInProcess": {
 "investimenti": 7
@@ -3834,16 +3835,16 @@
 "finanziamento": 5
 },
 "cf|adbe_EquityAwardsAssumedForAcquisition": {
-"investimenti": 5
+"riepilogo": 5
 },
 "cf|adbe_IncreaseDecreaseInOperatingLeaseRightOfUseAssets": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|adbe_InvestmentinLeaseReceivableAppliedtoBuildingPurchase": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|adbe_Taxbenefitfromstockbasedcompensation": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|adm_CashCashEquivalentsRestrictedCashRestrictedCashEquivalentsPeriodIncreaseDecrease": {
 "riepilogo": 3
@@ -3855,16 +3856,16 @@
 "finanziamento": 3
 },
 "cf|adm_DeferredCashFlowHedges": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|adm_GainLossOnDispositionOfAssetsAndInvestmentRevaluation": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|adm_GainLossonSaleandRevaluationofAssets": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|adm_PensionAndPostretirementAccrualsContributionsNet": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|adm_ProceedsFromSalesOfAssetsBusinessesAndInvestments": {
 "investimenti": 2
@@ -3873,70 +3874,70 @@
 "riepilogo": 16
 },
 "cf|aep_AmortizationOfGenerationDeferrals": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|aep_AmortizationOfNuclearFuel": {
-"operativa": 18
+"riepilogo": 18
 },
 "cf|aep_CarryingCostsIncome": {
-"operativa": 16
+"riepilogo": 16
 },
 "cf|aep_ChangeInOtherTemporaryInvestmentsNet": {
 "investimenti": 1
 },
 "cf|aep_ChangeInRegulatoryAssets": {
-"operativa": 18
+"riepilogo": 18
 },
 "cf|aep_ChangeInRegulatoryLiabilities": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|aep_ChangeinRegulatoryAssetCatastropheReserve": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|aep_ContributionofMutualEnergySWEPCoLLCfromParent": {
 "riepilogo": 2
 },
 "cf|aep_DeferralOfIncrementalNuclearRefuelingOutageExpensesNet": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|aep_DeferralOfOhioCapacityCosts": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|aep_DeferredFuelOverUnderRecoveryNet": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|aep_DispositionofTannersCreekPlantSite": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|aep_DistributionofCSWEnergyInctoParent": {
 "riepilogo": 2
 },
 "cf|aep_EstablishmentOfRegulatoryAsset": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|aep_ExpectedReimbursementForSpentNuclearFuelDryCaskStorage": {
 "riepilogo": 12
 },
 "cf|aep_FuelOverUnderRecoveryNet": {
-"operativa": 40
+"riepilogo": 40
 },
 "cf|aep_GainLossOnDispositionOfBusinessExpected": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|aep_GainLossOnSaleOfMineralRights": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|aep_GainonSaleofMerchantGenerationAssets": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|aep_GenerationDeferrals": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|aep_IncreaseDecreaseInRegulatoryAssets": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|aep_LeaseAmortization": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|aep_MakeWholePremiumonExtinguishmentofLongtermDebt": {
 "finanziamento": 7
@@ -3945,7 +3946,7 @@
 "riepilogo": 2
 },
 "cf|aep_OperatingLeaseCostRockport": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|aep_OperatingLeasePaymentsRockport": {
 "operativa": 10
@@ -3963,25 +3964,25 @@
 "investimenti": 1
 },
 "cf|aep_PropertyTaxes": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|aep_ProvisionforRefund": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|aep_ProvisionforRefundGlobalSettlement": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|aep_PurchasedElectricityOverUnderRecoveryNet": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|aep_ReEstablishmentOfRegulatoryAsset": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|aep_ReturnOfCapitalToParentCashFlows": {
 "finanziamento": 6
 },
 "cf|aep_ReversalofaRegulatoryProvision": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|amat_FinanceLeasePrincipalPaymentsNet": {
 "finanziamento": 1
@@ -3990,34 +3991,34 @@
 "investimenti": 3
 },
 "cf|amd_AmortizationOfInventoryFairValueAdjustment": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|amd_DeferredCashOnSoldReceivables": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|amd_DeferredProceedsOnSaleOfReceivable": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|amd_Deferredcashonsoldreceivables": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|amd_IncreaseDecreaseinPrepaymentsRelatedParties": {
 "operativa": 8
 },
 "cf|amd_InventoryLossAtRecoveryFromContractManufacturer": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|amd_IssuanceOfTreasuryStockToPartiallySettleDebt": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|amd_NoncashActivitiesOther": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|amd_OperatingLeaseRightofUseAssetAmortization": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|amd_RestructuringandOtherSpecialChargesNetNoncash": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|amgn_IncreaseDecreaseInAccruedTaxesPayableNoncurrentandUnrecognizedTaxBenefits": {
 "operativa": 1
@@ -4032,7 +4033,7 @@
 "finanziamento": 1
 },
 "cf|amt_DepreciationAmortizationAndAccretionIncludingDiscontinuedOperations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|amt_IncreaseDecreaseInDeferredRentLiability": {
 "operativa": 5
@@ -4041,7 +4042,7 @@
 "operativa": 7
 },
 "cf|amt_LossGainOnInvestmentsAndOtherNonCashIncomeExpense": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|amt_PaymentsOfOrdinaryDividendsCommonStockAndShareBasedPaymentArrangement": {
 "finanziamento": 2
@@ -4098,7 +4099,7 @@
 "finanziamento": 3
 },
 "cf|apd_AdjustmentForDeferredIncomeTaxExpenseBenefit": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|apd_EquityMethodInvestmentsPaymentstoAcquireOrCollectionsFromAdvances": {
 "investimenti": 2
@@ -4110,16 +4111,16 @@
 "investimenti": 1
 },
 "cf|apd_TaxCutsAndJobsActOf2017TaxReformRepatriation": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|avgo_Amortizationofintangibleandrightofuseassets": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|avgo_DeferredIncomeTaxesandOtherNoncashTaxExpense": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|avgo_Noncashportionofdebtextinguishmentgainloss": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|avgo_ProceedsforStockIssuedDuringPeriodValueSharebasedCompensationNetofSharesWithheldforTaxes": {
 "finanziamento": 1
@@ -4131,7 +4132,7 @@
 "riepilogo": 1
 },
 "cf|awk_GainLossOnDispositionOfBusinessIncludingUtilitiesOperatingExpenseIncomeOther": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|awk_IncreaseDecreaseInImpactOfBindingGlobalAgreementInPrinciple": {
 "operativa": 1
@@ -4140,13 +4141,13 @@
 "finanziamento": 1
 },
 "cf|awk_NoncashOrPartNoncashAcquisitionTreasuryStockReissuedValue": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|awk_NoncashOrPartNoncashDisposalContingentCashPayment": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|awk_NoncashOrPartNoncashDisposalNotesReceivable": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|awk_PaymentsofDebtIssuanceCostsandMakeWholePremiumOnEarlyDebtRedemption": {
 "finanziamento": 3
@@ -4161,10 +4162,10 @@
 "finanziamento": 1
 },
 "cf|awk_SettlementsOfLongTermDebt": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|axp_DeferredTaxesAndOther": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|axp_IncreaseDecreaseInDebtExchange": {
 "operativa": 1
@@ -4177,11 +4178,10 @@
 },
 "cf|ba_CommercialAirplaneProgramsChangeInAccountingEstimate": {
 "finanziamento": 1,
-"operativa": 2
+"riepilogo": 2
 },
 "cf|ba_Employee401kTreasuryStockContributionNoncashExpense": {
-"null": 2,
-"operativa": 4
+"riepilogo": 6
 },
 "cf|ba_IncreaseDecreaseFinancingReceivablesAndOperatingLeaseEquipmentNet": {
 "operativa": 3
@@ -4190,8 +4190,7 @@
 "investimenti": 1
 },
 "cf|ba_IncreaseDecreaseinEarningsfromoperationsduetochangeinaccountingestimate.": {
-"null": 1,
-"riepilogo": 1
+"riepilogo": 2
 },
 "cf|ba_IncreaseOrDecreaseinCustomerFinancing1": {
 "operativa": 6,
@@ -4207,19 +4206,19 @@
 "investimenti": 2
 },
 "cf|bac_DepreciationAndAmortizationOfPremiseImprovements": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|bac_DepreciationandAmortizationofPremiseImprovements": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|bac_FairValueOptionStructuredLiabilitiesChangesinFairValueGainLoss": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|bac_FinancingReceivableAndOffBalanceSheetLiabilityCreditLossProvisionReversal": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|bac_FinancingReceivableExcludingAccruedInterestAndOffBalanceSheetLiabilityCreditLossProvisionReversal": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|bac_IncreaseDecreaseInFinancialInstrumentsUsedInOperatingActivitiesAndDerivativeAssets": {
 "operativa": 2
@@ -4252,7 +4251,7 @@
 "investimenti": 2
 },
 "cf|bac_ProceedsFromSalesAndPaydownsOfLoansOriginallyClassifiedAsHeldForSaleAndInstrumentsFromRelatedSecuritizationActivities": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|bac_ProceedsfromMaturitiesPrepaymentsandCallsofDebtSecuritiesFairValue": {
 "riepilogo": 2
@@ -4262,37 +4261,38 @@
 "investimenti": 4
 },
 "cf|bac_ProceedsfromSalesandPaydownsofLoansOriginallyClassifiedasHeldforSale": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|bmy_AcquiredIPRD": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|bmy_Assetacquisitioncharge": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|bmy_DivestitureAndOtherProceeds": {
 "investimenti": 4
 },
 "cf|bmy_DivestitureGainsAndRoyalties": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|bmy_Divestitureandotherproceeds": {
 "investimenti": 6
 },
 "cf|bmy_Divestituregainsandroyalties": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|bmy_IncreaseDecreaseInOtherDeferredRevenue": {
-"operativa": 4
+"operativa": 3,
+"investimenti": 1
 },
 "cf|bmy_MyoKardiaAssetAcquisitionIPRDCharge": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|bmy_PaymentsForProceedsFromStockOptionExercisesAndOtherAdjustments": {
 "finanziamento": 2
 },
 "cf|bmy_Pensionsettlementsandamortization": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|brka_IncreaseDecreaseInDeferredChargesReinsuranceAssumed": {
 "operativa": 5
@@ -4304,7 +4304,7 @@
 "operativa": 2
 },
 "cf|brka_OtherNonCashIncomeExpenseIncludingAssetImpairmentCharges": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|brka_PaymentsToAcquireEquitySecurities": {
 "investimenti": 5
@@ -4334,28 +4334,28 @@
 "investimenti": 3
 },
 "cf|c_DebtSecuritiesAvailableForSaleTransfersToHeldToMaturitySecuritiesFairValue": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|c_DecreaseInLongTermDebtDueToDeconsolidationOfVariableInterestEntity": {
-"finanziamento": 1
+"riepilogo": 1
 },
 "cf|c_DecreaseinDepositsAssociatedwithReclassificationstoHeldForSale": {
-"finanziamento": 1
+"riepilogo": 1
 },
 "cf|c_DecreaseinDepositswithBankswithSignificantDisposalsReclassifiedtoHeldforsale": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|c_DecreaseinGoodwillandIntangibleAssetAssociatedwithSignificantDisposalReclassifiedtoHeldforsale": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|c_DecreaseinInvestmentsAssociatedwithSignificantDisposalsReclassifiedtoHeldforsale": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|c_DecreaseinLongtermDebtAssociatedwithSignificantDisposalsReclassifiedtoHeldforsale": {
-"finanziamento": 2
+"riepilogo": 2
 },
 "cf|c_DecreaseinNetLoansAssociatedwithSignificantDisposalsReclassifiedtoHeldForSale": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|c_DeferredPolicyAcquisitionCostAndPresentValueOfFutureProfitsAmortizationExpense": {
 "operativa": 1
@@ -4364,29 +4364,28 @@
 "operativa": 3
 },
 "cf|c_FinancingReceivableReclassificationToHeldForInvestment": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|c_IncreaseDecreaseInDepositsReclassificationsToHeldForSale": {
-"investimenti": 3,
-"finanziamento": 2
+"riepilogo": 5
 },
 "cf|c_IncreaseDecreaseInLoansDueToConsolidationDeconsolidationOfVariableInterestEntity": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|c_IncreaseDecreaseInLongTermDebtReclassificationsToHeldForSale": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|c_IncreaseInShortTermBorrowingsDueToConsolidationOfVariableInterestEntity": {
-"finanziamento": 1
+"riepilogo": 1
 },
 "cf|c_NetCashDivestedFromDeconsolidation": {
 "investimenti": 3
 },
 "cf|c_NoncashChangeInGoodwillAndIntangibleAssetsDueToDisposalsReclassifiedToHeldForSale": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|c_NoncashChangeInLoansDueToDisposalsReclassifiedToHeldForSale": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|c_PaymentsforDivestitureofBusinesses": {
 "investimenti": 2
@@ -4401,10 +4400,10 @@
 "operativa": 3
 },
 "cf|cat_NonCashGainLossOnDivestiture": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cat_NonCashLossOnDivestiture": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|cat_PaymentsFinancialProducts": {
 "finanziamento": 5
@@ -4422,22 +4421,22 @@
 "finanziamento": 5
 },
 "cf|cci_AmortizationOfDeferredFinancingCostsAndOtherNoncashInterest": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|cci_RealizedGainLossonForeignCurrencyDerivativeInstrumentsNotDesignatedAsHedgingInstruments": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|cci_RealizedGainlossonForeignCurrencyDerivativeInstrumentsNotDesignatedasaHedge": {
 "investimenti": 3
 },
 "cf|cl_ChargeForForeignTaxMatter": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|cl_ChargeforVenezuelaAccountingChange": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cl_GoodwillAndIndefiniteLivedIntangiblesImpairmentCharges": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|cl_IncreaseDecreaseInAccountsPayableAndOtherWorkingCapital": {
 "operativa": 1
@@ -4446,22 +4445,22 @@
 "investimenti": 2
 },
 "cf|cl_RestructuringNetOfCash": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|cl_TaxCutsAndJobsActIncompleteAccountingProvisionalIncomeTaxExpenseBenefit1": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|cl_TaxCutsAndJobsActOf2017IncompleteAccountingProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cl_VenezuelaRemeasurementChargesBenefit": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|clx_DisposalGroupNotDiscontinuedOperationGainLossOnDisposalOperatingActivities": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|clx_InterestRateForwardContractsSettlement": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|clx_IssuanceOfCommonStockForEmployeeStockPlansAndOther": {
 "finanziamento": 5
@@ -4470,13 +4469,13 @@
 "operativa": 5
 },
 "cf|clx_PaymentForVentureAgreementTermination": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|clx_SettlementOfInterestRateDerivativeContracts": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|clx_SettlementOfInterestRateForwardContracts": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|cmcsa_ChangeInCurrentAndNoncurrentReceivablesNet": {
 "operativa": 12
@@ -4485,7 +4484,7 @@
 "investimenti": 3
 },
 "cf|cmcsa_DepreciationAndAmortizationAndGainLossOnDispositionOfAssets": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|cmcsa_DistributionsToNoncontrollingInterestsAndDividendsForRedeemableSubsidiaryPreferredStock": {
 "finanziamento": 4
@@ -4494,10 +4493,10 @@
 "finanziamento": 4
 },
 "cf|cmcsa_GainLossOnInvestmentsAndNoncashOtherIncomeExpenseNet": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|cmcsa_GainLossOnInvestmentsAndOtherNoncashIncomeLossNet": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|cmcsa_IncreaseDecreaseInCurrentAndNoncurrentReceivablesNet": {
 "operativa": 2
@@ -4509,7 +4508,7 @@
 "operativa": 11
 },
 "cf|cmcsa_NoncashInterestExpenseIncomeNet": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|cmcsa_NoteReceivableIssuedFromUltimateParent": {
 "investimenti": 2
@@ -4545,7 +4544,7 @@
 "riepilogo": 1
 },
 "cf|cmg_AmortizationOfOperatingLeaseAssets": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cmg_Cmg_increaseDecreaseInAcquistionOfTreasuryStockAccruedInAccruedLiabilities": {
 "riepilogo": 7
@@ -4554,10 +4553,10 @@
 "operativa": 3
 },
 "cf|cmg_GainLossOnSaleOfAssetsAssetImpairmentsIncludingCashAndNonCashComponents": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|cmg_GainLossOnSaleOfAssetsAssetImpairmentsNonCashComponents": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|cmg_IncreaseDecreaseInOperatingLeaseAssets": {
 "operativa": 3
@@ -4578,7 +4577,7 @@
 "riepilogo": 2
 },
 "cf|cop_ExplorationAbandonmentAndImpairmentCashPayments": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|cop_IncreaseDecreaseInCapitalAccrual": {
 "investimenti": 5
@@ -4599,31 +4598,31 @@
 "finanziamento": 3
 },
 "cf|cost_ImpairmentOfAssetsAndOtherNonCashOperatingActivitiesNet": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|cost_OperatingLeaseRightofUseAssetAmortization": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cost_OperatingandFinancingLeaseRightofUseAssetAmortization": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|crm_BusinessCombinationConsiderationTransferredFairValueOfEquityAwardsAssumed": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|crm_DebtConversionConvertedInstrumentGainLoss": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|crm_DeferredIncomeTaxExpenseBenefitFromIntraEntityTransferOfIntangibleProperty": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|crm_EquityAwardsAssumed": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|crm_FairValueAdjustmentLossOnRemainingPerformanceObligationsOfAgreements": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|crm_FairValueAdjustmentLossOnRemainingPerformanceObligationsofAgreements": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|crm_IncreaseDecreaseDeferredCommissions": {
 "operativa": 2
@@ -4641,22 +4640,22 @@
 "operativa": 1
 },
 "cf|crm_LeasedFacilityAcquiredUnderFinancingObligation": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|crm_MarketableEquityandNonMarketableDebtandEquitySecuritiesRealizedGainsLossonSale": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|crm_NonCashEquityLiability": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|crm_NoncashOrPartNoncashAcquisitionNoncashFinancialOrEquityInstrumentConsideration": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|crm_NoncashOrPartNoncashAcquisitionNoncashFinancialorEquityInstrumentConsideration": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|crm_NoncashOrPartNoncashAcquisitionStockAcquired": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|crm_PaymentsForInvestmentsInPrivatelyHeldCompanies": {
 "investimenti": 4
@@ -4674,13 +4673,13 @@
 "finanziamento": 3
 },
 "cf|crm_SupplementalAssetsAcquiredUnderCapitalLeases": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|csco_AccountsReceivableAndFinancingReceivableCreditLossExpenseReversal": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|csco_DepreciationAmortizationAndOther": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies": {
 "investimenti": 10
@@ -4698,13 +4697,13 @@
 "investimenti": 10
 },
 "cf|csx_RestructuringChargesIncludingNonoperatingCharges": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cvs_BusinessAcquisitionContingentConsiderationArrangementPaymentMadetoSellerforTaxSavingsonNetOperatingLossAssumed": {
 "finanziamento": 1
 },
 "cf|cvs_DeferredIncomeTaxExpenseBenefitAndOtherNonCashItems": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|cvs_PaymentsForInsuranceBenefits": {
 "operativa": 5
@@ -4722,10 +4721,10 @@
 "investimenti": 1
 },
 "cf|cvs_RestructuringCostsAssetImpairmentCharges": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|cvs_StoreImpairmentCharges": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|cvx_DryHoleExpense": {
 "operativa": 7
@@ -4746,46 +4745,46 @@
 "investimenti": 1
 },
 "cf|d_AssetImpairmentAndOtherCharges": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|d_AssetImpairmentsAndOtherCharges": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|d_BenefitOfGuaranteesProvided": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|d_ChargeAssociatedWithFutureAshPondAndLandfillClosureCosts": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|d_ChargeRelatedToVoluntaryRetirementProgram": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|d_CurrentIncomeTaxEffectofContributiontoAffiliatedEntity": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|d_DeferredInvestmentTaxCreditsBenefits": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|d_DepreciationDepletionAndAmortizationIncludingNuclearFuel": {
-"operativa": 22
+"riepilogo": 22
 },
 "cf|d_EquityMethodInvestmentsCharges": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|d_FinancingLeases": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|d_GainLossOnEastOhioQuestarGasAndPSNCTransactions": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|d_GainLossOnSalesOfAssetsAndEquityMethodInvestments": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|d_GainsOnSalesOfAssetsAndEquityMethodInvestments": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|d_ImpairmentOfAssetsAndOtherChargesBenefit": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|d_IncreaseDecreaseInAffiliatedAccountsReceivableAndPayable": {
 "operativa": 4
@@ -4803,7 +4802,7 @@
 "finanziamento": 4
 },
 "cf|d_Leases": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|d_PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel": {
 "investimenti": 6
@@ -4824,7 +4823,8 @@
 "finanziamento": 1
 },
 "cf|d_ProceedsFromIssuanceRepaymentOfShortTermDebtExcludingCreditBorrowingFacilities": {
-"finanziamento": 10
+"finanziamento": 8,
+"riepilogo": 2
 },
 "cf|d_ProceedsFromMinorityShareholdersFinancingActivities": {
 "finanziamento": 2
@@ -4833,7 +4833,8 @@
 "investimenti": 3
 },
 "cf|d_ProceedsFromRepaymentsOfShortTermDebtExcludingShortTermNotes": {
-"finanziamento": 5
+"finanziamento": 4,
+"riepilogo": 1
 },
 "cf|d_ProceedsFromReturnOfShortTermDeposit": {
 "investimenti": 2
@@ -4851,19 +4852,20 @@
 "investimenti": 1
 },
 "cf|d_ProceedsFromSupplementalCreditFacilityBorrowings": {
-"finanziamento": 5
+"riepilogo": 3,
+"finanziamento": 2
 },
 "cf|d_ProvisionForRateCredits": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|d_ProvisionForRefundsAndRateCredits": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|d_ProvisionForRefundsToCustomers": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|d_ReceivableInConnectionWithSaleOfAssets": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|d_RepaymentOfQPipeTransactionDeposit": {
 "investimenti": 1
@@ -4878,37 +4880,38 @@
 "finanziamento": 1
 },
 "cf|d_RepaymentsOfSupplementalCreditFacilityBorrowings": {
-"finanziamento": 5
+"riepilogo": 3,
+"finanziamento": 2
 },
 "cf|d_SeriesBPreferredStockRepurchaseAndRedemption": {
 "finanziamento": 2
 },
 "cf|dd_BusinessCombinationsInventoryFairValueAdjustment": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|dd_CashheldbyDowandCortevaattherespectiveDistributions": {
 "finanziamento": 2
 },
 "cf|dd_DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsTermination": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|dd_GoodwillImpairmentLossContinuingAndDiscontinuedOperations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dd_IncomeTaxesPaidNetContinuingOperations": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|dd_IncomeTaxesPaidNetDiscontinuedOperations": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|dd_IncreaseDecreaseInInventoriesExcludingInventoryAcquiredInBusinessCombination": {
 "operativa": 6
 },
 "cf|dd_InterestPaidExcludingCapitalizedInterestOperatingActivitiesContinuingOperations": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|dd_InterestPaidExcludingCapitalizedInterestOperatingActivitiesDiscontinuedOperations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dd_PaymentOfExciseTaxOnRepurchaseOfTreasuryStock": {
 "finanziamento": 2
@@ -4932,7 +4935,7 @@
 "finanziamento": 4
 },
 "cf|de_AssetImpairmentChargesAndDisposalGroupNotDiscontinuedOperationLossGainOnWriteDown": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|de_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalentsAndRestrictedCashAndCashEquivalents": {
 "riepilogo": 1
@@ -4998,72 +5001,73 @@
 "operativa": 4
 },
 "cf|dlr_AccrualForAdditionsToInvestmentsInRealEstateAndTenantImprovementAdvancesIncludedInAccountsPayableAndAccruedExpenses": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_AccrualForPotentialEarnoutContingency": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_AccrualOfDividendsAndDistributions": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_AcquiredInPlaceLeasesDeferredLeasingCostsandOtherIntangibleAssetsNet": {
-"investimenti": 6
+"riepilogo": 2,
+"investimenti": 4
 },
 "cf|dlr_AdjustmentDepreciationAndAmortization": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|dlr_AmortizationDeferredStockBasedCompensation": {
-"operativa": 14
+"riepilogo": 14
 },
 "cf|dlr_AmortizationOfBelowMarketLeaseAndAboveMarketLease": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dlr_AmortizationOfDeferredFinancingCosts": {
-"operativa": 14
+"riepilogo": 14
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetAcquiredAndLiabilityAssumedFinanceLeaseObligation": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetAcquiredAndLiabilityAssumedOperatingLeaseLiabilities": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedConstructionInProgressAndSpaceHeldForDevelopment": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedNetExcludingCashAndCashEquivalents": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedOtherNet": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedOtherWorkingCapitalAdjustmentsNet": {
-"investimenti": 2,
+"riepilogo": 2,
 "finanziamento": 1
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAcquiredandLiabilitiesAssumedOtherWorkingCapitalAdjustmentsNet": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAcquiredandLiabilitiesAssumedRedeemableNoncontrollingInterestsOperatingPartnership": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsAndLiabilitiesAssumedAcquiredBelowMarketLeases": {
-"investimenti": 1,
+"riepilogo": 1,
 "finanziamento": 1
 },
 "cf|dlr_BusinessCombinationRecognizedIdentifiableAssetsandLiabilitiesAssumedAcquiredBelowMarketLeases": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_ChangeInNetAssetsRelatedToForeignCurrencyTranslationAdjustments": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_GainLossFromChangeInControlOfInvestmentProperties": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dlr_GainLossOnEarlyExtinguishmentOfDebt": {
-"operativa": 12
+"riepilogo": 12
 },
 "cf|dlr_GainLossOnLeaseTermination": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dlr_IncreaseDecreaseInAccountsAndOtherAssets": {
 "operativa": 10
@@ -5072,34 +5076,36 @@
 "operativa": 4
 },
 "cf|dlr_InvestmentsInRealEstate": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_IssuanceOfCommonStockInExchangeOfExchangeableSeniorDebenturesNet": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_NonCashAllocationOfInvestmentInPartnershipAccountsPayableAndOtherAccruedLiabilities": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_NonCashAmortizationOfTerminatedSwaps": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dlr_NoncashGainLossOnLeaseTermination": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dlr_NoncashOrPartNoncashDivestitureNotesReceivableAcquired": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_PaymentsToAcquireAssetOrBusinessesNetOfCashAcquired": {
 "investimenti": 2
 },
 "cf|dlr_PaymentsToAcquireBusinessesNetOfCashAndRestrictedCashAcquired": {
-"investimenti": 8
+"investimenti": 6,
+"riepilogo": 2
 },
 "cf|dlr_ProceedsFromIssuanceOfCommonStockNet": {
 "finanziamento": 5
 },
 "cf|dlr_ProceedsFromRepaymentsOfCreditFacilities": {
-"finanziamento": 4
+"finanziamento": 3,
+"riepilogo": 1
 },
 "cf|dlr_RecoverableValueAddedTaxOnAcquisitionOfProperty": {
 "investimenti": 4
@@ -5108,37 +5114,37 @@
 "investimenti": 4
 },
 "cf|dlr_StraightLinedRentsAmortizationOfBelowMarketLeaseAndAboveMarketLease": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|dlr_SupplementalAccountsPayable": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalAccountsReceivable": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalAcquiredAboveMarketLeases": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|dlr_SupplementalAcquiredBelowMarketLeases": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalAcquiredInPlaceLeaseValueAndDeferredLeasingCosts": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalCapitalLeaseObligationsIncurred": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalGoodwill": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalGrossCashPaidForAcquisition": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalOtherAssets": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dlr_SupplementalSecurityDepositsAndPrepaidRents": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|dow_CashFlowHedgingRelatedToCapitalExpenditures": {
 "investimenti": 1
@@ -5159,13 +5165,13 @@
 "riepilogo": 1
 },
 "cf|duk_CommunitySupportAndCharitableContributionsAndOtherExpenses": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|duk_ImpairmentOfAssetsAndOtherCharges": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|duk_IncomeLossFromEquityMethodInvestmentsExcludingOTTI": {
-"operativa": 14
+"riepilogo": 14
 },
 "cf|duk_OtherProceedsfromShorttermDebtMaturinginMorethanThreeMonths": {
 "finanziamento": 3
@@ -5177,7 +5183,7 @@
 "investimenti": 1
 },
 "cf|duk_ProceedsFromFromDiscontinuedOperationsNetOfTaxIncludingPortionAttributableToNoncontrollingInterest": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|duk_ProceedsFromPaymentsForNotesPayableAndCommercialPaper": {
 "finanziamento": 3
@@ -5189,16 +5195,16 @@
 "investimenti": 9
 },
 "cf|duk_ProvisionForRateRefunds": {
-"operativa": 26
+"riepilogo": 26
 },
 "cf|dwdp_BusinessCombinationsInventoryFairValueAdjustment": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|dwdp_CashAcquiredInStepAcquisitionOfNonconsolidatedAffiliate": {
 "investimenti": 1
 },
 "cf|dwdp_GainLossOnAsbestosRelatedMatter": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|dwdp_IncreaseDecreaseInInventoriesExcludingInventoryAcquiredInBusinessCombination": {
 "operativa": 1
@@ -5207,7 +5213,7 @@
 "investimenti": 1
 },
 "cf|ecl_FixedAssetAndInventoryChargesAndWriteDown": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|ecl_PaymentsForAcquisitionRelatedLiabilitiesAndContingentConsiderationFinancingActivities": {
 "finanziamento": 4
@@ -5222,7 +5228,8 @@
 "riepilogo": 4
 },
 "cf|ed_ContractwithCustomerLiabilityUnbilledRevenueAccrualsAndDeferrals": {
-"operativa": 11
+"riepilogo": 7,
+"operativa": 4
 },
 "cf|ed_IncreaseDecreaseInCurrentPortionOfIntercompanyTaxPayable": {
 "operativa": 5
@@ -5246,16 +5253,16 @@
 "investimenti": 1
 },
 "cf|eix_AssetImpairmentAndOtherIncomeExpense": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|eix_AssetImpairmentChargesNetOfOtherOperatingIncomeExpense": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|eix_DepreciationDecommissioningAmortizationandOther": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|eix_GainLossOnSaleOfLeaseInterestAndOtherOperatingIncome": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|eix_IncreaseDecreaseInDerivativeAssetsAndLiabilitiesNet": {
 "operativa": 4
@@ -5282,28 +5289,28 @@
 "finanziamento": 1
 },
 "cf|eix_SettlementPaymentNetofInsuranceProceeds": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|eix_StockBasedCompensation": {
 "finanziamento": 6
 },
 "cf|eix_WildfireFundAmortizationExpense": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|eix_WildfireFundContributions": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|eix_WildfireInsuranceFundContributions": {
-"operativa": 12
+"riepilogo": 12
 },
 "cf|eix_WildlifeInsuranceFundAmortization": {
-"operativa": 12
+"riepilogo": 12
 },
 "cf|el_IncreaseDecreaseInOperatingLeaseAssetsAndLiabilitiesNet": {
 "operativa": 7
 },
 "cf|el_PaymentOfPensionAndOtherPostretirementBenefitContributions": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|el_ProceedsFromIssuanceOfLongTermDebtNet": {
 "finanziamento": 7
@@ -5351,19 +5358,20 @@
 "finanziamento": 1
 },
 "cf|es_AmortizationIncludingAmortizationOfRegulatoryAssetLiability": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|es_AmortizationofRegulatoryAssetLiability": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|es_PaymentsRefundsRelatedtoSpentNuclearFuel": {
-"operativa": 11
+"operativa": 1,
+"riepilogo": 10
 },
 "cf|es_ProceedsFromIssuanceOfRateReductionBonds": {
 "finanziamento": 2
 },
 "cf|es_ProceedsFromPaymentsForItemsRelatedToSpentNuclearFuel": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|es_ProceedsPaymentsOfIssuanceOfRateReductionBonds": {
 "finanziamento": 8
@@ -5372,7 +5380,7 @@
 "investimenti": 3
 },
 "cf|es_RegulatoryAssetsRemovalCostsIncome": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|es_RepaymentsOfRateReductionBonds": {
 "finanziamento": 1
@@ -5435,22 +5443,22 @@
 "operativa": 3
 },
 "cf|fb_AcquisitionIncurredButNotYetPaid": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|fb_ChangeinUnsettledRepurchasesofCommonStock": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|fb_IncreaseDecreaseInPrepaidsAndLiabilitiesRelatedToPropertyAndEquipmentAdditions": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|fb_IncreaseDecreaseInRestrictedCashAndDeposits": {
 "investimenti": 2
 },
 "cf|fb_IncreaseDecreaseinPrepaidsandLiabilitiesRelatedtoPropertyandEquipmentAdditions": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|fb_OtherSignificantNoncashTransaction": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|fb_PaymentsForEquitySecuritiesWithoutReadilyDeterminableFairValue": {
 "investimenti": 2
@@ -5462,98 +5470,97 @@
 "finanziamento": 3
 },
 "cf|fb_RepurchaseOfCommonStockInAccruedExpensesAndOtherCurrentLiabilities": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|fb_SettlementOfContingentConsiderationLiability": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|fb_TaxBenefitfromSharebasedCompensationOperatingActivities": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|fcx_CerroVerdeRoyaltyDisputeCharges": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|fcx_CerroVerdeRoyaltyDisputePayments": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|fcx_ChargesForSocialInvestmentPrograms": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|fcx_ImpairmentofOilandGasPropertiesandGoodwill": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|fcx_IncreaseDecreaseInCashAndCashEquivalentsInAssetsHeldForSale": {
 "riepilogo": 3
 },
 "cf|fcx_IncreaseDecreaseInLongTermMillAndLeachStockpiles": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|fcx_IncreaseDecreaseinEnvironmentalAndAssetRetirementObligations": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|fcx_InventoryAdjustment": {
-"riepilogo": 1,
-"operativa": 2
+"riepilogo": 3
 },
 "cf|fcx_NetProceedsPaymentsFromShareBasedAwards": {
 "finanziamento": 7
 },
 "cf|fcx_OilandGasContractTerminationandOtherAdjustments": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|fcx_Oilandgascontractsettlementpayments": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|fcx_PTFISurfaceWaterTaxWithholdingTaxandEnvironmentalMattersExpense": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|fcx_PTFISurfaceWaterTaxWithholdingTaxandEnvironmentalMattersPayments": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|fcx_PaymentsForSocialInvestmentPrograms": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|fcx_PaymentsOfDividendsMinorityInterestAndForRepurchaseofRedeemablePreferredStock": {
 "finanziamento": 2
 },
 "cf|fcx_PaymentsforEnvironmentalLiabilitiesAndAssetRetirementObligations": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|fcx_TaxCutsandJobsActof2017IncompleteAccountingProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|fcx_TaxCutsandJobsActof2017ProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|fdx_BusinessOptimizationAndRealignmentCostsNetOfPayments": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|fdx_BusinessRealignmentCostsNonCashPortion": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|fdx_DeferredIncomeTaxesAndOtherNoncashItems": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|fdx_IncreaseDecreaseInPensionAndPostretirementHealthcareAssetsAndLiabilitiesNet": {
 "operativa": 10
 },
 "cf|fdx_OtherNoncashItemsAndDeferredIncomeTaxes": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|fdx_OtherNoncashItemsIncludingLeasesAndDeferredIncomeTax": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|fdx_PaymentsForProceedsFromAssetDispositionsAndOther": {
 "investimenti": 7
 },
 "cf|fdx_RetirementPlansMarkToMarketAdjustment": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|fdx_RetirementPlansMarketToMarketAdjustment": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|fdx_SeparationAndOtherCostsNetOfPayments": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|ge_CarryingValueOfCashAndCashEquivalents": {
 "finanziamento": 3
@@ -5565,7 +5572,8 @@
 "riepilogo": 11
 },
 "cf|ge_CashPaidReceivedForIncomeTaxesNetOfDiscontinuedOperations": {
-"operativa": 14
+"operativa": 6,
+"riepilogo": 8
 },
 "cf|ge_EarningsFromContinuingOperationsRetainedBySubsidiary": {
 "operativa": 9
@@ -5604,10 +5612,10 @@
 "finanziamento": 16
 },
 "cf|gild_InventoryReserveForExcessRawMaterials": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|gild_Inventoryreserveforexcessrawmaterials": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|gild_Paymentofcontingentconsideration": {
 "finanziamento": 1
@@ -5619,10 +5627,10 @@
 "finanziamento": 1
 },
 "cf|gild_Taxbenefitsfromexerciseandvestingofstockbasedawards": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|gild_Upfrontandmilestoneexpenserelatedtocollaborativeandotherarrangements": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|gild_Upfrontandmilestonepaymentsrelatedtocollaborativeandotherarrangements": {
 "investimenti": 1
@@ -5661,7 +5669,7 @@
 "operativa": 10
 },
 "cf|gm_NonCashUltiumLoanReceivableReduction": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|goog_AcquisitionsNetOfCashAcquiredAndPurchasesOfIntangibleAndOtherAssets": {
 "investimenti": 10
@@ -5757,22 +5765,22 @@
 "investimenti": 4
 },
 "cf|hon_GainLossOnSaleOfNonstrategicBusinessesAndAssets": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|hon_GainLossOnSaleOfNonstrategicBusinessesAndAssetsAndOther": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|hon_LossContingencyAccrualBuyout": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|hon_NetDecreaseIncreaseInCommercialPaperAndOtherShorttermBorrowings": {
 "finanziamento": 1
 },
 "cf|hon_NetPaymentsForRepositioningAndOtherCharges": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|hon_PaymentForAsbestosLiabilitiesDivestiture": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|hon_PreSeparationFunding": {
 "finanziamento": 1
@@ -5784,7 +5792,7 @@
 "finanziamento": 1
 },
 "cf|hon_ProceedsFromIndemnificationAndReimbursementAgreementTermination": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|hon_SpinoffCash": {
 "finanziamento": 4
@@ -5802,7 +5810,7 @@
 "finanziamento": 3
 },
 "cf|ibm_GainLossOnDispositionOfAssetsAndOther": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|ibm_IncreaseDecreaseInRetirementRelatedAssetsAndLiabilities": {
 "operativa": 10
@@ -5811,7 +5819,7 @@
 "finanziamento": 2
 },
 "cf|ibm_NetGainLossOnDivestituresAssetSalesAndOther": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|ibm_NonOperatingFinanceReceivablesNet": {
 "investimenti": 7
@@ -5820,10 +5828,10 @@
 "investimenti": 10
 },
 "cf|ibm_PensionSettlementCharge": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|intc_AssetImpairmentChargesAndGainLossOnDisposalOfPropertyPlantAndEquipment": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|intc_CollateralAssociatedWithRepurchaseOfCommonStock": {
 "finanziamento": 1
@@ -5838,7 +5846,7 @@
 "investimenti": 1
 },
 "cf|intc_NonCashGainsLossesOnEquityInvestmentsNet": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|intc_PaymentsToAcquirePropertyPlantAndEquipmentFinancingActivities": {
 "finanziamento": 2
@@ -5853,10 +5861,10 @@
 "finanziamento": 1
 },
 "cf|isrg_AmortizationOfIntangibleAssetsContractAcquisitionAndOtherAssets": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|isrg_DepreciationandGainLossonDispositionofPropertyPlantEquipment": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|jnj_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsContinuingOperations": {
 "riepilogo": 6
@@ -5886,13 +5894,13 @@
 "finanziamento": 2
 },
 "cf|jnj_TreasuryStockIssuedForEmployeeCompensationAndStockOptionPlansNetOfCashProceeds": {
-"investimenti": 10
+"riepilogo": 10
 },
 "cf|jnj_VenezuelaCurrencyDevaluation": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|jpm_EquitySecuritiesGainLossOnShareExchange": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|jpm_IncreaseDecreaseInAccountsPayableAndOtherLiabilities": {
 "operativa": 10
@@ -5913,31 +5921,31 @@
 "investimenti": 5
 },
 "cf|jpm_ProceedsFromSalesSecuritizationsAndPaydownsOfLoansHeldForSale": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|khc_Businesscombinationsinventoryfairvalueadjustment": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|khc_DebtPrepaymentAndExtinguishmentBenefitCosts": {
 "finanziamento": 3
 },
 "cf|khc_DefinedBenefitPlanAmortizationOfPostretirementBenefitPlansPriorServiceCostsCredits": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|khc_DivestitureRelatedLicenseIncome": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|khc_IncreaseDecreaseinSoldReceivables": {
 "operativa": 1
 },
 "cf|khc_Noncashadjustmentnonmonetarycurrencydevaluation": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|khc_PaymentRepaymentForPensionAndOtherPostretirementBenefits": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|khc_ProceedsFromSaleOfLicense": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|khc_ProceedsfromissuanceofcommonstocktoSponsors": {
 "finanziamento": 2
@@ -5949,7 +5957,7 @@
 "finanziamento": 6
 },
 "cf|klac_GainsLossesonExtinguishmentofDebtandOtherNet": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|klac_IncreaseDecreaseInAccountsReceivableExcludingAcquisitionRelated": {
 "operativa": 7
@@ -5982,7 +5990,7 @@
 "investimenti": 2
 },
 "cf|klac_ProceedsFromDisposalOfNoncontrollingInterest": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|klac_ProceedsFromRepaymentsOfDebtIssuanceNetOfIssuanceCosts": {
 "finanziamento": 1
@@ -6009,7 +6017,7 @@
 "investimenti": 5
 },
 "cf|kmi_Amortizationofexcesscostofequityinvestments": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|kmi_CashconsiderationofMergerTransactions": {
 "finanziamento": 1
@@ -6024,22 +6032,22 @@
 "operativa": 1
 },
 "cf|kmi_Lossonimpairmentsanddisposalsoflonglivedassetsandequityinvestmentsnet": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|kmi_NetAssetsAndLiabilitiesAcquiredByIssuanceOfSharesAndWarrants": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|kmi_NoncontrollingInterestDecreasefromDistributionstoNoncontrollingInterestHoldersAccrual": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|kmi_Paymentsforrepurchasesofsharesandwarrants": {
 "finanziamento": 2
 },
 "cf|kmi_PensionContributionsNetOfNoncashPensionBenefitExpenses": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|kmi_Pensioncontributionandnoncashpensionbenefitcredits": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|kmi_ProceedsfromNoncontrollingInterestsInitialPublicOffering": {
 "finanziamento": 2
@@ -6087,25 +6095,28 @@
 "riepilogo": 3
 },
 "cf|kr_AssetImpairmentAndStoreClosureCharges": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|kr_CapitalExpendituresExcludingLeaseBuyouts": {
 "riepilogo": 10
 },
 "cf|kr_FulfillmentNetworkImpairmentAndRelatedCharges": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|kr_ImpairmentOfGoodwillAndLongLivedAssetsToBeDisposedOf": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|kr_IncreaseDecreaseInOperatingLeaseLiabilities": {
-"operativa": 2
+"operativa": 1,
+"riepilogo": 1
 },
 "cf|kr_IncreaseDecreaseInPrepaidExpensesAndOtherCurrentAssets": {
-"operativa": 10
+"riepilogo": 4,
+"operativa": 6
 },
 "cf|kr_IncreaseDecreaseInStoreDepositsInTransit": {
-"operativa": 10
+"riepilogo": 4,
+"operativa": 6
 },
 "cf|kr_PaymentOfPensionContributions": {
 "operativa": 2
@@ -6117,7 +6128,7 @@
 "investimenti": 1
 },
 "cf|kr_PensionExpenseDefinedBenefitPlans": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|kr_ProceedsFromContractAssociatedWithSaleOfBusiness": {
 "operativa": 1
@@ -6135,31 +6146,31 @@
 "riepilogo": 8
 },
 "cf|lin_AmortizationOfMergerRelatedInventoryStepUpCosts": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|lin_CashAcquiredInMergerTransaction": {
 "investimenti": 1
 },
 "cf|lin_DeferredIncomeTaxExpenseBenefitExcludingTaxActImpact": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|lin_DeferredIncomeTaxExpenseBenefitexcludingTaxActimpact": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|lin_IncreaseDecreaseInContractWithCustomerAssetAndLiability": {
 "operativa": 7
 },
 "cf|lin_NetProvisionalIncomeTaxChargeenactmentofTaxAct": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|lin_NoncashChargesAndOther": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|lly_AcquiredInProcessResearchAndDevelopment": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|lly_PaymentsforProceedsfromHedgeOperatingActivities": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|lly_ProceedsfromIssuanceorSaleofEquityfromSubsidiary": {
 "finanziamento": 3
@@ -6168,43 +6179,43 @@
 "investimenti": 4
 },
 "cf|lmt_ClassifiedProgramsGainsLosses": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|lmt_DepreciationAndAmortizationIncludingDiscontinuedOperations": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|lmt_ProceedsFromDivestitureOfBusinessesFinancingActivities": {
 "finanziamento": 3
 },
 "cf|lmt_ProgramGainsLosses": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|lmt_SeveranceAndRestructuringCharges": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|lmt_SeveranceAndRestructuringCosts": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|lmt_SeveranceCharges": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|low_CashAndCashEquivalentsIncludingCashClassifiedWithinCurrentAssetsHeldForSalePeriodIncreaseDecrease": {
 "riepilogo": 4
 },
 "cf|low_DeferredIncomeTaxExpenseBenefitExcludingShareBasedPaymentShortfall": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|low_GainLossOnEquitySecuritiesIncludingOtherThanTemporaryImpairments": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|low_NetIncreaseInCashClassifiedWithinCurrentAssetsHeldForSale": {
 "riepilogo": 4
 },
 "cf|low_OperatingLeaseRightOfUseAssetAmortization": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|lrcx_DeferredIncomeTaxExpenseBenefitShareBasedCompensation": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|lrcx_TransferOfInventoryToPropertyAndEquipment": {
 "riepilogo": 6
@@ -6213,7 +6224,7 @@
 "riepilogo": 4
 },
 "cf|ma_AmortizationofCustomerandMerchantIncentives": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|ma_IncreaseDecreaseInAccruedLitigation": {
 "operativa": 10
@@ -6237,31 +6248,31 @@
 "investimenti": 3
 },
 "cf|mdlz_EquityMethodInvestmentRealizedGainLossOnTransaction": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|mdlz_EquityMethodInvestmentRealizedGainLossOnTransactionOperatingActivities": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mdlz_EquityMethodInvestmentRealizedGainLossonTransaction": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mdlz_EquityMethodInvestmentsCapitalContribution": {
 "investimenti": 1
 },
 "cf|mdlz_EquityMethodInvestmentsPeriodIncreaseDecrease": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mdlz_GainLossOnAcquisitionAndDispositionOfBusiness": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|mdlz_IncomeLossFromEquityMethodInvestmentsGross": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mdlz_IncomeLossFromEquityMethodInvestmentsOperatingActivities": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mdlz_IncreaseDecreaseForContingentConsiderationFairValue": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|mdlz_IncreaseDecreaseInPensionAssetsAndObligationsAndPostretirementObligations": {
 "operativa": 10
@@ -6279,25 +6290,25 @@
 "finanziamento": 1
 },
 "cf|mdlz_TaxCutsAndJobsActOf2017ProvisionalTransitionTax": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mdlz_TaxCutsandJobsActOf2017TransitionTax": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mdt_BusinessAcquisitionContingentConsiderationCashPayment": {
 "finanziamento": 2
 },
 "cf|mdt_NoncashAcquisitionRelatedIncomeExpense": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|meta_AcquisitionIncurredButNotYetPaid": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|meta_AcquisitionOfBusinessAndIntangibleAssets": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|meta_OtherSignificantNoncashTransaction": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|meta_PaymentsForEquitySecuritiesWithoutReadilyDeterminableFairValue": {
 "investimenti": 2
@@ -6312,37 +6323,37 @@
 "investimenti": 1
 },
 "cf|meta_RepurchaseOfCommonStockInAccruedExpensesAndOtherCurrentLiabilities": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|meta_UnrealizedGainLossOnMarketableAndNonmarketableEquityInvestments": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mkc_BusinessCombinationAmortizationOfInventoryFairValueAdjustments": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mkc_Deferredincometaxescashimpact": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|mkc_GainLossOnDispositionOfBusinessAndIntangibleAssets": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|mkc_NoncashSpecialCharges": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|mkc_PaymentsofContingentConsideration": {
 "finanziamento": 4
 },
 "cf|mkc_U.S.TaxActIncompleteAccountingProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mmm_CashProceedsFromSplitOffTransactionNetOfCashDivested": {
 "investimenti": 3
 },
 "cf|mmm_GainLossOnSaleOfBusinessIncludingCashReceived": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|mmm_ImpairmentOfLongLivedAssetsAndFiniteLivedIntangibleAssets": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mmm_NetIncreaseDecreaseInCashAndCashEquivalentsIncludingCashClassifiedWithinAssetsHeldForSale": {
 "riepilogo": 1
@@ -6351,37 +6362,37 @@
 "riepilogo": 1
 },
 "cf|mmm_PaymentOfPensionAndOtherPostretirementBenefitContributions": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|mo_AssetImpairmentAndBusinessExitCostsNetOfCashPaid": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mo_AssetImpairmentandBusinessExitCosts": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mo_DeferredProceedsFromSaleOfCommercializationRightsNoncash": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|mo_FairValueAdjustmentForContingentConsiderationPayments": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mo_GainLossFromEquitySecurities": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|mo_GainOnSaleOfSystemCommercializationRights": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mo_IncomeLossFromEquityInvestments": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mo_IncomeTaxAdjustmentsUnrecognizedTaxBenefits": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|mo_IncreaseDecreaseInSettlementPayable": {
 "operativa": 7
 },
 "cf|mo_NonmonetaryTransactionGainLossonTransferDerivativeInstrumentsandDivestitures": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|mo_PaymentsToAcquireBusinessesAndAssets": {
 "investimenti": 2
@@ -6405,16 +6416,16 @@
 "finanziamento": 1
 },
 "cf|mpc_PensionandOtherPostretirementBenefitNet": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|mrk_ChargeForAssetAcquisition": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mrk_ChargeForFuturePaymentsRelatedToCollaborationLicenseOptions": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mrk_ChargeForLicenseOptionsRelatedToCollaboration": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mrk_DisposalGroupIncludingDiscontinuedOperationsDistributionReceived": {
 "finanziamento": 3
@@ -6441,16 +6452,16 @@
 "investimenti": 1
 },
 "cf|mrk_ResearchAndDevelopmentAssetAcquiredOtherThanThroughBusinessCombinationWrittenOffAssetAcquisitionThree": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|mrk_ResearchAndDevelopmentAssetAcquiredOtherThanThroughBusinessCombinationWrittenOffAssetAcquisitionTwo": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|mrk_TaxCutsandJobsActof2017IncompleteAccountingTransitionTaxforAccumulatedForeignEarningsProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|ms_FinancingReceivableAndOffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|ms_IncreaseDecreaseInSecuritiesPurchasedUnderAgreementsToResell": {
 "operativa": 10
@@ -6469,16 +6480,16 @@
 "investimenti": 6
 },
 "cf|ms_ProvisionForLoansAndLoanCommitments": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|msft_AcquisitionsNetOfCashAcquiredAndPurchasesOfIntangibleAndOtherAssets": {
 "investimenti": 10
 },
 "cf|msft_DepreciationAmortizationAndOther": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|msft_GainLossOnInvestmentsAndDerivativeInstruments": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|msft_ProceedsFromInvestments": {
 "investimenti": 8
@@ -6493,7 +6504,7 @@
 "riepilogo": 3
 },
 "cf|mu_DepreciationandAmortizationofIntangibleAssets": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|mu_PaymentsForDerivativeAndHedgeInvestingActivities": {
 "investimenti": 2
@@ -6517,10 +6528,10 @@
 "investimenti": 5
 },
 "cf|nee_AssumptionofDebtandAcquisitionHoldbacksinConnectionwithAcquisition": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|nee_CapitalContributionOfSubsidiary": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|nee_CapitalExpendituresOfFPL": {
 "investimenti": 4
@@ -6538,34 +6549,34 @@
 "investimenti": 3
 },
 "cf|nee_Changesinpropertyplantandequipmentasaresultofasettlement": {
-"investimenti": 7
+"riepilogo": 7
 },
 "cf|nee_CostRecoveryClausesAndFranchiseFees": {
-"operativa": 20
+"riepilogo": 20
 },
 "cf|nee_DecreaseInJointVentureInvestmentsAcquisition": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|nee_IncomeAssociatedWithDifferentialMembershipInterests": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|nee_IncomeTaxesPaidReceivedNet": {
 "riepilogo": 6
 },
 "cf|nee_IncreaseDecreaseInConstructionWorkInProgressAndContractLiability": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|nee_IncreaseDecreaseinPropertyPlantandEquipmentNetDuetoCashGrantsUnderAmericanRecoveryandReinvestmentActof2009": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|nee_IncreaseInPropertyPlantAndEquipmentAcquisition": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|nee_IndependentPowerInvestments": {
 "investimenti": 10
 },
 "cf|nee_NuclearFuelAndOtherAmortization": {
-"operativa": 20
+"riepilogo": 20
 },
 "cf|nee_OtherCapitalExpenditures": {
 "investimenti": 10
@@ -6580,19 +6591,19 @@
 "finanziamento": 1
 },
 "cf|nee_ProceedsfromDifferentialMembershipInvestorsUsedinDebtReduction": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|nee_ProceedsfromSaleofIndependentPowerInvestments": {
 "investimenti": 9
 },
 "cf|nee_RegulatoryAssetPurchasedPowerAgreementTerminationNet": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|nee_SaleOfDifferentialMembershipInterests": {
 "finanziamento": 10
 },
 "cf|nee_UnrealizedGainLossOnOnEquitySecuritiesHeldInDecommissioningFunds": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|nem_CashAndCashEquivalentsPeriodIncreaseDecreaseExcludingNetCashProvidedByUsedInDiscontinuedOperationsAssetsHeldForSale": {
 "riepilogo": 1
@@ -6601,7 +6612,7 @@
 "riepilogo": 2
 },
 "cf|nem_DiscontinuedOperationIncomeLossFromDiscontinuedOperationClosingCosts": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|nem_EnvironmentalRemediationCosts": {
 "operativa": 10
@@ -6622,37 +6633,38 @@
 "investimenti": 7
 },
 "cf|nflx_AdditionstoStreamingContentAssets": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|nflx_ChangeInStreamingContentLiabilities": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|nflx_ChangeinInvestingActivitiesIncludedInLiabilities": {
 "riepilogo": 3
 },
 "cf|nflx_CostofServicesAmortizationofDVDContentAssets": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|nflx_CostofServicesAmortizationofStreamingContentAssets": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|nflx_DeferredIncomeTaxExpenseBenefitIncludingReclassifications": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|nflx_PaymentsForAcquisitionsOfDVDContentAssets": {
 "investimenti": 3
 },
 "cf|nke_AmortizationAndOther": {
-"operativa": 3
+"operativa": 1,
+"riepilogo": 2
 },
 "cf|nke_AmortizationImpairmentAndOther": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|nue_ChangeInAccruedPlantAndEquipmentPurchases": {
-"investimenti": 8
+"riepilogo": 8
 },
 "cf|nue_ChangeInAccruedPlantAndEquipmentPurchasesAndAssetsRecordedUnderCapitalLeaseArrangements": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|nue_DistributionsFromAffiliates": {
 "operativa": 7
@@ -6673,13 +6685,13 @@
 "finanziamento": 2
 },
 "cf|nvda_BusinessCombinationAdvancedConsiderationWrittenOff": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|nvda_GainsonSalesoflonglivedassetsandinvestment": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|nvda_Goodwilladjustmentrelatedtopreviouslyacquiredbusiness3dfx": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|nvda_Netproceedspaymentsrelatedtoemployeestockplans": {
 "finanziamento": 7
@@ -6700,7 +6712,7 @@
 "investimenti": 2
 },
 "cf|nvda_RestructuringchargesNoncash": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|o_CashAcquiredFromMerger": {
 "investimenti": 2
@@ -6739,10 +6751,10 @@
 "finanziamento": 1
 },
 "cf|oke_DeferredIncomeTaxExpenseBenefitPertainingtoContinuedandDiscontinuedOperations": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|oke_DepreciationDepletionAndAmortizationIncludingDiscontinuedOperations": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|oke_IncreaseDecreaseInAccrualForBusinessExitCosts": {
 "operativa": 2
@@ -6754,10 +6766,10 @@
 "finanziamento": 1
 },
 "cf|oke_PensionandOtherPostretirementBenefitExpenseNetofContributions": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|orcl_GainsFromInvestmentsAndOtherNet": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|orcl_IncreaseDecreaseInDeferredRevenuesFromCustomerPrepaymentsWithSignificantFinancingComponent": {
 "operativa": 1
@@ -6766,10 +6778,10 @@
 "operativa": 1
 },
 "cf|orcl_IncreaseDecreaseInUnsettledPurchasesOfMarketableSecurities": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|orcl_IncreaseDecreaseInUnsettledRepurchasesCommonStock": {
-"investimenti": 6
+"riepilogo": 6
 },
 "cf|orcl_ProceedsFromShort-TermFinancingRelatedToCapitalExpendituresNet": {
 "finanziamento": 1
@@ -6778,13 +6790,14 @@
 "finanziamento": 2
 },
 "cf|oxy_GainOnSaleOfEquityInvestmentsAndOtherAssets": {
-"operativa": 2
-},
-"cf|oxy_GainsOnSaleOfEquityInvestmentsAndOtherAssets": {
+"riepilogo": 1,
 "operativa": 1
 },
+"cf|oxy_GainsOnSaleOfEquityInvestmentsAndOtherAssets": {
+"riepilogo": 1
+},
 "cf|oxy_GainsonSaleofEquityInvestmentsandOtherAssets": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|oxy_IncreaseDecreaseInCapitalAccrual": {
 "investimenti": 6
@@ -6796,7 +6809,8 @@
 "investimenti": 4
 },
 "cf|oxy_NonCashPortionOfAssetImpairmentAndRelatedItems": {
-"operativa": 10
+"riepilogo": 9,
+"operativa": 1
 },
 "cf|oxy_PaymentsForContractWithCustomerLiabilitySaleOfFutureRoyaltiesFinancingActivities": {
 "finanziamento": 3
@@ -6832,16 +6846,16 @@
 "investimenti": 1
 },
 "cf|pcg_AdjustmentsToTreasuryStockAcquiredNoncash": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|pcg_CapitalExpendituresFinancedThroughCurrentAssetsAndNonCurrentAssets": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|pcg_DepreciationAmortizationDecommissioning": {
-"operativa": 15
+"riepilogo": 15
 },
 "cf|pcg_EstimatedLitigationLiabilityExpense": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|pcg_IncreaseDecreaseInContributions": {
 "operativa": 7
@@ -6850,16 +6864,16 @@
 "operativa": 6
 },
 "cf|pcg_IncreaseDecreaseToButteRelatedInsuranceReceivable": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|pcg_IncreaseDecreaseToButteRelatedThirdPartyClaims": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|pcg_IncreaseDecreaseToCatastrophesRelatedThirdPartyClaims": {
 "operativa": 11
 },
 "cf|pcg_NoncashLoanForgivenessPerformanceBasedDisbursementEarned": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|pcg_PaymentForBridgeFacilityFinancingFees": {
 "finanziamento": 4
@@ -6883,7 +6897,8 @@
 "finanziamento": 4
 },
 "cf|pcg_ProceedsFromIssuanceOfRecoveryBonds": {
-"finanziamento": 7
+"riepilogo": 6,
+"finanziamento": 1
 },
 "cf|pcg_ProceedsFromLongTermLinesOfCreditTermLoan": {
 "finanziamento": 1
@@ -6892,28 +6907,28 @@
 "finanziamento": 3
 },
 "cf|pcg_ReclassificationOfOperatingLeaseLiabilityToFinancingLeaseLiability": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|pcg_RegulatoryAssetsLiabilitiesAndBalancingAccountsNet": {
 "operativa": 15
 },
 "cf|pcg_ReorganizationItemsNoncash": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|pcg_RepaymentsOfDebtorinPossessionFinancing": {
 "finanziamento": 7
 },
 "cf|pcg_RepaymentsOfRecoveryBonds": {
-"finanziamento": 8
+"riepilogo": 8
 },
 "cf|pcg_StockIssuedFromParentToSatisfyLiabilities": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|pcg_TerminatedCapitalLeases": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|pcg_TreasuryStockAcquiredNoncash": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|pep_AcquisitionofSodaStreamnetofcashandcashequivalentsacquired": {
 "investimenti": 2
@@ -6970,19 +6985,19 @@
 "operativa": 2
 },
 "cf|pfe_AssetWriteOffsAndAssetImpairmentCharges": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|pfe_DeconsolidationGainLossAmountNetOfCashConveyed": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|pfe_DeferredIncomeTaxExpenseBenefitDiscontinuedOperations": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|pfe_DepreciationDepletionAndAmortizationIncludingDiscontinuedOperationDepreciationandAmortization": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|pfe_ImpairmentonRemeasurementofAssetstobeDisposedOf": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|pfe_InterestPaidInterestRateHedges": {
 "riepilogo": 4
@@ -7000,17 +7015,16 @@
 "riepilogo": 3
 },
 "cf|pfe_NoncashorPartNoncashDivestitureContributionAgreementEquityInvestment": {
-"riepilogo": 2,
-"operativa": 7
+"riepilogo": 9
 },
 "cf|pfe_PaymentsForProceedsFromShortTermInvestmentsWithOriginalMaturitiesOfThreeMonthsOrLess": {
 "investimenti": 6
 },
 "cf|pfe_PensionAndOtherPostretirementBenefitContributionsNetOfPensionAndOtherPostretirementBenefitExpense": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|pfe_TaxCutsandJobsActof2017ChangeInTaxRateProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|pg_CashDivestedfromDivestedBusinessesFinancingActivities": {
 "finanziamento": 2
@@ -7082,7 +7096,7 @@
 "finanziamento": 5
 },
 "cf|pm_AssetImpairmentAndExitCostsNetOfCashPaid": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|pm_CollateralForDerivativesPaidreturnedInvestingActivities": {
 "investimenti": 2
@@ -7094,17 +7108,17 @@
 "operativa": 4
 },
 "cf|pm_DepreciationAmortizationAndImpairment": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|pm_DisposalGroupNotDiscontinuedOperationGainLossOnDisposalIncludingTax": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|pm_IncreaseDecreaseInAccruedLiabilitiesAndOtherCurrentAssets": {
 "operativa": 10
 },
 "cf|pm_PaymentsToAcquireAdditionalInterestInSubsidiariesFinancingActivities": {
 "finanziamento": 4,
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|pm_PaymentsToAcquireBusinessesAndAssetsNetOfCashAcquired": {
 "investimenti": 1
@@ -7248,7 +7262,7 @@
 "operativa": 1
 },
 "cf|psx_BusinessCombinationStepAcquisitionEquityInterestInAcquireeRemeasurementGainAndBargainPurchase": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|psx_CapitalExpendituresAndInvestments": {
 "investimenti": 10
@@ -7257,7 +7271,7 @@
 "finanziamento": 1
 },
 "cf|psx_GainLossOnDisposition": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|psx_IncreaseDecreaseInTaxesAndOtherAccruals": {
 "operativa": 10
@@ -7275,10 +7289,10 @@
 "investimenti": 10
 },
 "cf|qcom_ImpairmentLossesOnOtherInvestmentsWithoutReadilyDeterminableFairValue": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|qcom_IncomeTaxProvisionLessThanInExcessOfIncomeTaxPayments": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|qcom_Proceedsfromotherinvestments": {
 "investimenti": 9
@@ -7287,10 +7301,10 @@
 "investimenti": 1
 },
 "cf|regn_AcquiredInProcessResearchAndDevelopmentAssetAcquisition": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|regn_MarketableAndOtherSecuritiesGainLoss": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|regn_PaymentsForAssetAcquisition": {
 "investimenti": 1
@@ -7299,7 +7313,7 @@
 "investimenti": 4
 },
 "cf|rtx_DefinedContributionPlanCostNoncash": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|rtx_DistributionFromDiscontinuedOperation": {
 "finanziamento": 3
@@ -7314,28 +7328,29 @@
 "finanziamento": 1
 },
 "cf|sbux_IncomeLossfromEquityMethodInvestments1": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|sbux_IncreaseDecreaseInOperatingLeaseLiability": {
 "operativa": 1
 },
 "cf|sbux_LossOnRetirementAndImpairmentOfAssets": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|sbux_NonCashLeaseExpense": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|sbux_ProceedsfromSalesofInvestments": {
 "investimenti": 4
 },
 "cf|shw_AmortizationOfInventoryStepUp": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|shw_AmortizationOfNonTradedInvestments": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|shw_DecreaseInNonTradedInvestments": {
-"operativa": 6
+"riepilogo": 4,
+"operativa": 2
 },
 "cf|shw_IncreaseDecreaseInLitigationLiability": {
 "operativa": 3
@@ -7344,10 +7359,12 @@
 "operativa": 5
 },
 "cf|shw_NetIncreaseDecreaseInPostretirementLiability": {
-"operativa": 4
+"riepilogo": 2,
+"operativa": 2
 },
 "cf|shw_OperatingLeasesNoncashExpense": {
-"operativa": 7
+"operativa": 1,
+"riepilogo": 6
 },
 "cf|shw_ProceedsFromFailedSaleLeasebackTransactions": {
 "finanziamento": 1
@@ -7359,16 +7376,17 @@
 "finanziamento": 1
 },
 "cf|shw_RestructuringChargesAndRestructuringReserveAccrualAdjustment": {
-"operativa": 4
+"riepilogo": 2,
+"operativa": 2
 },
 "cf|slb_AmortizationOfInventoryPurchaseAccountingAdjustment": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|slb_GainLossOnFormationOfJointVenture": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|slb_ImpairmentsAndOtherChargesCredits": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|slb_PaymentsForProceedsFromCapitalizedCostsSupportEquipmentAndFacilities": {
 "investimenti": 8
@@ -7392,7 +7410,7 @@
 "investimenti": 2
 },
 "cf|so_AmortizationOfDeferredInvestmentTaxCredits": {
-"operativa": 17
+"riepilogo": 17
 },
 "cf|so_ChangeInConstructionPayables": {
 "investimenti": 24
@@ -7404,22 +7422,22 @@
 "operativa": 3
 },
 "cf|so_EstimatedLossOnIntegratedCoalGasificationCombinedCycleProject": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|so_EstimatedLossOnIntegratedCoalGasificationCombinedCycleProjectNonCash": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|so_EstimatedLossOnPlantVogtleUnits3And4NonCashAdjusted": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|so_FederalFinancingBankLoan": {
-"finanziamento": 4
+"riepilogo": 4
 },
 "cf|so_GovernmentGrantProceeds": {
 "investimenti": 3
 },
 "cf|so_HedgeSettlements": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|so_IncreaseDecreaseInAccruedTaxes": {
 "operativa": 31
@@ -7447,14 +7465,13 @@
 "riepilogo": 1
 },
 "cf|so_LeaseAndAssetImpairmentCharges": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|so_LiabilityForUnpaidClaimsAndClaimsAdjustmentExpensePeriodIncreaseDecreaseNaturalDisasters": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|so_LongtermDebtIssuanceToParentCompany": {
-"riepilogo": 1,
-"finanziamento": 3
+"riepilogo": 4
 },
 "cf|so_LongtermDebtRedemptionToParentCompany": {
 "finanziamento": 4
@@ -7463,7 +7480,7 @@
 "operativa": 4
 },
 "cf|so_NaturalGasCostUnderRecoveryLongTerm": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|so_NoncashOrPartNoncashTransactionContributionsFromNoncontrollingInterests": {
 "riepilogo": 4
@@ -7496,7 +7513,7 @@
 "investimenti": 5
 },
 "cf|so_ProceedsFromFederalFinancingBankLoan": {
-"finanziamento": 1
+"riepilogo": 1
 },
 "cf|so_ProceedsFromGuaranteeObligation": {
 "investimenti": 6
@@ -7514,7 +7531,7 @@
 "finanziamento": 1
 },
 "cf|so_RegulatoryAssetsAssociatedWithIntegratedCoalGasificationCombinedCycleProject": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|so_RepaymentOfInterestbearingRefundableDepositRelatedToAssetSale": {
 "finanziamento": 2
@@ -7526,67 +7543,73 @@
 "finanziamento": 3
 },
 "cf|so_RetailFuelCostOverRecoveryLongTerm": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|so_RetailFuelCostUnderRecoveryLongTerm": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|so_ReturnOfPaidInCapital": {
 "finanziamento": 3
 },
 "cf|so_StormDamageCostRecoveryNoncurrent": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|so_StormDamageProvisionAndReliabilityReserveProvision": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|spg_AcquisitionOfControllingInterestSaleOrDisposalOfAssetsAndInterestsInUnconsolidatedEntitiesGainOrLoss": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|spg_AcquisitionOfControllingInterestSaleOrDisposalOfAssetsAndInterestsInUnconsolidatedEntitiesGainOrLossAndImpairmentNet": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|spg_AcquisitionOfControllingInterestSaleOrDisposalOfAssetsAndInterestsInUnconsolidatedEntitiesGainOrLossIncludingDiscontinuedOperations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|spg_AcquisitionOfControllingInterestSaleOrDisposalOfOrRecoveryOnAssetsAndInterestsInUnconsolidatedEntitiesGainOrLossAndImpairmentNet": {
-"operativa": 12
+"riepilogo": 12
 },
 "cf|spg_CashFromAcquisitionsAndCashImpactOfPropertyConsolidationAndDeconsolidation": {
-"investimenti": 16
+"investimenti": 13,
+"riepilogo": 3
 },
 "cf|spg_DepreciationAndAmortizationCashFlows": {
-"operativa": 20
+"riepilogo": 20
 },
 "cf|spg_DistributionsToPreferredUnitHoldersFinancingActivities": {
-"finanziamento": 18
+"finanziamento": 14,
+"riepilogo": 4
 },
 "cf|spg_GainLossOnDisposalExchangeOrEvaluationOfEquityInterests": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|spg_GainLossOnExchangeOfEquityInterests": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|spg_GainLossOnInterestFromEquityMethodInvestmentNoncash": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|spg_IncomeLossFromEquityMethodInvestmentsIncludingDiscontinuedOperations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|spg_IncreaseDecreaseInAccountsPayableAccruedExpensesIntangiblesDeferredRevenuesAndOtherLiabilities": {
 "operativa": 20
 },
 "cf|spg_LiquidationOfSpecialPurposeAcquisitionCompany": {
-"finanziamento": 2
+"finanziamento": 1,
+"riepilogo": 1
 },
 "cf|spg_PaymentsForEstablishmentOfTrustForSpecialPurposeAcquisition": {
-"finanziamento": 4
+"finanziamento": 3,
+"riepilogo": 1
 },
 "cf|spg_PaymentsForPurchaseOfGeneralPartnerUnits": {
-"finanziamento": 6
+"riepilogo": 4,
+"finanziamento": 2
 },
 "cf|spg_PaymentsForPurchaseOfLimitedPartnerUnits": {
-"finanziamento": 2
+"riepilogo": 1,
+"finanziamento": 1
 },
 "cf|spg_PaymentsForPurchaseOfLimitedPartnerUnitsAndTreasuryStock": {
 "finanziamento": 2
@@ -7595,46 +7618,49 @@
 "finanziamento": 7
 },
 "cf|spg_PreDevelopmentCostWrittenOff": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|spg_ProceedsFromIssuanceInitialPublicOfferingNetOfTransactionCosts": {
 "finanziamento": 2
 },
 "cf|spg_ProceedsFromIssuanceOrSaleOfCommonStockOrUnitsAndOtherNetOfIssuanceCosts": {
-"finanziamento": 16
+"finanziamento": 11,
+"riepilogo": 5
 },
 "cf|spg_ProceedsFromPaymentsForIssuanceOrSaleOfCommonStockOrUnitsAndOtherNetOfIssuanceCosts": {
-"finanziamento": 4
+"finanziamento": 2,
+"riepilogo": 2
 },
 "cf|spg_RedemptionOfLimitedPartnerUnits": {
-"finanziamento": 16
+"finanziamento": 10,
+"riepilogo": 6
 },
 "cf|sre_AccruedInterestReceivableAddedToNoteReceivable": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_AccruedProceedsFromIssuanceOfCommercialPaper": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|sre_CapitalExpendituresReclassified": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_ContributionsFromNoncontrollingInterestsNet": {
 "finanziamento": 3
 },
 "cf|sre_DecreaseInPropertyPlantAndEquipmentForNetInvestmentInSalesTypeLease": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|sre_FinancingOfBuildToSuitProperty": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_IncomeLossFromEquityInvestments": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|sre_IncreaseDecreaseInAssetRetirementObligationForInvestmentInPropertyPlantAndEquipment": {
-"investimenti": 8
+"riepilogo": 8
 },
 "cf|sre_IncreaseDecreaseInBadDebtExpense": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|sre_IncreaseDecreaseInPrepaidInsuranceFundAsset": {
 "operativa": 5
@@ -7649,43 +7675,43 @@
 "operativa": 3
 },
 "cf|sre_IncreaseInCapitalLeaseObligationsForInvestmentInPropertyPlantAndEquipment": {
-"investimenti": 6
+"riepilogo": 6
 },
 "cf|sre_IncreaseInEquityMethodInvestmentForGuarantees": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|sre_IncreaseInEquityRelatedToCRNCIActivitiesNetOfTax": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|sre_InterestPayableCapitalized": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_LossFromPlantClosurePretax": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|sre_NetExerciseOfStockOptions": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|sre_NoncashContributionsToAffiliates": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_NoncashDistributionsFromAffiliates": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_NoncashPaymentsOfAdvancesToAffiliates": {
-"investimenti": 5
+"riepilogo": 5
 },
 "cf|sre_NoncashProceedsFromNCI": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|sre_NoncontrollingInterestAccruedPurchasePriceAdjustmentForSale": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_OtherInvestmentsContributions": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|sre_OtherInvestmentsDistributions": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|sre_PaymentsToAcquireInvestmentsToBeHeldInDecommissioningTrustFundAndOtherAssets": {
 "investimenti": 1
@@ -7706,7 +7732,7 @@
 "finanziamento": 2
 },
 "cf|sre_PreferredStockUnpaidDeemedDividends": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|sre_ProceedsFromContributionsContingentlyRedeemableNoncontrollingInterest": {
 "finanziamento": 1
@@ -7727,10 +7753,10 @@
 "investimenti": 3
 },
 "cf|sre_Redemptionofindustrialdevelopmentbonds": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_RegulatoryDisallowances": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|sre_ReserveForAlisoCanyonCosts": {
 "operativa": 6
@@ -7742,34 +7768,34 @@
 "operativa": 8
 },
 "cf|sre_UnamortizedDebtIssuanceCostsReclassified": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|sre_UtilityLossFromPlantClosurePretax": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|syk_AssetImpairmentsOtherThanGoodwillImpairment": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|syk_Changeinaccrualforrecallexpenses": {
 "operativa": 8
 },
 "cf|syk_Grossrecallcharges": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|syk_InventorySteppedUpToFairValueAtAcquisition": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|syk_SaleOfInventorySteppedUpToFairValueAtAcquisition": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|t_AdvancesInvestmentsInCollectionsPaymentsFromAffiliates": {
 "investimenti": 3
 },
 "cf|t_AmortizationOfFilmAndTelevisionCosts": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|t_GoodwillImpairmentLossAndAssetsDisposedOfByMethodOtherThanSaleInPeriodOfDispositionLossOnDisposition": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|t_IncreaseDecreaseInNetOperatingAssetsEquipInstallmentReceivablesAndRelatedAssetSales": {
 "operativa": 10
@@ -7790,17 +7816,16 @@
 "operativa": 3
 },
 "cf|tmo_NoncashChargesForSaleOfInventoriesRevaluedAtDateOfAcquisition": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|tmo_ProceedsFromPaymentsForCrossCurrencyInterestRateSwapInterestSettlements": {
 "investimenti": 3
 },
 "cf|tmus_ChangeInCapitalExpendituresIncurredButNotYetPaid": {
-"riepilogo": 1,
-"investimenti": 2
+"riepilogo": 3
 },
 "cf|tmus_DisposalGroupNotDiscontinuedOperationGainLossOnRemeasurementOfDisposalGroupHeldForSale": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|tmus_IncreaseDecreaseinDeferredPurchasePricesfromFactoringArrangement": {
 "operativa": 2
@@ -7821,19 +7846,19 @@
 "finanziamento": 4
 },
 "cf|tsla_AmortizationOfDebtDiscountLessCapitalizedInterest": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|tsla_DepreciationAmortizationAndImpairment": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|tsla_GainLossOnDigitalAssets": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|tsla_GainOnDigitalAssets": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|tsla_GainsLossOnAcquisition": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|tsla_GovernmentGrantReceipt": {
 "investimenti": 6
@@ -7854,16 +7879,16 @@
 "operativa": 4
 },
 "cf|tsla_NonCashEstimatedFairMarketValueOfManufacturingFacility": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|tsla_NoncashInterestIncomeExpenseAndOtherOperatingActivities": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|tsla_OperatingCashFlowRelatedToRepaymentOfDiscountedConvertibleNotes": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|tsla_OperatingCashFlowRelatedToRepaymentOfDiscountedConvertibleSeniorNotes": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|tsla_PaymentForLegalFees": {
 "finanziamento": 1
@@ -7899,7 +7924,7 @@
 "finanziamento": 7
 },
 "cf|tsla_SharesIssuedInConnectionOfBusinessCombinationAndAssumedVestedAwards": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|tsn_EffectiveIncomeTaxRateReconciliationNetUnrecognizedTaxBenefitsPercent": {
 "riepilogo": 1
@@ -7927,7 +7952,7 @@
 "investimenti": 2
 },
 "cf|unh_LossOnSaleOfSubsidiaryAndSubsidiariesHeldForSale": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|unh_OriginationsAndPurchasesOfLoans": {
 "investimenti": 1
@@ -7939,151 +7964,161 @@
 "investimenti": 2
 },
 "cf|unp_DeferredIncomeTaxesAndUnrecognizedTaxBenefits": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|unp_RepurchaseOfCommonStockNotYetPaid": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|ups_Pensionobligationsettlement": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|ups_ProceedsFromDivestitureOfBusinessesAndProceedsFromSaleOfPropertyPlantAndEquipment": {
 "investimenti": 3
 },
 "cf|us-gaap_AccountsAndNotesReceivableNet": {
-"investimenti": 8
+"riepilogo": 4,
+"investimenti": 4
 },
 "cf|us-gaap_AccountsPayableAndAccruedLiabilitiesCurrentAndNoncurrent": {
-"investimenti": 8
+"riepilogo": 4,
+"investimenti": 4
 },
 "cf|us-gaap_AccretionAmortizationOfDiscountsAndPremiumsInvestments": {
-"operativa": 26
+"riepilogo": 22,
+"operativa": 4
 },
 "cf|us-gaap_AccretionExpenseIncludingAssetRetirementObligations": {
-"operativa": 21
+"riepilogo": 20,
+"operativa": 1
 },
 "cf|us-gaap_AccruedInvestmentIncomeReceivable": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax": {
-"investimenti": 6
+"riepilogo": 4,
+"investimenti": 2
 },
 "cf|us-gaap_AdjustmentForAmortization": {
-"operativa": 105
+"riepilogo": 66,
+"operativa": 39
 },
 "cf|us-gaap_AdjustmentsNoncashItemsToReconcileNetIncomeLossToCashProvidedByUsedInOperatingActivities": {
-"operativa": 8
+"operativa": 5,
+"riepilogo": 3
 },
 "cf|us-gaap_AdjustmentsToReconcileNetIncomeLossToCashProvidedByUsedInOperatingActivities": {
 "operativa": 44
 },
 "cf|us-gaap_AllocatedShareBasedCompensationExpense": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_AllowanceForFundsUsedDuringConstructionInvestingActivities": {
-"investimenti": 8,
-"riepilogo": 2
+"investimenti": 2,
+"riepilogo": 8
 },
 "cf|us-gaap_AmortizationAndDepreciationOfDecontaminatingAndDecommissioningAssets": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|us-gaap_AmortizationMethodQualifiedAffordableHousingProjectInvestmentsAmortization": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_AmortizationOfAboveAndBelowMarketLeases": {
 "operativa": 10
 },
 "cf|us-gaap_AmortizationOfDebtDiscountPremium": {
-"operativa": 8,
-"finanziamento": 12
+"riepilogo": 12,
+"operativa": 2,
+"finanziamento": 6
 },
 "cf|us-gaap_AmortizationOfDeferredCharges": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_AmortizationOfDeferredPropertyTaxes": {
-"operativa": 23
+"riepilogo": 23
 },
 "cf|us-gaap_AmortizationOfDeferredSalesCommissions": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_AmortizationOfFinancingCosts": {
-"operativa": 25
-},
-"cf|us-gaap_AmortizationOfFinancingCostsAndDiscounts": {
-"operativa": 93
-},
-"cf|us-gaap_AmortizationOfIntangibleAssets": {
-"operativa": 124
-},
-"cf|us-gaap_AmortizationOfRegulatoryAsset": {
+"riepilogo": 13,
 "operativa": 12
 },
+"cf|us-gaap_AmortizationOfFinancingCostsAndDiscounts": {
+"riepilogo": 73,
+"operativa": 20
+},
+"cf|us-gaap_AmortizationOfIntangibleAssets": {
+"riepilogo": 96,
+"operativa": 28
+},
+"cf|us-gaap_AmortizationOfRegulatoryAsset": {
+"operativa": 1,
+"riepilogo": 11
+},
 "cf|us-gaap_AssetImpairmentCharges": {
-"operativa": 213,
-"null": 6
+"riepilogo": 180,
+"operativa": 39
 },
 "cf|us-gaap_AssetRetirementObligationCashPaidToSettle": {
-"operativa": 61
+"riepilogo": 61
 },
 "cf|us-gaap_AssetsDisposedOfByMethodOtherThanSaleInPeriodOfDispositionGainLossOnDisposition1": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_AvailableForSaleSecuritiesGrossRealizedGains": {
 "operativa": 1
 },
 "cf|us-gaap_AvailableforsaleSecuritiesGrossRealizedGainLossExcludingOtherThanTemporaryImpairments": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_BusinessAcquisitionsPurchasePriceAllocationYearOfAcquisitionNetEffectOnIncome": {
 "investimenti": 1
 },
 "cf|us-gaap_BusinessCombinationBargainPurchaseGainRecognizedAmount": {
-"operativa": 15
+"riepilogo": 15
 },
 "cf|us-gaap_BusinessCombinationConsiderationTransferredEquityInterestsIssuedAndIssuable": {
-"investimenti": 8,
-"riepilogo": 2
+"riepilogo": 10
 },
 "cf|us-gaap_BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1": {
-"operativa": 37,
-"riepilogo": 2
+"riepilogo": 39
 },
 "cf|us-gaap_BusinessCombinationIntegrationRelatedCosts": {
 "operativa": 1
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedBuildings": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCashAndEquivalents": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentAssetsReceivables": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentLiabilitiesAccountsPayable": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentLiabilitiesLongTermDebt": {
 "operativa": 8,
-"investimenti": 6,
+"riepilogo": 6,
 "finanziamento": 4
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedDeferredTaxLiabilities": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIndefiniteLivedIntangibleAssets": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles": {
 "operativa": 2,
-"investimenti": 3,
+"riepilogo": 3,
 "finanziamento": 1
 },
 "cf|us-gaap_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedLand": {
-"investimenti": 9,
+"riepilogo": 9,
 "finanziamento": 1
 },
 "cf|us-gaap_BusinessCombinationSeparatelyRecognizedTransactionsNetGainsAndLosses": {
@@ -8094,48 +8129,44 @@
 "riepilogo": 4
 },
 "cf|us-gaap_BusinessCombinationStepAcquisitionEquityInterestInAcquireeRemeasurementGain": {
-"operativa": 19,
-"riepilogo": 1
+"riepilogo": 18,
+"operativa": 2
 },
 "cf|us-gaap_BusinessCombinationStepAcquisitionEquityInterestInAcquireeRemeasurementGainOrLoss": {
-"operativa": 4
+"riepilogo": 1,
+"operativa": 3
 },
 "cf|us-gaap_CapitalExpendituresIncurredButNotYetPaid": {
-"investimenti": 141,
-"riepilogo": 154
+"riepilogo": 295
 },
 "cf|us-gaap_CapitalLeaseObligationsIncurred": {
-"riepilogo": 39,
-"investimenti": 8
+"riepilogo": 47
 },
 "cf|us-gaap_CapitalizedComputerSoftwareAmortization1": {
 "operativa": 10
 },
 "cf|us-gaap_CapitalizedContractCostAmortization": {
-"operativa": 15
+"riepilogo": 15
 },
 "cf|us-gaap_Cash": {
-"riepilogo": 26,
-"operativa": 4
+"riepilogo": 30
 },
 "cf|us-gaap_CashAcquiredFromAcquisition": {
-"investimenti": 25,
-"riepilogo": 2
+"riepilogo": 4,
+"investimenti": 23
 },
 "cf|us-gaap_CashAndCashEquivalentsAtCarryingValue": {
-"operativa": 25,
-"riepilogo": 1052,
-"investimenti": 6,
-"finanziamento": 49
+"operativa": 14,
+"riepilogo": 1103,
+"finanziamento": 15
 },
 "cf|us-gaap_CashAndCashEquivalentsAtCarryingValueIncludingDiscontinuedOperations": {
-"operativa": 14,
-"riepilogo": 33,
+"riepilogo": 47,
 "finanziamento": 3
 },
 "cf|us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease": {
-"riepilogo": 439,
-"operativa": 5
+"riepilogo": 442,
+"operativa": 2
 },
 "cf|us-gaap_CashAndCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect": {
 "riepilogo": 1
@@ -8150,25 +8181,22 @@
 "riepilogo": 6
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": {
-"operativa": 83,
-"riepilogo": 2103,
-"investimenti": 9,
-"finanziamento": 43
+"operativa": 50,
+"riepilogo": 2161,
+"finanziamento": 27
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsDisposalGroupIncludingDiscontinuedOperations": {
-"riepilogo": 16,
-"operativa": 6
+"riepilogo": 22
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations": {
-"riepilogo": 198,
-"operativa": 30
+"riepilogo": 228
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect": {
 "riepilogo": 140
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": {
-"riepilogo": 1005,
-"operativa": 31
+"riepilogo": 1031,
+"operativa": 5
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffectContinuingOperations": {
 "riepilogo": 4
@@ -8177,13 +8205,14 @@
 "riepilogo": 5
 },
 "cf|us-gaap_CashDivestedFromDeconsolidation": {
-"investimenti": 11
+"investimenti": 10,
+"riepilogo": 1
 },
 "cf|us-gaap_CashDividendsPaidToParentCompany": {
 "finanziamento": 1
 },
 "cf|us-gaap_CashDividendsPaidToParentCompanyByConsolidatedSubsidiaries": {
-"finanziamento": 1
+"riepilogo": 1
 },
 "cf|us-gaap_CashEquivalentsAtCarryingValue": {
 "riepilogo": 2
@@ -8192,47 +8221,40 @@
 "investimenti": 6
 },
 "cf|us-gaap_CashPeriodIncreaseDecreaseExcludingExchangeRateEffect": {
-"riepilogo": 5,
-"operativa": 2
+"riepilogo": 7
 },
 "cf|us-gaap_CashProvidedByUsedInFinancingActivitiesDiscontinuedOperations": {
-"riepilogo": 10,
-"operativa": 31,
+"riepilogo": 41,
 "finanziamento": 51
 },
 "cf|us-gaap_CashProvidedByUsedInInvestingActivitiesDiscontinuedOperations": {
-"riepilogo": 13,
-"investimenti": 70,
-"operativa": 31
+"riepilogo": 44,
+"investimenti": 70
 },
 "cf|us-gaap_CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations": {
-"riepilogo": 15,
-"operativa": 119,
-"finanziamento": 1
+"riepilogo": 51,
+"operativa": 84
 },
 "cf|us-gaap_CommonStockIssuedEmployeeStockTrust": {
-"investimenti": 7
+"riepilogo": 7
 },
 "cf|us-gaap_ConsiderationReceivedForBeneficialInterestObtainedForTransferringFinancialAsset": {
-"investimenti": 5,
-"riepilogo": 1
+"riepilogo": 6
 },
 "cf|us-gaap_ConstructionInProgressExpendituresIncurredButNotYetPaid": {
 "riepilogo": 80
 },
 "cf|us-gaap_ContributionOfProperty": {
-"investimenti": 5,
-"riepilogo": 3
+"riepilogo": 8
 },
 "cf|us-gaap_ConversionOfStockAmountConverted1": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|us-gaap_ConversionOfStockAmountIssued1": {
-"investimenti": 3,
-"riepilogo": 2
+"riepilogo": 5
 },
 "cf|us-gaap_CostmethodInvestmentsOtherThanTemporaryImpairment": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_CostsIncurredAssetRetirementObligationIncurred": {
 "riepilogo": 8
@@ -8241,201 +8263,211 @@
 "operativa": 16
 },
 "cf|us-gaap_DebtAndEquitySecuritiesUnrealizedGainLoss": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_DebtAndEquitySecuritiesUnrealizedGainLossExcludingOtherThanTemporaryImpairment": {
 "operativa": 1
 },
 "cf|us-gaap_DebtConversionConvertedInstrumentAmount1": {
-"investimenti": 18,
-"riepilogo": 3
+"riepilogo": 21
 },
 "cf|us-gaap_DebtIssuanceCostsIncurredDuringNoncashOrPartialNoncashTransaction": {
-"investimenti": 2
-},
-"cf|us-gaap_DebtSecuritiesAvailableForSaleRealizedGainLoss": {
-"operativa": 4
-},
-"cf|us-gaap_DebtSecuritiesAvailableForSaleRealizedGainLossExcludingOtherThanTemporaryImpairment": {
-"operativa": 4
-},
-"cf|us-gaap_DebtSecuritiesHeldToMaturityTransferAmount": {
-"investimenti": 3,
 "riepilogo": 2
 },
+"cf|us-gaap_DebtSecuritiesAvailableForSaleRealizedGainLoss": {
+"riepilogo": 4
+},
+"cf|us-gaap_DebtSecuritiesAvailableForSaleRealizedGainLossExcludingOtherThanTemporaryImpairment": {
+"riepilogo": 4
+},
+"cf|us-gaap_DebtSecuritiesHeldToMaturityTransferAmount": {
+"riepilogo": 5
+},
 "cf|us-gaap_DeconsolidationGainOrLossAmount": {
-"operativa": 25
+"riepilogo": 21,
+"operativa": 4
 },
 "cf|us-gaap_DeconsolidationRevaluationOfRetainedInvestmentGainOrLossAmount": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_DecreaseInRestrictedCash": {
 "investimenti": 9
 },
 "cf|us-gaap_DeferredIncomeTaxExpenseBenefit": {
-"operativa": 841
+"riepilogo": 686,
+"operativa": 154,
+"investimenti": 1
 },
 "cf|us-gaap_DeferredIncomeTaxesAndTaxCredits": {
-"operativa": 449
+"riepilogo": 379,
+"operativa": 70
 },
 "cf|us-gaap_DeferredTaxExpenseFromStockOptionsExercised": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_DefinedBenefitPlanActuarialGainLoss": {
-"operativa": 20
+"riepilogo": 20
 },
 "cf|us-gaap_DefinedBenefitPlanAmortizationOfPriorServiceCostCredit": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|us-gaap_DefinedBenefitPlanRecognizedNetGainLossDueToSettlements1": {
-"operativa": 8
+"riepilogo": 8
 },
 "cf|us-gaap_DefinedBenefitPlanRecognizedNetGainLossDueToSettlementsAndCurtailments1": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_Depreciation": {
-"operativa": 239
+"riepilogo": 181,
+"operativa": 58
 },
 "cf|us-gaap_DepreciationAmortizationAndAccretionNet": {
-"operativa": 232
+"riepilogo": 204,
+"operativa": 28
 },
 "cf|us-gaap_DepreciationAndAmortization": {
-"operativa": 219
+"riepilogo": 189,
+"operativa": 30
 },
 "cf|us-gaap_DepreciationDepletionAndAmortization": {
-"operativa": 719,
-"null": 6
+"riepilogo": 581,
+"operativa": 143,
+"investimenti": 1
 },
 "cf|us-gaap_DerivativeGainLossOnDerivativeNet": {
-"operativa": 23
+"riepilogo": 15,
+"operativa": 8
 },
 "cf|us-gaap_DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_DiscontinuedOperationGainLossFromDisposalOfDiscontinuedOperationBeforeIncomeTax": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|us-gaap_DiscontinuedOperationGainLossOnDisposalOfDiscontinuedOperationNetOfTax": {
-"operativa": 20
+"riepilogo": 19,
+"operativa": 1
 },
 "cf|us-gaap_DiscontinuedOperationIncomeLossFromDiscontinuedOperationDuringPhaseOutPeriodNetOfTax": {
 "operativa": 10,
 "riepilogo": 1
 },
 "cf|us-gaap_DiscontinuedOperationProvisionForLossGainOnDisposalBeforeIncomeTax": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalents": {
-"operativa": 9,
-"finanziamento": 2,
-"riepilogo": 10
+"riepilogo": 19,
+"finanziamento": 2
 },
 "cf|us-gaap_DisposalGroupNotDiscontinuedOperationGainLossOnDisposal": {
-"operativa": 46
+"operativa": 11,
+"riepilogo": 33,
+"investimenti": 2
 },
 "cf|us-gaap_DisposalGroupNotDiscontinuedOperationLossGainOnWriteDown": {
-"operativa": 6
+"operativa": 4,
+"riepilogo": 2
 },
 "cf|us-gaap_DistributionMadeToLimitedLiabilityCompanyLLCMemberCashDistributionsPaid": {
-"finanziamento": 16
+"riepilogo": 4,
+"finanziamento": 12
 },
 "cf|us-gaap_DistributionMadeToLimitedPartnerCashDistributionsPaid": {
 "finanziamento": 9
 },
 "cf|us-gaap_Dividends": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_DividendsCommonStockStock": {
-"riepilogo": 2,
-"investimenti": 2
+"riepilogo": 4
 },
 "cf|us-gaap_DividendsPayableCurrent": {
-"investimenti": 4,
-"riepilogo": 3
+"riepilogo": 7
 },
 "cf|us-gaap_DividendsPayableCurrentAndNoncurrent": {
-"finanziamento": 10,
-"riepilogo": 32,
-"investimenti": 27
+"riepilogo": 69
 },
 "cf|us-gaap_EffectOfExchangeRateOnCash": {
-"riepilogo": 8,
-"operativa": 2
+"riepilogo": 10
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashAndCashEquivalents": {
-"riepilogo": 281,
-"operativa": 11
+"riepilogo": 290,
+"operativa": 2
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashAndCashEquivalentsContinuingOperations": {
-"riepilogo": 26,
-"operativa": 2
+"riepilogo": 28
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashAndCashEquivalentsDiscontinuedOperations": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": {
-"riepilogo": 516,
-"operativa": 18
+"riepilogo": 531,
+"operativa": 3
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsDisposalGroupIncludingDiscontinuedOperations": {
-"riepilogo": 9,
-"operativa": 1
+"riepilogo": 10
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations": {
-"riepilogo": 126,
-"operativa": 6
+"riepilogo": 132
 },
 "cf|us-gaap_EmployeeBenefitsAndShareBasedCompensation": {
-"operativa": 14
+"operativa": 10,
+"riepilogo": 4
 },
 "cf|us-gaap_EmployeeBenefitsAndShareBasedCompensationNoncash": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|us-gaap_EnvironmentalExpenseAndLiabilities": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_EnvironmentalRemediationExpense": {
-"operativa": 11
+"riepilogo": 9,
+"operativa": 2
 },
 "cf|us-gaap_EquityIssuedInBusinessCombinationFairValueDisclosure": {
-"investimenti": 12
+"riepilogo": 4,
+"investimenti": 8
 },
 "cf|us-gaap_EquityMethodInvestmentDividendsOrDistributions": {
-"operativa": 210
+"riepilogo": 130,
+"operativa": 80
 },
 "cf|us-gaap_EquityMethodInvestmentOtherThanTemporaryImpairment": {
-"operativa": 31
+"riepilogo": 31
 },
 "cf|us-gaap_EquityMethodInvestmentRealizedGainLossOnDisposal": {
-"operativa": 33
+"riepilogo": 29,
+"operativa": 4
 },
 "cf|us-gaap_EquitySecuritiesFvNiGainLoss": {
-"operativa": 17
+"riepilogo": 17
 },
 "cf|us-gaap_EquitySecuritiesFvNiRealizedGainLoss": {
-"operativa": 13
+"riepilogo": 13
 },
 "cf|us-gaap_EquitySecuritiesFvNiUnrealizedGainLoss": {
-"operativa": 17
+"riepilogo": 17
 },
 "cf|us-gaap_EquitySecuritiesWithoutReadilyDeterminableFairValueImpairmentLossAnnualAmount": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities": {
 "finanziamento": 64,
 "riepilogo": 1
 },
 "cf|us-gaap_ExcessTaxBenefitFromShareBasedCompensationOperatingActivities": {
-"operativa": 48
+"riepilogo": 42,
+"operativa": 6
 },
 "cf|us-gaap_ExplorationAbandonmentAndImpairmentExpense": {
-"operativa": 13
+"riepilogo": 12,
+"operativa": 1
 },
 "cf|us-gaap_ExtinguishmentOfDebtGainLossNetOfTax": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|us-gaap_FairValueOfAssetsAcquired": {
 "riepilogo": 5
@@ -8447,143 +8479,165 @@
 "finanziamento": 108
 },
 "cf|us-gaap_FinancingReceivableReclassificationToHeldForSale": {
-"investimenti": 6
+"riepilogo": 6
 },
 "cf|us-gaap_ForeignCurrencyTransactionGainLossBeforeTax": {
-"operativa": 25
+"operativa": 2,
+"riepilogo": 23
 },
 "cf|us-gaap_ForeignCurrencyTransactionGainLossRealized": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_ForeignCurrencyTransactionGainLossUnrealized": {
-"operativa": 77
+"operativa": 53,
+"riepilogo": 24
 },
 "cf|us-gaap_ForeignCurrencyTransactionGainLossUnrealizedAfterTax": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_ForeignCurrencyTransactionLossBeforeTax": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|us-gaap_GainLossOnContractTermination": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|us-gaap_GainLossOnDerivativeInstrumentsNetPretax": {
-"operativa": 5
+"operativa": 4,
+"riepilogo": 1
 },
 "cf|us-gaap_GainLossOnDispositionOfAssets": {
-"null": 5,
-"finanziamento": 1,
-"operativa": 25
+"riepilogo": 30,
+"finanziamento": 1
 },
 "cf|us-gaap_GainLossOnDispositionOfAssets1": {
-"operativa": 186
+"riepilogo": 119,
+"operativa": 67
 },
 "cf|us-gaap_GainLossOnDispositionOfIntangibleAssets": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|us-gaap_GainLossOnInvestments": {
-"operativa": 76,
-"finanziamento": 4
-},
-"cf|us-gaap_GainLossOnInvestmentsExcludingOtherThanTemporaryImpairments": {
+"riepilogo": 70,
+"finanziamento": 4,
 "operativa": 6
 },
+"cf|us-gaap_GainLossOnInvestmentsExcludingOtherThanTemporaryImpairments": {
+"riepilogo": 6
+},
 "cf|us-gaap_GainLossOnRepurchaseOfDebtInstrument": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_GainLossOnSaleOfBusiness": {
-"operativa": 134
+"riepilogo": 102,
+"operativa": 32
 },
 "cf|us-gaap_GainLossOnSaleOfDerivatives": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|us-gaap_GainLossOnSaleOfEquityInvestments": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_GainLossOnSaleOfInterestInProjects": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_GainLossOnSaleOfInvestments": {
-"operativa": 18
+"riepilogo": 8,
+"operativa": 10
 },
 "cf|us-gaap_GainLossOnSaleOfOtherAssets": {
-"operativa": 42
+"riepilogo": 32,
+"operativa": 10
 },
 "cf|us-gaap_GainLossOnSaleOfOtherInvestments": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_GainLossOnSaleOfPreviouslyUnissuedStockBySubsidiaryOrEquityInvesteeNonoperatingIncome": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_GainLossOnSaleOfProperties": {
-"operativa": 33
+"riepilogo": 18,
+"operativa": 15
 },
 "cf|us-gaap_GainLossOnSaleOfProperty": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_GainLossOnSaleOfPropertyPlantEquipment": {
-"operativa": 90
+"riepilogo": 74,
+"operativa": 16
 },
 "cf|us-gaap_GainLossOnSaleOfSecuritiesNet": {
 "operativa": 2
 },
 "cf|us-gaap_GainLossOnSaleOfStockInSubsidiaryOrEquityMethodInvestee": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|us-gaap_GainLossOnSalesOfAssetsAndAssetImpairmentCharges": {
-"operativa": 57
+"riepilogo": 57
 },
 "cf|us-gaap_GainLossRelatedToLitigationSettlement": {
-"operativa": 11
+"operativa": 4,
+"riepilogo": 7
 },
 "cf|us-gaap_GainOnBusinessInterruptionInsuranceRecovery": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_GainOnSaleOfInvestments": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_GainOrLossOnSaleOfStockInSubsidiary": {
 "operativa": 3
 },
 "cf|us-gaap_GainsLossesOnExtinguishmentOfDebt": {
-"operativa": 258
+"riepilogo": 196,
+"operativa": 62
 },
 "cf|us-gaap_GainsLossesOnSalesOfInvestmentRealEstate": {
-"operativa": 4
+"operativa": 1,
+"riepilogo": 3
 },
 "cf|us-gaap_Goodwill": {
-"investimenti": 21
+"riepilogo": 17,
+"investimenti": 4
 },
 "cf|us-gaap_GoodwillAndIntangibleAssetImpairment": {
-"operativa": 47
+"riepilogo": 40,
+"operativa": 7
 },
 "cf|us-gaap_GoodwillImpairmentLoss": {
-"operativa": 89,
-"riepilogo": 4
+"riepilogo": 78,
+"operativa": 14,
+"investimenti": 1
 },
 "cf|us-gaap_ImpairmentOfIntangibleAssetsExcludingGoodwill": {
-"operativa": 17
+"riepilogo": 16,
+"operativa": 1
 },
 "cf|us-gaap_ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill": {
-"operativa": 23
+"riepilogo": 17,
+"operativa": 6
 },
 "cf|us-gaap_ImpairmentOfInvestments": {
-"operativa": 8
+"riepilogo": 6,
+"operativa": 2
 },
 "cf|us-gaap_ImpairmentOfLongLivedAssetsHeldForUse": {
-"operativa": 60
+"riepilogo": 50,
+"operativa": 10
 },
 "cf|us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf": {
-"operativa": 36
+"operativa": 8,
+"riepilogo": 28
 },
 "cf|us-gaap_ImpairmentOfOilAndGasProperties": {
-"operativa": 15
+"operativa": 10,
+"riepilogo": 5
 },
 "cf|us-gaap_ImpairmentOfOngoingProject": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_ImpairmentOfRealEstate": {
-"operativa": 16
+"operativa": 12,
+"riepilogo": 4
 },
 "cf|us-gaap_IncomeLossAttributableToNoncontrollingInterest": {
 "operativa": 6
@@ -8601,58 +8655,58 @@
 },
 "cf|us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTax": {
 "null": 3,
-"riepilogo": 2,
-"operativa": 69,
-"finanziamento": 1
+"riepilogo": 21,
+"operativa": 51
 },
 "cf|us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTaxAttributableToNoncontrollingInterest": {
 "operativa": 2
 },
 "cf|us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTaxAttributableToReportingEntity": {
-"operativa": 42
+"operativa": 35,
+"riepilogo": 7
 },
 "cf|us-gaap_IncomeLossFromEquityMethodInvestments": {
-"operativa": 203
+"operativa": 72,
+"riepilogo": 131
 },
 "cf|us-gaap_IncomeLossFromEquityMethodInvestmentsNetOfDividendsOrDistributions": {
-"operativa": 159
+"riepilogo": 104,
+"operativa": 55
 },
 "cf|us-gaap_IncomeTaxCreditsAndAdjustments": {
 "riepilogo": 3
 },
 "cf|us-gaap_IncomeTaxExpenseBenefit": {
-"operativa": 14
+"operativa": 6,
+"riepilogo": 8
 },
 "cf|us-gaap_IncomeTaxPaidFederalAfterRefundReceived": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|us-gaap_IncomeTaxPaidForeignAfterRefundReceived": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|us-gaap_IncomeTaxPaidStateAndLocalAfterRefundReceived": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|us-gaap_IncomeTaxReconciliationChangeInEnactedTaxRate": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_IncomeTaxesPaid": {
-"riepilogo": 224,
-"operativa": 11,
-"investimenti": 21
+"riepilogo": 255,
+"operativa": 1
 },
 "cf|us-gaap_IncomeTaxesPaidNet": {
-"riepilogo": 578,
-"operativa": 25,
-"finanziamento": 4,
-"investimenti": 19
+"riepilogo": 617,
+"operativa": 9
 },
 "cf|us-gaap_IncreaseDecreaseCashCollateralFromCounterparties": {
 "operativa": 35
 },
 "cf|us-gaap_IncreaseDecreaseDueFromAffiliates": {
-"operativa": 18,
-"riepilogo": 5,
-"investimenti": 7
+"riepilogo": 8,
+"investimenti": 7,
+"operativa": 15
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsAndNotesReceivable": {
 "operativa": 103
@@ -8662,8 +8716,10 @@
 "riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsPayable": {
-"operativa": 823,
-"finanziamento": 3
+"operativa": 817,
+"finanziamento": 3,
+"investimenti": 1,
+"riepilogo": 5
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities": {
 "operativa": 441,
@@ -8676,13 +8732,13 @@
 "operativa": 41
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsPayableTrade": {
-"operativa": 107,
-"riepilogo": 10
+"operativa": 103,
+"riepilogo": 14
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsReceivable": {
-"operativa": 632,
+"operativa": 627,
 "finanziamento": 5,
-"riepilogo": 10
+"riepilogo": 15
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsReceivableAndOtherOperatingAssets": {
 "operativa": 21
@@ -8691,14 +8747,17 @@
 "operativa": 5
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsReceivableRelatedParties": {
-"operativa": 31
+"riepilogo": 31
 },
 "cf|us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable": {
-"operativa": 333,
-"finanziamento": 2
+"operativa": 328,
+"finanziamento": 2,
+"investimenti": 1,
+"riepilogo": 4
 },
 "cf|us-gaap_IncreaseDecreaseInAccruedLiabilities": {
-"operativa": 205
+"operativa": 198,
+"riepilogo": 7
 },
 "cf|us-gaap_IncreaseDecreaseInAccruedLiabilitiesAndOtherOperatingLiabilities": {
 "operativa": 59
@@ -8707,10 +8766,11 @@
 "operativa": 27
 },
 "cf|us-gaap_IncreaseDecreaseInAccruedTaxesPayable": {
-"operativa": 203
+"operativa": 199,
+"riepilogo": 4
 },
 "cf|us-gaap_IncreaseDecreaseInAllowanceForEquityFundsUsedDuringConstruction": {
-"operativa": 15
+"riepilogo": 15
 },
 "cf|us-gaap_IncreaseDecreaseInAssetRetirementObligations": {
 "operativa": 7
@@ -8738,8 +8798,9 @@
 "finanziamento": 1
 },
 "cf|us-gaap_IncreaseDecreaseInContractWithCustomerLiability": {
-"operativa": 155,
-"finanziamento": 1
+"operativa": 154,
+"finanziamento": 1,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInCostInExcessOfBillingOnUncompletedContract": {
 "operativa": 2
@@ -8752,13 +8813,16 @@
 "finanziamento": 5
 },
 "cf|us-gaap_IncreaseDecreaseInDeferredCharges": {
-"operativa": 34
+"operativa": 26,
+"riepilogo": 8
 },
 "cf|us-gaap_IncreaseDecreaseInDeferredFuelCosts": {
-"operativa": 20
+"operativa": 18,
+"riepilogo": 2
 },
 "cf|us-gaap_IncreaseDecreaseInDeferredIncomeTaxes": {
-"operativa": 114
+"riepilogo": 82,
+"operativa": 32
 },
 "cf|us-gaap_IncreaseDecreaseInDeferredLeasingFees": {
 "operativa": 4
@@ -8770,7 +8834,8 @@
 "operativa": 1
 },
 "cf|us-gaap_IncreaseDecreaseInDeferredRevenue": {
-"operativa": 99
+"operativa": 98,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInDeferredRevenueAndCustomerAdvancesAndDeposits": {
 "operativa": 9
@@ -8780,14 +8845,15 @@
 },
 "cf|us-gaap_IncreaseDecreaseInDeposits": {
 "finanziamento": 46,
-"riepilogo": 29,
-"operativa": 6
+"riepilogo": 35
 },
 "cf|us-gaap_IncreaseDecreaseInDerivativeAssetsAndLiabilities": {
-"operativa": 37
+"operativa": 31,
+"riepilogo": 6
 },
 "cf|us-gaap_IncreaseDecreaseInDueFromAffiliatesCurrent": {
-"operativa": 15
+"operativa": 14,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInDueToAffiliates": {
 "operativa": 5,
@@ -8805,10 +8871,11 @@
 "operativa": 1
 },
 "cf|us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities": {
-"operativa": 91
+"operativa": 90,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInEquitySecuritiesFvNi": {
-"operativa": 38
+"riepilogo": 38
 },
 "cf|us-gaap_IncreaseDecreaseInFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchaseNet": {
 "riepilogo": 13,
@@ -8825,7 +8892,8 @@
 "operativa": 3
 },
 "cf|us-gaap_IncreaseDecreaseInFinancialInstrumentsUsedInOperatingActivities": {
-"operativa": 29
+"operativa": 26,
+"riepilogo": 3
 },
 "cf|us-gaap_IncreaseDecreaseInFossilFuelInventories": {
 "operativa": 20
@@ -8838,27 +8906,32 @@
 "finanziamento": 1
 },
 "cf|us-gaap_IncreaseDecreaseInIncomeTaxesPayableNetOfIncomeTaxesReceivable": {
-"operativa": 62
+"operativa": 61,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInIncomeTaxesReceivable": {
-"operativa": 86
+"operativa": 74,
+"riepilogo": 12
 },
 "cf|us-gaap_IncreaseDecreaseInInsuranceLiabilities": {
-"operativa": 8
+"riepilogo": 2,
+"operativa": 6
 },
 "cf|us-gaap_IncreaseDecreaseInInsuranceSettlementsReceivable": {
-"operativa": 25
+"operativa": 19,
+"riepilogo": 6
 },
 "cf|us-gaap_IncreaseDecreaseInInterestPayableNet": {
 "operativa": 71
 },
 "cf|us-gaap_IncreaseDecreaseInInventories": {
-"operativa": 1095,
+"operativa": 1045,
 "finanziamento": 5,
-"riepilogo": 10
+"investimenti": 1,
+"riepilogo": 59
 },
 "cf|us-gaap_IncreaseDecreaseInLeasingReceivables": {
-"operativa": 13
+"riepilogo": 13
 },
 "cf|us-gaap_IncreaseDecreaseInLiabilityForClaimsAndClaimsAdjustmentExpenseReserve": {
 "operativa": 10
@@ -8870,7 +8943,8 @@
 "operativa": 10
 },
 "cf|us-gaap_IncreaseDecreaseInMarginDepositsOutstanding": {
-"operativa": 9
+"operativa": 8,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInMaterialsAndSupplies": {
 "operativa": 20
@@ -8888,11 +8962,12 @@
 "operativa": 16
 },
 "cf|us-gaap_IncreaseDecreaseInOperatingCapital": {
-"operativa": 45,
-"riepilogo": 10
+"operativa": 44,
+"riepilogo": 11
 },
 "cf|us-gaap_IncreaseDecreaseInOperatingLeaseLiability": {
-"operativa": 31
+"operativa": 30,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInOperatingLiabilities": {
 "operativa": 29
@@ -8908,8 +8983,9 @@
 "finanziamento": 1
 },
 "cf|us-gaap_IncreaseDecreaseInOtherCurrentAssets": {
-"operativa": 304,
-"finanziamento": 1
+"operativa": 259,
+"finanziamento": 1,
+"riepilogo": 45
 },
 "cf|us-gaap_IncreaseDecreaseInOtherCurrentAssetsAndLiabilitiesNet": {
 "operativa": 44
@@ -8919,35 +8995,43 @@
 "riepilogo": 10
 },
 "cf|us-gaap_IncreaseDecreaseInOtherDeferredLiability": {
-"operativa": 17
+"riepilogo": 15,
+"operativa": 2
 },
 "cf|us-gaap_IncreaseDecreaseInOtherNoncurrentAssets": {
-"operativa": 142
+"riepilogo": 73,
+"operativa": 69
 },
 "cf|us-gaap_IncreaseDecreaseInOtherNoncurrentAssetsAndLiabilitiesNet": {
-"operativa": 72
+"operativa": 69,
+"riepilogo": 3
 },
 "cf|us-gaap_IncreaseDecreaseInOtherNoncurrentLiabilities": {
-"operativa": 160,
+"riepilogo": 70,
+"operativa": 90,
 "finanziamento": 1
 },
 "cf|us-gaap_IncreaseDecreaseInOtherOperatingAssets": {
-"operativa": 441,
+"operativa": 439,
+"riepilogo": 2,
 "finanziamento": 2
 },
 "cf|us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet": {
-"operativa": 549,
-"finanziamento": 1
+"operativa": 538,
+"finanziamento": 1,
+"investimenti": 1,
+"riepilogo": 10
 },
 "cf|us-gaap_IncreaseDecreaseInOtherOperatingLiabilities": {
-"operativa": 360,
+"operativa": 358,
+"riepilogo": 2,
 "finanziamento": 2
 },
 "cf|us-gaap_IncreaseDecreaseInOtherReceivables": {
 "operativa": 40
 },
 "cf|us-gaap_IncreaseDecreaseInOtherRegulatoryAssets": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInOutstandingChecksFinancingActivities": {
 "finanziamento": 5
@@ -8962,25 +9046,29 @@
 "operativa": 10
 },
 "cf|us-gaap_IncreaseDecreaseInPensionAndPostretirementObligations": {
-"operativa": 72,
-"finanziamento": 1
+"operativa": 65,
+"finanziamento": 1,
+"riepilogo": 7
 },
 "cf|us-gaap_IncreaseDecreaseInPensionPlanObligations": {
-"operativa": 17
+"operativa": 6,
+"riepilogo": 11
 },
 "cf|us-gaap_IncreaseDecreaseInPostretirementObligations": {
-"operativa": 14
+"operativa": 6,
+"riepilogo": 8
 },
 "cf|us-gaap_IncreaseDecreaseInPremiumsReceivable": {
 "operativa": 4
 },
 "cf|us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets": {
-"operativa": 292,
+"operativa": 291,
 "finanziamento": 2,
-"riepilogo": 10
+"riepilogo": 11
 },
 "cf|us-gaap_IncreaseDecreaseInPrepaidExpense": {
-"operativa": 42
+"operativa": 40,
+"riepilogo": 2
 },
 "cf|us-gaap_IncreaseDecreaseInPrepaidExpensesOther": {
 "operativa": 3
@@ -8989,27 +9077,30 @@
 "operativa": 24
 },
 "cf|us-gaap_IncreaseDecreaseInPropertyAndOtherTaxesPayable": {
-"operativa": 18
+"operativa": 15,
+"riepilogo": 3
 },
 "cf|us-gaap_IncreaseDecreaseInRawMaterialsPackagingMaterialsAndSuppliesInventories": {
 "operativa": 1
 },
 "cf|us-gaap_IncreaseDecreaseInReceivables": {
-"operativa": 498
+"operativa": 447,
+"investimenti": 1,
+"riepilogo": 50
 },
 "cf|us-gaap_IncreaseDecreaseInRecoverablePropertyDamageCosts": {
-"operativa": 19
+"riepilogo": 19
 },
 "cf|us-gaap_IncreaseDecreaseInRegulatoryAssetsAndLiabilities": {
-"operativa": 67
+"operativa": 42,
+"riepilogo": 25
 },
 "cf|us-gaap_IncreaseDecreaseInRegulatoryClauseRevenue": {
 "operativa": 5
 },
 "cf|us-gaap_IncreaseDecreaseInRestrictedCash": {
-"investimenti": 49,
-"finanziamento": 3,
-"operativa": 1
+"investimenti": 50,
+"finanziamento": 3
 },
 "cf|us-gaap_IncreaseDecreaseInRestrictedCashAndInvestments": {
 "finanziamento": 1,
@@ -9019,16 +9110,19 @@
 "operativa": 6
 },
 "cf|us-gaap_IncreaseDecreaseInRestrictedCashForOperatingActivities": {
-"operativa": 5
+"operativa": 4,
+"riepilogo": 1
 },
 "cf|us-gaap_IncreaseDecreaseInRetailRelatedInventories": {
-"operativa": 30
+"operativa": 26,
+"riepilogo": 4
 },
 "cf|us-gaap_IncreaseDecreaseInRiskManagementAssetsAndLiabilities": {
 "operativa": 1
 },
 "cf|us-gaap_IncreaseDecreaseInRoyaltiesPayable": {
-"operativa": 5
+"riepilogo": 2,
+"operativa": 3
 },
 "cf|us-gaap_IncreaseDecreaseInSecuritiesBorrowed": {
 "operativa": 10
@@ -9037,7 +9131,7 @@
 "operativa": 10
 },
 "cf|us-gaap_IncreaseDecreaseInSelfInsuranceReserve": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|us-gaap_IncreaseDecreaseInTimeDeposits": {
 "investimenti": 3
@@ -9068,27 +9162,24 @@
 "investimenti": 2
 },
 "cf|us-gaap_InterestPaid": {
-"riepilogo": 102,
+"riepilogo": 106,
 "operativa": 1,
-"null": 1,
-"investimenti": 4
+"null": 1
 },
 "cf|us-gaap_InterestPaidCapitalized": {
 "riepilogo": 7,
 "investimenti": 12
 },
 "cf|us-gaap_InterestPaidNet": {
-"riepilogo": 719,
-"operativa": 39,
-"finanziamento": 4,
-"investimenti": 38
+"riepilogo": 788,
+"operativa": 12
 },
 "cf|us-gaap_InventoryLIFOReservePeriodCharge": {
-"operativa": 13
+"riepilogo": 13
 },
 "cf|us-gaap_InventoryWriteDown": {
-"operativa": 35,
-"riepilogo": 1
+"riepilogo": 26,
+"operativa": 10
 },
 "cf|us-gaap_InvestmentIncomeNet": {
 "operativa": 7
@@ -9097,57 +9188,57 @@
 "operativa": 1
 },
 "cf|us-gaap_InvestmentTaxCredit": {
-"operativa": 12
+"riepilogo": 12
 },
 "cf|us-gaap_IssuanceOfStockAndWarrantsForServicesOrClaims": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_LiabilitiesAssumed1": {
-"riepilogo": 15,
-"investimenti": 4
+"riepilogo": 19
 },
 "cf|us-gaap_LitigationSettlementExpense": {
-"operativa": 12
+"riepilogo": 12
 },
 "cf|us-gaap_LoansAssumed1": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_LoansReceivableHeldForSaleReconciliationToCashFlowAdditionsToHeldForSale": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|us-gaap_LossContingencyAccrualCarryingValuePeriodIncreaseDecrease": {
 "operativa": 2
 },
 "cf|us-gaap_LossContingencyAccrualProvision": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|us-gaap_LossContingencyLossInPeriod": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_LossOnDerivativeInstrumentsPretax": {
 "operativa": 2
 },
 "cf|us-gaap_MarketableSecuritiesGainLoss": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|us-gaap_MarketableSecuritiesRealizedGainLoss": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_MarketableSecuritiesUnrealizedGainLoss": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_MinorityInterestDecreaseFromRedemptions": {
 "finanziamento": 3
 },
 "cf|us-gaap_MinorityInterestInJointVentures": {
-"investimenti": 11
+"riepilogo": 9,
+"investimenti": 2
 },
 "cf|us-gaap_NetCashProvidedByUsedInContinuingOperations": {
 "riepilogo": 23
 },
 "cf|us-gaap_NetCashProvidedByUsedInDiscontinuedOperations": {
-"operativa": 37,
-"riepilogo": 15
+"riepilogo": 47,
+"operativa": 5
 },
 "cf|us-gaap_NetCashProvidedByUsedInFinancingActivities": {
 "finanziamento": 1554
@@ -9168,11 +9259,13 @@
 "operativa": 195
 },
 "cf|us-gaap_NetIncomeLoss": {
-"operativa": 583,
-"null": 9
+"operativa": 515,
+"null": 9,
+"riepilogo": 68
 },
 "cf|us-gaap_NetIncomeLossAttributableToNoncontrollingInterest": {
-"operativa": 25
+"operativa": 23,
+"riepilogo": 2
 },
 "cf|us-gaap_NetIncomeLossAvailableToCommonStockholdersBasic": {
 "operativa": 11
@@ -9181,133 +9274,135 @@
 "operativa": 5
 },
 "cf|us-gaap_NetPeriodicDefinedBenefitsExpenseReversalOfExpenseExcludingServiceCostComponent": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|us-gaap_NoncashContributionExpense": {
-"operativa": 6,
-"riepilogo": 1
+"riepilogo": 7
 },
 "cf|us-gaap_NoncashMergerRelatedCosts": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionDebtAssumed1": {
-"riepilogo": 8,
-"investimenti": 2
+"riepilogo": 10
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionFixedAssetsAcquired1": {
-"riepilogo": 21,
-"investimenti": 13
+"riepilogo": 34
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionInventoryAcquired1": {
-"riepilogo": 2,
-"investimenti": 2
+"riepilogo": 4
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionInvestmentsAcquired1": {
 "riepilogo": 10
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionNetNonmonetaryAssetsAcquiredLiabilitiesAssumed1": {
-"investimenti": 14
+"riepilogo": 14
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionNoncashFinancialOrEquityInstrumentConsiderationSharesIssued1": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionValueOfAssetsAcquired1": {
-"investimenti": 19,
-"riepilogo": 3
+"riepilogo": 22
 },
 "cf|us-gaap_NoncashOrPartNoncashAcquisitionValueOfLiabilitiesAssumed1": {
-"investimenti": 9
+"riepilogo": 9
 },
 "cf|us-gaap_NoncashOrPartNoncashDivestitureAmountOfConsiderationReceived1": {
-"investimenti": 7
+"riepilogo": 7
 },
 "cf|us-gaap_NotesIssued1": {
-"investimenti": 5
+"riepilogo": 5
 },
 "cf|us-gaap_NotesReduction": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|us-gaap_OperatingLeaseCost": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_OperatingLeaseImpairmentLoss": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_OperatingLeasePayments": {
 "riepilogo": 2
 },
 "cf|us-gaap_OperatingLeaseRightOfUseAsset": {
-"investimenti": 4
+"riepilogo": 4
 },
 "cf|us-gaap_OperatingLeaseRightOfUseAssetAmortizationExpense": {
-"operativa": 17
+"riepilogo": 12,
+"operativa": 5
 },
 "cf|us-gaap_OriginationOfNotesReceivableFromRelatedParties": {
-"investimenti": 21
+"investimenti": 16,
+"riepilogo": 5
 },
 "cf|us-gaap_OtherAdjustmentsToIncomeDiscontinuedOperations": {
 "operativa": 1
 },
 "cf|us-gaap_OtherAssetImpairmentCharges": {
-"operativa": 105
+"riepilogo": 97,
+"operativa": 8
 },
 "cf|us-gaap_OtherAssets": {
-"investimenti": 8
+"riepilogo": 4,
+"investimenti": 4
 },
 "cf|us-gaap_OtherDepreciationAndAmortization": {
-"operativa": 19,
-"investimenti": 1
+"riepilogo": 13,
+"operativa": 7
 },
 "cf|us-gaap_OtherIncreaseDecreaseInEnvironmentalLiabilities": {
-"operativa": 17
+"operativa": 14,
+"riepilogo": 3
 },
 "cf|us-gaap_OtherNoncashExpense": {
-"operativa": 24
+"riepilogo": 7,
+"operativa": 17
 },
 "cf|us-gaap_OtherNoncashIncome": {
 "operativa": 7
 },
 "cf|us-gaap_OtherNoncashIncomeExpense": {
-"operativa": 818,
-"null": 5,
+"riepilogo": 705,
+"operativa": 118,
 "finanziamento": 3
 },
 "cf|us-gaap_OtherNonoperatingGainsLosses": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_OtherOperatingActivitiesCashFlowStatement": {
-"operativa": 301
+"riepilogo": 135,
+"operativa": 166
 },
 "cf|us-gaap_OtherOperatingIncome": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_OtherOperatingIncomeExpenseNet": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|us-gaap_OtherPaymentsToAcquireBusinesses": {
 "investimenti": 4
 },
 "cf|us-gaap_OtherPostretirementBenefitExpense": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_OtherSignificantNoncashTransactionValueOfConsiderationGiven1": {
-"riepilogo": 3,
-"investimenti": 6
+"riepilogo": 9
 },
 "cf|us-gaap_OtherSignificantNoncashTransactionValueOfConsiderationReceived1": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|us-gaap_OtherThanTemporaryImpairmentLossDebtSecuritiesPortionRecognizedInEarnings": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_OtherThanTemporaryImpairmentLossesInvestmentsAvailableforsaleSecurities": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_OtherThanTemporaryImpairmentLossesInvestmentsPortionRecognizedInEarningsNet": {
-"operativa": 9
+"riepilogo": 8,
+"operativa": 1
 },
 "cf|us-gaap_PartnersCapitalAccountExchangesAndConversions": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_PaymentForContingentConsiderationLiabilityFinancingActivities": {
 "finanziamento": 46
@@ -9316,16 +9411,19 @@
 "investimenti": 3
 },
 "cf|us-gaap_PaymentForContingentConsiderationLiabilityOperatingActivities": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_PaymentOfFinancingAndStockIssuanceCosts": {
 "finanziamento": 34
 },
 "cf|us-gaap_PaymentsForAdvanceToAffiliate": {
-"investimenti": 16
+"riepilogo": 4,
+"investimenti": 12
 },
 "cf|us-gaap_PaymentsForCapitalImprovements": {
-"investimenti": 46
+"investimenti": 32,
+"riepilogo": 2,
+"finanziamento": 12
 },
 "cf|us-gaap_PaymentsForConstructionInProcess": {
 "investimenti": 92
@@ -9352,7 +9450,7 @@
 "investimenti": 20
 },
 "cf|us-gaap_PaymentsForLegalSettlements": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_PaymentsForMergerRelatedCosts": {
 "finanziamento": 1,
@@ -9360,10 +9458,11 @@
 "riepilogo": 1
 },
 "cf|us-gaap_PaymentsForNuclearFuel": {
-"investimenti": 28
+"investimenti": 27,
+"riepilogo": 1
 },
 "cf|us-gaap_PaymentsForOriginationAndPurchasesOfLoansHeldForSale": {
-"operativa": 25
+"riepilogo": 25
 },
 "cf|us-gaap_PaymentsForPreviousAcquisition": {
 "finanziamento": 1
@@ -9397,9 +9496,8 @@
 "investimenti": 22
 },
 "cf|us-gaap_PaymentsForProceedsFromLoansReceivable": {
-"investimenti": 14,
-"riepilogo": 6,
-"operativa": 1
+"investimenti": 15,
+"riepilogo": 6
 },
 "cf|us-gaap_PaymentsForProceedsFromNuclearFuel": {
 "investimenti": 20
@@ -9424,8 +9522,8 @@
 "investimenti": 17
 },
 "cf|us-gaap_PaymentsForRepurchaseOfCommonStock": {
-"finanziamento": 1036,
-"riepilogo": 1
+"finanziamento": 1022,
+"riepilogo": 15
 },
 "cf|us-gaap_PaymentsForRepurchaseOfEquity": {
 "finanziamento": 23
@@ -9437,7 +9535,8 @@
 "finanziamento": 98
 },
 "cf|us-gaap_PaymentsForRepurchaseOfRedeemableConvertiblePreferredStock": {
-"finanziamento": 10
+"finanziamento": 8,
+"riepilogo": 2
 },
 "cf|us-gaap_PaymentsForRepurchaseOfRedeemableNoncontrollingInterest": {
 "finanziamento": 57
@@ -9453,7 +9552,8 @@
 "finanziamento": 5
 },
 "cf|us-gaap_PaymentsForRestructuring": {
-"operativa": 19
+"riepilogo": 4,
+"operativa": 15
 },
 "cf|us-gaap_PaymentsForSoftware": {
 "investimenti": 16
@@ -9462,7 +9562,8 @@
 "finanziamento": 24
 },
 "cf|us-gaap_PaymentsOfDebtExtinguishmentCosts": {
-"finanziamento": 79
+"finanziamento": 77,
+"riepilogo": 2
 },
 "cf|us-gaap_PaymentsOfDebtIssuanceCosts": {
 "finanziamento": 162
@@ -9478,24 +9579,27 @@
 "riepilogo": 2
 },
 "cf|us-gaap_PaymentsOfDividendsCommonStock": {
-"finanziamento": 774
+"finanziamento": 771,
+"riepilogo": 3
 },
 "cf|us-gaap_PaymentsOfDividendsMinorityInterest": {
-"finanziamento": 168,
-"riepilogo": 4
+"finanziamento": 166,
+"riepilogo": 6
 },
 "cf|us-gaap_PaymentsOfDividendsPreferredStockAndPreferenceStock": {
-"finanziamento": 81,
-"riepilogo": 10
+"finanziamento": 80,
+"riepilogo": 11
 },
 "cf|us-gaap_PaymentsOfFinancingCosts": {
 "finanziamento": 49
 },
 "cf|us-gaap_PaymentsOfLoanCosts": {
-"finanziamento": 4
+"finanziamento": 3,
+"riepilogo": 1
 },
 "cf|us-gaap_PaymentsOfMergerRelatedCostsFinancingActivities": {
-"finanziamento": 4
+"finanziamento": 3,
+"riepilogo": 1
 },
 "cf|us-gaap_PaymentsOfOrdinaryDividends": {
 "finanziamento": 91
@@ -9505,7 +9609,8 @@
 "riepilogo": 1
 },
 "cf|us-gaap_PaymentsRelatedToTaxWithholdingForShareBasedCompensation": {
-"finanziamento": 350
+"finanziamento": 343,
+"riepilogo": 7
 },
 "cf|us-gaap_PaymentsToAcquireAdditionalInterestInSubsidiaries": {
 "finanziamento": 13,
@@ -9515,11 +9620,12 @@
 "investimenti": 12
 },
 "cf|us-gaap_PaymentsToAcquireAssetsInvestingActivities": {
-"investimenti": 16
+"investimenti": 10,
+"riepilogo": 6
 },
 "cf|us-gaap_PaymentsToAcquireAvailableForSaleSecurities": {
-"investimenti": 55,
-"riepilogo": 2
+"investimenti": 51,
+"riepilogo": 6
 },
 "cf|us-gaap_PaymentsToAcquireAvailableForSaleSecuritiesDebt": {
 "investimenti": 128,
@@ -9538,12 +9644,13 @@
 "investimenti": 54
 },
 "cf|us-gaap_PaymentsToAcquireBusinessesGross": {
-"investimenti": 39,
+"investimenti": 38,
+"riepilogo": 1,
 "finanziamento": 3
 },
 "cf|us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired": {
-"investimenti": 795,
-"riepilogo": 7
+"investimenti": 765,
+"riepilogo": 37
 },
 "cf|us-gaap_PaymentsToAcquireCommercialRealEstate": {
 "investimenti": 12
@@ -9577,11 +9684,13 @@
 "finanziamento": 3
 },
 "cf|us-gaap_PaymentsToAcquireInterestInSubsidiariesAndAffiliates": {
-"investimenti": 70,
+"investimenti": 67,
+"riepilogo": 3,
 "finanziamento": 2
 },
 "cf|us-gaap_PaymentsToAcquireInvestments": {
-"investimenti": 367
+"investimenti": 357,
+"riepilogo": 10
 },
 "cf|us-gaap_PaymentsToAcquireLeasesHeldForInvestment": {
 "investimenti": 10
@@ -9602,7 +9711,8 @@
 "investimenti": 5
 },
 "cf|us-gaap_PaymentsToAcquireMarketableSecurities": {
-"investimenti": 233
+"investimenti": 232,
+"riepilogo": 1
 },
 "cf|us-gaap_PaymentsToAcquireNotesReceivable": {
 "investimenti": 10
@@ -9629,21 +9739,24 @@
 "investimenti": 4
 },
 "cf|us-gaap_PaymentsToAcquireProductiveAssets": {
-"investimenti": 354,
-"riepilogo": 10
+"investimenti": 295,
+"riepilogo": 69
 },
 "cf|us-gaap_PaymentsToAcquireProjects": {
-"investimenti": 35
+"investimenti": 20,
+"riepilogo": 15
 },
 "cf|us-gaap_PaymentsToAcquirePropertyPlantAndEquipment": {
-"investimenti": 1113,
-"riepilogo": 10
+"investimenti": 1057,
+"riepilogo": 47,
+"finanziamento": 19
 },
 "cf|us-gaap_PaymentsToAcquireRealEstate": {
 "investimenti": 52
 },
 "cf|us-gaap_PaymentsToAcquireRealEstateAndRealEstateJointVentures": {
-"investimenti": 20
+"investimenti": 12,
+"riepilogo": 8
 },
 "cf|us-gaap_PaymentsToAcquireRestrictedInvestments": {
 "investimenti": 6
@@ -9661,23 +9774,25 @@
 "investimenti": 10
 },
 "cf|us-gaap_PaymentsToDevelopRealEstateAssets": {
-"investimenti": 29
+"investimenti": 27,
+"riepilogo": 2
 },
 "cf|us-gaap_PaymentsToExploreAndDevelopOilAndGasProperties": {
 "investimenti": 7
 },
 "cf|us-gaap_PaymentsToFundLongtermLoansToRelatedParties": {
-"investimenti": 27
+"investimenti": 25,
+"riepilogo": 2
 },
 "cf|us-gaap_PaymentsToInvestInDecommissioningFund": {
 "investimenti": 85
 },
 "cf|us-gaap_PaymentsToMinorityShareholders": {
-"finanziamento": 147,
-"riepilogo": 1
+"finanziamento": 142,
+"riepilogo": 6
 },
 "cf|us-gaap_PaymentsToPurchaseOtherLoansHeldForSale": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_PaymentsToSuppliers": {
 "operativa": 2
@@ -9686,28 +9801,35 @@
 "operativa": 10
 },
 "cf|us-gaap_PensionAndOtherPostretirementBenefitContributions": {
-"operativa": 283
+"operativa": 154,
+"riepilogo": 129
 },
 "cf|us-gaap_PensionAndOtherPostretirementBenefitExpense": {
-"operativa": 158
+"riepilogo": 110,
+"operativa": 48
 },
 "cf|us-gaap_PensionAndOtherPostretirementBenefitsExpenseReversalOfExpenseNoncash": {
-"operativa": 42
+"operativa": 10,
+"riepilogo": 32
 },
 "cf|us-gaap_PensionContributions": {
-"operativa": 116
+"riepilogo": 77,
+"operativa": 39
 },
 "cf|us-gaap_PensionExpense": {
-"operativa": 7
+"riepilogo": 5,
+"operativa": 2
 },
 "cf|us-gaap_PensionExpenseReversalOfExpenseNoncash": {
-"operativa": 18
+"operativa": 10,
+"riepilogo": 8
 },
 "cf|us-gaap_ProceedsAndExcessTaxBenefitFromSharebasedCompensation": {
 "finanziamento": 4
 },
 "cf|us-gaap_ProceedsFromAccountsReceivableSecuritization": {
-"finanziamento": 5
+"finanziamento": 4,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromAdvancesForConstruction": {
 "finanziamento": 5
@@ -9716,13 +9838,15 @@
 "investimenti": 5
 },
 "cf|us-gaap_ProceedsFromCollectionOfFinanceReceivables": {
-"investimenti": 53
+"investimenti": 51,
+"riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromCollectionOfLoansReceivable": {
 "investimenti": 16
 },
 "cf|us-gaap_ProceedsFromCollectionOfLongtermLoansToRelatedParties": {
-"investimenti": 31
+"investimenti": 29,
+"riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromCollectionOfNotesReceivable": {
 "investimenti": 31
@@ -9737,7 +9861,8 @@
 "finanziamento": 7
 },
 "cf|us-gaap_ProceedsFromContributedCapital": {
-"finanziamento": 9
+"finanziamento": 6,
+"riepilogo": 3
 },
 "cf|us-gaap_ProceedsFromContributionInAidOfConstruction": {
 "investimenti": 6
@@ -9747,8 +9872,8 @@
 "operativa": 3
 },
 "cf|us-gaap_ProceedsFromContributionsFromParent": {
-"finanziamento": 138,
-"riepilogo": 5
+"finanziamento": 113,
+"riepilogo": 30
 },
 "cf|us-gaap_ProceedsFromConvertibleDebt": {
 "finanziamento": 6
@@ -9757,7 +9882,8 @@
 "operativa": 10
 },
 "cf|us-gaap_ProceedsFromDebtMaturingInMoreThanThreeMonths": {
-"finanziamento": 46
+"riepilogo": 9,
+"finanziamento": 37
 },
 "cf|us-gaap_ProceedsFromDebtNetOfIssuanceCosts": {
 "finanziamento": 57
@@ -9776,28 +9902,30 @@
 "investimenti": 15
 },
 "cf|us-gaap_ProceedsFromDivestitureOfBusinesses": {
-"investimenti": 147
+"investimenti": 146,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromDivestitureOfBusinessesAndInterestsInAffiliates": {
 "investimenti": 44,
 "riepilogo": 16
 },
 "cf|us-gaap_ProceedsFromDivestitureOfBusinessesNetOfCashDivested": {
-"investimenti": 140,
-"riepilogo": 1
+"investimenti": 126,
+"riepilogo": 15
 },
 "cf|us-gaap_ProceedsFromDivestitureOfInterestInConsolidatedSubsidiaries": {
 "investimenti": 17,
 "finanziamento": 1
 },
 "cf|us-gaap_ProceedsFromDivestitureOfInterestInJointVenture": {
-"investimenti": 2
+"investimenti": 1,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromDivestitureOfInterestInSubsidiariesAndAffiliates": {
 "investimenti": 9
 },
 "cf|us-gaap_ProceedsFromDividendsReceived": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital": {
 "investimenti": 145
@@ -9809,14 +9937,14 @@
 "investimenti": 33
 },
 "cf|us-gaap_ProceedsFromIncomeTaxRefunds": {
-"riepilogo": 14,
-"operativa": 2
+"riepilogo": 16
 },
 "cf|us-gaap_ProceedsFromInsuranceSettlementInvestingActivities": {
-"investimenti": 35
+"investimenti": 34,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromInsuranceSettlementOperatingActivities": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_ProceedsFromInterestAndDividendsReceived": {
 "operativa": 8
@@ -9834,21 +9962,24 @@
 "finanziamento": 21
 },
 "cf|us-gaap_ProceedsFromIssuanceOfCommonStock": {
-"finanziamento": 471
+"finanziamento": 466,
+"riepilogo": 5
 },
 "cf|us-gaap_ProceedsFromIssuanceOfConvertiblePreferredStock": {
-"finanziamento": 15
+"finanziamento": 14,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromIssuanceOfDebt": {
-"finanziamento": 137,
-"riepilogo": 6
+"finanziamento": 129,
+"riepilogo": 14
 },
 "cf|us-gaap_ProceedsFromIssuanceOfFirstMortgageBond": {
-"finanziamento": 6
+"finanziamento": 2,
+"riepilogo": 4
 },
 "cf|us-gaap_ProceedsFromIssuanceOfLongTermDebt": {
-"finanziamento": 1013,
-"riepilogo": 6
+"finanziamento": 938,
+"riepilogo": 81
 },
 "cf|us-gaap_ProceedsFromIssuanceOfLongTermDebtAndCapitalSecuritiesNet": {
 "finanziamento": 100,
@@ -9858,31 +9989,33 @@
 "finanziamento": 8
 },
 "cf|us-gaap_ProceedsFromIssuanceOfOtherLongTermDebt": {
-"finanziamento": 21,
-"riepilogo": 3
+"finanziamento": 10,
+"riepilogo": 14
 },
 "cf|us-gaap_ProceedsFromIssuanceOfPreferredLimitedPartnersUnits": {
 "finanziamento": 4
 },
 "cf|us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock": {
-"finanziamento": 97,
-"riepilogo": 20
+"finanziamento": 95,
+"riepilogo": 22
 },
 "cf|us-gaap_ProceedsFromIssuanceOfPrivatePlacement": {
 "finanziamento": 2
 },
 "cf|us-gaap_ProceedsFromIssuanceOfSecuredDebt": {
-"finanziamento": 34
+"finanziamento": 33,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt": {
-"finanziamento": 53,
-"riepilogo": 5
+"finanziamento": 34,
+"riepilogo": 24
 },
 "cf|us-gaap_ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions": {
 "finanziamento": 95
 },
 "cf|us-gaap_ProceedsFromIssuanceOfUnsecuredDebt": {
-"finanziamento": 48
+"finanziamento": 47,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromIssuanceOfWarrants": {
 "finanziamento": 2
@@ -9897,16 +10030,17 @@
 "investimenti": 10
 },
 "cf|us-gaap_ProceedsFromLegalSettlements": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_ProceedsFromLifeInsurancePolicies": {
 "investimenti": 15
 },
 "cf|us-gaap_ProceedsFromLinesOfCredit": {
-"finanziamento": 64
+"finanziamento": 62,
+"riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromLoans": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromLongTermCapitalLeaseObligations": {
 "finanziamento": 3
@@ -9929,15 +10063,17 @@
 "investimenti": 20
 },
 "cf|us-gaap_ProceedsFromMinorityShareholders": {
-"finanziamento": 202,
+"finanziamento": 195,
 "investimenti": 3,
-"riepilogo": 1
+"riepilogo": 8
 },
 "cf|us-gaap_ProceedsFromNotesPayable": {
-"finanziamento": 20
+"finanziamento": 17,
+"riepilogo": 3
 },
 "cf|us-gaap_ProceedsFromNuclearFuel": {
-"investimenti": 4
+"riepilogo": 1,
+"investimenti": 3
 },
 "cf|us-gaap_ProceedsFromOtherDebt": {
 "finanziamento": 14
@@ -9946,7 +10082,8 @@
 "finanziamento": 3
 },
 "cf|us-gaap_ProceedsFromOtherShortTermDebt": {
-"finanziamento": 66
+"finanziamento": 62,
+"riepilogo": 4
 },
 "cf|us-gaap_ProceedsFromPartnershipContribution": {
 "finanziamento": 3
@@ -9969,12 +10106,12 @@
 "investimenti": 4
 },
 "cf|us-gaap_ProceedsFromPaymentsToMinorityShareholders": {
-"finanziamento": 36,
+"finanziamento": 33,
+"riepilogo": 3,
 "operativa": 2
 },
 "cf|us-gaap_ProceedsFromPollutionControlBond": {
-"riepilogo": 4,
-"finanziamento": 10
+"riepilogo": 14
 },
 "cf|us-gaap_ProceedsFromRealEstateAndRealEstateJointVentures": {
 "investimenti": 31
@@ -9983,7 +10120,7 @@
 "finanziamento": 1
 },
 "cf|us-gaap_ProceedsFromRentsReceived": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfAccountsReceivableSecuritization": {
 "finanziamento": 2
@@ -9992,13 +10129,15 @@
 "finanziamento": 4
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfCommercialPaper": {
-"finanziamento": 132
+"finanziamento": 131,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfDebt": {
 "finanziamento": 6
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfLinesOfCredit": {
-"finanziamento": 31
+"finanziamento": 30,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfLongTermDebtAndCapitalSecurities": {
 "finanziamento": 17
@@ -10013,7 +10152,8 @@
 "finanziamento": 6
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfRelatedPartyDebt": {
-"finanziamento": 59
+"finanziamento": 40,
+"riepilogo": 19
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfRestrictedCashFinancingActivities": {
 "finanziamento": 5
@@ -10022,19 +10162,20 @@
 "finanziamento": 6
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfShortTermDebt": {
-"finanziamento": 381,
-"riepilogo": 13,
+"finanziamento": 367,
+"riepilogo": 27,
 "investimenti": 1
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess": {
-"finanziamento": 263,
-"riepilogo": 2
+"finanziamento": 262,
+"riepilogo": 3
 },
 "cf|us-gaap_ProceedsFromRepurchaseOfEquity": {
 "finanziamento": 19
 },
 "cf|us-gaap_ProceedsFromRepurchaseOfRedeemablePreferredStock": {
-"finanziamento": 11
+"riepilogo": 1,
+"finanziamento": 10
 },
 "cf|us-gaap_ProceedsFromSaleAndCollectionOfFinanceReceivables": {
 "investimenti": 1
@@ -10043,7 +10184,7 @@
 "investimenti": 4
 },
 "cf|us-gaap_ProceedsFromSaleAndCollectionOfLoansHeldforsale": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|us-gaap_ProceedsFromSaleAndCollectionOfMortgageNotesReceivable": {
 "investimenti": 4
@@ -10052,13 +10193,15 @@
 "investimenti": 4
 },
 "cf|us-gaap_ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities": {
-"investimenti": 107
+"investimenti": 100,
+"riepilogo": 7
 },
 "cf|us-gaap_ProceedsFromSaleAndMaturityOfHeldToMaturitySecurities": {
 "investimenti": 3
 },
 "cf|us-gaap_ProceedsFromSaleAndMaturityOfMarketableSecurities": {
-"investimenti": 181
+"investimenti": 180,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromSaleAndMaturityOfOtherInvestments": {
 "investimenti": 86
@@ -10073,7 +10216,8 @@
 "investimenti": 50
 },
 "cf|us-gaap_ProceedsFromSaleMaturityAndCollectionsOfInvestments": {
-"investimenti": 200
+"investimenti": 194,
+"riepilogo": 6
 },
 "cf|us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities": {
 "investimenti": 57,
@@ -10126,10 +10270,11 @@
 "investimenti": 12
 },
 "cf|us-gaap_ProceedsFromSaleOfOtherInvestments": {
-"investimenti": 16
+"investimenti": 15,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromSaleOfOtherLoansHeldForSale": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_ProceedsFromSaleOfOtherProductiveAssets": {
 "investimenti": 17
@@ -10138,13 +10283,15 @@
 "investimenti": 3
 },
 "cf|us-gaap_ProceedsFromSaleOfProductiveAssets": {
-"investimenti": 240
+"investimenti": 237,
+"riepilogo": 3
 },
 "cf|us-gaap_ProceedsFromSaleOfPropertyHeldForSale": {
 "investimenti": 29
 },
 "cf|us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment": {
-"investimenti": 280
+"investimenti": 276,
+"riepilogo": 4
 },
 "cf|us-gaap_ProceedsFromSaleOfRealEstate": {
 "investimenti": 2,
@@ -10178,8 +10325,8 @@
 "finanziamento": 2
 },
 "cf|us-gaap_ProceedsFromShortTermDebt": {
-"finanziamento": 116,
-"riepilogo": 5
+"finanziamento": 103,
+"riepilogo": 18
 },
 "cf|us-gaap_ProceedsFromShortTermDebtMaturingInMoreThanThreeMonths": {
 "finanziamento": 70,
@@ -10199,19 +10346,19 @@
 "finanziamento": 3
 },
 "cf|us-gaap_ProceedsFromUnsecuredNotesPayable": {
-"finanziamento": 4
+"finanziamento": 3,
+"riepilogo": 1
 },
 "cf|us-gaap_ProceedsFromWarrantExercises": {
 "finanziamento": 3
 },
 "cf|us-gaap_ProductLiabilityAccrualPeriodExpense": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|us-gaap_ProfitLoss": {
-"operativa": 992,
+"operativa": 824,
 "null": 18,
-"riepilogo": 50,
-"investimenti": 3
+"riepilogo": 221
 },
 "cf|us-gaap_ProfitLossFromRealEstateOperations": {
 "operativa": 2
@@ -10220,47 +10367,54 @@
 "riepilogo": 10
 },
 "cf|us-gaap_ProvisionForDoubtfulAccounts": {
-"operativa": 143
-},
-"cf|us-gaap_ProvisionForLoanAndLeaseLosses": {
-"null": 5,
-"operativa": 7
-},
-"cf|us-gaap_ProvisionForLoanLeaseAndOtherLosses": {
-"operativa": 50
-},
-"cf|us-gaap_ProvisionForLoanLossesExpensed": {
-"operativa": 15
-},
-"cf|us-gaap_PublicUtilitiesAllowanceForFundsUsedDuringConstructionAdditions": {
-"operativa": 21
-},
-"cf|us-gaap_PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": {
-"operativa": 149
-},
-"cf|us-gaap_PublicUtilitiesPropertyPlantAndEquipmentAmountOfIndirectDisallowanceOfCostsOfRecentlyCompletedPlants": {
-"operativa": 14
-},
-"cf|us-gaap_RealEstateInvestments": {
-"investimenti": 8
-},
-"cf|us-gaap_RealEstateInvestmentsUnconsolidatedRealEstateAndOtherJointVentures": {
-"investimenti": 4
-},
-"cf|us-gaap_RealizedInvestmentGainsLosses": {
+"riepilogo": 140,
 "operativa": 3
 },
+"cf|us-gaap_ProvisionForLoanAndLeaseLosses": {
+"riepilogo": 6,
+"operativa": 6
+},
+"cf|us-gaap_ProvisionForLoanLeaseAndOtherLosses": {
+"riepilogo": 43,
+"operativa": 7
+},
+"cf|us-gaap_ProvisionForLoanLossesExpensed": {
+"riepilogo": 7,
+"operativa": 8
+},
+"cf|us-gaap_PublicUtilitiesAllowanceForFundsUsedDuringConstructionAdditions": {
+"riepilogo": 21
+},
+"cf|us-gaap_PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": {
+"riepilogo": 149
+},
+"cf|us-gaap_PublicUtilitiesPropertyPlantAndEquipmentAmountOfIndirectDisallowanceOfCostsOfRecentlyCompletedPlants": {
+"riepilogo": 14
+},
+"cf|us-gaap_RealEstateInvestments": {
+"riepilogo": 4,
+"investimenti": 4
+},
+"cf|us-gaap_RealEstateInvestmentsUnconsolidatedRealEstateAndOtherJointVentures": {
+"riepilogo": 4
+},
+"cf|us-gaap_RealizedInvestmentGainsLosses": {
+"riepilogo": 3
+},
 "cf|us-gaap_RecognitionOfDeferredRevenue": {
-"operativa": 2
+"operativa": 1,
+"riepilogo": 1
 },
 "cf|us-gaap_RedemptionPremium": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_RepaymentOfNotesReceivableFromRelatedParties": {
-"investimenti": 15
+"riepilogo": 3,
+"investimenti": 12
 },
 "cf|us-gaap_RepaymentsOfAccountsReceivableSecuritization": {
-"finanziamento": 4
+"riepilogo": 1,
+"finanziamento": 3
 },
 "cf|us-gaap_RepaymentsOfAssumedDebt": {
 "finanziamento": 4
@@ -10275,23 +10429,26 @@
 "finanziamento": 145
 },
 "cf|us-gaap_RepaymentsOfDebtAndCapitalLeaseObligations": {
-"finanziamento": 70
+"finanziamento": 51,
+"riepilogo": 19
 },
 "cf|us-gaap_RepaymentsOfDebtMaturingInMoreThanThreeMonths": {
-"finanziamento": 54
+"riepilogo": 10,
+"finanziamento": 44
 },
 "cf|us-gaap_RepaymentsOfFirstMortgageBond": {
 "finanziamento": 7
 },
 "cf|us-gaap_RepaymentsOfLinesOfCredit": {
-"finanziamento": 62
+"finanziamento": 58,
+"riepilogo": 4
 },
 "cf|us-gaap_RepaymentsOfLongTermCapitalLeaseObligations": {
 "finanziamento": 49
 },
 "cf|us-gaap_RepaymentsOfLongTermDebt": {
-"finanziamento": 973,
-"riepilogo": 16
+"finanziamento": 908,
+"riepilogo": 81
 },
 "cf|us-gaap_RepaymentsOfLongTermDebtAndCapitalSecurities": {
 "finanziamento": 160
@@ -10309,16 +10466,19 @@
 "finanziamento": 3
 },
 "cf|us-gaap_RepaymentsOfNotesPayable": {
-"finanziamento": 31
+"finanziamento": 26,
+"riepilogo": 5
 },
 "cf|us-gaap_RepaymentsOfOtherDebt": {
-"finanziamento": 40
+"finanziamento": 39,
+"riepilogo": 1
 },
 "cf|us-gaap_RepaymentsOfOtherLongTermDebt": {
 "finanziamento": 31
 },
 "cf|us-gaap_RepaymentsOfOtherShortTermDebt": {
-"finanziamento": 60
+"finanziamento": 59,
+"riepilogo": 1
 },
 "cf|us-gaap_RepaymentsOfPollutionControlBond": {
 "finanziamento": 15
@@ -10327,40 +10487,42 @@
 "finanziamento": 15
 },
 "cf|us-gaap_RepaymentsOfSecuredDebt": {
-"finanziamento": 46
+"finanziamento": 39,
+"riepilogo": 7
 },
 "cf|us-gaap_RepaymentsOfSeniorDebt": {
-"finanziamento": 43
+"finanziamento": 42,
+"riepilogo": 1
 },
 "cf|us-gaap_RepaymentsOfShortTermDebt": {
-"finanziamento": 106,
-"riepilogo": 3
+"finanziamento": 103,
+"riepilogo": 6
 },
 "cf|us-gaap_RepaymentsOfShortTermDebtMaturingInMoreThanThreeMonths": {
 "finanziamento": 68,
 "riepilogo": 3
 },
 "cf|us-gaap_RepaymentsOfUnsecuredDebt": {
-"finanziamento": 29
+"finanziamento": 28,
+"riepilogo": 1
 },
 "cf|us-gaap_ResearchAndDevelopmentAssetAcquiredOtherThanThroughBusinessCombinationWrittenOff": {
-"operativa": 14
+"operativa": 3,
+"riepilogo": 11
 },
 "cf|us-gaap_ResearchAndDevelopmentExpense": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_ResearchAndDevelopmentInProcess": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|us-gaap_RestrictedCash": {
-"riepilogo": 26,
-"operativa": 6
+"riepilogo": 30,
+"operativa": 2
 },
 "cf|us-gaap_RestrictedCashAndCashEquivalents": {
-"riepilogo": 60,
-"finanziamento": 2,
-"investimenti": 4,
-"operativa": 5
+"riepilogo": 69,
+"finanziamento": 2
 },
 "cf|us-gaap_RestrictedCashAndCashEquivalentsAtCarryingValue": {
 "riepilogo": 15
@@ -10372,47 +10534,45 @@
 "riepilogo": 14
 },
 "cf|us-gaap_RestrictedCashCurrent": {
-"investimenti": 4,
-"riepilogo": 6
+"riepilogo": 10
 },
 "cf|us-gaap_RestrictedCashEquivalents": {
 "riepilogo": 7
 },
 "cf|us-gaap_RestrictedCashNoncurrent": {
-"riepilogo": 2,
-"investimenti": 1
+"riepilogo": 3
 },
 "cf|us-gaap_RestructuringCharges": {
-"operativa": 18
+"riepilogo": 15,
+"operativa": 3
 },
 "cf|us-gaap_RestructuringCosts": {
-"operativa": 42
+"riepilogo": 42
 },
 "cf|us-gaap_RestructuringCostsAndAssetImpairmentCharges": {
-"operativa": 69
+"riepilogo": 42,
+"operativa": 27
 },
 "cf|us-gaap_RestructuringReserveAccrualAdjustment1": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_RestructuringReservePeriodIncreaseDecrease": {
 "operativa": 2
 },
 "cf|us-gaap_RestructuringReserveSettledWithoutCash2": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_RestructuringSettlementAndImpairmentProvisions": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|us-gaap_ResultsOfOperationsDryHoleCosts": {
 "operativa": 10
 },
 "cf|us-gaap_RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability": {
-"riepilogo": 36,
-"investimenti": 25
+"riepilogo": 61
 },
 "cf|us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability": {
-"investimenti": 29,
-"riepilogo": 14
+"riepilogo": 43
 },
 "cf|us-gaap_SaleLeasebackTransactionGrossProceedsFinancingActivities": {
 "finanziamento": 4
@@ -10424,48 +10584,46 @@
 "investimenti": 3
 },
 "cf|us-gaap_SecuredDebt": {
-"investimenti": 6
+"riepilogo": 4,
+"investimenti": 2
 },
 "cf|us-gaap_SecuritizationFinancialAssetForWhichTransferIsAccountedAsSaleGainLossOnSale": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|us-gaap_SeveranceCosts1": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_ShareBasedCompensation": {
-"operativa": 1005,
-"null": 6
+"riepilogo": 793,
+"operativa": 218
 },
 "cf|us-gaap_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsShareBasedLiabilitiesPaid": {
 "finanziamento": 6
 },
 "cf|us-gaap_StockIssued1": {
-"investimenti": 30,
-"finanziamento": 1,
-"riepilogo": 14
+"riepilogo": 45
 },
 "cf|us-gaap_StockIssuedDuringPeriodValueAcquisitions": {
-"investimenti": 2,
-"operativa": 1
+"riepilogo": 3
 },
 "cf|us-gaap_StockIssuedDuringPeriodValueConversionOfConvertibleSecuritiesNetOfAdjustments": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|us-gaap_StockIssuedDuringPeriodValueNewIssues": {
-"investimenti": 3,
-"operativa": 2
+"riepilogo": 5
 },
 "cf|us-gaap_StockIssuedDuringPeriodValueTreasuryStockReissued": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|us-gaap_StockOptionPlanExpense": {
-"operativa": 11
+"riepilogo": 11
 },
 "cf|us-gaap_StormDamageProvision": {
-"operativa": 4
+"riepilogo": 4
 },
 "cf|us-gaap_StraightLineRent": {
-"operativa": 44
+"operativa": 24,
+"riepilogo": 20
 },
 "cf|us-gaap_SubsidiaryOrEquityMethodInvesteeCumulativeProceedsReceivedOnAllTransactions": {
 "finanziamento": 3
@@ -10474,85 +10632,86 @@
 "riepilogo": 6
 },
 "cf|us-gaap_TangibleAssetImpairmentCharges": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_TaxCutsAndJobsActOf2017IncomeTaxExpenseBenefit": {
-"operativa": 5
+"operativa": 2,
+"riepilogo": 3
 },
 "cf|us-gaap_TaxCutsAndJobsActOf2017IncompleteAccountingProvisionalIncomeTaxExpenseBenefit": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_TaxCutsAndJobsActOf2017IncompleteAccountingTransitionTaxForAccumulatedForeignEarningsProvisionalIncomeTaxExpense": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|us-gaap_TaxCutsAndJobsActOf2017TransitionTaxForAccumulatedForeignEarningsIncomeTaxExpense": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_TransferOfPortfolioLoansAndLeasesToHeldForSale1": {
-"investimenti": 4,
-"riepilogo": 1
+"riepilogo": 5
 },
 "cf|us-gaap_TransferToInvestments": {
-"riepilogo": 2,
-"investimenti": 3
+"riepilogo": 5
 },
 "cf|us-gaap_TransferToOtherRealEstate": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|us-gaap_UnrealizedGainLossOnDerivatives": {
-"operativa": 113
+"riepilogo": 108,
+"operativa": 5
 },
 "cf|us-gaap_UnrealizedGainLossOnDerivativesAndCommodityContracts": {
-"operativa": 36
+"operativa": 6,
+"riepilogo": 30
 },
 "cf|us-gaap_UnrealizedGainLossOnInvestments": {
-"operativa": 46
+"riepilogo": 39,
+"operativa": 7
 },
 "cf|us-gaap_UnrealizedGainLossOnSecurities": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|us-gaap_UnusualOrInfrequentItemNetOfInsuranceProceeds": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|us-gaap_UtilitiesOperatingExpenseDepreciationAndAmortization": {
-"operativa": 74
+"riepilogo": 74
 },
 "cf|us-gaap_WriteOffOfDeferredDebtIssuanceCost": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|utx_DomesticDefinedBenefitPlanStockContributionsByEmployer": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|utx_GainonsaleofTaylorCompany": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|utx_Netincreasedecreaseincashandcashequivalents": {
-"operativa": 3,
-"riepilogo": 1
+"riepilogo": 4
 },
 "cf|utx_PortfolioSeparationTaxCost": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|utx_ProceedsfromthesaleoftheinvestmentinWatscoInc.": {
 "investimenti": 3
 },
 "cf|v_AmortizationOfClientIncentives": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|v_AmortizationOfVolumeAndSupportIncentives": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|v_BusinessCombinationDeferredPurchaseConsideration": {
 "riepilogo": 2
 },
 "cf|v_FairValueAdjustmentforEuropePutOption": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|v_FundingOfLitigationEscrowAccountRetrospectiveResponsibilityPlan": {
 "finanziamento": 1
 },
 "cf|v_IncomeLossFromEquityMethodInvestmentsAndFairMarketValueAlternativeInvestments": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|v_IncreaseDecreaseInAccruedLitigation": {
 "operativa": 10
@@ -10579,22 +10738,22 @@
 "finanziamento": 5
 },
 "cf|v_VETerritoryCoveredLossesIncurredPostAcquisition": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|vici_AccruedCapitalizedTransactionCosts": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_ChangesInAccrualsForAdditionsToDeferredTransactionCosts": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_DebtIssuanceCostsPayable": {
-"investimenti": 6
+"riepilogo": 6
 },
 "cf|vici_DebtPrepaymentPenaltyReimbursementReceivable": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_DeferredTransactionCostsPayable": {
-"investimenti": 3
+"riepilogo": 3
 },
 "cf|vici_DistributionsToNonControllingInterests": {
 "finanziamento": 1
@@ -10603,31 +10762,31 @@
 "finanziamento": 7
 },
 "cf|vici_FinancingReceivableExcludingAccruedInterestNetInvestmentInLeaseAndLoansCreditLossExpenseReversal": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|vici_FinancingReceivableNetInvestmentInLeaseAndLoansCreditLossExpenseReversal": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|vici_GainLossOnLeaseModification": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|vici_IncreaseDecreaseInAccruedLiabilitiesAndContractWithCustomerLiability": {
 "operativa": 2
 },
 "cf|vici_InterestIncomePaidInKind": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|vici_NetProceedsFromDerivativeInstrumentOperatingActivities": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|vici_NonCashDividendsDeclaredNotPaid": {
-"investimenti": 5
+"riepilogo": 5
 },
 "cf|vici_NonCashLeasingAndFinancingAdjustments": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|vici_NoncashChangeInInvestmentLeasesInvestingActivities": {
-"investimenti": 5
+"riepilogo": 5
 },
 "cf|vici_PaymentForInvestmentsInDirectFinancingAndSalesTypeLeases": {
 "investimenti": 1
@@ -10651,7 +10810,7 @@
 "finanziamento": 3
 },
 "cf|vici_ProceedsFromDerivativeInstrumentOperatingActivities": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|vici_ProceedsFromUnrecognizedSaleOfRealEstate": {
 "finanziamento": 1
@@ -10660,25 +10819,25 @@
 "finanziamento": 1
 },
 "cf|vici_ShareBasedPaymentArrangementAwardsIssuedSubjectToRepurchaseForTaxWithholding": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_ShareBasedPaymentArrangementAwardsIssuedSubjectToRepurchaseForTaxWitholding": {
-"investimenti": 1
+"riepilogo": 1
 },
 "cf|vici_TransactionCostsNoncashExpense": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|vici_TransferOfInvestmentsInDirectFinancingLeasesToInvestmentsInOperatingLeases": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_TransferOfInvestmentsInLeasesOperatingToInvestmentsInLeasesDirectFinancingAndSalestype": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_TransferOfInvestmentsInLeasesOperatingToLand": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vici_TransferOfInvestmentsInOperatingLeasesToLand": {
-"investimenti": 2
+"riepilogo": 2
 },
 "cf|vlo_IncreaseDecreaseInOperatingCapitalCurrent": {
 "operativa": 6
@@ -10738,10 +10897,10 @@
 "operativa": 1
 },
 "cf|wec_DeferredTransmissionCosts": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|wec_ImpairmentsRelatedToIllinoisSegment": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|wec_PaymentsForAssetAcquisitionEightNetOfCashAcquired": {
 "investimenti": 2
@@ -10783,7 +10942,7 @@
 "operativa": 2
 },
 "cf|wfc_ChangeInFairValueOfMortgageServicingRightsMortgagesHeldForSaleAndLoansHeldForSale": {
-"operativa": 1
+"riepilogo": 1
 },
 "cf|wfc_IncreaseDecreaseInTradingAssets": {
 "operativa": 2
@@ -10804,10 +10963,10 @@
 "riepilogo": 2
 },
 "cf|wfc_PaymentsforOriginationandpurchasesofMortgageLoansHeldforsale": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|wfc_PaymentsforOriginationandpurchasesofMortgageLoansHeldforsaleandOtherLoansHeldforSale": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|wfc_PaymentstoAcquireNotHeldForTradingEquitySecurities": {
 "riepilogo": 8
@@ -10825,10 +10984,10 @@
 "riepilogo": 2
 },
 "cf|wfc_ProceedsFromSalesofandPaydownsonMortgagesOriginatedForSaleandOtherLoansHeldForSale": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|wfc_ProceedsFromSalesofandPaydownsonMortgagesOriginatedHeldForSale": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|wfc_ProceedsPaymentsFromLoanAndLeaseOriginationsAndPrincipalCollections": {
 "investimenti": 1
@@ -10837,22 +10996,22 @@
 "riepilogo": 8
 },
 "cf|wfc_ShareBasedCompensationAndPreferredStockReleasedByEmployeeStockOptionPlan": {
-"operativa": 5
+"riepilogo": 5
 },
 "cf|wfc_TransfersFromAvailableForSaleDebtSecuritiesToHeldToMaturityDebtSecurities": {
 "riepilogo": 2
 },
 "cf|wfc_UnrealizedGainLossOnMortgageServicingRightsMortgagesHeldForSaleAndLoansHeldForSale": {
-"operativa": 9
+"riepilogo": 9
 },
 "cf|wmb_ContributionToGulfstreamForRepaymentOfDebt1": {
 "finanziamento": 3
 },
 "cf|wmb_DeferredIncomeTaxExpenseBenefitFromContinuingAndDiscontinuedOperations": {
-"operativa": 7
+"riepilogo": 7
 },
 "cf|wmb_ImpairmentOfAndNetGainLossOnSaleOfAssetsAndBusinesses": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|wmb_IncreaseDecreaseInAccountsPayableAndAccruedLiabilitiesRelatedToCapitalExpendituresIncurredButNotYetPaid": {
 "riepilogo": 10
@@ -10861,7 +11020,7 @@
 "investimenti": 5
 },
 "cf|wmb_RegulatoryChargesResultingFromTaxReform": {
-"operativa": 3
+"riepilogo": 3
 },
 "cf|wmb_SpecialDistributionFromGulfstream": {
 "finanziamento": 2
@@ -10876,23 +11035,22 @@
 "finanziamento": 8
 },
 "cf|xel_AmortizationofInvestmentTaxCredits": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|xel_GainLossOnHedgingAndDerivativeTransactions": {
-"operativa": 6
+"riepilogo": 6
 },
 "cf|xel_IncreaseDecreaseInAccruedUnbilledRevenues": {
 "operativa": 6
 },
 "cf|xel_Inventorytransferstoplantpropertyandequipment": {
-"riepilogo": 2,
-"investimenti": 6
+"riepilogo": 8
 },
 "cf|xel_LossonMonticelloLCMEPUproject": {
-"operativa": 2
+"riepilogo": 2
 },
 "cf|xel_NuclearFuelAmortization": {
-"operativa": 10
+"riepilogo": 10
 },
 "cf|yum_CashCashEquivalentsandRestrictedCashaspresentedintheConsolidatedStatementofCashFlows": {
 "riepilogo": 7
