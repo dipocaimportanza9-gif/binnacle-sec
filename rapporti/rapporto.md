@@ -2,166 +2,157 @@
 Aziende: 141 · 10-K letti: 1390
 
 ## Voce con sezioni diverse nel catalogo (503)
-- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: riepilogo=1138, operativa=14
 - cf us-gaap_NetIncomeLoss: operativa=516, riepilogo=84, None=8
-- cf us-gaap_DepreciationAmortizationAndAccretionNet: operativa=153, riepilogo=82
-- cf us-gaap_ShareBasedCompensation: operativa=997, riepilogo=11, None=6
+- cf us-gaap_DepreciationAndAmortization: operativa=197, riepilogo=22
 - cf us-gaap_DeferredIncomeTaxExpenseBenefit: operativa=736, riepilogo=119
+- cf us-gaap_ShareBasedCompensation: operativa=997, riepilogo=11, None=6
 - cf us-gaap_OtherNoncashIncomeExpense: operativa=679, riepilogo=146, None=5, finanziamento=3
-- cf us-gaap_IncreaseDecreaseInAccountsReceivable: operativa=632, riepilogo=13, finanziamento=5
-- cf us-gaap_IncreaseDecreaseInInventories: operativa=1068, riepilogo=60, finanziamento=5, investimenti=1
-- cf us-gaap_IncreaseDecreaseInOtherOperatingAssets: operativa=463, finanziamento=2, riepilogo=1
+- cf us-gaap_IncreaseDecreaseInReceivables: operativa=469, riepilogo=48, investimenti=1
 - cf us-gaap_IncreaseDecreaseInAccountsPayable: operativa=843, finanziamento=3, riepilogo=3, investimenti=1
-- cf us-gaap_IncreaseDecreaseInOtherOperatingLiabilities: operativa=372, riepilogo=2, finanziamento=2
-- cf us-gaap_PaymentsToAcquireAvailableForSaleSecurities: investimenti=56, riepilogo=13
-- cf us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities: investimenti=194, riepilogo=14
-- cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities: investimenti=57, riepilogo=2
-- cf us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired: investimenti=781, riepilogo=38
+- cf us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable: operativa=335, finanziamento=2, investimenti=1
+- cf us-gaap_IncreaseDecreaseInOtherAccruedLiabilities: operativa=41, finanziamento=1
 - cf us-gaap_PaymentsToAcquirePropertyPlantAndEquipment: investimenti=1069, riepilogo=58, finanziamento=19
-- cf us-gaap_ProceedsFromIssuanceOfCommonStock: finanziamento=471, riepilogo=5
-- cf us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities: finanziamento=64, riepilogo=1
-- cf us-gaap_PaymentsRelatedToTaxWithholdingForShareBasedCompensation: finanziamento=351, riepilogo=7
-- cf us-gaap_PaymentsOfDividends: finanziamento=514, riepilogo=2
-- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=1033, riepilogo=15
+- cf us-gaap_PaymentsToAcquireProductiveAssets: investimenti=298, riepilogo=69
+- cf us-gaap_ProceedsFromSaleOfProductiveAssets: investimenti=244, riepilogo=4
+- cf us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment: investimenti=279, riepilogo=4
+- cf us-gaap_ProceedsFromRepaymentsOfShortTermDebt: finanziamento=373, riepilogo=28, investimenti=1
 - cf us-gaap_ProceedsFromIssuanceOfLongTermDebt: finanziamento=951, riepilogo=88
 - cf us-gaap_RepaymentsOfLongTermDebt: finanziamento=921, riepilogo=88
-- cf us-gaap_ProceedsFromRepaymentsOfCommercialPaper: finanziamento=131, riepilogo=1
+- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=1033, riepilogo=15
+- cf us-gaap_PaymentsOfDividendsCommonStock: finanziamento=784, riepilogo=4
+- cf us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities: finanziamento=64, riepilogo=1
+- cf us-gaap_EffectOfExchangeRateOnCashAndCashEquivalents: riepilogo=295, operativa=2
 - cf us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease: riepilogo=457, operativa=2
-- cf us-gaap_IncomeTaxesPaidNet: riepilogo=641, operativa=9
-- cf us-gaap_InterestPaid: riepilogo=109, operativa=1, None=1
+- cf us-gaap_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalents: riepilogo=20, finanziamento=1
+- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: riepilogo=1138, operativa=14
+- cf us-gaap_InterestPaid: riepilogo=109, None=1, operativa=1
+- cf us-gaap_IncomeTaxesPaid: riepilogo=264, operativa=1
 - bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1359, attivo=127, None=37, patrimonio=10
-- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=1139, attivo=9, patrimonio=4, None=1
+- bs us-gaap_AccountsNotesAndLoansReceivableNetCurrent: attivo_corrente=64, attivo=6
 - bs us-gaap_InventoryNet: attivo_corrente=943, attivo=39, patrimonio=4, None=1
-- bs us-gaap_OtherAssetsCurrent: attivo_corrente=888, attivo=3, patrimonio=2, None=1
+- bs us-gaap_AssetsOfDisposalGroupIncludingDiscontinuedOperationCurrent: attivo_corrente=134, patrimonio=1
 - bs us-gaap_AssetsCurrent: attivo_corrente=1496, patrimonio=2
-- bs us-gaap_AvailableForSaleSecuritiesNoncurrent: attivo=13, attivo_corrente=1
-- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1215, attivo_corrente=42, None=12, patrimonio=2
+- bs us-gaap_InvestmentsInAffiliatesSubsidiariesAssociatesAndJointVentures: attivo=129, None=10, attivo_corrente=8
 - bs us-gaap_Goodwill: attivo=1110, attivo_corrente=68, None=27, patrimonio=15
-- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=728, attivo_corrente=12, patrimonio=2, None=1
 - bs us-gaap_OtherAssetsNoncurrent: attivo=1229, attivo_corrente=185, passivo_corrente=4, patrimonio=3
+- bs us-gaap_PropertyPlantAndEquipmentGross: attivo=334, attivo_corrente=6, patrimonio=4
+- bs us-gaap_AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment: attivo=364, attivo_corrente=11, patrimonio=1
+- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1215, attivo_corrente=42, None=12, patrimonio=2
 - bs us-gaap_Assets: attivo=1521, attivo_corrente=189, None=47, patrimonio=28, passivo=1
 - bs us-gaap_AccountsPayableCurrent: passivo_corrente=1046, patrimonio=113, passivo=17
-- bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=458, patrimonio=58, passivo=3
-- bs us-gaap_DeferredRevenueCurrent: passivo_corrente=132, patrimonio=12, attivo_corrente=1
-- bs us-gaap_CommercialPaper: passivo_corrente=58, passivo=1
+- bs us-gaap_AccruedIncomeTaxesCurrent: passivo_corrente=318, patrimonio=12
+- bs us-gaap_AccrualForTaxesOtherThanIncomeTaxesCurrent: passivo_corrente=35, patrimonio=10
+- bs us-gaap_InterestPayableCurrent: passivo_corrente=238, patrimonio=20, attivo_corrente=4
 - bs us-gaap_LongTermDebtCurrent: passivo_corrente=475, patrimonio=31, attivo_corrente=8
+- bs us-gaap_LiabilitiesOfDisposalGroupIncludingDiscontinuedOperationCurrent: passivo_corrente=106, patrimonio=9
 - bs us-gaap_LiabilitiesCurrent: passivo_corrente=1364, patrimonio=134
-- bs us-gaap_DeferredRevenueNoncurrent: passivo=60, passivo_corrente=1
 - bs us-gaap_LongTermDebtNoncurrent: passivo=694, passivo_corrente=135, patrimonio=40
 - bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1107, passivo_corrente=155, patrimonio=1
-- bs us-gaap_Liabilities: passivo=1038, passivo_corrente=106, patrimonio=65
-- bs us-gaap_CommonStocksIncludingAdditionalPaidInCapital: patrimonio=167, passivo_corrente=1
+- bs us-gaap_DeferredTaxLiabilitiesNoncurrent: passivo=212, passivo_corrente=56
+- bs us-gaap_PreferredStockValue: patrimonio=629, passivo_corrente=1, passivo=1
+- bs us-gaap_CommonStockValue: patrimonio=1402, passivo=1, passivo_corrente=1
+- bs us-gaap_AdditionalPaidInCapital: patrimonio=581, passivo=1, passivo_corrente=1
 - bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1580, passivo=7, passivo_corrente=2
 - bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1541, passivo=7, passivo_corrente=2
+- bs us-gaap_TreasuryStockValue: patrimonio=641, passivo=6
 - bs us-gaap_StockholdersEquity: patrimonio=1414, passivo=7, passivo_corrente=2
 - bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=1656, passivo=25, passivo_corrente=3
-- cf us-gaap_DepreciationDepletionAndAmortization: operativa=677, riepilogo=67, None=6
+- cf us-gaap_GainLossOnSaleOfBusiness: operativa=129, riepilogo=5
+- bs us-gaap_AccruedIncomeTaxesNoncurrent: passivo=125, passivo_corrente=13
+- bs us-gaap_DeferredRevenueNoncurrent: passivo=60, passivo_corrente=1
 - cf us-gaap_InterestPaidNet: riepilogo=816, operativa=12
-- bs us-gaap_AssetsNoncurrent: attivo_corrente=92, attivo=61
-- bs us-gaap_OtherLiabilitiesCurrent: passivo_corrente=824, patrimonio=86, passivo=3
-- bs us-gaap_LiabilitiesNoncurrent: passivo_corrente=131, passivo=108
-- cf us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents: riepilogo=2198, operativa=50, finanziamento=12
-- cf us-gaap_IncreaseDecreaseInContractWithCustomerLiability: operativa=155, finanziamento=1
+- bs us-gaap_OperatingLeaseRightOfUseAsset: attivo=379, attivo_corrente=81, patrimonio=10, None=8
 - … altre 443
 
 ## Voce spostata di sezione fra due anni (cambio schema) (118)
-- ABT 2017->2018: us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets
-- ABT 2019->2020: us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets
+- EIX 2020->2021: us-gaap_ProceedsFromContributedCapital, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromShortTermDebt, us-gaap_RepaymentsOfLongTermDebt, us-gaap_RepaymentsOfShortTermDebt
+- EIX 2022->2023: us-gaap_ProceedsFromShortTermDebt
+- ECL 2021->2022: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingAssets, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities, us-gaap_OtherNoncashIncomeExpense
+- ECL 2023->2024: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingAssets, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities, us-gaap_OtherNoncashIncomeExpense
+- SRE 2018->2019: us-gaap_PaymentsOfDividendsCommonStock, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess, us-gaap_RepaymentsOfLongTermDebt
+- SRE 2019->2020: us-gaap_ProceedsFromContributedCapital
+- DD 2018->2019: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalents
+- DD 2020->2021: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- O 2019->2020: us-gaap_AmortizationOfDebtDiscountPremium, us-gaap_RepaymentsOfSecuredDebt
+- VICI 2017->2018: us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_RepaymentsOfLongTermDebt
+- VICI 2022->2023: us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired, us-gaap_ProceedsFromCollectionOfFinanceReceivables
+- VICI 2024->2025: us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired
+- EOG 2020->2021: us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt
+- JPM 2016->2017: us-gaap_PaymentsToAcquireHeldToMaturitySecurities, us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfHeldToMaturitySecurities, us-gaap_ProceedsFromPaymentsForFederalFundsSoldAndSecuritiesPurchasedUnderAgreementsToResellNet, us-gaap_ProceedsFromPaymentsForInInterestBearingDepositsInBanks
+- JPM 2017->2018: us-gaap_IncreaseDecreaseInDeposits, us-gaap_IncreaseDecreaseInFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchaseNet
+- JPM 2020->2021: us-gaap_ProceedsFromShortTermDebt
+- FCX 2018->2019: us-gaap_LitigationSettlementExpense, us-gaap_PaymentsForLegalSettlements
+- FCX 2019->2020: us-gaap_ProceedsFromDivestitureOfBusinessesAndInterestsInAffiliates
+- FCX 2020->2021: us-gaap_ProceedsFromPaymentsToMinorityShareholders
+- FCX 2024->2025: us-gaap_LitigationSettlementExpense
+- AMD 2021->2022: us-gaap_OtherDepreciationAndAmortization
+- LLY 2019->2020: us-gaap_CashDivestedFromDeconsolidation, us-gaap_ProceedsFromDivestitureOfBusinesses
+- JNJ 2017->2018: us-gaap_NetIncomeLoss
+- MKC 2016->2017: us-gaap_PaymentsToAcquireInterestInJointVenture
+- HSY 2018->2019: us-gaap_InterestPaid
+- HSY 2019->2020: us-gaap_ProfitLoss
+- YUM 2016->2017: us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTaxAttributableToReportingEntity
+- YUM 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired
+- YUM 2020->2021: us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired
+- LRCX 2024->2025: us-gaap_NetIncomeLoss
+- CVS 2017->2018: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities
+- CVS 2019->2020: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInsuranceLiabilities, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingAssets, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities
+- CVS 2022->2023: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect
+- F 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+- F 2020->2021: us-gaap_IncreaseDecreaseInAccountsAndOtherReceivables
+- MS 2016->2017: us-gaap_IncreaseDecreaseInDeposits, us-gaap_PaymentsForProceedsFromLoansReceivable, us-gaap_PaymentsForProceedsFromProductiveAssets, us-gaap_PaymentsOfDividendsMinorityInterest, us-gaap_ProceedsFromDerivativeInstrumentFinancingActivities, us-gaap_ProceedsFromDivestitureOfBusinessesNetOfCashDivested, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock
+- MS 2019->2020: us-gaap_IncreaseDecreaseInDeposits, us-gaap_ProceedsFromIssuanceOfDebt, us-gaap_ProceedsFromIssuanceOfPreferredStockAndPreferenceStock
+- MS 2020->2021: us-gaap_CashAcquiredFromAcquisition, us-gaap_PaymentsForProceedsFromLoansReceivable, us-gaap_PaymentsForProceedsFromProductiveAssets
+- MS 2022->2023: us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired
+- EXC 2016->2017: us-gaap_IncreaseDecreaseDueFromAffiliates, us-gaap_PaymentsToAcquirePropertyPlantAndEquipment
+- EXC 2021->2022: us-gaap_ImpairmentOfLongLivedAssetsHeldForUse
+- SO 2016->2017: us-gaap_StockOptionPlanExpense
+- SO 2017->2018: us-gaap_GoodwillImpairmentLoss
+- SO 2018->2019: us-gaap_PensionAndOtherPostretirementBenefitExpense
+- SO 2019->2020: us-gaap_RepaymentsOfNotesPayable, us-gaap_StormDamageProvision
+- SO 2020->2021: us-gaap_ProceedsFromNotesPayable
+- ES 2017->2018: us-gaap_ProvisionForDoubtfulAccounts
+- ES 2019->2020: us-gaap_PaymentsOfDividendsCommonStock, us-gaap_PaymentsOfDividendsPreferredStockAndPreferenceStock, us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment
+- ES 2022->2023: us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment
+- NEE 2017->2018: us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromOtherShortTermDebt, us-gaap_ProceedsFromRepaymentsOfCommercialPaper, us-gaap_RepaymentsOfLongTermDebt, us-gaap_RepaymentsOfOtherShortTermDebt
+- NEE 2020->2021: us-gaap_IncreaseDecreaseInRecoverablePropertyDamageCosts
+- NEE 2022->2023: us-gaap_GainLossOnDispositionOfAssets1
 - ADM 2021->2022: us-gaap_InterestPaidNet
 - AEP 2016->2017: us-gaap_IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest, us-gaap_IncomeLossFromDiscontinuedOperationsNetOfTax
 - AEP 2020->2021: us-gaap_PaymentsToAcquirePropertyPlantAndEquipment
 - AEP 2022->2023: us-gaap_EquityMethodInvestmentOtherThanTemporaryImpairment
 - AEP 2023->2024: us-gaap_ProfitLoss
-- AMD 2021->2022: us-gaap_OtherDepreciationAndAmortization
-- AWK 2017->2018: us-gaap_ProfitLoss
-- AWK 2019->2020: us-gaap_ProfitLoss
-- BA 2020->2021: us-gaap_GainLossOnDispositionOfAssets, us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInContractWithCustomerAsset, us-gaap_IncreaseDecreaseInContractWithCustomerLiability, us-gaap_IncreaseDecreaseInIncomeTaxes, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherAccruedLiabilities, us-gaap_IncreaseDecreaseInOtherCurrentAssets, us-gaap_IncreaseDecreaseInOtherNoncurrentLiabilities, us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet, us-gaap_IncreaseDecreaseInPensionAndPostretirementObligations, us-gaap_OtherNoncashIncomeExpense
-- BA 2021->2022: us-gaap_AssetImpairmentCharges, us-gaap_DepreciationDepletionAndAmortization, us-gaap_GainLossOnDispositionOfAssets, us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInContractWithCustomerAsset, us-gaap_IncreaseDecreaseInContractWithCustomerLiability, us-gaap_IncreaseDecreaseInIncomeTaxes, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherAccruedLiabilities, us-gaap_IncreaseDecreaseInOtherCurrentAssets, us-gaap_IncreaseDecreaseInOtherNoncurrentLiabilities, us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet, us-gaap_IncreaseDecreaseInPensionAndPostretirementObligations, us-gaap_OtherNoncashIncomeExpense, us-gaap_ProfitLoss, us-gaap_ShareBasedCompensation
-- BAC 2017->2018: us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_RepaymentsOfLongTermDebt
-- BAC 2019->2020: us-gaap_IncreaseDecreaseInDeposits, us-gaap_IncreaseDecreaseInFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchaseNet, us-gaap_PaymentsToAcquireHeldToMaturitySecurities, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfHeldToMaturitySecurities, us-gaap_ProceedsFromPaymentsForFederalFundsSoldAndSecuritiesPurchasedUnderAgreementsToResellNet, us-gaap_RepaymentsOfLongTermDebt
-- BMY 2017->2018: us-gaap_DeferredIncomeTaxExpenseBenefit, us-gaap_DepreciationDepletionAndAmortization, us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf, us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet, us-gaap_IncreaseDecreaseInReceivables, us-gaap_OtherNoncashIncomeExpense, us-gaap_ShareBasedCompensation
-- BMY 2018->2019: us-gaap_DeferredIncomeTaxExpenseBenefit, us-gaap_DepreciationDepletionAndAmortization, us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf, us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccruedIncomeTaxesPayable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet, us-gaap_IncreaseDecreaseInReceivables, us-gaap_MarketableSecuritiesGainLoss, us-gaap_OtherNoncashIncomeExpense, us-gaap_ShareBasedCompensation
-- CVS 2017->2018: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities
-- CVS 2019->2020: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInsuranceLiabilities, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingAssets, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities
-- CVS 2022->2023: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect
-- D 2016->2017: us-gaap_PaymentsToAcquirePropertyPlantAndEquipment, us-gaap_ProceedsFromRepaymentsOfRelatedPartyDebt, us-gaap_ProceedsFromShortTermDebt
-- D 2017->2018: us-gaap_GainLossOnDispositionOfAssets1, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromRepaymentsOfShortTermDebt, us-gaap_ProceedsFromShortTermDebt
-- D 2018->2019: us-gaap_ProfitLoss
-- D 2019->2020: us-gaap_ProceedsFromSaleOfProductiveAssets
-- D 2020->2021: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInAccruedLiabilities, us-gaap_IncreaseDecreaseInDeferredFuelCosts, us-gaap_IncreaseDecreaseInDueFromAffiliatesCurrent, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInMarginDepositsOutstanding, us-gaap_IncreaseDecreaseInPrepaidExpense, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquireMarketableSecurities, us-gaap_PaymentsToAcquireProjects, us-gaap_PaymentsToAcquirePropertyPlantAndEquipment, us-gaap_ProceedsFromIssuanceOfCommonStock, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromSaleAndMaturityOfMarketableSecurities, us-gaap_RepaymentsOfLongTermDebt
-- D 2021->2022: us-gaap_IncreaseDecreaseInDueFromAffiliatesCurrent, us-gaap_PaymentsForNuclearFuel, us-gaap_PaymentsToAcquirePropertyPlantAndEquipment, us-gaap_ProceedsFromRepaymentsOfRelatedPartyDebt
-- D 2022->2023: us-gaap_GainLossOnInvestments, us-gaap_ProceedsFromIssuanceOfCommonStock, us-gaap_ProfitLoss
-- D 2023->2024: us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromRepaymentsOfRelatedPartyDebt, us-gaap_RepaymentsOfLongTermDebt
-- DD 2018->2019: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, us-gaap_DisposalGroupIncludingDiscontinuedOperationCashAndCashEquivalents
-- DD 2020->2021: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
 - DLR 2016->2017: us-gaap_PaymentsOfLoanCosts, us-gaap_PaymentsOfMergerRelatedCostsFinancingActivities, us-gaap_ProceedsFromContributionsFromParent, us-gaap_ProceedsFromIssuanceOfUnsecuredDebt, us-gaap_ProceedsFromLinesOfCredit, us-gaap_ProceedsFromPaymentsToMinorityShareholders, us-gaap_ProceedsFromUnsecuredNotesPayable, us-gaap_RepaymentsOfLinesOfCredit, us-gaap_RepaymentsOfOtherDebt, us-gaap_RepaymentsOfSecuredDebt, us-gaap_RepaymentsOfSeniorDebt, us-gaap_RepaymentsOfUnsecuredDebt
 - DLR 2017->2018: us-gaap_ProceedsFromContributionsFromParent
 - DLR 2018->2019: us-gaap_ProceedsFromLinesOfCredit
-- DLR 2019->2020: us-gaap_PaymentsOfDebtExtinguishmentCosts, us-gaap_PaymentsOfDistributionsToAffiliates, us-gaap_PaymentsOfLoanCosts, us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired, us-gaap_PaymentsToDevelopRealEstateAssets, us-gaap_ProceedsFromContributionsFromParent, us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt, us-gaap_ProceedsFromPaymentsToMinorityShareholders, us-gaap_RepaymentsOfLinesOfCredit, us-gaap_RepaymentsOfSecuredDebt, us-gaap_RepaymentsOfSeniorDebt, us-gaap_RepaymentsOfUnsecuredDebt
-- DLR 2020->2021: us-gaap_PaymentsOfDistributionsToAffiliates, us-gaap_ProceedsFromContributionsFromParent
-- DLR 2021->2022: us-gaap_PaymentsOfDebtExtinguishmentCosts, us-gaap_ProceedsFromContributionsFromParent, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromPaymentsToMinorityShareholders, us-gaap_RepaymentsOfLongTermDebt
-- DLR 2023->2024: us-gaap_ProceedsFromContributionsFromParent
-- DUK 2016->2017: us-gaap_ProceedsFromRepaymentsOfShortTermDebt
-- DUK 2018->2019: us-gaap_DistributionMadeToLimitedLiabilityCompanyLLCMemberCashDistributionsPaid
-- DUK 2019->2020: us-gaap_GainLossOnSaleOfOtherAssets
-- DUK 2020->2021: us-gaap_PaymentsToAcquireInvestments
-- ECL 2021->2022: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingAssets, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities, us-gaap_OtherNoncashIncomeExpense
-- ECL 2023->2024: us-gaap_IncreaseDecreaseInAccountsPayable, us-gaap_IncreaseDecreaseInAccountsReceivable, us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInOtherOperatingAssets, us-gaap_IncreaseDecreaseInOtherOperatingLiabilities, us-gaap_OtherNoncashIncomeExpense
-- ED 2018->2019: us-gaap_GainLossOnDispositionOfAssets1
-- ED 2020->2021: us-gaap_ProceedsFromRepaymentsOfShortTermDebt
-- ED 2021->2022: us-gaap_ProceedsFromRepaymentsOfShortTermDebt
-- EIX 2020->2021: us-gaap_ProceedsFromContributedCapital, us-gaap_ProceedsFromIssuanceOfLongTermDebt, us-gaap_ProceedsFromShortTermDebt, us-gaap_RepaymentsOfLongTermDebt, us-gaap_RepaymentsOfShortTermDebt
-- EIX 2022->2023: us-gaap_ProceedsFromShortTermDebt
-- EOG 2020->2021: us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt
-- ES 2017->2018: us-gaap_ProvisionForDoubtfulAccounts
-- ES 2019->2020: us-gaap_PaymentsOfDividendsCommonStock, us-gaap_PaymentsOfDividendsPreferredStockAndPreferenceStock, us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment
-- ES 2022->2023: us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment
-- EXC 2016->2017: us-gaap_IncreaseDecreaseDueFromAffiliates, us-gaap_PaymentsToAcquirePropertyPlantAndEquipment
-- EXC 2021->2022: us-gaap_ImpairmentOfLongLivedAssetsHeldForUse
-- F 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
-- F 2020->2021: us-gaap_IncreaseDecreaseInAccountsAndOtherReceivables
-- FCX 2018->2019: us-gaap_LitigationSettlementExpense, us-gaap_PaymentsForLegalSettlements
-- FCX 2019->2020: us-gaap_ProceedsFromDivestitureOfBusinessesAndInterestsInAffiliates
-- FCX 2020->2021: us-gaap_ProceedsFromPaymentsToMinorityShareholders
-- FCX 2024->2025: us-gaap_LitigationSettlementExpense
-- GE 2018->2019: us-gaap_ProceedsFromDivestitureOfBusinessesNetOfCashDivested
 - … altre 58
 
 ## Righe contate come capex ma dal nome dubbie (118)
-- BMY 2018: us-gaap_IncreaseDecreaseInInventories, us-gaap_IncreaseDecreaseInAccountsPayable
+- SRE 2016: us-gaap_IncreaseDecreaseInDueToRelatedParties
+- SRE 2019: us-gaap_CashDivestedFromDeconsolidation
+- QCOM 2017: us-gaap_PaymentsToAcquireRestrictedInvestments
 - C 2023: c_NetCashDivestedFromDeconsolidation
-- COP 2016: cop_Increasedecreaseincapitalaccrual
-- COP 2017: us-gaap_PaymentsForProceedsFromShortTermInvestments
-- COP 2018: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
-- COP 2019: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
-- COP 2020: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
 - CRM 2017: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
 - CRM 2018: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
 - CRM 2019: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
 - CRM 2020: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
-- CSCO 2017: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2018: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2019: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2020: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2021: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2022: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2023: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2024: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CSCO 2025: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
-- CVX 2017: us-gaap_PaymentsForProceedsFromShortTermInvestments
-- DLR 2019: us-gaap_CashDivestedFromDeconsolidation, us-gaap_CashDivestedFromDeconsolidation
-- DLR 2022: us-gaap_PaymentsToAcquireInterestInJointVenture
-- DLR 2023: us-gaap_PaymentsToAcquireInterestInJointVenture, us-gaap_PaymentsToAcquireInterestInJointVenture
-- DUK 2016: us-gaap_PaymentsToAcquireInterestInJointVenture
+- SLB 2024: us-gaap_PaymentsForProceedsFromShortTermInvestments
+- SLB 2025: us-gaap_PaymentsForProceedsFromShortTermInvestments
+- KMI 2019: us-gaap_PaymentForContingentConsiderationLiabilityInvestingActivities
+- VICI 2020: vici_PaymentsOfCapitalizedTransactionCosts
+- VICI 2021: vici_PaymentsOfCapitalizedTransactionCosts
+- VICI 2022: vici_PaymentsOfCapitalizedTransactionCosts
+- VICI 2023: vici_PaymentsOfCapitalizedTransactionCosts
+- VICI 2024: vici_PaymentsOfCapitalizedTransactionCosts
+- VICI 2025: vici_PaymentsOfCapitalizedTransactionCosts
 - EOG 2017: eog_ChangesInComponentsOfWorkingCapitalAssociatedWithInvestingActivities
 - EOG 2018: eog_ChangesInComponentsOfWorkingCapitalAssociatedWithInvestingActivities
 - EOG 2020: eog_ChangesInComponentsOfWorkingCapitalAssociatedWithInvestingActivities
 - EOG 2022: eog_ChangesInComponentsOfWorkingCapitalAssociatedWithInvestingActivities
 - EOG 2023: eog_ChangesInComponentsOfWorkingCapitalAssociatedWithInvestingActivities
-- ES 2025: us-gaap_PaymentForContingentConsiderationLiabilityInvestingActivities
 - FCX 2018: us-gaap_PaymentsToAcquireInterestInJointVenture
-- GILD 2019: gild_Upfrontandmilestonepaymentsrelatedtocollaborativeandotherarrangements
-- KMI 2019: us-gaap_PaymentForContingentConsiderationLiabilityInvestingActivities
+- VRTX 2016: vrtx_PaymenttoAcquirePreferredStock
+- VRTX 2017: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2016: us-gaap_PaymentsForProceedsFromShortTermInvestments, us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2017: us-gaap_PaymentsForProceedsFromShortTermInvestments, us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2018: us-gaap_PaymentsForProceedsFromShortTermInvestments, us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
@@ -172,57 +163,42 @@ Aziende: 141 · 10-K letti: 1390
 - LLY 2023: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2024: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2025: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
-- OXY 2016: oxy_IncreaseDecreaseInCapitalAccrual
-- OXY 2019: oxy_IncreaseDecreaseinCapitalAccrual, oxy_PaymentsforProceedsfromEquityInvestmentsandOtherNet
-- OXY 2020: oxy_IncreaseDecreaseinCapitalAccrual
-- OXY 2022: oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
-- OXY 2023: oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
-- OXY 2024: us-gaap_PaymentsToAcquireAssetsInvestingActivities, oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
-- OXY 2025: us-gaap_PaymentsToAcquireAssetsInvestingActivities, oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
-- PCG 2024: us-gaap_PaymentsToAcquireLifeInsurancePolicies
-- PCG 2025: us-gaap_PaymentsToAcquireLifeInsurancePolicies
 - PEP 2021: pep_PaymentsForProceedsFromShortTermInvestmentsThreeMonthsOrLessNet
-- PFE 2016: us-gaap_PaymentsForProceedsFromShortTermInvestments
-- PFE 2018: us-gaap_PaymentsForProceedsFromShortTermInvestments
-- PLD 2016: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements, us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
-- PLD 2017: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements, us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
-- PLD 2018: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements, us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
-- PLD 2019: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements, us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
+- CSCO 2017: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2018: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2019: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2020: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2021: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2022: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2023: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2024: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- CSCO 2025: csco_PaymentsForPurchaseOfInvestmentsInPrivatelyHeldCompanies
+- COP 2016: cop_Increasedecreaseincapitalaccrual
+- COP 2017: us-gaap_PaymentsForProceedsFromShortTermInvestments
+- COP 2018: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2019: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2020: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- TSLA 2016: tsla_PaymentsForSolarEnergySystemsLeasedAndToBeLeased
+- TSLA 2017: tsla_PaymentsForSolarEnergySystemsLeasedAndToBeLeased
+- TSLA 2018: tsla_PaymentsForSolarEnergySystemsLeasedAndToBeLeased
+- TSLA 2019: tsla_PaymentsForSolarEnergySystems
+- CVX 2017: us-gaap_PaymentsForProceedsFromShortTermInvestments
+- SO 2016: so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement, so_PaymentsPursuantToLongTermServiceAgreements
+- SO 2017: so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement
+- SO 2018: so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement
+- SO 2019: so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement
+- SO 2020: so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement, so_PrepaidLongTermServiceAgreement
 - … altre 58
 
 ## Sezione investimenti NON quadra col totale (83)
-- AEP 2021: somma righe -11787M vs totale -921M
-- AEP 2022: somma righe -13182M vs totale -1085M
-- AEP 2023: somma righe -13112M vs totale -777M
-- AMD 2022: somma righe 1177M vs totale 1999M
-- AMD 2023: somma righe -1161M vs totale 1423M
-- BA 2024: somma righe -10585M vs totale -11973M
-- BAC 2016: somma righe -25140M vs totale -63143M
-- BAC 2017: somma righe -28009M vs totale -52007M
-- BAC 2018: somma righe -16542M vs totale -71468M
-- BAC 2019: somma righe -43544M vs totale -80630M
-- BMY 2018: somma righe -698M vs totale -874M
-- CAT 2024: somma righe -2331M vs totale -2453M
-- CVS 2022: somma righe -2549M vs totale -5047M
-- CVX 2025: somma righe -18023M vs totale -15911M
-- D 2020: somma righe -10006M vs totale -3403M
-- DD 2019: somma righe -3805M vs totale -2313M
-- ED 2016: somma righe -6237M vs totale -2739M
-- ED 2018: somma righe -8510M vs totale -3306M
-- ED 2019: somma righe -6691M vs totale -3124M
-- ED 2021: somma righe -3836M vs totale -3484M
-- EOG 2016: somma righe -1362M vs totale -1253M
-- ES 2020: somma righe -6322M vs totale -342M
-- FCX 2016: somma righe -2382M vs totale 3550M
-- FCX 2018: somma righe -5475M vs totale -5018M
-- FCX 2019: somma righe -2555M vs totale -2103M
-- FCX 2020: somma righe -1968M vs totale -1264M
 - GS 2016: somma righe -20574M vs totale 9270M
 - GS 2023: somma righe -18286M vs totale -17312M
-- IBM 2016: somma righe -10067M vs totale -10976M
-- IBM 2017: somma righe -6686M vs totale -7096M
-- INTC 2021: somma righe -21975M vs totale -25167M
-- INTC 2022: somma righe -10065M vs totale -10477M
+- DD 2019: somma righe -3805M vs totale -2313M
+- VICI 2023: somma righe -2114196M vs totale -2899095M
+- EOG 2016: somma righe -1362M vs totale -1253M
+- RTX 2016: somma righe -3105M vs totale -2509M
+- RTX 2017: somma righe -2849M vs totale -3019M
+- RTX 2019: somma righe -3274M vs totale -3092M
 - JPM 2017: somma righe -5413M vs totale -10283M
 - JPM 2018: somma righe -68369M vs totale -197993M
 - JPM 2019: somma righe -116405M vs totale -54013M
@@ -232,38 +208,52 @@ Aziende: 141 · 10-K letti: 1390
 - JPM 2023: somma righe -21012M vs totale 67643M
 - JPM 2024: somma righe -239351M vs totale -163403M
 - JPM 2025: somma righe -273660M vs totale -265565M
+- FCX 2016: somma righe -2382M vs totale 3550M
+- FCX 2018: somma righe -5475M vs totale -5018M
+- FCX 2019: somma righe -2555M vs totale -2103M
+- FCX 2020: somma righe -1968M vs totale -1264M
+- INTC 2021: somma righe -21975M vs totale -25167M
+- INTC 2022: somma righe -10065M vs totale -10477M
+- AMD 2022: somma righe 1177M vs totale 1999M
+- AMD 2023: somma righe -1161M vs totale 1423M
+- YUM 2017: somma righe 3245M vs totale 0M
+- YUM 2018: somma righe 1138M vs totale 0M
+- YUM 2020: somma righe 73M vs totale -335M
+- YUM 2025: somma righe -1185M vs totale -1003M
+- CVS 2022: somma righe -2549M vs totale -5047M
 - MS 2016: somma righe -8628M vs totale -19508M
 - MS 2021: somma righe -8835M vs totale -49897M
 - MS 2022: somma righe 4251M vs totale -11632M
 - MS 2023: somma righe 7220M vs totale -3084M
 - MS 2024: somma righe 5130M vs totale -29460M
 - MS 2025: somma righe 7276M vs totale -46779M
+- TSLA 2016: somma righe -1843M vs totale -1416M
+- TSLA 2021: somma righe -6368M vs totale -7868M
 - NEM 2019: somma righe -1480M vs totale -1226M
 - NEM 2023: somma righe -2338M vs totale -1002M
-- PLD 2020: somma righe -2759M vs totale -3074M
-- RTX 2016: somma righe -3105M vs totale -2509M
-- RTX 2017: somma righe -2849M vs totale -3019M
-- RTX 2019: somma righe -3274M vs totale -3092M
+- CVX 2025: somma righe -18023M vs totale -15911M
+- IBM 2016: somma righe -10067M vs totale -10976M
+- IBM 2017: somma righe -6686M vs totale -7096M
+- ES 2020: somma righe -6322M vs totale -342M
+- AEP 2021: somma righe -11787M vs totale -921M
+- AEP 2022: somma righe -13182M vs totale -1085M
+- AEP 2023: somma righe -13112M vs totale -777M
 - SBUX 2017: somma righe 150M vs totale -850M
 - SBUX 2018: somma righe -1902M vs totale -2362M
 - SBUX 2019: somma righe -720M vs totale -1011M
-- T 2017: somma righe -22617M vs totale -20371M
-- TSLA 2016: somma righe -1843M vs totale -1416M
-- TSLA 2021: somma righe -6368M vs totale -7868M
-- VICI 2023: somma righe -2114196M vs totale -2899095M
+- PLD 2020: somma righe -2759M vs totale -3074M
+- BA 2024: somma righe -10585M vs totale -11973M
+- BAC 2016: somma righe -25140M vs totale -63143M
+- BAC 2017: somma righe -28009M vs totale -52007M
+- BAC 2018: somma righe -16542M vs totale -71468M
+- BAC 2019: somma righe -43544M vs totale -80630M
+- BMY 2018: somma righe -698M vs totale -874M
+- WFC 2016: somma righe -59842M vs totale -122119M
+- WFC 2017: somma righe 11941M vs totale -5164M
+- WFC 2018: somma righe -1291M vs totale -7754M
 - … altre 23
 
 ## Capex = 0 / nessuna riga (38)
-- BAC 2016
-- BAC 2017
-- BAC 2018
-- BAC 2019
-- BAC 2020
-- BAC 2021
-- BAC 2022
-- BAC 2023
-- BAC 2024
-- BAC 2025
 - JPM 2016
 - JPM 2017
 - JPM 2018
@@ -280,8 +270,16 @@ Aziende: 141 · 10-K letti: 1390
 - MS 2023
 - MS 2024
 - MS 2025
-- VLO 2023
-- VLO 2024
+- BAC 2016
+- BAC 2017
+- BAC 2018
+- BAC 2019
+- BAC 2020
+- BAC 2021
+- BAC 2022
+- BAC 2023
+- BAC 2024
+- BAC 2025
 - WFC 2016
 - WFC 2017
 - WFC 2018
@@ -292,6 +290,8 @@ Aziende: 141 · 10-K letti: 1390
 - WFC 2023
 - WFC 2024
 - WFC 2025
+- VLO 2023
+- VLO 2024
 
 ## Reddito da partecipazioni in faccia ma utile operativo non trovato (14)
 - ADM
@@ -325,59 +325,105 @@ Aziende: 141 · 10-K letti: 1390
 - LIN 2017
 
 ## Partecipazioni equity method — dove sta il reddito e quanto si compra
+- ABBV 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investments in companies over which AbbVie has a significant influence but not a controlling interest are accounted for using the equity method with AbbVie's share of earnings or losses reported in ot»
+- ABT 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Abbott also holds certain investments as of December 31, 2025, with a carrying value of $131 million that are accounted for under the equity method of accounting and other equity investments with a ca»
 - ADM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 1246M; nota: «The Company recorded its proportionate share of this one-time non-cash gain of $254 million, in Equity in loss (earnings) of unconsolidated affiliates within the Consolidated Statements of Earnings, f»
 - AEP 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Power purchased by the Registrant Subsidiaries from OVEC is included in Purchased Electricity, Fuel and Other Consumables Used for Electric Generation and Purchased Electricity for Resale on the state»
 - AMD 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «During 2025, 2024 and 2023, the Company recorded income related to the ATMP JV of $26 million, $33 million and $16 million in Equity income in investee on its Consolidated Statement of Operations, res»
-- AMGN 2025: non_in_faccia; acquisti partecipazioni (10 anni) 3394M
-- AMZN 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- APD 2026: sotto_utile_operativo; acquisti partecipazioni (10 anni) 1774M
+- AMGN 2025: non_in_faccia; acquisti partecipazioni (10 anni) 3394M; nota: «Equity investments Marketable and nonmarketable equity securities Investments in publicly traded equity securities with readily determinable fair values are recorded at quoted market prices for identi»
+- AMZN 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Equity investments that have readily determinable fair values, including investments for which we have elected the fair value option, are included in “Marketable securities” on our consolidated balanc»
+- APD 2026: sotto_utile_operativo; acquisti partecipazioni (10 anni) 1774M; nota: «Refer below for a reconciliation of total segment operating income to consolidated results. (D) Segment equity affiliates’ income excludes impairment charges of $2.0 million recorded during the fourth»
+- BA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Other Equity investments are recorded at fair value, with gains and losses recorded through net earnings.»
+- BAC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «If an equity method investment is impaired, the loss on the investment is recorded in other income.»
+- BMY 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity Investments Equity investments with readily determinable fair values are recorded at fair value with changes in fair value recorded in Other (income)/expense, net.»
 - BRK-B 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «In the second quarter of 2025, we recorded a pre-tax impairment loss of approximately $ 5.0 billion on our investment in Kraft Heinz common stock as a component of our equity in the earnings of Kraft »
+- C 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Below is the carrying value of non-marketable equity securities measured using the measurement alternative: In millions of dollars December 31, 2025 December 31, 2024 Measurement alternative: Carrying»
 - CAT 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- CMG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 10M
-- COP 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
+- CLX 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Certain other segment disclosures were as follows: Fiscal Year Health and Wellness Household Lifestyle International Corporate and Other Total Company (Income) Loss from equity investees included in O»
+- CMCSA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 51 R17.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- CMG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 10M; nota: «Our share of the earnings or losses as reported by the investees is included in interest and other income, net on the consolidated statements of income and comprehensive income.»
+- COP 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Summarized 100 percent earnings information for equity method investments in affiliated companies, combined, was as follows: Millions of Dollars 2025 2024 2023 Revenues $ 13,607 15,286 15,314 Income (»
+- CRM 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Expected credit losses on securities are recognized in other income on the consolidated statements of operations and any remaining unrealized losses, net of taxes, are included in accumulated other co»
+- CSCO 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «We classify our investments as current based on the nature of the investments and their availability for use in current operations. (c) Marketable equity securities Our marketable equity securities ha»
 - CSX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Future payments due to Conrail under the shared asset area agreements are shown in the table below. (Dollars in Millions) Conrail Shared Years Asset Agreement 2026 $ 39 2027 39 2028 39 2029 16 2030 — »
-- CVX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
-- D 2025: non_in_faccia; acquisti partecipazioni (10 anni) 2545M
+- CVX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «For such affiliates, the equity in earnings does not include these taxes, which are reported on the Consolidated Statement of Income as “Income tax expense.” Investments and Advances Equity in Earning»
+- D 2025: non_in_faccia; acquisti partecipazioni (10 anni) 2545M; nota: «The following table details the impact of the restatement adjustment to each affected line item in the Companies' Consolidated Statements of Equity for the periods presented: Dominion Energy Virginia »
 - DD 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 781M
-- DE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
-- DIS 2026: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 2152M
+- DE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Equity securities are carried at fair value with changes in fair value recorded in “Other income.” We generally determine realized gains or losses on sales of investments based on specific identificat»
+- DHR 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company recorded net realized and unrealized gains and losses related to changes in the fair value of these investments, as well as impairments to equity-method investments in other income (expens»
+- DIS 2026: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 2152M; nota: «The Company’s share of JioStar’s results are reported in “Equity in the income of investees” in the Company’s Consolidated Statement of Income.»
 - DLR 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 1717M
 - DOW 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
-- DUK 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 2395M; nota: «The following table presents Duke Energy’s investments in unconsolidated affiliates accounted for under the equity method, as well as the respective equity in earnings (losses), by segment, for period»
-- EQIX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 158M; nota: «Our share of income and losses of equity method investments from this joint venture was insignificant for the years ended December 31, 2025, 2024 and 2023 and was included in other income (expense) on»
-- ES 2025: non_in_faccia; acquisti partecipazioni (10 anni) 4337M; nota: «Earnings impacts from these equity investments are included in Other Income, Net on the statements of income.»
-- F 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 6966M
+- DUK 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 2395M; nota: «AFUDC equity is reported on the Consolidated Statements of Operations as non-cash income in Other income and expenses, net.»
+- ECL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «As noted in the table below, certain stock options and units outstanding under these equity compensation plans were not included in the computation of diluted earnings attributable to Ecolab per commo»
+- ED 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Summary of Investment Balances The following investment assets are included in the Companies' consolidated balance sheets at December 31, 2025 and 2024: Con Edison CECONY (Millions of Dollars) 2025 20»
+- EIX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «SCE's nuclear decommissioning trust investments primarily consist of fixed income investments that are classified as available-for-sale and equity investments.»
+- EQIX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 158M; nota: «Our proportionate shares of the income or loss from our equity method investments are recorded in other income (expense) in the consolidated statements of operations.»
+- ES 2025: non_in_faccia; acquisti partecipazioni (10 anni) 4337M; nota: «Operating Expenses The cost of natural gas included in Purchased Power, Purchased Natural Gas and Transmission on the statements of income was as follows: For the Years Ended December 31, (Millions of»
+- EXC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «AFUDC is recorded to construction work in progress and as a non-cash credit to an allowance that is included in interest expense for debt-related funds and other income and deductions for equity-relat»
+- F 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 6966M; nota: «XML 36 R15.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
 - FCX 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 33M
+- GE 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Our share of the results of equity method investments is recognized within Other income (loss) in our Statement Comprehensive Income (Loss) since the activities of the investee are closely aligned wit»
 - GIS 2026: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- GM 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
+- GM 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Our share of earnings or losses of nonconsolidated affiliates is included in our consolidated operating results using the equity method of accounting when we are able to exercise significant influence»
+- GOOGL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Accumulated Other Comprehensive Income (Loss) Components of AOCI, net of income tax, were as follows (in millions): Foreign Currency Translation Adjustments Unrealized Gains (Losses) on Available-for-»
+- GS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 41 R11.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- HON 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity income of affiliated companies is included in segment profit.»
 - HSY 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1289M; nota: «The equity investment write-down is reflected within other (income) expense, net in the Consolidated Statements of Income (see Note 17 ).»
+- IBM 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investments in business entities in which the company does not have control but has the ability to exercise significant influence over operating and financial policies, are accounted for using the equ»
+- ISRG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company recognizes equity investments with readily determinable fair values at the quoted market price with changes in value recorded in interest and other income, net.»
+- KLAC 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Realized and unrealized gains and losses resulting from changes in fair value or the sale of our marketable and non-marketable equity securities are recorded in Other expense (income), net.»
 - KMB 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- KMI 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 3988M
-- KO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «The Company’s proportionate share of the net income or loss of our equity method investees includes our proportionate share of significant operating and nonoperating items recorded by our equity metho»
-- LIN 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- MCD 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1837M; nota: «The Company records its proportionate share of net income or loss within the Other operating (income) expense, net line on the Consolidated Statement of Income.»
+- KMI 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 3988M; nota: «For the each of the years ended December 31, 2025, 2024, and 2023, we recognized $25 million of interest within “Earnings from equity investments” on our accompanying consolidated statements of income»
+- KO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «We measure all equity investments that do not result in consolidation and are not accounted for under the equity method at fair value with the change in fair value included in net income.»
+- LIN 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Income from equity investments in corporations is reported on an after-tax basis.»
+- LLY 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investment Our equity investments are accounted for using three different methods depending on the type of equity investment: • Investments in companies over which we have significant influence but no»
+- LMT 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Under this method of accounting, our share of the net earnings or losses of the investee is included in operating profit in other income, net on our consolidated statements of earnings since the activ»
+- MA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The amortization of the excess of the cost over the underlying net equity of investments and Mastercard’s share of net earnings or losses of entities accounted for under the equity method of accountin»
+- MCD 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1837M; nota: «The following table presents the fair values of derivative instruments included on the Consolidated Balance Sheet as of December 31, 2025 and 2024: Derivative Assets Derivative Liabilities In millions»
 - MDLZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
+- MDT 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The change in fair value of marketable equity securities is recognized within other non-operating expense (income), net in the consolidated statements of income.»
+- META 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Allowance for credit losses on AFS debt securities are recognized as a charge in interest and other income (expense), net on our consolidated statements of income, and any remaining unrealized losses,»
 - MKC 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- MO 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1899M
-- MPC 2025: sopra_utile_operativo; acquisti partecipazioni (10 anni) 2458M
-- NEE 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- NEM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 667M
+- MO 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1899M; nota: «XML 36 R16.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- MPC 2025: sopra_utile_operativo; acquisti partecipazioni (10 anni) 2458M; nota: «Assets by segment are not a measure used to assess the performance of the company by the CODM and thus are not reported in our disclosures. (Millions of dollars) 2025 2024 2023 Segment adjusted EBITDA»
+- MRK 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity income from affiliates and depreciation included in segment profits is as follows: Pharmaceutical Animal Health Total Year Ended December 31, 2025 Equity income from affiliates $ 190 $ — $ 190 »
+- MSFT 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 26 R13.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- MU 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «For the year ended 2026 CMBU CDBU MCBU AEBU All Other Unallocated Total Revenue $ 43,085 $ 37,592 $ 36,601 $ 15,886 $ 24 $ — $ 133,188 Cost of goods sold 8,802 6,031 6,413 3,891 19 528 25,684 Gross ma»
+- NEE 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Amounts representing NEE's interest in entities it does not control, but over which it exercises significant influence, are included in investment in equity method investees; the earnings/losses of th»
+- NEM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 667M; nota: «Equity method investments are included in Investments and income (loss) from the Company's equity method investments is recognized in Equity income (loss) of affiliates .»
+- NFLX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Short-term investments are reported at fair value, with allowances for credit losses included in “Interest and other income (expense)” in the Consolidated Statements of Operations and unrealized gains»
 - NUE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
-- OKE 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Equity in Net Earnings from Investments - The following table sets forth our equity in net earnings from investments for the periods indicated: Years Ended December 31, 2025 2024 2023 (Millions of dol»
+- NVDA 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Publicly-held equity securities and money market funds have readily determinable fair values with changes in fair value recorded in Other income, net.»
+- OKE 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Distributions paid to us from our unconsolidated affiliates are classified as operating activities on our Consolidated Statements of Cash Flows until the cumulative distributions exceed our proportion»
+- ORCL 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «We carry these securities at fair value, and report the unrealized gains and losses, net of taxes, as a component of stockholders’ equity, except for unrealized losses, if any, determined to be relate»
 - OXY 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
-- PLD 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- PM 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 399M
-- PSA 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 113M; nota: «Approximately $13.3 million, and $11.0 million of total cash distributions from Shurgard during the year ended 2024, and 2023, respectively, represented distributions in excess of cumulative equity in»
-- PSX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
-- SBUX 2026: sopra_utile_operativo; acquisti partecipazioni (10 anni) 0M
+- PCG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «AFUDC related to the cost of equity is recorded in other income.»
+- PFE 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Our investments are primarily comprised of the following: • Public equity securities with readily determinable fair values, which are carried at fair value, with changes in fair value reported in Othe»
+- PG 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Other equity investments that are not controlled, over which we do not have the ability to exercise significant influence, and for which there is a readily determinable market value, are recorded at f»
+- PLD 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «If the total notional amount of the derivative and nonderivative financial instruments exceeds the net equity available, that excess portion is considered unhedged and the translation of that excess p»
+- PM 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 399M; nota: «The difference related to the definite-lived intangibles and other assets at December 31, 2025 and 2024 of $161 million and $152 million, respectively, is amortized on a straight-line basis and is inc»
+- PSA 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 113M; nota: «Equity in earnings of unconsolidated real estate entity presented on our income statements represents our pro-rata share of the earnings of the Unconsolidated Real Estate Entity.»
+- PSX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «The measure of segment assets reported on our consolidated balance sheet reviewed by our CODM is “Total Assets.” Analysis of Results by Operating Segment Millions of Dollars Year Ended December 31, 20»
+- QCOM 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Marketable securities are stated at fair value with all realized and unrealized gains and losses on investments in marketable equity securities and realized gains and losses on available-for-sale debt»
+- REGN 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company also has investments in equity securities that are carried at fair value, with changes in fair value recognized within other income (expense), net.»
+- RTX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Income and losses from these investments are included in Other income (expense), net in our Consolidated Statement of Operations, as the activities of the investees are closely aligned with our operat»
+- SBUX 2026: sopra_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Our share of the earnings or losses as reported by the investees is classified as income from equity investees on our consolidated statements of earnings.»
+- SHW 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company’s share of earnings or losses from nonconsolidated affiliates is included in the consolidated financial statements using the equity method of accounting when the Company is able to exercis»
+- SLB 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «SLB’s share of the after-tax earnings of equity method investees is included in Interest & other income .»
 - SO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 2419M; nota: «Investments accounted for under the equity method are recorded within equity investments in unconsolidated subsidiaries in the balance sheets and, for Southern Company and Southern Company Gas, the eq»
-- SPG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Penney completed an all-equity transaction where it acquired the retail operations of SPARC Group, resulting in the recognition of a non-cash pre-tax gain, our share of which was $100.5 million, which»
-- SRE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Sempra’s income tax on earnings from these equity method investees, other than Oncor Holdings as we discuss below, is included in Income Tax Expense on the Consolidated Statements of Operations.»
-- T 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «As we were not committed, implicitly or explicitly, to provide financial or other support to DIRECTV, we recorded cash distributions received in excess of our share of DIRECTV’s earnings in “Equity in»
-- TMO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
+- SPG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «We separately report investments in partnerships and joint ventures for which accumulated distributions have exceeded investments in and our share of net income of the partnerships and joint ventures »
+- SRE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «RECLASSIFICATIONS OUT OF ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (Dollars in millions) Details about AOCI components Amounts reclassified from AOCI Affected line item on Consolidated Statements »
+- T 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «For the year ended December 31, 2025 Revenues Operations and Support Expenses Depreciation and Amortization Operating Income (Loss) Communications Mobility $ 89,482 $ 51,864 $ 10,422 $ 27,196 Business»
+- TMO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Marketable securities are stated at fair value with all realized and unrealized gains and losses on investments in marketable equity securities and realized gains and losses on available-for-sale debt»
 - TMUS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 4056M
-- TSN 2026: non_in_faccia; acquisti partecipazioni (10 anni) 559M
-- VZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- WEC 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
-- WMB 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 3266M
+- TSN 2026: non_in_faccia; acquisti partecipazioni (10 anni) 559M; nota: «Under the equity method of accounting, the initial investment is recorded at cost and the investment is subsequently adjusted for our proportionate share of earnings or losses and distributions, inclu»
+- UNH 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Changes in fair value of equity investments are recognized in net earnings.»
+- UNP 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Our portion of income/loss on equity method investments that are integral to our operations are recorded in operating expenses.»
+- VRTX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Significant Customers Gross p roduct revenues and net accounts receivable from each of our customers who individually accounted for 10% or more of total gross product revenues and/or 10% or more of to»
+- VZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Excludes expenses associated with special or contractual termination benefits, a discontinued operation or an asset retirement obligation. + References Reference 1: http://fasb.org/us-gaap/role/ref/le»
+- WEC 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Any distributions received up to the amount of cumulative equity earnings are considered a return on investment and classified in operating activities.»
+- WELL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «To the extent that our cost basis is different from the basis reflected at the entity level, the basis difference is generally amortized over the lives of the related assets and liabilities, and such »
+- WMB 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 3266M; nota: «The former is included in Interest expense and the latter is included in Other income (expense) – net below Operating income (loss) in Williams’ Consolidated Statement of Income and Allowance for equi»
+- WMT 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity investments without readily determinable fair values are carried at cost and adjusted for any observable price changes or impairments within other gains and losses in the Consolidated Statement»
 - XEL 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 21M
