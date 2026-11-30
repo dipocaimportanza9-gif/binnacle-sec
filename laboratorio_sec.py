@@ -160,13 +160,15 @@ def acquisti_partecipazioni(rows_cf):
             tot += abs(v); voci.append(tag)
     return {"acquisti": tot, "voci": voci}
 
-def trova_note(fs, massimo=4):
+RE_NOTA_AMPIA = re.compile(r"accounting polic|significant accounting|basis of presentation|nature of operations|investments?|other (income|expense)|supplemental|segment", re.I)
+
+def trova_note(fs, massimo=4, ampia=False):
     out = []
     for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
         n = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
         if not n or not f: continue
         nm = html.unescape(n.group(1))
-        if RE_EQ_NOTA.search(nm) and not re.search(r"details|tables|narrative|parenthetical", nm, re.I): out.append((nm, f.group(1)))
+        if (RE_EQ_NOTA.search(nm) or (ampia and RE_NOTA_AMPIA.search(nm))) and not re.search(r"details|tables|narrative|parenthetical", nm, re.I): out.append((nm, f.group(1)))
     return out[:massimo]
 
 def frasi_note(h):
@@ -353,7 +355,32 @@ def rapporto(tutti):
     L += ["## Partecipazioni equity method — dove sta il reddito e quanto si compra"] + righe_p + [""]
     open(P("rapporti", "rapporto.md"), "w").write("\n".join(L))
 
+def note_solo(tks):
+    """LAB_NOTE_SOLO=1: rilegge SOLO le note sulle partecipazioni dell'ultimo 10-K di ogni azienda (piu' pagine, anche politiche contabili)."""
+    mp = json.loads(get("https://www.sec.gov/files/company_tickers.json"))
+    for tk in tks:
+        fn = P("impronte", tk + ".json")
+        if not os.path.exists(fn): continue
+        imp = json.load(open(fn)); cik = imp.get("cik")
+        if not imp["anni"]: continue
+        acc = max(imp["anni"], key=lambda a: imp["anni"][a]["fine_esercizio"])
+        fs = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/FilingSummary.xml")
+        if not fs: continue
+        note = []
+        for nm, fn_ in trova_note(fs, massimo=8, ampia=True):
+            hh = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{fn_}")
+            fr = frasi_note(hh) if hh else []
+            if fr: note.append({"nota": nm, "frasi": fr})
+        imp["anni"][acc]["note_partecipazioni"] = note
+        json.dump(imp, open(fn, "w"), separators=(",", ":"))
+        print(tk, "note con frasi:", len(note), flush=True)
+
 def main():
+    if os.environ.get("LAB_NOTE_SOLO") == "1":
+        os.makedirs(P("impronte"), exist_ok=True); os.makedirs(P("rapporti"), exist_ok=True)
+        note_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()])
+        tutti = {f[:-5]: json.load(open(P("impronte", f))) for f in os.listdir(P("impronte")) if f.endswith(".json")}
+        rapporto(tutti); return
     tks = sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()]
     mp = json.loads(get("https://www.sec.gov/files/company_tickers.json"))
     cik_di = {v["ticker"].upper(): v["cik_str"] for v in mp.values()}
