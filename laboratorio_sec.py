@@ -62,8 +62,9 @@ def parse_r(h):
         m = re.search(r"defref_([A-Za-z0-9\-_.]+)", tds[0][1])
         tag = m.group(1) if m else None
         val = None
-        if len(tds) > 1 and re.search(r'class="nu', tds[1][0]):
-            val = num(tds[1][1])   # solo la PRIMA colonna (esercizio piu' recente): mai saltare le celle vuote
+        celle = [c for c in tds[1:] if not re.search(r'class="[^"]*\bfn\b|<sup', c[0] + c[1][:40])]   # salta le colonne note [1]
+        if celle and re.search(r'class="nu', celle[0][0]):
+            val = num(celle[0][1])   # solo la PRIMA colonna di valori (esercizio piu' recente): mai saltare le celle vuote
         righe.append((lab, tag, None if val is None else val * mult))
     return mult, righe
 
@@ -184,12 +185,12 @@ def lavora(tk, cik):
     imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
     nuovi = 0
     for rd, acc in lista_10k(cik):
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 3: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 4: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 3, "fine_esercizio": rd, "report": rp}
+        e = {"v": 4, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
