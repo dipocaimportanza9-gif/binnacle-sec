@@ -17,7 +17,7 @@ def P(*a): return os.path.join(HERE, *a)
 REG_CAPEX = json.load(open(P("regole", "capex.json")))
 REG_SEZ = json.load(open(P("regole", "sezioni.json")))
 RE_ESCL = re.compile(REG_CAPEX["escludi_tag"])
-RE_CAPEX_OK = re.compile(r"construction|nuclear|projects|rights|themepark|propertyplant|capitalexpend|productiveassets|software|intangible|plantandequipment|propertyandequipment|capitalizedcomputer|developmentofrealestate|realestate|constructioninprogress|utilityplant|oilandgas|explorationanddevelopment|vessels|aircraft|rentalequipment|equipment|capitalimprovements|additionstoproperty|property")
+RE_CAPEX_OK = re.compile(r"propertyplant|capitalexpend|productiveassets|software|intangible|plantandequipment|propertyandequipment|capitalizedcomputer|developmentofrealestate|realestate|constructioninprogress|utilityplant|oilandgas|explorationanddevelopment|vessels|aircraft|rentalequipment|equipment|capitalimprovements|additionstoproperty|property")
 _last = [0.0]
 
 def get(url, testo=True):
@@ -62,7 +62,7 @@ def parse_r(h):
         m = re.search(r"defref_([A-Za-z0-9\-_.]+)", tds[0][1])
         tag = m.group(1) if m else None
         val = None
-        celle = [c for c in tds[1:] if not (re.search(r'class="[^"]*\bfn\b', c[0]) or re.fullmatch(r"(\[\d+\]\s*,?\s*)+", html.unescape(re.sub(r"<[^>]+>", "", c[1])).strip()))]   # salta le colonne note [1]
+        celle = [c for c in tds[1:] if not re.search(r'class="[^"]*\bfn\b|<sup', c[0] + c[1][:40])]   # salta le colonne note [1]
         if celle and re.search(r'class="nu', celle[0][0]):
             val = num(celle[0][1])   # solo la PRIMA colonna di valori (esercizio piu' recente): mai saltare le celle vuote
         righe.append((lab, tag, None if val is None else val * mult))
@@ -129,7 +129,60 @@ def sezione_bilancio(righe):
                     out[j][0] = a; j -= 1
     return out
 
+RE_EQ_RIGA = re.compile(r"^(incomelossfromequitymethodinvestments|equitymethodinvestmentincome)")
+RE_EQ_NOTA = re.compile(r"equity method|investments? in (and advances to )?affiliat|unconsolidated|joint venture|investee", re.I)
+RE_FRASE = re.compile(r"[^.]*\b(recorded|included|reported|presented|classified|recognized|within)\b[^.]*\b(equity|investee|affiliate)[^.]*\b(income|earnings)[^.]*\.|[^.]*\b(equity|investee|affiliate)[^.]*\b(income|earnings)[^.]*\b(recorded|included|reported|presented|classified|recognized|within)\b[^.]*\.", re.I)
+
+def posizione_partecipazioni(righe_is):
+    """righe_is: [(etichetta, tag, valore)] in ordine di prospetto. Dove sta il reddito da partecipazioni
+    rispetto all'utile operativo (solo se e' una riga propria del conto economico)."""
+    tags = [tagp(t)[0] for _, t, _ in righe_is]
+    eq = [i for i, t in enumerate(tags) if RE_EQ_RIGA.match(t)]
+    op = [i for i, t in enumerate(tags) if t == "operatingincomeloss"]
+    if not eq: return {"riga": None, "posizione": "non_in_faccia"}
+    i = eq[0]
+    return {"riga": righe_is[i][0], "tag": righe_is[i][1], "valore": righe_is[i][2],
+            "posizione": ("utile_operativo_non_trovato" if not op else ("sotto_utile_operativo" if i > op[0] else "sopra_utile_operativo"))}
+
+def acquisti_partecipazioni(rows_cf):
+    """somma (positiva) dei pagamenti per acquisto di partecipazioni a patrimonio netto, dal rendiconto"""
+    tot = 0.0; voci = []
+    for sez, lab, tag, v in rows_cf:
+        t = tagp(tag)[0]
+        if sez == "investimenti" and v is not None and "equitymethod" in t and t.startswith("payments") and "proceeds" not in t:
+            tot += abs(v); voci.append(tag)
+    return {"acquisti": tot, "voci": voci}
+
+def trova_note(fs, massimo=4):
+    out = []
+    for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
+        n = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
+        if not n or not f: continue
+        nm = html.unescape(n.group(1))
+        if RE_EQ_NOTA.search(nm) and not re.search(r"details|tables|narrative|parenthetical", nm, re.I): out.append((nm, f.group(1)))
+    return out[:massimo]
+
+def frasi_note(h):
+    t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
+    out = []
+    for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
+        l = fr.lower()
+        if re.search(r"equity|investee|affiliate|share of (the )?net (income|loss|earnings)", l) and re.search(r"income|earnings", l) \
+           and re.search(r"recorded|included|reported|presented|classified|recognized|within", l) \
+           and re.search(r"operating|other (income|expense)|non-?operating|equity in|below|above", l):
+            out.append(fr.strip()[:380])
+    return out[:3]
+
+def segno(tag, v):
+    """Il segno mostrato nelle pagine R non e' affidabile per le righe 'Payments*' / 'Proceeds*' (dipende dalla
+    presentazione del singolo emittente). Per tag chiaramente di pagamento o di incasso si forza il segno di cassa."""
+    t = tagp(tag)[0]
+    if t.startswith("payments") and "proceeds" not in t and "repayment" not in t: return -abs(v)
+    if t.startswith("proceeds") and "payments" not in t and "repayment" not in t: return abs(v)
+    return v
+
 def capex(rows):
+    rows = [[a, b, c, (segno(c, d) if d is not None and not re.match(r"netcash", tagp(c)[0]) else d)] for a, b, c, d in rows]
     inv = [r for r in rows if r[0] == "investimenti" and r[3] is not None]
     totrow = [r for r in inv if re.match(r"netcashprovidedbyusedininvestingactivities", tagp(r[2])[0])]
     tot = totrow[-1][3] if totrow else None
@@ -177,6 +230,7 @@ def trova_report(fs):
         elif re.search(r"operations|income|earnings|profit", nm) and "comprehensive" not in nm and "is" not in out: out["is"] = fn
     return out
 
+lista_cache = {}
 def lista_10k(cik):
     s = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
     if not s: return []
@@ -192,25 +246,28 @@ def lista_10k(cik):
         t = get("https://data.sec.gov/submissions/" + fl["name"])
         if t: add(json.loads(t))
     res = sorted(set(res), reverse=True)[:N]
+    lista_cache[cik] = res
     return res
 
 def lavora(tk, cik):
     fn = P("impronte", tk + ".json")
     imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
     nuovi = 0
-    for rd, acc in lista_10k(cik):
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 6: continue
+    lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
+    for rd, acc in lst:
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 5: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 6, "fine_esercizio": rd, "report": rp}
+        e = {"v": 5, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
                 _, r = parse_r(h); rows = sezione_rendiconto(r)
                 e["cf"] = [[a, c, d] for a, b, c, d in rows if d is not None]
                 e["capex"] = capex(rows)
+                e["cf_righe"] = [[a, b, c, d] for a, b, c, d in rows]
                 e["cf_sezioni"] = sorted({a for a, *_ in rows if a})
         for k, f in (("bs", sezione_bilancio), ("is", None)):
             if k in rp:
@@ -219,6 +276,19 @@ def lavora(tk, cik):
                     _, r = parse_r(h)
                     rows = f(r) if f else [[None, a, b, c] for a, b, c in r]
                     e[k] = [[a, c, d] for a, b, c, d in rows if d is not None and c]
+                    if k == "is": e["is_righe"] = [(a, c, d) for a, b, c, d in rows if c]
+        # --- partecipazioni (equity method): posizione del reddito, acquisti, frasi dalle note (solo ultimo 10-K)
+        try:
+            if "is_righe" in e: e["partecipazioni"] = posizione_partecipazioni(e.pop("is_righe"))
+            if "cf_righe" in e: e.setdefault("partecipazioni", {}).update(acquisti_partecipazioni(e.pop("cf_righe")))
+            if acc == ultimo:
+                note = []
+                for nm, fn_ in trova_note(fs):
+                    hh = get(base + fn_)
+                    if hh: note.append({"nota": nm, "frasi": frasi_note(hh)})
+                e["note_partecipazioni"] = note
+        except Exception as ex:
+            e["partecipazioni_errore"] = str(ex)[:120]
         imp["anni"][acc] = e; nuovi += 1
     json.dump(imp, open(fn, "w"), separators=(",", ":"))
     return imp, nuovi
@@ -249,6 +319,18 @@ def rapporto(tutti):
                 cambi = [t for t in schemi[b][s] - schemi[a][s] if not tagp(t[1])[1]]
                 spost = [t for t in cambi if any(t[1] == u[1] and t[0] != u[0] for u in schemi[a][s])]
                 if spost: anomalie["Voce spostata di sezione fra due anni (cambio schema)"].append(f"{tk} {a}->{b}: " + ", ".join(sorted({t[1] for t in spost})))
+    # partecipazioni (equity method): ultimo 10-K di ogni azienda
+    righe_p = []
+    for tk, imp in sorted(tutti.items()):
+        ann = sorted(imp["anni"].values(), key=lambda e: e["fine_esercizio"])
+        if not ann: continue
+        ult = ann[-1]; p = ult.get("partecipazioni") or {}
+        acq = sum((a.get("partecipazioni") or {}).get("acquisti", 0) for a in ann)
+        frasi = [f for n in ult.get("note_partecipazioni", []) for f in n["frasi"]][:1]
+        if p.get("posizione") != "non_in_faccia" or acq or frasi:
+            righe_p.append(f"- {tk} {ult['fine_esercizio'][:4]}: {p.get('posizione','?')}; acquisti partecipazioni (10 anni) {acq/1e6:.0f}M" + (f"; nota: «{frasi[0][:200]}»" if frasi else ""))
+        if p.get("posizione") == "non_in_faccia" and acq: anomalie["Compra partecipazioni ma il reddito NON e' in faccia al conto economico (serve la nota)"].append(f"{tk}: acquisti {acq/1e6:.0f}M")
+        if p.get("posizione") == "utile_operativo_non_trovato": anomalie["Reddito da partecipazioni in faccia ma utile operativo non trovato"].append(tk)
     # voci in sezione insolita
     for (stmt, tag), cn in cat.items():
         tot = sum(cn.values())
@@ -261,6 +343,7 @@ def rapporto(tutti):
     L = [f"# Rapporto laboratorio — {datetime.date.today()}", f"Aziende: {len(tutti)} · 10-K letti: {n10k}", ""]
     for k, v in sorted(anomalie.items(), key=lambda x: -len(x[1])):
         L += [f"## {k} ({len(v)})"] + [f"- {x}" for x in v[:60]] + ([f"- … altre {len(v)-60}"] if len(v) > 60 else []) + [""]
+    L += ["## Partecipazioni equity method — dove sta il reddito e quanto si compra"] + righe_p + [""]
     open(P("rapporti", "rapporto.md"), "w").write("\n".join(L))
 
 def main():
