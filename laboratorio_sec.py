@@ -238,6 +238,7 @@ def capex(rows):
             cap_m = -sum(r[3] for r in neg); membri_usati = [r[2] or r[1] for r in neg]
             cap = (cap or 0) + cap_m; somma = somma + sum(r[3] for r in membri)
     tol = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
+    tol = max(tol, REG_CAPEX.get('soglia_scarto_su_capex', 0.0) * (cap or 0))   # scarto accettato anche se < 5% del capex
     quadra = None if tot is None else abs(somma - tot) <= tol
     if quadra is False:   # righe duplicate (stesso importo con due tag diversi, es. costi di rimozione = spese non-utility): si prova togliendo una copia
         vals = [r[3] for r in linee]
@@ -254,7 +255,8 @@ def capex(rows):
                 corr += r[3]
         quadra = ok
     dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
-    return {"capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
+    scarto_pct = None if (tot is None or not cap) else round(100 * abs(somma - tot) / cap, 1)
+    return {"scarto_pct_capex": scarto_pct, "capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
             "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie}
 
 def trova_report(fs):
@@ -294,12 +296,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 11: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 12: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 11, "fine_esercizio": rd, "report": rp}
+        e = {"v": 12, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
@@ -358,6 +360,15 @@ def rapporto(tutti):
                 cambi = [t for t in schemi[b][s] - schemi[a][s] if not tagp(t[1])[1]]
                 spost = [t for t in cambi if any(t[1] == u[1] and t[0] != u[0] for u in schemi[a][s])]
                 if spost: anomalie["Voce spostata di sezione fra due anni (cambio schema)"].append(f"{tk} {a}->{b}: " + ", ".join(sorted({t[1] for t in spost})))
+    # peso degli scarti: quanto pesa lo scarto di quadratura rispetto al capex
+    pesi = []
+    for tk, imp in tutti.items():
+        for e in imp["anni"].values():
+            c = e.get("capex") or {}
+            if c.get("quadra") is False and c.get("scarto_pct_capex") is not None: pesi.append((c["scarto_pct_capex"], tk, e["fine_esercizio"][:4]))
+    if pesi:
+        pesi.sort(reverse=True)
+        anomalie["PESO degli scarti di quadratura (scarto / capex): " + ", ".join(f"<{t}%: {sum(1 for p in pesi if p[0] < t)}" for t in (5, 10, 25, 50, 100)) + f", totale {len(pesi)}"] = [f"{tk} {y}: {p}%" for p, tk, y in pesi[:40]]
     # partecipazioni (equity method): ultimo 10-K di ogni azienda
     righe_p = []
     for tk, imp in sorted(tutti.items()):
