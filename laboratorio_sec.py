@@ -205,8 +205,10 @@ def frasi_plus(h):
     t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
     out = []
     for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
-        p = pos_da_frase_plus(fr.lower())
-        if p and re.search(r"recorded|included|reported|presented|classified|recognized|within|reflected", fr.lower()): out.append({"frase": fr.strip()[:380], "pos": p})
+        if RE_RUMORE.search(fr) or len(fr) > 600: continue
+        l = fr.lower(); p = pos_da_frase_plus(l)
+        if p and re.search(r"(gain|loss)[^.]{0,90}(sale|dispositi|divestiture)[^.]{0,80}(business|subsidiar|disposal group)", l) \
+           and re.search(r"(recorded|included|reported|presented|classified|recognized|reflected|reclassified)[^.]{0,30}\b(in|within|to|from)\b", l): out.append({"frase": fr.strip()[:380], "pos": p})
     return out[:3]
 
 RE_NOTA_AMPIA = re.compile(r"accounting polic|significant accounting|basis of presentation|nature of operations|investments?|other (income|expense)|supplemental|segment", re.I)
@@ -235,11 +237,14 @@ def note_tutte(fs, base, massimo=150, finder=None):
         if fr: out.append({"nota": nm, "frasi": fr})
     return out
 
+RE_RUMORE = re.compile(r"toggleNextSibling|\+ References|no definition available|these concepts are used|X - Definition|XML \d+ R\d+|Do Not Remove This Comment", re.I)
+
 def frasi_note(h):
     t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
     out = []
     for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
         l = fr.lower()
+        if RE_RUMORE.search(fr) or len(fr) > 700: continue
         if re.search(r"equity|investee|affiliate|(proportionate )?share of (the )?(net )?(income|loss|earnings)", l) and re.search(r"income|earnings", l) \
            and re.search(r"recorded|included|reported|presented|classified|recognized|within", l) \
            and re.search(r"operating|other[ ,]*\(?(income|expense)|non-?operating|equity in|below|above", l):
