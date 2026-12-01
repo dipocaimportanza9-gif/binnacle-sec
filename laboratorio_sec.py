@@ -244,7 +244,9 @@ def capex(rows):
     cap = sum(x[1] for x in ris) if ris else None
     somma = -(cap or 0) + sum(v for _, v in esc)
     # righe capex dentro blocchi 'Member' (es. VLO: 'excluding VIEs', 'DGD', 'Other VIEs'): si aggiungono SOLO se fanno quadrare col totale
-    membri = [r for r in rows if r[0] == "investimenti_membri" and r[3] is not None]
+    membri = []
+    for r in rows:   # righe dei blocchi [Member] senza copie (la stessa riga compare piu' volte nella pagina R)
+        if r[0] == "investimenti_membri" and r[3] is not None and not any(r[2] == x[2] and r[3] == x[3] for x in membri): membri.append(r)
     cap_m = 0.0; membri_usati = []
     tol0 = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
     if membri and tot is not None and abs(somma - tot) > tol0:
@@ -321,12 +323,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 15: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 16: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 15, "fine_esercizio": rd, "report": rp}
+        e = {"v": 16, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
