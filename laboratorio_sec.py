@@ -257,7 +257,8 @@ def capex(rows):
     dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
     scarto_pct = None if (tot is None or not cap) else round(100 * abs(somma - tot) / cap, 1)
     return {"scarto_pct_capex": scarto_pct, "capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
-            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie}
+            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie,
+            "righe_importi": ([[(r[2] or r[1])[:70], round(r[3] / 1e6, 1)] for r in inv if r[3] is not None] if quadra is False else None)}
 
 def trova_report(fs):
     out = {}
@@ -296,12 +297,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 12: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 13: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 12, "fine_esercizio": rd, "report": rp}
+        e = {"v": 13, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
