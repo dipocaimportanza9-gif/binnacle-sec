@@ -190,19 +190,15 @@ Aziende: 141 · 10-K letti: 1390
 - PLD 2023: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
 - … altre 45
 
-## Sezione investimenti NON quadra col totale (67)
+## Sezione investimenti NON quadra col totale (52)
 - AEP 2021: somma righe -5667M vs totale -6434M
 - AEP 2022: somma righe -6544M vs totale -7752M
 - AMD 2022: somma righe 1177M vs totale 1999M
-- AMD 2023: somma righe -1161M vs totale 1423M
-- BA 2024: somma righe -10585M vs totale -11973M
 - BAC 2016: somma righe -25140M vs totale -63143M
 - BAC 2017: somma righe -28009M vs totale -52007M
 - BAC 2018: somma righe -16542M vs totale -71468M
 - BAC 2019: somma righe -43544M vs totale -80630M
 - BMY 2018: somma righe -698M vs totale -874M
-- CVS 2022: somma righe -2549M vs totale -5047M
-- CVX 2025: somma righe -18023M vs totale -15911M
 - D 2020: somma righe -6603M vs totale -2916M
 - DD 2019: somma righe -1492M vs totale -2313M
 - ED 2016: somma righe -3498M vs totale -4976M
@@ -212,11 +208,6 @@ Aziende: 141 · 10-K letti: 1390
 - FCX 2018: somma righe -5475M vs totale -5018M
 - FCX 2019: somma righe -2555M vs totale -2103M
 - FCX 2020: somma righe -1968M vs totale -1264M
-- GS 2016: somma righe -20574M vs totale 9270M
-- GS 2023: somma righe -18286M vs totale -17312M
-- IBM 2016: somma righe -10067M vs totale -10976M
-- IBM 2017: somma righe -6686M vs totale -7096M
-- INTC 2021: somma righe -21975M vs totale -25167M
 - JPM 2017: somma righe -5413M vs totale -10283M
 - JPM 2018: somma righe -68369M vs totale -197993M
 - JPM 2019: somma righe -116405M vs totale -54013M
@@ -227,21 +218,16 @@ Aziende: 141 · 10-K letti: 1390
 - JPM 2024: somma righe -239351M vs totale -163403M
 - JPM 2025: somma righe -273660M vs totale -265565M
 - MS 2016: somma righe -8628M vs totale -19508M
-- MS 2021: somma righe -8835M vs totale -49897M
 - MS 2022: somma righe 4251M vs totale -11632M
 - MS 2023: somma righe 7220M vs totale -3084M
 - MS 2024: somma righe 5130M vs totale -29460M
 - MS 2025: somma righe 7276M vs totale -46779M
-- NEM 2019: somma righe -1480M vs totale -1226M
-- NEM 2023: somma righe -2338M vs totale -1002M
 - PLD 2020: somma righe -1380M vs totale -3074M
 - RTX 2016: somma righe -3105M vs totale -2509M
 - RTX 2017: somma righe -2849M vs totale -3019M
 - RTX 2019: somma righe -3274M vs totale -3092M
 - SBUX 2017: somma righe 150M vs totale -850M
 - SBUX 2019: somma righe -720M vs totale -1011M
-- T 2017: somma righe -22617M vs totale -20371M
-- TSLA 2016: somma righe -1843M vs totale -1416M
 - TSLA 2021: somma righe -6368M vs totale -7868M
 - VICI 2023: somma righe -2114196M vs totale -2899095M
 - WEC 2016: somma righe -1114M vs totale -1270M
@@ -251,7 +237,12 @@ Aziende: 141 · 10-K letti: 1390
 - WFC 2019: somma righe -10924M vs totale -29631M
 - WFC 2020: somma righe 57423M vs totale 122554M
 - WFC 2021: somma righe 4179M vs totale -7619M
-- … altre 7
+- WFC 2022: somma righe -61002M vs totale -42476M
+- WFC 2023: somma righe 14720M vs totale 16043M
+- WFC 2024: somma righe 21258M vs totale -15651M
+- WFC 2025: somma righe -77432M vs totale -187895M
+- YUM 2017: somma righe 1773M vs totale 1472M
+- YUM 2018: somma righe 559M vs totale 313M
 
 ## Capex = 0 / nessuna riga (39)
 - BAC 2016
@@ -294,39 +285,25 @@ Aziende: 141 · 10-K letti: 1390
 - YUM 2017
 - YUM 2018
 
-## PESO degli scarti di quadratura (scarto / capex): <5%: 0, <10%: 4, <25%: 18, <50%: 25, <100%: 31, totale 36 (36)
-- GS 2016: 1037.7%
-- AMD 2023: 473.3%
+## PESO degli scarti di quadratura (scarto / capex): <5%: 0, <10%: 4, <25%: 12, <50%: 16, <100%: 19, totale 22 (22)
 - VICI 2023: 318.2%
 - FCX 2016: 210.9%
 - AMD 2022: 182.7%
-- CVS 2022: 91.6%
 - SBUX 2017: 65.8%
-- BA 2024: 59.9%
 - D 2020: 58.2%
 - DD 2019: 55.0%
-- NEM 2023: 50.1%
-- YUM 2025: 49.1%
 - PLD 2020: 48.0%
-- GS 2023: 42.1%
 - ED 2016: 40.2%
 - FCX 2020: 35.9%
-- TSLA 2016: 29.6%
 - RTX 2016: 28.6%
 - FCX 2018: 23.2%
-- IBM 2016: 21.9%
 - TSLA 2021: 18.8%
 - AEP 2022: 17.8%
-- NEM 2019: 17.4%
-- INTC 2021: 17.0%
 - FCX 2019: 17.0%
 - SBUX 2019: 16.1%
 - BMY 2018: 14.4%
 - AEP 2021: 13.3%
-- CVX 2025: 12.2%
 - WEC 2016: 11.0%
-- IBM 2017: 10.9%
-- T 2017: 10.4%
 - ED 2018: 7.6%
 - RTX 2017: 7.1%
 - RTX 2019: 7.0%
@@ -362,9 +339,6 @@ Aziende: 141 · 10-K letti: 1390
 
 ## Totale investimenti non trovato (1)
 - LIN 2017
-
-## Conto economico non trovato (1)
-- VZ 2021
 
 ## Partecipazioni equity method — dove sta il reddito e quanto si compra
 - ADM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 1246M; nota: «The Company recorded its proportionate share of this one-time non-cash gain of $254 million, in Equity in loss (earnings) of unconsolidated affiliates within the Consolidated Statements of Earnings, f»

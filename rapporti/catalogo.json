@@ -12939,7 +12939,7 @@
 "null": 78
 },
 "is|us-gaap_CostOfGoodsAndServicesSold": {
-"null": 1078
+"null": 1080
 },
 "is|us-gaap_CostOfGoodsAndServicesSoldDepreciationAndAmortization": {
 "null": 9
@@ -13002,7 +13002,7 @@
 "null": 3
 },
 "is|us-gaap_CostsAndExpenses": {
-"null": 605
+"null": 606
 },
 "is|us-gaap_CostsAndExpensesRelatedParty": {
 "null": 3
@@ -13047,7 +13047,7 @@
 "null": 36
 },
 "is|us-gaap_DepreciationAndAmortization": {
-"null": 223
+"null": 224
 },
 "is|us-gaap_DepreciationDepletionAndAmortization": {
 "null": 156
@@ -13125,13 +13125,13 @@
 "null": 14
 },
 "is|us-gaap_EarningsPerShareBasic": {
-"null": 1357
+"null": 1358
 },
 "is|us-gaap_EarningsPerShareBasicAndDiluted": {
 "null": 12
 },
 "is|us-gaap_EarningsPerShareDiluted": {
-"null": 1326
+"null": 1327
 },
 "is|us-gaap_ElectricDomesticRegulatedRevenue": {
 "null": 6
@@ -13317,7 +13317,7 @@
 "null": 14
 },
 "is|us-gaap_GoodwillImpairmentLoss": {
-"null": 95
+"null": 96
 },
 "is|us-gaap_GrossProfit": {
 "null": 389
@@ -13359,7 +13359,7 @@
 "null": 26
 },
 "is|us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": {
-"null": 994
+"null": 995
 },
 "is|us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments": {
 "null": 446
@@ -13398,7 +13398,7 @@
 "null": 157
 },
 "is|us-gaap_IncomeLossFromEquityMethodInvestments": {
-"null": 493
+"null": 494
 },
 "is|us-gaap_IncomeLossFromSubsidiariesNetOfTax": {
 "null": 3
@@ -13407,7 +13407,7 @@
 "null": 24
 },
 "is|us-gaap_IncomeTaxExpenseBenefit": {
-"null": 1528
+"null": 1529
 },
 "is|us-gaap_IncrementalCommonSharesAttributableToShareBasedPaymentArrangements": {
 "null": 19
@@ -13461,7 +13461,7 @@
 "null": 8
 },
 "is|us-gaap_InterestExpense": {
-"null": 855
+"null": 856
 },
 "is|us-gaap_InterestExpenseDebt": {
 "null": 61
@@ -13608,10 +13608,10 @@
 "null": 2
 },
 "is|us-gaap_NetIncomeLoss": {
-"null": 1291
+"null": 1292
 },
 "is|us-gaap_NetIncomeLossAttributableToNoncontrollingInterest": {
-"null": 748
+"null": 749
 },
 "is|us-gaap_NetIncomeLossAttributableToNonredeemableNoncontrollingInterest": {
 "null": 27
@@ -13683,7 +13683,7 @@
 "null": 342
 },
 "is|us-gaap_OperatingIncomeLoss": {
-"null": 1184
+"null": 1185
 },
 "is|us-gaap_OperatingLeaseExpense": {
 "null": 14
@@ -13758,7 +13758,7 @@
 "null": 23
 },
 "is|us-gaap_OtherNonoperatingIncomeExpense": {
-"null": 763
+"null": 764
 },
 "is|us-gaap_OtherNonrecurringExpense": {
 "null": 2
@@ -13839,7 +13839,7 @@
 "null": 42
 },
 "is|us-gaap_ProfitLoss": {
-"null": 955
+"null": 957
 },
 "is|us-gaap_ProfitLossFromRealEstateOperations": {
 "null": 2
@@ -13980,7 +13980,7 @@
 "null": 4
 },
 "is|us-gaap_Revenues": {
-"null": 1299
+"null": 1302
 },
 "is|us-gaap_RevenuesNetOfInterestExpense": {
 "null": 45
@@ -14013,7 +14013,7 @@
 "null": 92
 },
 "is|us-gaap_SellingGeneralAndAdministrativeExpense": {
-"null": 741
+"null": 742
 },
 "is|us-gaap_ServiceManagementCosts": {
 "null": 4
@@ -14094,13 +14094,13 @@
 "null": 32
 },
 "is|us-gaap_WeightedAverageNumberOfDilutedSharesOutstanding": {
-"null": 1041
+"null": 1042
 },
 "is|us-gaap_WeightedAverageNumberOfShareOutstandingBasicAndDiluted": {
 "null": 7
 },
 "is|us-gaap_WeightedAverageNumberOfSharesOutstandingBasic": {
-"null": 1070
+"null": 1071
 },
 "is|v_DataProcessingFees": {
 "null": 2
