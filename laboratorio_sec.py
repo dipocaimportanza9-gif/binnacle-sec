@@ -219,6 +219,7 @@ def capex(rows):
     inv = []
     for r in rows:
         if r[0] == "investimenti" and r[3] is not None:
+            if re.match(r"increasedecrease", tagp(r[2])[0]): continue   # variazioni di circolante: sono del rendiconto operativo (sezione assegnata male), mai capex
             inv.append(r)
             t_ = tagp(r[2])[0]
             if re.match(r"netcashprovidedbyusedininvestingactivities", t_) and "continuingoperations" not in t_ and "discontinued" not in t_:
@@ -257,8 +258,8 @@ def capex(rows):
     quadra = None if tot is None else abs(somma - tot) <= tol
     if quadra is False:   # righe duplicate (stesso importo con due tag diversi, es. costi di rimozione = spese non-utility): si prova togliendo una copia
         vals = [r[3] for r in linee]
-        for v_ in set(round(x, -3) for x in vals if x):
-            if sum(1 for x in vals if round(x, -3) == v_) >= 2 and (abs(somma - tot - v_) <= tol or abs(somma - tot + v_) <= tol):
+        for v_ in set(round(abs(x), -3) for x in vals if x):
+            if sum(1 for x in vals if round(abs(x), -3) == v_) >= 2 and (abs(somma - tot - v_) <= tol or abs(somma - tot + v_) <= tol):
                 quadra = True; break
     inversione = None
     if quadra is False:   # segno sbagliato di UNA riga non-capex (e/o del totale): si accetta solo se con l'inversione la somma quadra in modo stretto
@@ -320,12 +321,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 14: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 15: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 14, "fine_esercizio": rd, "report": rp}
+        e = {"v": 15, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
