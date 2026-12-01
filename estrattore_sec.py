@@ -1,559 +1,611 @@
 #!/usr/bin/env python3
-"""Laboratorio Binnacle: legge i 10-K di molte aziende (pagine R del rendiconto/bilancio/conto economico
-direttamente dalla SEC, per ogni anno dal 2009), impara dove sta ogni voce e segnala le anomalie.
-- regole/*.json  : regole GENERALI (decidono)
-- impronte/*.json: impronta per azienda (sola lettura: serve a vedere cambi di schema negli anni)
-- rapporti/      : rapporto.md (anomalie) e catalogo.json (voce -> sezione, frequenza)
-Uso: SEC_UA="Nome email" python3 laboratorio_sec.py [TICKER ...]   (senza argomenti: lab_tickers.txt)
-Variabili: LAB_N = quanti 10-K per azienda (default 10)."""
-import os, re, sys, json, time, gzip, html, datetime, urllib.request, urllib.error
-from collections import defaultdict, Counter
+"""Estrattore SEC (sola lettura sulla SEC; scrive solo un file JSON e un riepilogo nella cartella corrente).
+Uso:  SEC_UA="Nome Cognome tua@email.it" python3 estrattore_sec.py AMZN
+Per il ticker produce sec_<TICKER>.json con, per ogni 'concetto' del catalogo, il valore per anno (milioni di dollari) e il tag usato.
+1) tag standard us-gaap da 'companyfacts' (con alternative in ordine di priorita');
+2) tag PROPRI dell'azienda (estensioni, es. financing obligations) letti dagli ultimi 10-K in formato iXBRL.
+Stampa una tabella concetto x anno da confrontare col Convertitore Leasing."""
+NK10 = 10   # 10-K letti per ticker (copre 10 anni di prospetti)
+import os, re, sys, json, gzip, time, datetime, urllib.request, urllib.parse
 
 UA = os.environ.get("SEC_UA", "").strip()
-if not UA: sys.exit('Imposta SEC_UA="Nome email"')
-N = int(os.environ.get("LAB_N", "10"))
-HERE = os.path.dirname(os.path.abspath(__file__))
-def P(*a): return os.path.join(HERE, *a)
-REG_CAPEX = json.load(open(P("regole", "capex.json")))
-REG_SEZ = json.load(open(P("regole", "sezioni.json")))
-RE_ESCL = re.compile(REG_CAPEX["escludi_tag"])
-RE_CAPEX_OK = re.compile(r"construction|nuclear|projects|rights|themepark|propertyplant|capitalexpend|productiveassets|software|intangible|plantandequipment|propertyandequipment|capitalizedcomputer|developmentofrealestate|realestate|constructioninprogress|utilityplant|oilandgas|explorationanddevelopment|vessels|aircraft|rentalequipment|equipment|capitalimprovements|additionstoproperty|property")
-_last = [0.0]
+if "@" not in UA:
+    sys.exit('Imposta SEC_UA, ad esempio: SEC_UA="Nome Cognome tua@email.it" python3 estrattore_sec.py AMZN')
+TICKERS = [t.upper() for t in sys.argv[1:]] or ["AMZN"]
+OUT = os.environ.get("OUT_DIR", ".")
+os.makedirs(OUT, exist_ok=True)
+ANNI = list(range(2015, datetime.date.today().year + 1))
 
-def get(url, testo=True):
-    for k in range(5):
-        dt = time.time() - _last[0]
-        if dt < 0.13: time.sleep(0.13 - dt)
-        _last[0] = time.time()
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                b = r.read()
-                if r.headers.get("Content-Encoding") == "gzip": b = gzip.decompress(b)
-            return b.decode("utf-8", "replace") if testo else b
-        except urllib.error.HTTPError as e:
-            if e.code == 404: return None
-            time.sleep(2 * (k + 1))
-        except Exception:
-            time.sleep(2 * (k + 1))
-    return None
+# concetto -> (descrizione, [tag us-gaap in ordine di priorita'])
+CAT = [
+ ("leasing", "LEASING OPERATIVI (dal 2019)"),
+ ("opLiab",   "Leasing operativi: debito totale",               ["OperatingLeaseLiability"]),
+ ("opCur",    "Leasing operativi: quota corrente",              ["OperatingLeaseLiabilityCurrent"]),
+ ("opNon",    "Leasing operativi: quota non corrente",          ["OperatingLeaseLiabilityNoncurrent"]),
+ ("opCost",   "Leasing operativi: costo (affitti) dell'anno",   ["OperatingLeaseCost", "OperatingLeasesRentExpenseNet"]),
+ ("leasing", "LEASING FINANZIARI / CAPITAL LEASE"),
+ ("finLiab",  "Leasing finanziari: debito totale",              ["FinanceLeaseLiability"]),
+ ("finCur",   "Leasing finanziari: quota corrente",             ["FinanceLeaseLiabilityCurrent"]),
+ ("finNon",   "Leasing finanziari: quota non corrente",         ["FinanceLeaseLiabilityNoncurrent"]),
+ ("capCur",   "Capital lease (prima del 2019): quota corrente", ["CapitalLeaseObligationsCurrent"]),
+ ("capNon",   "Capital lease (prima del 2019): non corrente",   ["CapitalLeaseObligationsNoncurrent"]),
+ ("capTot",   "Capital lease (prima del 2019): totale",         ["CapitalLeaseObligations"]),
+ ("finRep",   "Rimborsi capitale leasing finanziari",           ["FinanceLeasePrincipalPayments", "RepaymentsOfLongTermCapitalLeaseObligations"]),
+ ("capNew",   "Beni acquisiti con capital lease (non cash)",    ["CapitalLeaseObligationsIncurred", "NoncashOrPartNoncashAcquisitionFixedAssetsAcquired1"]),
+ ("leasing", "IMPEGNI LEASING OPERATIVI (prima del 2019, ASC 840)"),
+ ("imp1",     "Impegni: totale",                                ["OperatingLeasesFutureMinimumPaymentsDue"]),
+ ("imp1y",    "Impegni: entro 1 anno",                          ["OperatingLeasesFutureMinimumPaymentsDueCurrent"]),
+ ("imp2y",    "Impegni: anno 2",                                ["OperatingLeasesFutureMinimumPaymentsDueInTwoYears"]),
+ ("imp3y",    "Impegni: anno 3",                                ["OperatingLeasesFutureMinimumPaymentsDueInThreeYears"]),
+ ("imp4y",    "Impegni: anno 4",                                ["OperatingLeasesFutureMinimumPaymentsDueInFourYears"]),
+ ("imp5y",    "Impegni: anno 5",                                ["OperatingLeasesFutureMinimumPaymentsDueInFiveYears"]),
+ ("impOltre", "Impegni: oltre il quinto anno",                  ["OperatingLeasesFutureMinimumPaymentsDueThereafter"]),
+ ("debito", "DEBITO FINANZIARIO"),
+ ("dCur",     "Debito a lungo termine: quota corrente",         ["LongTermDebtCurrent", "DebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndFinanceLeaseObligationsCurrent", "ConvertibleNotesPayableCurrent", "ConvertibleDebtCurrent", "NotesPayableCurrent", "LongTermNotesPayableCurrent"]),
+ ("dNon",     "Debito a lungo termine: non corrente",           ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations", "LongTermDebtAndFinanceLeaseObligationsNoncurrent", "LongTermNotesPayable", "ConvertibleNotesPayableNoncurrent", "ConvertibleDebtNoncurrent", "ConvertibleLongTermNotesPayable", "SeniorNotes", "NotesPayableNoncurrent", "NotesPayableRelatedPartiesNoncurrent", "SecuredLongTermDebt", "UnsecuredLongTermDebt", "LongTermLineOfCredit", "DebtNoncurrent"]),
+ ("dTot",     "Debito a lungo termine: totale",                 ["LongTermDebt", "DebtLongtermAndShorttermCombinedAmount", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities", "ConvertibleNotesPayable", "ConvertibleDebt", "NotesPayable", "DebtInstrumentCarryingAmount"]),
+ ("dCurTot",  "Debito corrente totale (con debiti a breve)",    ["DebtCurrent"]),
+ ("dBrev",    "Debiti finanziari a breve",                      ["ShortTermBorrowings", "CommercialPaper", "LoansPayableCurrent", "OtherShortTermBorrowings", "LinesOfCreditCurrent", "ShortTermBankLoansAndNotesPayable", "ShortTermNonBankLoansAndNotesPayable"]),
+ ("inv", "INVESTIMENTI NON OPERATIVI e OCI"),
+ ("eqPriv",   "Equity in societa' non quotate (valore contabile)", ["EquitySecuritiesWithoutReadilyDeterminableFairValueAmount", "EquitySecuritiesFvNiNoncurrent", "MarketableSecuritiesEquitySecuritiesNoncurrent", "EquitySecuritiesFvNi", "CostMethodInvestments", "InvestmentsInPrivateCompanies"]),
+ ("eqMeth",   "Partecipazioni a patrimonio netto (equity method)", ["EquityMethodInvestments", "EquityMethodInvestmentsAndAdvances", "InvestmentsInAffiliatesSubsidiariesAssociatesAndJointVentures", "EquityMethodInvestmentsAndJointVentures"]),
+ ("afsDeb",   "Titoli di debito disponibili per la vendita (valore equo)", ["AvailableForSaleSecuritiesDebtSecuritiesNoncurrent", "AvailableForSaleSecuritiesDebtSecurities", "HeldToMaturitySecuritiesNoncurrent", "DebtSecuritiesAvailableForSaleNoncurrent"]),
+ ("mktNon",   "Titoli di mercato non correnti",                 ["MarketableSecuritiesNoncurrent", "AvailableForSaleSecuritiesNoncurrent", "LongTermMarketableSecurities", "OtherLongTermInvestments", "RestrictedInvestmentsNoncurrent", "NoncurrentInvestments"]),
+ ("ltInv",    "Investimenti a lungo termine (voce di bilancio)", ["LongTermInvestments", "LongTermInvestmentsAndReceivablesNet", "DecommissioningFundInvestments", "Investments"]),
+ ("aoci",     "OCI accumulato (utili/perdite non realizzati)",  ["AccumulatedOtherComprehensiveIncomeLossNetOfTax"]),
+ ("aocs",     "OCI accumulato dei soli titoli disponibili per la vendita (cambi e coperture esclusi)", ["AccumulatedOtherComprehensiveIncomeLossAvailableForSaleSecuritiesAdjustmentNetOfTax", "AccumulatedOtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesNetOfTax"]),
+ ("acq", "ACQUISIZIONI NON IN CONTANTI"),
+ ("acqStock", "Azioni emesse per acquisizioni (non in contanti)", ["StockIssuedDuringPeriodValueAcquisitions"]),
+ ("stkNC",    "Azioni emesse non in contanti (rendiconto, voce supplementare; riserva per acquisizioni)", ["StockIssued1"]),
+ ("acqTot",   "Corrispettivo totale delle acquisizioni (informativo)", ["BusinessCombinationConsiderationTransferred1", "BusinessCombinationConsiderationTransferred"]),
+ ("nr", "ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati)"),
+ ("nrGw",     "Svalutazione di avviamento",                     ["GoodwillImpairmentLoss", "GoodwillAndIntangibleAssetImpairment"]),
+ ("nrAs",     "Svalutazione di immobilizzazioni",               ["AssetImpairmentCharges", "ImpairmentOfLongLivedAssetsHeldForUse", "ImpairmentOfLongLivedAssetsToBeDisposedOf", "ImpairmentOfIntangibleAssetsExcludingGoodwill", "ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill", "TangibleAssetImpairmentCharges"]),
+ ("nrRs",     "Costi di ristrutturazione",                      ["RestructuringCharges", "RestructuringSettlementAndImpairmentProvisions", "BusinessExitCosts1"]),
+]
+ALLTAGS = {t for c in CAT if len(c) == 3 for t in c[2]}
+RE_CUSTOM = re.compile(r"Financing|BuildToSuit|Construction|Lease|Debt|Investment|Warrant|Convertible", re.I)
 
-def num(s):
-    s = html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
-    m = re.search(r"\(?-?\$?\s*\(?([\d,]+(?:\.\d+)?)\)?", s)
-    if not m or not re.search(r"\d", s): return None
-    v = float(m.group(1).replace(",", ""))
-    if "(" in s or s.lstrip("$ ").startswith("-"): v = -v
-    return v
+def get(url, testo=False):
+    time.sleep(0.2)
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        b = r.read()
+        if r.headers.get("Content-Encoding") == "gzip": b = gzip.decompress(b)
+    return b.decode("utf-8", "replace") if testo else json.loads(b)
 
-def parse_r(h):
-    """-> (moltiplicatore, righe[(etichetta, tag|None, valore|None)])"""
-    mult = 1.0
-    head = h[:3000].lower()
-    if "in millions" in head: mult = 1e6
-    elif "in thousands" in head: mult = 1e3
-    elif "in billions" in head: mult = 1e9
-    brut = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S | re.I):
-        tds = re.findall(r"<t[dh]([^>]*)>(.*?)</t[dh]>", tr, re.S | re.I)
-        if not tds: continue
-        lab = html.unescape(re.sub(r"<[^>]+>", "", tds[0][1])).strip()
-        if not lab: continue
-        m = re.search(r"defref_([A-Za-z0-9\-_.]+)", tds[0][1])
-        cel = tds[1:]
-        lead = next((i for i, (a_, c_) in enumerate(cel) if re.search(r'class="nu', a_)), None)
-        brut.append((lab, m.group(1) if m else None, cel, lead))
-    # quante celle non numeriche (colonna note/vuota) precedono i valori: la scelta piu' frequente fra le righe
-    cont = {}
-    for _, _, _, ld in brut:
-        if ld is not None: cont[ld] = cont.get(ld, 0) + 1
-    skip = max(cont, key=lambda k: (cont[k], -k)) if cont else 0
-    righe = []
-    for lab, tag, cel, ld in brut:
-        val = None
-        if len(cel) > skip and re.search(r'class="nu', cel[skip][0]): val = num(cel[skip][1])
-        righe.append((lab, tag, None if val is None else val * mult))
-    return mult, righe
+ENDS = {}
+def annuali(o):
+    """anno -> valore in USD (ultimo deposito 10-K; per i flussi solo periodi di circa 12 mesi)"""
+    best = {}
+    for x in o["units"].get("USD", []):
+        if x.get("form") != "10-K" or x.get("fp") != "FY": continue
+        if "start" in x:
+            d = (datetime.date.fromisoformat(x["end"]) - datetime.date.fromisoformat(x["start"])).days
+            if not 350 <= d <= 380: continue
+        y = x["end"][:4]
+        if y not in best or x["filed"] > best[y]["filed"]: best[y] = x
+    for y, v in best.items(): ENDS.setdefault(int(y), {}).setdefault(v["end"], 0); ENDS[int(y)][v["end"]] += 1
+    return {int(y): v["val"] for y, v in best.items()}
 
-def tagp(tag):
-    """tag senza prefisso, minuscolo; custom=True se non us-gaap"""
-    if not tag: return "", True
-    p, _, r = tag.partition("_")
-    return r.lower(), p.lower() not in ("us-gaap", "ifrs-full")
 
-def sezione_rendiconto(righe):
-    out, cur, chiuse, in_membro = [], None, set(), False
-    rx = {k: re.compile(v) for k, v in REG_SEZ["rendiconto"].items()}
-    tot = {k: re.compile(v) for k, v in REG_SEZ["totali_rendiconto"].items()}
-    for lab, tag, v in righe:
-        t, _ = tagp(tag)
-        if v is None and re.search(r"\[member\]\s*$", lab.lower()):
-            in_membro = True; cur = "membro"; out.append([cur, lab, tag, v]); continue
-        if in_membro and v is None:
-            l = lab.lower()
-            if re.search(r"investing", l): cur = "investimenti_membri"
-            elif re.search(r"financing|operating", l): cur = "altro_membri"
-            out.append([cur, lab, tag, v]); continue
-        if in_membro:
-            out.append([cur, lab, tag, v]); continue
-        if v is None:
-            l = lab.lower()
-            if re.search(r"supplemental|non-?cash (investing|financing)|disclosure", l): cur = "riepilogo"
-            else:
-                for k in ("investimenti", "finanziamento", "operativa"):
-                    if k in chiuse: continue
-                    if rx[k].search(l) and ("activit" in l or "cash flow" in l or len(l) < 60): cur = k; break
-        out.append([cur, lab, tag, v])
-        if v is not None:
-            for k, r in tot.items():
-                if r.match(t): chiuse.add(k); cur = "riepilogo"
-    # righe-totali: assegna sezione dal totale, e riempi all'indietro le righe senza sezione
-    for i, (s, lab, tag, v) in enumerate(out):
-        t, _ = tagp(tag)
-        for k, r in tot.items():
-            if r.match(t):
-                out[i][0] = k
-                j = i - 1
-                while j >= 0 and out[j][0] in (None, 'riepilogo') and out[j][3] is not None and not any(r.match(tagp(out[j][2])[0]) for r in tot.values()):
-                    out[j][0] = k; j -= 1
-    return out
-
-def sezione_bilancio(righe):
-    out, cur = [], None
-    for lab, tag, v in righe:
-        l = lab.lower()
-        if v is None:
-            if re.search(r"current assets", l): cur = "attivo_corrente"
-            elif re.search(r"^assets|total assets", l): cur = cur if "corrente" in (cur or "") else "attivo"
-            elif re.search(r"current liabilities", l): cur = "passivo_corrente"
-            elif re.search(r"^liabilities", l) and "equity" not in l: cur = "passivo"
-            elif re.search(r"equity|stockholders|shareholders|capital", l): cur = "patrimonio"
-        t, _ = tagp(tag)
-        if t == "assetscurrent": cur_next = "attivo"
-        elif t == "assets": cur_next = "passivo"
-        elif t == "liabilitiescurrent": cur_next = "passivo"
-        elif t == "liabilities": cur_next = "patrimonio"
-        else: cur_next = None
-        out.append([cur, lab, tag, v])
-        if cur_next and v is not None: cur = cur_next
-    # rilettura all'indietro: le righe prima del totale 'corrente' stanno nella parte corrente
-    for fine, da, a in (("assetscurrent", "attivo", "attivo_corrente"), ("liabilitiescurrent", "passivo", "passivo_corrente")):
-        for i, r in enumerate(out):
-            if tagp(r[2])[0] == fine and r[3] is not None:
-                j = i
-                while j >= 0 and out[j][0] in (da, None, a):
-                    out[j][0] = a; j -= 1
-    return out
-
-RE_EQ_RIGA = re.compile(r"^(incomelossfromequitymethodinvestments|equitymethodinvestmentincome)")
-RE_EQ_NOTA = re.compile(r"equity method|investments? in (and advances to )?affiliat|unconsolidated|joint venture|investee", re.I)
-RE_FRASE = re.compile(r"[^.]*\b(recorded|included|reported|presented|classified|recognized|within)\b[^.]*\b(equity|investee|affiliate)[^.]*\b(income|earnings)[^.]*\.|[^.]*\b(equity|investee|affiliate)[^.]*\b(income|earnings)[^.]*\b(recorded|included|reported|presented|classified|recognized|within)\b[^.]*\.", re.I)
-
-def posizione_partecipazioni(righe_is):
-    """righe_is: [(etichetta, tag, valore)] in ordine di prospetto. Dove sta il reddito da partecipazioni
-    rispetto all'utile operativo (solo se e' una riga propria del conto economico)."""
-    tags = [tagp(t)[0] for _, t, _ in righe_is]
-    eq = [i for i, t in enumerate(tags) if RE_EQ_RIGA.match(t)]
-    op = [i for i, t in enumerate(tags) if t == "operatingincomeloss"]
-    if not eq: return {"riga": None, "posizione": "non_in_faccia"}
-    i = eq[0]
-    return {"riga": righe_is[i][0], "tag": righe_is[i][1], "valore": righe_is[i][2],
-            "posizione": ("utile_operativo_non_trovato" if not op else ("sotto_utile_operativo" if i > op[0] else "sopra_utile_operativo"))}
-
-def acquisti_partecipazioni(rows_cf):
-    """somma (positiva) dei pagamenti per acquisto di partecipazioni a patrimonio netto, dal rendiconto"""
-    tot = 0.0; voci = []
-    for sez, lab, tag, v in rows_cf:
-        t = tagp(tag)[0]
-        if sez == "investimenti" and v is not None and "equitymethod" in t and t.startswith("payments") and "proceeds" not in t:
-            tot += abs(v); voci.append(tag)
-    return {"acquisti": tot, "voci": voci}
-
-RE_GAIN_AZ = re.compile(r"^gain(loss)?on(saleof|dispositionof|divestitureof|deconsolidationof)?.*(business|subsidiar|disposalgroup|divestiture|deconsolidation)")
-RE_GAIN_IM = re.compile(r"^gain(loss)?on(saleof|dispositionof)(property|properties|assets|productiveassets|otherassets|propertyplant|realestate|plantandequipment)")
-
-def plusvalenze(e):
-    """Plusvalenze/minusvalenze da cessione: importo, e posizione rispetto all'utile operativo se la riga e' in faccia al conto economico
-    (sopra = dentro il NOPAT, sotto = fuori). Se e' solo nel rendiconto: 'non_in_faccia' (si cerca nelle note)."""
-    is_ = e.get("is") or []; cf = e.get("cf") or []
-    tags = [tagp(r[1])[0] for r in is_]
-    op = [i for i, t in enumerate(tags) if t == "operatingincomeloss"]
-    ebit = is_[op[0]][2] if op else None
-    voci, visti = [], set()
-    def cl(t): return "aziende" if RE_GAIN_AZ.match(t) else ("immobilizzazioni" if RE_GAIN_IM.match(t) else None)
-    for i, r in enumerate(is_):
-        c = cl(tags[i])
-        if c and r[2]:
-            voci.append({"classe": c, "sede": "conto_economico", "tag": r[1], "valore": abs(r[2]),
-                         "pos": "utile_operativo_non_trovato" if not op else ("sotto" if i > op[0] else "sopra")}); visti.add(tags[i])
-    for r in cf:
-        if r[0] != "operativa": continue
-        t = tagp(r[1])[0]; c = cl(t)
-        if c and t not in visti and r[2]:
-            voci.append({"classe": c, "sede": "rendiconto", "tag": r[1], "valore": abs(r[2]), "pos": "non_in_faccia"}); visti.add(t)
-    for v in voci: v["pct_ebit"] = None if not ebit else round(100 * v["valore"] / abs(ebit), 1)
-    return {"ebit": ebit, "voci": voci}
-
-def pos_da_frase_plus(l):
-    """'sopra' = la plusvalenza e' dentro l'utile operativo; 'sotto' = fuori; None = non deciso."""
-    if not re.search(r"gain|loss", l) or not re.search(r"sale|dispos|divest", l) or not re.search(r"business|subsidiar|divestiture|disposal group", l): return None
-    if re.search(r"non-?operating|below operating|interest and other|other,? net|other[ ,]*\(?(income|expense)", l) and not re.search(r"other operating", l): return "sotto"
-    if re.search(r"other operating|operating (income|expense|costs)|selling, general|general and administrative|cost of (sales|goods|revenue|services)|within (net )?(sales|revenue)", l): return "sopra"
-    return None
-
-def frasi_plus(h):
-    t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
-    out = []
-    for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
-        p = pos_da_frase_plus(fr.lower())
-        if p and re.search(r"recorded|included|reported|presented|classified|recognized|within|reflected", fr.lower()): out.append({"frase": fr.strip()[:380], "pos": p})
-    return out[:3]
-
-RE_NOTA_AMPIA = re.compile(r"accounting polic|significant accounting|basis of presentation|nature of operations|investments?|other (income|expense)|supplemental|segment", re.I)
-
-def trova_note(fs, massimo=4, ampia=False):
-    out = []
-    for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
-        n = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
-        if not n or not f: continue
-        nm = html.unescape(n.group(1))
-        if (RE_EQ_NOTA.search(nm) or (ampia and RE_NOTA_AMPIA.search(nm))) and not re.search(r"details|tables|narrative|parenthetical", nm, re.I): out.append((nm, f.group(1)))
-    return out[:massimo]
-
-def note_tutte(fs, base, massimo=150, finder=None):
-    """Fallback: se le note mirate non danno frasi, si leggono TUTTE le pagine di testo del 10-K (come un 'cerca' su tutto il documento)."""
-    out = []; n = 0
-    for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
-        nm_ = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
-        if not nm_ or not f: continue
-        nm = html.unescape(nm_.group(1))
-        if re.search(r"details|tables|parenthetical|cover|balance sheet|statements? of|cash flows", nm, re.I): continue
-        n += 1
-        if n > massimo: break
-        hh = get(base + f.group(1))
-        fr = (finder or frasi_note)(hh) if hh else []
-        if fr: out.append({"nota": nm, "frasi": fr})
-    return out
-
-def frasi_note(h):
-    t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
-    out = []
-    for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
-        l = fr.lower()
-        if re.search(r"equity|investee|affiliate|(proportionate )?share of (the )?(net )?(income|loss|earnings)", l) and re.search(r"income|earnings", l) \
-           and re.search(r"recorded|included|reported|presented|classified|recognized|within", l) \
-           and re.search(r"operating|other[ ,]*\(?(income|expense)|non-?operating|equity in|below|above", l):
-            out.append(fr.strip()[:380])
-    return out[:3]
-
-def segno(tag, v):
-    """Il segno mostrato nelle pagine R non e' affidabile per le righe 'Payments*' / 'Proceeds*' (dipende dalla
-    presentazione del singolo emittente). Per tag chiaramente di pagamento o di incasso si forza il segno di cassa."""
-    t = tagp(tag)[0]
-    if t.startswith("payments") and "proceeds" not in t and "repayment" not in t: return -abs(v)
-    if t.startswith("proceeds") and "payments" not in t and "repayment" not in t: return abs(v)
-    return v
-
-def capex(rows):
-    rows = [[a, b, c, (segno(c, d) if d is not None and not re.match(r"netcash", tagp(c)[0]) else d)] for a, b, c, d in rows]
-    inv = []
-    for r in rows:
-        if r[0] == "investimenti" and r[3] is not None:
-            if re.match(r"increasedecreasein(receivables|accountsreceivable|inventor|accountspayable|accruedliabilit|accruedincometax|otheroperating|deferredrevenue|otherdeferredrevenue|prepaid|employeerelated|contractwithcustomer|otheraccrued)", tagp(r[2])[0]): continue   # variazioni di circolante: sono del rendiconto operativo (sezione assegnata male), mai capex
-            inv.append(r)
-            t_ = tagp(r[2])[0]
-            if re.match(r"netcashprovidedbyusedininvestingactivities", t_) and "continuingoperations" not in t_ and "discontinued" not in t_:
-                break   # un solo blocco: i bilanci con piu' registranti (capogruppo + controllate) ripetono la sezione
-    totrow = [r for r in inv if re.match(r"netcashprovidedbyusedininvestingactivities", tagp(r[2])[0])]
-    tot = totrow[-1][3] if totrow else None
-    linee = [r for r in inv if r not in totrow]
-    sel, esc = [], []
-    for s, lab, tag, v in linee:
-        t, custom = tagp(tag)
-        chk = t if not custom else t + re.sub(r"[^a-z]", "", lab.lower())
-        if v >= 0 or RE_ESCL.search(chk): esc.append((tag or lab, v)); continue  # esc: valori con segno di cassa
-        sel.append([tag or lab, -v, chk])
-    # sottotali: una riga uguale alla somma delle 1-4 precedenti sostituisce le precedenti
-    ris = []
-    for tg, v, chk in sel:
-        done = False
-        for m in range(1, 5):
-            if len(ris) >= m and v > 0 and abs(sum(x[1] for x in ris[-m:]) - v) <= 0.0015 * v + 1:
-                ris[-m:] = [[tg, v, chk]]; done = True; break
-        if not done: ris.append([tg, v, chk])
-    cap = sum(x[1] for x in ris) if ris else None
-    somma = -(cap or 0) + sum(v for _, v in esc)
-    # righe capex dentro blocchi 'Member' (es. VLO: 'excluding VIEs', 'DGD', 'Other VIEs'): si aggiungono SOLO se fanno quadrare col totale
-    membri = []
-    for r in rows:   # righe dei blocchi [Member] senza copie (la stessa riga compare piu' volte nella pagina R)
-        if r[0] == "investimenti_membri" and r[3] is not None and not any(r[2] == x[2] and r[3] == x[3] for x in membri): membri.append(r)
-    cap_m = 0.0; membri_usati = []
-    tol0 = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
-    if membri and tot is not None and abs(somma - tot) > tol0:
-        neg = [r for r in membri if r[3] < 0 and not RE_ESCL.search(tagp(r[2])[0] + re.sub(r"[^a-z]", "", r[1].lower()) if tagp(r[2])[1] else tagp(r[2])[0])]
-        resto = sum(r[3] for r in membri) - sum(r[3] for r in neg)
-        if abs((somma + sum(r[3] for r in membri)) - tot) <= tol0:
-            cap_m = -sum(r[3] for r in neg); membri_usati = [r[2] or r[1] for r in neg]
-            cap = (cap or 0) + cap_m; somma = somma + sum(r[3] for r in membri)
-    tol = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
-    tol = max(tol, REG_CAPEX.get('soglia_scarto_su_capex', 0.0) * (cap or 0))   # scarto accettato anche se < 5% del capex
-    quadra = None if tot is None else abs(somma - tot) <= tol
-    if quadra is False:   # righe duplicate (stesso importo con due tag diversi, es. costi di rimozione = spese non-utility): si prova togliendo una copia
-        vals = [r[3] for r in linee]
-        for v_ in set(round(abs(x), -3) for x in vals if x):
-            if sum(1 for x in vals if round(abs(x), -3) == v_) >= 2 and (abs(somma - tot - v_) <= tol or abs(somma - tot + v_) <= tol):
-                quadra = True; break
-    recupero = None
-    if quadra is False and tot is not None:   # righe di capex finite fuori dal blocco investimenti (riepilogo / blocchi [Member]): si recuperano solo se fanno quadrare in modo stretto
-        tol2 = max(5e6, 0.005 * abs(tot)); cand = []; visti = set()
-        for r in rows:
-            t_ = tagp(r[2])[0]
-            if r[0] in ("riepilogo", "investimenti_membri") and r[3] and r[3] < 0 and re.match(r"paymentstoacquire", t_) and not RE_ESCL.search(t_) and (r[2], r[3]) not in visti:
-                visti.add((r[2], r[3])); cand.append(r)
-        import itertools
-        for sub in ([cand] if cand else []) + [[c] for c in cand] + [list(p) for p in itertools.combinations(cand, 2)]:
-            if abs(somma + sum(x[3] for x in sub) - tot) <= tol2:
-                cap = (cap or 0) - sum(x[3] for x in sub); somma += sum(x[3] for x in sub); quadra = True
-                membri_usati = membri_usati + [x[2] for x in sub]; recupero = "capex da riepilogo/membri"; break
-    if quadra is False and tot is not None:   # una riga non-capex spuria (non esiste nel rendiconto): se togliendola la somma quadra in modo stretto
-        tol2 = max(5e6, 0.005 * abs(tot))
-        for tg_, v_ in esc:
-            if v_ and abs(somma - v_ - tot) <= tol2:
-                quadra = True; recupero = "riga spuria: " + tg_; break
-    inversione = None
-    if quadra is False:   # segno sbagliato di UNA riga non-capex (e/o del totale): si accetta solo se con l'inversione la somma quadra in modo stretto
-        tol2 = max(5e6, 0.005 * abs(tot))
-        for st in (1, -1):
-            for tg_, v_ in [(None, 0.0)] + [(a, b) for a, b in esc if b]:
-                if abs((somma - 2 * v_) - st * tot) <= tol2 and (st == -1 or tg_ is not None):
-                    quadra = True; inversione = ("totale" if st == -1 else "") + ("+" if st == -1 and tg_ else "") + (tg_ or ""); break
-            if inversione: break
-    if quadra is False:   # totali parziali (es. 'continuing operations'): la somma deve quadrare con uno dei totali
-        corr = 0.0; ok = False
-        for r in inv:
-            if r in totrow:
-                if abs(corr - r[3]) <= tol: ok = True
-                corr = r[3]
-            elif not any(r is x for x in totrow):
-                corr += r[3]
-        quadra = ok
-    dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
-    scarto_pct = None if (tot is None or not cap) else round(100 * abs(somma - tot) / cap, 1)
-    return {"scarto_pct_capex": scarto_pct, "capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
-            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie, "inversione_segno": inversione, "recupero": recupero,
-            "righe_importi": ([[(r[2] or r[1])[:70], round(r[3] / 1e6, 1)] for r in inv if r[3] is not None] if quadra is False else None)}
-
-def trova_report(fs):
-    out = {}
-    for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
-        n = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
-        if not n or not f: continue
-        nm, fn = html.unescape(n.group(1)).lower(), f.group(1)
-        if "parenthetical" in nm: continue
-        if "cash flow" in nm and "cf" not in out: out["cf"] = fn
-        elif re.search(r"balance sheet|financial position|financial condition|assets and liabilities", nm) and "bs" not in out: out["bs"] = fn
-        elif re.search(r"operations|income|earnings|profit", nm) and "comprehensive" not in nm and "is" not in out: out["is"] = fn
-    return out
-
-lista_cache = {}
-def lista_10k(cik):
-    s = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
-    if not s: return []
-    j = json.loads(s)
-    blocchi = [j["filings"]["recent"]]
-    res = []
-    def add(b):
-        for i, f in enumerate(b["form"]):
-            if f == "10-K": res.append((b["reportDate"][i], b["accessionNumber"][i]))
-    add(blocchi[0])
-    for fl in j["filings"].get("files", []):
-        if len(res) >= N: break
-        t = get("https://data.sec.gov/submissions/" + fl["name"])
-        if t: add(json.loads(t))
-    res = sorted(set(res), reverse=True)[:N]
-    lista_cache[cik] = res
+def deriva(res):
+    """regole generali: totale = quota corrente + non corrente; debiti a breve = debito corrente totale - quota corrente a lungo; leasing dentro il tag del debito"""
+    c, tu = res["concetti"], res["tag_usato"]
+    tot, brev, lsd = {}, {}, {}
+    for y in sorted(set(c.get("dCur", {})) | set(c.get("dNon", {}))):
+        if c.get("dTot", {}).get(y) is None and y in c.get("dCur", {}) and y in c.get("dNon", {}):
+            tot[y] = round(c["dCur"][y] + c["dNon"][y], 1)
+    for y, v in c.get("dCurTot", {}).items():
+        if c.get("dBrev", {}).get(y) is None and y in c.get("dCur", {}) and tu.get("dCur", {}).get(y) != "DebtCurrent":
+            d = round(v - c["dCur"][y], 1)
+            if d > 0: brev[y] = d
+    for k in ("dCur", "dNon", "dTot"):
+        for y, tg in tu.get(k, {}).items():
+            if re.search(r"CapitalLease|FinanceLease", tg): lsd[y] = lsd.get(y, "") + (k + " ")
+    res["derivati"] = {"dTotCalc": tot, "dBrevDer": brev, "leasing_nel_tag_debito": {y: v.strip() for y, v in lsd.items()}}
+    if lsd:
+        res["avvisi"].append("Il tag del debito include i leasing finanziari negli anni %s-%s: non sommarli di nuovo" % (min(lsd), max(lsd)))
+    inv_derivati(res)
     return res
 
-def lavora(tk, cik):
-    fn = P("impronte", tk + ".json")
-    imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
-    nuovi = 0
-    lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
-    for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 17: continue
-        base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
-        fs = get(base + "FilingSummary.xml")
-        if not fs: continue
-        rp = trova_report(fs)
-        e = {"v": 17, "fine_esercizio": rd, "report": rp}
-        if "cf" in rp:
-            h = get(base + rp["cf"])
-            if h:
-                _, r = parse_r(h); rows = sezione_rendiconto(r)
-                e["cf"] = [[a, c, d] for a, b, c, d in rows if d is not None]
-                e["capex"] = capex(rows)
-                e["cf_righe"] = [[a, b, c, d] for a, b, c, d in rows]
-                e["cf_sezioni"] = sorted({a for a, *_ in rows if a})
-        for k, f in (("bs", sezione_bilancio), ("is", None)):
-            if k in rp:
-                h = get(base + rp[k])
-                if h:
-                    _, r = parse_r(h)
-                    rows = f(r) if f else [[None, a, b, c] for a, b, c in r]
-                    e[k] = [[a, c, d] for a, b, c, d in rows if d is not None and c]
-                    if k == "is": e["is_righe"] = [(a, c, d) for a, b, c, d in rows if c]
-        try: e["plusvalenze"] = plusvalenze(e)
-        except Exception as ex: e["plusvalenze_errore"] = str(ex)[:100]
-        # --- partecipazioni (equity method): posizione del reddito, acquisti, frasi dalle note (solo ultimo 10-K)
-        try:
-            if "is_righe" in e: e["partecipazioni"] = posizione_partecipazioni(e.pop("is_righe"))
-            if "cf_righe" in e: e.setdefault("partecipazioni", {}).update(acquisti_partecipazioni(e.pop("cf_righe")))
-            if acc == ultimo:
-                note = []
-                for nm, fn_ in trova_note(fs):
-                    hh = get(base + fn_)
-                    if hh: note.append({"nota": nm, "frasi": frasi_note(hh)})
-                if not any(n["frasi"] for n in note): note = note_tutte(fs, base) or note
-                e["note_partecipazioni"] = note
-        except Exception as ex:
-            e["partecipazioni_errore"] = str(ex)[:120]
-        imp["anni"][acc] = e; nuovi += 1
-    json.dump(imp, open(fn, "w"), separators=(",", ":"))
-    return imp, nuovi
+SCARTA = re.compile(r"Income|Payment|Proceeds|Repayment|Maturit|FairValue|Gain|Loss|Expense|Cost|Interest|Amortiz|Unrealized|Purchase|Acquire|Issuance|Fee|Rate|Tax|Sale|Deprec|Adjust|Percentage|Maximum|Capacity", re.I)
+def inv_derivati(res):
+    """investimenti non operativi: due stime, mai sommate tra loro (si sovrappongono) + controllo OCI"""
+    c = res["concetti"]
+    anni = sorted(set(y for k in ("eqPriv", "eqMeth", "mktNon", "ltInv", "afsDeb") for y in c.get(k, {})))
+    base, ampia = {}, {}
+    for y in anni:
+        g = lambda k: c.get(k, {}).get(y, 0) or 0
+        componenti = g("eqPriv") + g("eqMeth") + g("mktNon")
+        base[y] = round(max(componenti, g("ltInv")), 1)
+        ampia[y] = round(max(componenti + g("afsDeb"), g("ltInv")), 1)
+    av = []
+    ao = c.get("aocs", {})  # solo titoli: cambi e coperture non sono investimenti
+    for y in sorted(ao):
+        if y - 1 in ao and y in ampia and y - 1 in ampia:
+            d_oci = ao[y] - ao[y - 1]
+            d_inv = ampia[y] - ampia[y - 1]
+            if d_oci > 1000 and d_inv < 0.75 * d_oci:
+                av.append("%d: l'OCI dei titoli sale di %d ma gli investimenti letti salgono di %d: controllare il filing (investimenti non letti?)" % (y, d_oci, d_inv))
+    res["derivati"]["invNonOpBase"] = base
+    res["derivati"]["invNonOpAmpia"] = ampia
+    res["avvisi"] += av[-2:]
 
-def rapporto(tutti):
-    cat = defaultdict(Counter)       # (stmt,tag) -> Counter(sezione)
-    anomalie = defaultdict(list)
-    for tk, imp in tutti.items():
-        schemi = {}
-        for acc, e in sorted(imp["anni"].items(), key=lambda x: x[1]["fine_esercizio"]):
-            y = e["fine_esercizio"][:4]
-            for stmt in ("cf", "bs", "is"):
-                for sez, tag, v in e.get(stmt, []):
-                    cat[(stmt, tag)][sez] += 1
-            c = e.get("capex")
-            if "cf" not in e: anomalie["Rendiconto non trovato"].append(f"{tk} {y}")
-            elif not c or c["tot_inv"] is None: anomalie["Totale investimenti non trovato"].append(f"{tk} {y}")
+FAM = {"d": re.compile(r"Debt|Borrowing|NotesPayable|LoansPayable|CommercialPaper", re.I),
+       "l": re.compile(r"Lease", re.I),
+       "i": re.compile(r"Investment|Securities|EquityMethod", re.I)}
+def famiglia(k):
+    return FAM["d"] if k[0] == "d" else FAM["l"] if k[:2] in ("op", "fi", "ca", "im") else FAM["i"]
+
+def carica_alias():
+    try: return json.load(open("cik_alias.json"))
+    except Exception: return {}
+
+def unisci(cfs):
+    """unisce i companyfacts di piu' CIK (azienda che ha cambiato CIK): gli elenchi di fatti si sommano"""
+    out = {}
+    for cf in cfs:
+        for tg, o in cf["facts"].get("us-gaap", {}).items():
+            t = out.setdefault(tg, {"units": {"USD": []}})
+            t["units"]["USD"] += o["units"].get("USD", [])
+    return out
+
+RE_CORR = re.compile(r"(?<!on)current|shortterm|cash|marketablesecuritiescurrent", re.I)
+def candidati(gaap, k, noti):
+    """tag che non sono nel catalogo ma hanno valori annuali recenti: aiutano a completare il catalogo"""
+    out = []
+    for tg, o in gaap.items():
+        if tg.lower() in {n.lower() for n in noti} or SCARTA.search(tg) or not famiglia(k).search(tg): continue
+        if k[0] != "d" and RE_CORR.search(tg): continue
+        v = annuali(o)
+        rec = {y: round(x / 1e6) for y, x in v.items() if y >= 2023}
+        if rec: out.append((max(abs(x) for x in rec.values()), tg, rec))
+    return [{"tag": t, "valori": r} for _, t, r in sorted(out, reverse=True)[:6]]
+
+def custom_da_ixbrl(html):
+    """fatti con tag PROPRI dell'azienda (prefisso diverso da us-gaap/dei), senza dimensioni: {tag: {anno: valore_in_USD}}"""
+    ctx = {}
+    for m in re.finditer(r'<xbrli:context id="([^"]+)">(.*?)</xbrli:context>', html, re.S):
+        body = m.group(2)
+        if "explicitMember" in body or "typedMember" in body: continue
+        d = re.search(r"<xbrli:instant>([^<]+)</xbrli:instant>", body)
+        if d: ctx[m.group(1)] = d.group(1).strip()
+    out = {}
+    for m in re.finditer(r"<ix:nonFraction([^>]*)>(.*?)</ix:nonFraction>", html, re.S):
+        a, txt = m.group(1), re.sub(r"<[^>]+>", "", m.group(2))
+        nm = re.search(r'name="([^"]+)"', a); cr = re.search(r'contextRef="([^"]+)"', a)
+        if not nm or not cr or cr.group(1) not in ctx: continue
+        pref, _, tag = nm.group(1).partition(":")
+        if pref in ("us-gaap", "dei", "srt", "ecd", "ffd") or not RE_CUSTOM.search(tag): continue
+        try: v = float(txt.replace(",", "").strip())
+        except ValueError: continue
+        sc = re.search(r'scale="(-?\d+)"', a); v *= 10 ** int(sc.group(1)) if sc else 1
+        if 'sign="-"' in a: v = -v
+        out.setdefault(pref + ":" + tag, {})[int(ctx[cr.group(1)][:4])] = v
+    return out
+
+
+def prospetti_da_ixbrl(html):
+    """I tre prospetti (conto economico i, stato patrimoniale b, rendiconto c) del 10-K, NELL'ORDINE delle righe del documento (come "as reported").
+    Ritorna {anno_fiscale: {"date": fine_esercizio, "i": {tag: dollari}, "b": {...}, "c": {...}}}. Tag in minuscolo senza prefisso (come FMP).
+    Solo contesti senza dimensioni (totali consolidati). Anno fiscale = DocumentFiscalYearFocus del 10-K per l'esercizio piu' recente, poi -1, -2..."""
+    ctx = {}
+    for m in re.finditer(r'<xbrli:context id="([^"]+)">(.*?)</xbrli:context>', html, re.S):
+        body = m.group(2)
+        if "explicitMember" in body or "typedMember" in body: continue
+        a = re.search(r"<xbrli:startDate>([^<]+)</xbrli:startDate>", body); b = re.search(r"<xbrli:endDate>([^<]+)</xbrli:endDate>", body); ist = re.search(r"<xbrli:instant>([^<]+)</xbrli:instant>", body)
+        try:
+            if ist: ctx[m.group(1)] = ("b", datetime.date.fromisoformat(ist.group(1).strip()), None)
+            elif a and b:
+                d0 = datetime.date.fromisoformat(a.group(1).strip()); d1 = datetime.date.fromisoformat(b.group(1).strip())
+                if 340 <= (d1 - d0).days <= 380: ctx[m.group(1)] = ("d", d1, d0)
+        except ValueError: continue
+    fy = re.search(r'name="dei:DocumentFiscalYearFocus"[^>]*>(.*?)</ix:nonNumeric>', html, re.S)   # il valore puo' stare dentro <span> annidati
+    try: fy0 = int(re.sub(r"<[^>]+>", "", fy.group(1)).strip()) if fy else None
+    except ValueError: fy0 = None
+    if fy0 is None:   # ripiego: anno della data di chiusura piu' recente del documento
+        ee = [v[1] for v in ctx.values() if v[0] == "b"]
+        fy0 = max(ee).year if ee else None
+    tabs = []
+    for tm in re.finditer(r"<table\b.*?</table>", html, re.S | re.I):
+        blk = tm.group(0)
+        if "ix:nonFraction" not in blk: continue
+        els = []
+        for m in re.finditer(r"<ix:nonFraction([^>]*)>(.*?)</ix:nonFraction>", blk, re.S):
+            a, txt = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
+            nm = re.search(r'name="([^"]+)"', a); cr = re.search(r'contextRef="([^"]+)"', a)
+            if not nm or not cr or cr.group(1) not in ctx: continue
+            if txt in ("", "-", "—", "–") or re.search(r'format="[^"]*(zerodash|fixed-zero|numdotdecimal0)', a): v = 0.0
             else:
-                if c["quadra"] is False: anomalie["Sezione investimenti NON quadra col totale"].append(f"{tk} {y}: somma righe {c['somma_righe']/1e6:.0f}M vs totale {c['tot_inv']/1e6:.0f}M")
-                if c["capex"] is None or c["capex"] == 0: anomalie["Capex = 0 / nessuna riga"].append(f"{tk} {y}")
-                if c["dubbie"]: anomalie["Righe contate come capex ma dal nome dubbie"].append(f"{tk} {y}: {', '.join(c['dubbie'])}")
-            if "bs" not in e: anomalie["Bilancio non trovato"].append(f"{tk} {y}")
-            if "is" not in e: anomalie["Conto economico non trovato"].append(f"{tk} {y}")
-            schemi[y] = {s: {(a, b) for a, b, _ in e.get(s, [])} for s in ("cf", "bs", "is")}
-        ys = sorted(schemi)
-        for a, b in zip(ys, ys[1:]):
-            for s in ("cf",):
-                cambi = [t for t in schemi[b][s] - schemi[a][s] if not tagp(t[1])[1]]
-                spost = [t for t in cambi if any(t[1] == u[1] and t[0] != u[0] for u in schemi[a][s])]
-                if spost: anomalie["Voce spostata di sezione fra due anni (cambio schema)"].append(f"{tk} {a}->{b}: " + ", ".join(sorted({t[1] for t in spost})))
-    # peso degli scarti: quanto pesa lo scarto di quadratura rispetto al capex
-    pesi = []
-    for tk, imp in tutti.items():
-        for e in imp["anni"].values():
-            c = e.get("capex") or {}
-            if c.get("quadra") is False and c.get("scarto_pct_capex") is not None: pesi.append((c["scarto_pct_capex"], tk, e["fine_esercizio"][:4]))
-    if pesi:
-        pesi.sort(reverse=True)
-        anomalie["PESO degli scarti di quadratura (scarto / capex): " + ", ".join(f"<{t}%: {sum(1 for p in pesi if p[0] < t)}" for t in (5, 10, 25, 50, 100)) + f", totale {len(pesi)}"] = [f"{tk} {y}: {p}%" for p, tk, y in pesi[:40]]
-    # partecipazioni (equity method): ultimo 10-K di ogni azienda
-    righe_p = []
-    for tk, imp in sorted(tutti.items()):
-        ann = sorted(imp["anni"].values(), key=lambda e: e["fine_esercizio"])
-        if not ann: continue
-        ult = ann[-1]; p = ult.get("partecipazioni") or {}
-        acq = sum((a.get("partecipazioni") or {}).get("acquisti", 0) for a in ann)
-        frasi = [f for n in ult.get("note_partecipazioni", []) for f in n["frasi"]][:1]
-        if p.get("posizione") != "non_in_faccia" or acq or frasi:
-            righe_p.append(f"- {tk} {ult['fine_esercizio'][:4]}: {p.get('posizione','?')}; acquisti partecipazioni (10 anni) {acq/1e6:.0f}M" + (f"; nota: «{frasi[0][:200]}»" if frasi else ""))
-        if p.get("posizione") == "non_in_faccia" and acq: anomalie["Compra partecipazioni ma il reddito NON e' in faccia al conto economico (serve la nota)"].append(f"{tk}: acquisti {acq/1e6:.0f}M")
-        if p.get("posizione") == "utile_operativo_non_trovato": anomalie["Reddito da partecipazioni in faccia ma utile operativo non trovato"].append(tk)
-    # plusvalenze da cessione: tasso di successo nel decidere dove stanno
-    pr = {"aziende": [], "immobilizzazioni": []}
-    for tk, imp in sorted(tutti.items()):
-        for e in imp["anni"].values():
-            pv = e.get("plusvalenze") or {}
-            for v in pv.get("voci", []):
-                if v["pct_ebit"] is None or v["pct_ebit"] >= 5:
-                    pos = v["pos"] if v["pos"] != "non_in_faccia" else (pv.get("pos_nota") or "non_deciso")
-                    pr[v["classe"]].append((tk, e["fine_esercizio"][:4], v["pct_ebit"], pos))
-    for cl_, lst in pr.items():
-        if not lst: continue
-        dec = [x for x in lst if x[3] in ("sopra", "sotto")]
-        cnt = Counter(x[3] for x in lst)
-        anomalie[f"PLUSVALENZE da cessione ({cl_}) >= 5% dell'utile operativo: {len(lst)} casi, posizione decisa {len(dec)} ({100*len(dec)//len(lst)}%): " + ", ".join(f"{k}={v}" for k, v in cnt.most_common())] = \
-            [f"{tk} {y}: {p}% dell'EBIT -> {pos}" for tk, y, p, pos in lst if pos not in ("sotto",)][:50]
-    # voci in sezione insolita
-    for (stmt, tag), cn in cat.items():
-        tot = sum(cn.values())
-        if tot >= 8 and len(cn) > 1:
-            dom, n = cn.most_common(1)[0]
-            minor = {k: v for k, v in cn.items() if k != dom}
-            anomalie["Voce con sezioni diverse nel catalogo"].append(f"{stmt} {tag}: " + ", ".join(f"{k}={v}" for k, v in cn.most_common()))
-    json.dump({f"{s}|{t}": dict(c) for (s, t), c in sorted(cat.items())}, open(P("rapporti", "catalogo.json"), "w"), indent=0)
-    n10k = sum(len(i["anni"]) for i in tutti.values())
-    L = [f"# Rapporto laboratorio — {datetime.date.today()}", f"Aziende: {len(tutti)} · 10-K letti: {n10k}", ""]
-    for k, v in sorted(anomalie.items(), key=lambda x: -len(x[1])):
-        L += [f"## {k} ({len(v)})"] + [f"- {x}" for x in v[:60]] + ([f"- … altre {len(v)-60}"] if len(v) > 60 else []) + [""]
-    L += ["## Partecipazioni equity method — dove sta il reddito e quanto si compra"] + righe_p + [""]
-    open(P("rapporti", "rapporto.md"), "w").write("\n".join(L))
+                try: v = float(txt.replace(",", "").replace("$", "").replace("(", "").replace(")", "").strip())
+                except ValueError: continue
+            sc = re.search(r'scale="(-?\d+)"', a); v *= 10 ** int(sc.group(1)) if sc else 1
+            if 'sign="-"' in a: v = -v
+            els.append((nm.group(1).split(":")[-1].lower(), cr.group(1), v))
+        if len(els) >= 8: tabs.append(els)
+    def tipo(els):
+        n = set(t for t, _, _ in els)
+        if "assets" in n and any(t.startswith("liabilitiesand") for t in n): return "b"
+        if any(t.startswith("netcashprovidedbyusedinoperatingactivities") for t in n): return "c"
+        if ("netincomeloss" in n or "profitloss" in n) and any(t.startswith("earningspershare") for t in n): return "i"
+        return None
+    sel = {}
+    for els in tabs:
+        k = tipo(els)
+        # tra piu' tabelle dello stesso tipo (es. riepiloghi nel commento della direzione) vale quella con piu' voci diverse: il prospetto vero
+        if k and (k not in sel or len(set(t for t, _, _ in els)) > len(set(t for t, _, _ in sel[k]))): sel[k] = els
+    per = {}
+    for k, els in sel.items():
+        kind = "b" if k == "b" else "d"
+        ends = sorted(set(ctx[c][1] for _, c, _ in els if ctx[c][0] == kind), reverse=True)
+        if k == "b": ends = ends[:2]
+        else: ends = ends[:3]
+        for t, c, v in els:
+            e = ctx[c][1]
+            if ctx[c][0] != kind or e not in ends: continue
+            per.setdefault((k, e), {}).setdefault(t, v)
+    if not per or fy0 is None: return {}
+    ends_all = sorted(set(e for (_, e) in per), reverse=True)
+    if not ends_all: return {}
+    e0 = ends_all[0]
+    out = {}
+    for (k, e), d in per.items():
+        y = fy0 - round((e0 - e).days / 365.25)
+        if abs((e0 - e).days - round((e0 - e).days / 365.25) * 365.25) > 20: continue
+        o = out.setdefault(y, {"date": str(e) if k == "b" or "date" not in out.get(y, {}) else out[y]["date"]})
+        o[k] = {t: round(v, 0) for t, v in d.items()}
+        if k == "c" or "date" not in o: o["date"] = str(e)
+    return out
 
-def note_solo(tks):
-    """LAB_NOTE_SOLO=1: rilegge SOLO le note sulle partecipazioni dell'ultimo 10-K di ogni azienda (piu' pagine, anche politiche contabili)."""
-    mp = json.loads(get("https://www.sec.gov/files/company_tickers.json"))
-    for tk in tks:
-        fn = P("impronte", tk + ".json")
-        if not os.path.exists(fn): continue
-        imp = json.load(open(fn)); cik = imp.get("cik")
-        if not imp["anni"]: continue
-        acc = max(imp["anni"], key=lambda a: imp["anni"][a]["fine_esercizio"])
-        fs = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/FilingSummary.xml")
-        if not fs: continue
-        note = []
-        for nm, fn_ in trova_note(fs, massimo=8, ampia=True):
-            hh = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{fn_}")
-            fr = frasi_note(hh) if hh else []
-            if fr: note.append({"nota": nm, "frasi": fr})
-        if not note: note = note_tutte(fs, f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/")
-        imp["anni"][acc]["note_partecipazioni"] = note
-        # plusvalenze da cessione di aziende: per ogni anno con importo >= 5% dell'utile operativo e solo nel rendiconto, si cercano le frasi in TUTTE le pagine di quel 10-K
-        for acc2, e2 in imp["anni"].items():
-            try:
-                pv = plusvalenze(e2); e2["plusvalenze"] = pv
-                need = [v for v in pv["voci"] if v["classe"] == "aziende" and v["pos"] == "non_in_faccia" and (v["pct_ebit"] is None or v["pct_ebit"] >= 5)]
-                if need and not pv.get("frasi_cercate"):
-                    fs2 = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc2.replace('-', '')}/FilingSummary.xml")
-                    pv["frasi"] = note_tutte(fs2, f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc2.replace('-', '')}/", finder=frasi_plus) if fs2 else []
-                    pv["frasi_cercate"] = True
-                    ps = [f["pos"] for n in pv["frasi"] for f in n["frasi"]]
-                    pv["pos_nota"] = (ps[0] if len(set(ps)) == 1 else ("in_contrasto" if ps else None))
-            except Exception as ex:
-                e2["plusvalenze_errore"] = str(ex)[:100]
-        json.dump(imp, open(fn, "w"), separators=(",", ":"))
-        print(tk, "note con frasi:", len(note), flush=True)
-
-def main():
-    if os.environ.get("LAB_NOTE_SOLO") == "1":
-        os.makedirs(P("impronte"), exist_ok=True); os.makedirs(P("rapporti"), exist_ok=True)
-        note_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()])
-        tutti = {f[:-5]: json.load(open(P("impronte", f))) for f in os.listdir(P("impronte")) if f.endswith(".json")}
-        rapporto(tutti); return
-    tks = sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()]
-    mp = json.loads(get("https://www.sec.gov/files/company_tickers.json"))
-    cik_di = {v["ticker"].upper(): v["cik_str"] for v in mp.values()}
-    os.makedirs(P("impronte"), exist_ok=True); os.makedirs(P("rapporti"), exist_ok=True)
-    t0 = time.time(); tutti = {}
-    for tk in tks:
-        cik = cik_di.get(tk.upper()) or cik_di.get(tk.upper().replace("-", "."))
-        if not cik: print("ticker sconosciuto", tk); continue
-        if time.time() - t0 > 5.2 * 3600: print("tempo finito, riprendo domani:", tk); break
+def acq_azioni_da_ixbrl(html, dbg=None):
+    """Azioni emesse per acquisizioni dal PROSPETTO DEL PATRIMONIO NETTO del 10-K (valori per colonna, che companyfacts non ha).
+    Tag us-gaap:StockIssuedDuringPeriodValueAcquisitions; colonna del patrimonio degli azionisti (no minoranze). {anno_fine: milioni}
+    dbg: lista a cui si aggiungono TUTTI i fatti trovati con quel tag (anno, colonne, valore) per capire come l'azienda li etichetta."""
+    ctx = {}
+    for m in re.finditer(r'<xbrli:context id="([^"]+)">(.*?)</xbrli:context>', html, re.S):
+        body = m.group(2)
+        a = re.search(r"<xbrli:startDate>([^<]+)</xbrli:startDate>", body); b = re.search(r"<xbrli:endDate>([^<]+)</xbrli:endDate>", body)
+        if not a or not b: continue
         try:
-            imp, n = lavora(tk, int(cik)); tutti[tk] = imp; print(tk, "nuovi 10-K:", n, flush=True)
-        except Exception as ex:
-            print("ERRORE", tk, ex, flush=True)
-    for f in os.listdir(P("impronte")):
-        t = f[:-5]
-        if t not in tutti: tutti[t] = json.load(open(P("impronte", f)))
-    rapporto(tutti)
+            d0 = datetime.date.fromisoformat(a.group(1).strip()); d1 = datetime.date.fromisoformat(b.group(1).strip())
+        except ValueError: continue
+        if not 340 <= (d1 - d0).days <= 380: continue
+        if "typedMember" in body: continue
+        mem = re.findall(r'<xbrldi:explicitMember dimension="([^"]+)">([^<]+)</xbrldi:explicitMember>', body)
+        ctx[m.group(1)] = (d1.year, [(x.split(":")[-1], y.split(":")[-1]) for x, y in mem])
+    per = {}
+    for m in re.finditer(r"<ix:nonFraction([^>]*)>(.*?)</ix:nonFraction>", html, re.S):
+        a, txt = m.group(1), re.sub(r"<[^>]+>", "", m.group(2))
+        nm = re.search(r'name="([^"]+)"', a); cr = re.search(r'contextRef="([^"]+)"', a)
+        if not nm or not cr or nm.group(1) != "us-gaap:StockIssuedDuringPeriodValueAcquisitions" or cr.group(1) not in ctx: continue
+        try: v = float(txt.replace(",", "").strip())
+        except ValueError: continue
+        sc = re.search(r'scale="(-?\d+)"', a); v *= 10 ** int(sc.group(1)) if sc else 1
+        if 'sign="-"' in a: v = -v
+        anno, mem = ctx[cr.group(1)]
+        if dbg is not None and len(dbg) < 40: dbg.append({"anno": anno, "colonne": ["%s=%s" % x for x in mem], "mln": round(v / 1e6, 1)})
+        eq = [y for x, y in mem if x == "StatementEquityComponentsAxis"]
+        altri = [y for x, y in mem if x != "StatementEquityComponentsAxis"]
+        if any("Noncontrolling" in y or "Minority" in y for _, y in mem): continue
+        if not mem: col = "totale"
+        elif len(eq) == 1 and len(altri) <= 1: col = eq[0]
+        else: continue
+        per.setdefault(anno, {}).setdefault(col, v / 1e6)
+    out = {}
+    for y, c in per.items():
+        if "ParentMember" in c: v = c["ParentMember"]
+        elif "CommonStockMember" in c or "AdditionalPaidInCapitalMember" in c: v = c.get("CommonStockMember", 0) + c.get("AdditionalPaidInCapitalMember", 0)
+        elif "totale" in c: v = c["totale"]
+        else: continue
+        if v > 0: out[y] = round(v, 1)
+    return out
 
-if __name__ == "__main__": main()
+RE_CT = re.compile(r"(Content|Film|Programming|Television|Streaming)", re.I)
+RE_CT_FLUSSO = re.compile(r"Addition|Payment|Production|Amortiz|Change|IncreaseDecrease|Cost", re.I)
+def contenuti_da_ixbrl(html):
+    """Contenuti capitalizzati (film, serie, programmi): fatti SENZA dimensioni, di qualsiasi prefisso, con nome che parla di contenuti.
+    Flussi (periodo di circa 12 mesi) e saldi (data) insieme. {prefisso:tag: {anno: valore_in_USD}}; i segni sono quelli del tag."""
+    ctx = {}
+    for m in re.finditer(r'<xbrli:context id="([^"]+)">(.*?)</xbrli:context>', html, re.S):
+        body = m.group(2)
+        if "explicitMember" in body or "typedMember" in body: continue
+        a = re.search(r"<xbrli:startDate>([^<]+)</xbrli:startDate>", body); b = re.search(r"<xbrli:endDate>([^<]+)</xbrli:endDate>", body)
+        i = re.search(r"<xbrli:instant>([^<]+)</xbrli:instant>", body)
+        try:
+            if a and b:
+                d0 = datetime.date.fromisoformat(a.group(1).strip()); d1 = datetime.date.fromisoformat(b.group(1).strip())
+                if 340 <= (d1 - d0).days <= 380: ctx[m.group(1)] = ("f", d1.year)
+            elif i: ctx[m.group(1)] = ("s", int(i.group(1).strip()[:4]))
+        except ValueError: continue
+    out = {}
+    for m in re.finditer(r"<ix:nonFraction([^>]*)>(.*?)</ix:nonFraction>", html, re.S):
+        a, txt = m.group(1), re.sub(r"<[^>]+>", "", m.group(2))
+        nm = re.search(r'name="([^"]+)"', a); cr = re.search(r'contextRef="([^"]+)"', a)
+        if not nm or not cr or cr.group(1) not in ctx: continue
+        pref, _, tag = nm.group(1).partition(":")
+        if pref in ("dei", "srt", "ecd", "ffd") or not RE_CT.search(tag): continue
+        tipo, anno = ctx[cr.group(1)]
+        if tipo == "f" and not RE_CT_FLUSSO.search(tag): continue
+        if re.search(r"Impairment|Tax|Percent|Ratio|Useful|Weighted|Number|Shares|Revenue|Expense", tag, re.I) and not re.search(r"Amortiz", tag, re.I): continue
+        try: v = float(txt.replace(",", "").strip())
+        except ValueError: continue
+        sc = re.search(r'scale="(-?\d+)"', a); v *= 10 ** int(sc.group(1)) if sc else 1
+        if 'sign="-"' in a: v = -v
+        out.setdefault(pref + ":" + tag, {}).setdefault(anno, v)
+    return out
+
+def contenuti_mappa(raw):
+    """sceglie dai fatti letti: aggiunte ai contenuti, ammortamento dei contenuti, variazione passivita', passivita' sui contenuti (saldo).
+    Per ogni concetto elenca i tag candidati in ordine di priorita' e riempie gli anni mancanti con i successivi (alternative, mai somme).
+    Restituisce {concetto: {anno: mln}} e {concetto: tag}. Nessuna stima: solo cio' che il bilancio dichiara."""
+    def trova(pred, preferiti=()):
+        lista = [t for t in preferiti if t in raw]
+        lista += sorted([t for t in raw if t not in lista and pred(t.split(":", 1)[1])], key=len)
+        return lista
+    ct = {
+        "ctAdd":  trova(lambda t: re.search(r"Addition", t, re.I) and RE_CT.search(t) and not re.search(r"Liabilit|Amortiz", t, re.I), ("nflx:AdditionstoStreamingContentAssets", "nflx:AdditionsToContentAssets")),
+        "ctAmm":  trova(lambda t: re.search(r"Amortiz", t, re.I) and RE_CT.search(t) and not re.search(r"Liabilit", t, re.I), ("nflx:CostofServicesAmortizationofStreamingContentAssets", "nflx:AmortizationOfContentAssets")),
+        "ctNetCF": trova(lambda t: re.search(r"IncreaseDecrease", t) and re.search(r"Film|Content|Programming", t) and not re.search(r"Liabilit|Payable|Revenue", t), ("us-gaap:IncreaseDecreaseInFilmCosts1", "us-gaap:IncreaseDecreaseInFilmCosts")),
+        "ctChg":  trova(lambda t: re.search(r"Liabilit", t, re.I) and re.search(r"Change|IncreaseDecrease", t, re.I) and RE_CT.search(t), ("nflx:ChangeInStreamingContentLiabilities",)),
+        "ctLiabC": trova(lambda t: re.search(r"ContentLiabilit", t, re.I) and re.search(r"Current", t, re.I) and not re.search(r"Noncurrent|NonCurrent|Change", t, re.I)),
+        "ctLiabN": trova(lambda t: re.search(r"ContentLiabilit", t, re.I) and re.search(r"Noncurrent|NonCurrent", t, re.I) and not re.search(r"Change", t, re.I)),
+    }
+    val, usato = {}, {}
+    for k, lista in ct.items():
+        for t in lista:
+            for y, v in raw[t].items():
+                if y in val.setdefault(k, {}): continue
+                val[k][y] = round((abs(v) if k in ("ctAdd", "ctAmm") else v) / 1e6, 1)
+                usato.setdefault(k, {})[y] = t
+        if not val.get(k): val.pop(k, None)
+    # aggiunte e ammortamento servono solo in coppia (altrimenti l'ammortamento letto e' parziale)
+    if not (val.get("ctAdd") and val.get("ctAmm")):
+        for k in ("ctAdd", "ctAmm"): val.pop(k, None); usato.pop(k, None)
+    # reinvestimento netto in contenuti (ctNet): aggiunte - ammortamento, oppure la riga netta del rendiconto (positivo = investimento)
+    net, nu = {}, {}
+    for y in sorted(val.get("ctAdd", {})):
+        if y in val.get("ctAmm", {}): net[y] = round(val["ctAdd"][y] - val["ctAmm"][y], 1); nu[y] = "aggiunte - ammortamento"
+    for y, v in val.get("ctNetCF", {}).items():
+        if y not in net: net[y] = v; nu[y] = "riga netta del rendiconto (%s)" % usato["ctNetCF"][y]
+    if net: val["ctNet"] = net; usato["ctNet"] = nu
+    return val, usato
+
+def contenuti_da_companyfacts(cfs):
+    """Stessa lettura dei contenuti, ma dai companyfacts di TUTTE le tassonomie (anche quelle dell'azienda, es. nflx, dis): storia completa.
+    {prefisso:tag: {anno: USD}}; flussi di circa 12 mesi e saldi, ultimo deposito 10-K di ogni anno."""
+    out = {}
+    for cf in cfs:
+        for pref, tags in cf.get("facts", {}).items():
+            if pref in ("dei", "srt", "ecd", "ffd"): continue
+            for tg, o in tags.items():
+                if not RE_CT.search(tg): continue
+                flusso = False
+                if re.search(r"Impairment|Tax|Percent|Ratio|Useful|Weighted|Number|Shares|Revenue|Expense", tg, re.I) and not re.search(r"Amortiz", tg, re.I): continue
+                best = {}
+                for x in o.get("units", {}).get("USD", []):
+                    if x.get("form") != "10-K" or x.get("fp") != "FY": continue
+                    if "start" in x:
+                        d = (datetime.date.fromisoformat(x["end"]) - datetime.date.fromisoformat(x["start"])).days
+                        if not 340 <= d <= 380: continue
+                        flusso = True
+                    y = x["end"][:4]
+                    if y not in best or x["filed"] > best[y]["filed"]: best[y] = x
+                if flusso and not RE_CT_FLUSSO.search(tg): continue
+                if best: out.setdefault(pref + ":" + tg, {}).update({int(y): v["val"] for y, v in best.items()})
+    return out
+
+
+_STOP = {"inc", "corp", "corporation", "co", "company", "ltd", "plc", "the", "de", "llc", "holdings", "group", "and", "of", "new", "lp", "sa", "nv", "ag"}
+def _tokens(n):
+    return [t for t in re.sub(r"[^a-z0-9 ]", " ", (n or "").lower()).split() if t not in _STOP]
+
+def _anni_10k(sub):
+    """anni (di deposito) dei 10-K di un CIK, dai depositi recenti e dai file storici"""
+    ys = []
+    def agg(f): ys.extend(int(d[:4]) for d, fm in zip(f.get("filingDate", []), f.get("form", [])) if fm in ("10-K", "10-K405", "10-KT"))
+    agg(sub["filings"]["recent"])
+    for fl in sub["filings"].get("files", []):
+        try: agg(get("https://data.sec.gov/submissions/" + fl["name"]))
+        except Exception: pass
+    return sorted(set(ys))
+
+def predecessori(cik, TK, ciks_noti, avvisi, anni_min=10):
+    """CAMBIO DI CIK AUTOMATICO (societa' ricostituite, es. Disney 2019): se i 10-K del CIK attuale coprono meno di 'anni_min' anni cerca
+    i CIK della stessa societa' prima del cambio, per nome (attuale e precedenti), con la ricerca di EDGAR, e li ACCETTA solo se:
+    nome simile (almeno meta' delle parole in comune e stessa prima parola) E (stesso SIC oppure nome quasi uguale), hanno almeno 2 10-K,
+    e la loro ultima uscita 10-K cade vicino all'inizio dei 10-K del CIK attuale (da 3 anni prima a 1 dopo).
+    Se qualcosa non va non aggiunge nulla. Il file cik_alias.json resta valido e si somma."""
+    try:
+        sub = get("https://data.sec.gov/submissions/CIK%s.json" % cik)
+        ys = _anni_10k(sub)
+        if not ys or (max(ys) - min(ys) + 1) >= anni_min: return []
+        primo = min(ys)
+        nomi = [sub.get("name", "")] + [f.get("name", "") for f in sub.get("formerNames", [])]
+        quer = [" ".join(_tokens(n)[:2]) for n in nomi if _tokens(n)]
+        cand = {}
+        for q in dict.fromkeys(quer):
+            try: j = get("https://efts.sec.gov/LATEST/search-index?keysTyped=" + urllib.parse.quote(q))
+            except Exception as e: print("  predecessori: ricerca '%s' non riuscita (%s)" % (q, e)); continue
+            for h in (j.get("hits", {}) or {}).get("hits", []):
+                src = h.get("_source", {}) or {}
+                for c in [h.get("_id")] + list(src.get("ciks", []) or []) + [src.get("cik")]:
+                    c = re.sub(r"\D", "", str(c or ""))
+                    if c and len(c) <= 10 and int(c) > 0: cand["%010d" % int(c)] = 1
+        tms = [set(_tokens(n)) for n in nomi if _tokens(n)]
+        trovati = []
+        for c in cand:
+            if c == cik or c in ciks_noti: continue
+            try:
+                sc = get("https://data.sec.gov/submissions/CIK%s.json" % c)
+                tns = [set(_tokens(n)) for n in [sc.get("name", "")] + [f.get("name", "") for f in sc.get("formerNames", [])] if _tokens(n)]
+                if not tns or not tms: continue
+                simil = max(len(a & b) / float(len(b)) for a in tns for b in tms)   # parole in comune tra tutti i nomi (attuali e precedenti)
+                sic_ok = bool(sc.get("sic")) and str(sc.get("sic")) == str(sub.get("sic"))
+                ysc = _anni_10k(sc)
+                if len(ysc) < 2: continue
+                vicino = (primo - 3) <= max(ysc) <= (primo + 1)
+                if simil >= 0.5 and (sic_ok or simil >= 0.8) and vicino:
+                    trovati.append(c); avvisi.append("CAMBIO CIK: trovato in automatico il predecessore %s (%s), 10-K %d-%d: da verificare" % (c, sc.get("name"), min(ysc), max(ysc)))
+            except Exception as e: print("  predecessori: %s non letto (%s)" % (c, e))
+        return trovati
+    except Exception as e:
+        print("  predecessori: ricerca non riuscita (%s)" % e); return []
+
+MP = None
+def main(TK):
+    global MP
+    t0 = time.time()
+    ENDS.clear()
+    if MP is None: MP = get("https://www.sec.gov/files/company_tickers.json")
+    mp = MP
+    cik = next(("%010d" % v["cik_str"] for v in mp.values() if v["ticker"].upper() == TK), None)
+    if not cik: raise RuntimeError("Ticker non trovato: " + TK)
+    ciks = [cik] + [c for c in carica_alias().get(TK, []) if c != cik]
+    avv0 = []
+    if os.environ.get("PREDECESSORI", "1") != "0":
+        ciks += [c for c in predecessori(cik, TK, ciks, avv0) if c not in ciks]
+    cfs = []
+    for c in ciks:
+        try: cfs.append(get("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % c))
+        except Exception as e: print("  %s: companyfacts non disponibile (%s)" % (c, e))
+    gaap = unisci(cfs)
+    GL = {k.lower(): k for k in gaap}
+    res = {"ticker": TK, "cik": cik, "cik_usati": ciks, "concetti": {}, "tag_usato": {}, "custom": {}, "avvisi": list(avv0), "candidati": {}}
+    righe, sez = [], ""
+    for c in CAT:
+        if len(c) == 2: righe.append(("§", c[1])); continue
+        k, desc, tags = c
+        val, usato = {}, {}
+        for tg in tags:
+            real = GL.get(tg.lower())
+            if real:
+                for y, v in annuali(gaap[real]).items():
+                    if y not in val: val[y] = round(v / 1e6, 1); usato[y] = tg
+        res["concetti"][k] = val; res["tag_usato"][k] = usato
+        righe.append((desc, val))
+        if val and max(val) >= 2022 and max(val) < 2025 and min(val) <= 2022:
+            res["avvisi"].append("%s: ultimo anno %d (mancano anni recenti)" % (desc, max(val)))
+        if k in ("dCur", "dNon", "dTot", "dBrev", "opLiab", "finLiab", "eqMeth", "ltInv", "afsDeb", "eqPriv") and (not val or max(val) < 2025):
+            c = candidati(gaap, k, ALLTAGS)
+            if c: res["candidati"][k] = c
+    res["fine_anno"] = {y: max(e, key=e.get) for y, e in ENDS.items()}
+    # riserva: molte aziende (es. AMD per Xilinx) riportano le azioni date per un'acquisizione solo nella voce non monetaria del rendiconto.
+    # Si usa solo dove manca il dato specifico e solo per importi grandi (>= 250 mln), per non contare piccole emissioni di azioni.
+    ac, sn = res["concetti"].setdefault("acqStock", {}), res["concetti"].get("stkNC", {})
+    for y, v in sn.items():
+        if y not in ac and v >= 250:
+            ac[y] = v; res["tag_usato"].setdefault("acqStock", {})[y] = "StockIssued1 (riserva, >=250 mln)"
+            res["avvisi"].append("%d: acquisizione pagata in azioni letta dalla voce non monetaria del rendiconto (StockIssued1): %d mln, da verificare nella nota Acquisizioni" % (y, v))
+    deriva(res)
+    righe.append(("§", "DERIVATI (regole generali)"))
+    righe.append(("Debito totale = quota corrente + non corrente (se manca il totale)", res["derivati"]["dTotCalc"]))
+    righe.append(("Debiti a breve = debito corrente totale - quota corrente LT", res["derivati"]["dBrevDer"]))
+    # tag propri: ultimi 10-K in iXBRL
+    ks = []
+    for c in ciks:
+        try:
+            full = get("https://data.sec.gov/submissions/CIK%s.json" % c)
+            if "sic" not in res and full.get("sic"):
+                res["sic"] = full.get("sic"); res["sic_descrizione"] = full.get("sicDescription"); res["chiusura_esercizio"] = full.get("fiscalYearEnd"); res["nome"] = full.get("name")
+            sub = full["filings"]["recent"]
+            ks += [(sub["filingDate"][i], sub["accessionNumber"][i], sub["primaryDocument"][i], c) for i, f in enumerate(sub["form"]) if f == "10-K"]
+            # 'recent' contiene solo gli ultimi depositi (per chi ne fa molti, es. moduli 4 di Netflix, copre 2-3 anni): se i 10-K sono meno di 10 si leggono i file storici
+            for fl in full["filings"].get("files", []):
+                if sum(1 for k in ks if k[3] == c) >= NK10: break
+                try:
+                    h = get("https://data.sec.gov/submissions/" + fl["name"])
+                    ks += [(h["filingDate"][i], h["accessionNumber"][i], h["primaryDocument"][i], c) for i, f in enumerate(h["form"]) if f == "10-K"]
+                except Exception as e: print("  %s: file storico dei depositi non letto (%s)" % (fl.get("name"), e))
+        except Exception as e: print("  %s: elenco depositi non disponibile (%s)" % (c, e))
+    ks = sorted(ks, reverse=True)[:NK10]
+    acqx, dbgx = {}, []
+    storico, stor_src = {}, {}
+    ctraw = {}
+    try:
+        for tag, byy in contenuti_da_companyfacts(cfs).items(): ctraw.setdefault(tag, {}).update(byy)
+    except Exception as e: print("  contenuti da companyfacts: non letti (%s)" % e)
+    for d, acc, doc, cc in ks:
+        try: html = get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (int(cc), acc.replace("-", ""), doc), True)
+        except Exception as e: print("10-K %s non scaricato: %s" % (d, e)); continue
+        try:
+            for y, o in prospetti_da_ixbrl(html).items():
+                # ogni anno si prende dal SUO 10-K (come "as reported"); i 10-K sono in ordine dal piu' recente: se l'anno e' gia' stato preso dal 10-K proprio non si cambia
+                if y not in storico: storico[y] = o; stor_src[y] = d
+                else:
+                    for k in ("i", "b", "c"):
+                        if k in o and k not in storico[y]: storico[y][k] = o[k]
+        except Exception as e: print("  prospetti dal 10-K: non letti (%s)" % e)
+        try:
+            for y, v in acq_azioni_da_ixbrl(html, dbgx).items(): acqx.setdefault(y, v)
+        except Exception as e: print("  acquisizioni in azioni dal 10-K: non lette (%s)" % e)
+        try:
+            for tag, byy in contenuti_da_ixbrl(html).items():
+                t = ctraw.setdefault(tag, {})
+                for y, v in byy.items(): t.setdefault(y, v)
+        except Exception as e: print("  contenuti dal 10-K: non letti (%s)" % e)
+        for tag, byy in custom_da_ixbrl(html).items():
+            t = res["custom"].setdefault(tag, {})
+            for y, v in byy.items():
+                if y not in t: t[y] = round(v / 1e6, 1)
+    # riserva 2: azioni date per acquisizioni lette dal prospetto del patrimonio netto del 10-K (dove la SEC non ha il valore senza colonna)
+    res["debug_acq_ixbrl"] = dbgx
+    # prospetti as-reported dal 10-K (conto economico, stato patrimoniale, rendiconto) dal 2016: servono a completare gli anni che FMP non ha
+    ann_min = max(storico) - 11 if storico else 0
+    res["storico"] = {str(y): o for y, o in sorted(storico.items(), reverse=True) if y > ann_min}
+    res["avvisi"].append("Prospetti 10-K letti per gli anni: %s" % ", ".join(str(y) for y in sorted(storico))) if storico else None
+    # contenuti capitalizzati (film, serie): aggiunte, ammortamento, passivita'. Il motore usa aggiunte - ammortamento come reinvestimento.
+    try:
+        cv, cu = contenuti_mappa(ctraw)
+        for k, v in cv.items(): res["concetti"][k] = v; res["tag_usato"][k] = cu[k]
+        res["contenuti_letti"] = {t: {str(y): round(x / 1e6, 1) for y, x in b.items()} for t, b in sorted(ctraw.items())}
+        if cv.get("ctNet"):
+            res["avvisi"].append("Contenuti capitalizzati letti: reinvestimento netto in contenuti (ctNet) dal %d al %d; se non e' una grande media/tv controllare che sia davvero un investimento" % (min(cv["ctNet"]), max(cv["ctNet"])))
+        elif ctraw:
+            res["avvisi"].append("Righe sui contenuti trovate ma non riconosciute (vedi contenuti_letti): controllare i nomi")
+    except Exception as e: print("  contenuti: non mappati (%s)" % e)
+    ac = res["concetti"].setdefault("acqStock", {})
+    for y, v in sorted(acqx.items()):
+        if y not in ac and v >= 250:
+            ac[y] = v; res["tag_usato"].setdefault("acqStock", {})[y] = "StockIssuedDuringPeriodValueAcquisitions (prospetto patrimonio netto 10-K, >=250 mln)"
+            res["avvisi"].append("%d: acquisizione pagata in azioni letta dal prospetto del patrimonio netto del 10-K: %d mln, da verificare nella nota Acquisizioni" % (y, v))
+    try: sic = int(res.get("sic") or 0)
+    except ValueError: sic = 0
+    res["ambito"] = "ok"
+    if 6000 <= sic <= 6799:
+        res["ambito"] = "finanziario/immobiliare: le regole su debito e capitale non valgono"
+        res["avvisi"].append("FUORI PORTATA (SIC %s %s)" % (sic, res.get("sic_descrizione")))
+    if not gaap:
+        res["ambito"] = "senza dati us-gaap: probabile emittente estero (20-F)"
+        res["avvisi"].append("FUORI PORTATA: nessun dato us-gaap (probabile 20-F)")
+    if not any(res["concetti"].values()): res["avvisi"].append("NESSUN DATO: possibile cambio di CIK (aggiungere l'alias in cik_alias.json)")
+    json.dump(res, open(os.path.join(OUT, "sec_%s.json" % TK), "w"), indent=1, ensure_ascii=False)
+    out = ["%s (CIK %s) - valori in milioni di dollari" % (TK, cik), "%-62s" % "concetto" + " ".join("%8d" % y for y in ANNI)]
+    for desc, val in righe:
+        if desc == "§": out.append("\n--- " + val + " ---"); continue
+        out.append("%-62s" % desc[:62] + " ".join(("%8s" % format(round(val[y]), ",")) if y in val else "%8s" % "." for y in ANNI))
+    out.append("\n--- TAG PROPRI DELL'AZIENDA (estensioni, dai 10-K in iXBRL) ---")
+    for tag, byy in sorted(res["custom"].items()):
+        out.append("%-62s" % tag[:62] + " ".join(("%8s" % format(round(byy[y]), ",")) if y in byy else "%8s" % "." for y in ANNI))
+    if res["avvisi"]:
+        out.append("\n--- AVVISI ---"); out += res["avvisi"]
+    if res["candidati"]:
+        out.append("\n--- TAG CANDIDATI (non in catalogo, con valori 2023+) ---")
+        for k, lst in res["candidati"].items():
+            for c in lst: out.append("%s: %s %s" % (k, c["tag"], c["valori"]))
+    out.append("\nTempo: %d s. File scritto: sec_%s.json" % (time.time() - t0, TK))
+    txt = "\n".join(out); print(txt); main.ultimo = res; open(os.path.join(OUT, "sec_%s_tabella.txt" % TK), "w", encoding="utf-8").write(txt)
+
+if __name__ == "__main__":
+    ko, cop = [], []
+    for t in TICKERS:
+        try:
+            main(t); r = main.ultimo; print("OK", t)
+            c = r["concetti"]; Y = datetime.date.today().year - 1
+            ha = lambda *ks: "si" if any(any(y >= Y for y in c.get(k, {})) for k in ks) else "NO"
+            cop.append("%-7s %-10s debito:%-3s leasing:%-3s invest:%-3s avvisi:%d  %s" % (t, "SIC " + str(r.get("sic", "?")), ha("dTot", "dNon", "dCur"), ha("opLiab", "opNon", "finLiab", "finNon"), ha("eqPriv", "eqMeth", "afsDeb", "mktNon", "ltInv"), len(r["avvisi"]), "" if r["ambito"] == "ok" else "[" + r["ambito"][:40] + "]"))
+        except Exception as e:
+            ko.append(t); print("ERRORE", t, e); cop.append("%-8s ERRORE: %s" % (t, str(e)[:80]))
+    open(os.path.join(OUT, "_copertura.txt"), "w", encoding="utf-8").write("\n".join(cop) + "\n")
+    print("Falliti:", ko or "nessuno")
+    if len(ko) == len(TICKERS): sys.exit(1)
