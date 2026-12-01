@@ -82,11 +82,20 @@ def tagp(tag):
     return r.lower(), p.lower() not in ("us-gaap", "ifrs-full")
 
 def sezione_rendiconto(righe):
-    out, cur, chiuse = [], None, set()
+    out, cur, chiuse, in_membro = [], None, set(), False
     rx = {k: re.compile(v) for k, v in REG_SEZ["rendiconto"].items()}
     tot = {k: re.compile(v) for k, v in REG_SEZ["totali_rendiconto"].items()}
     for lab, tag, v in righe:
         t, _ = tagp(tag)
+        if v is None and re.search(r"\[member\]\s*$", lab.lower()):
+            in_membro = True; cur = "membro"; out.append([cur, lab, tag, v]); continue
+        if in_membro and v is None:
+            l = lab.lower()
+            if re.search(r"investing", l): cur = "investimenti_membri"
+            elif re.search(r"financing|operating", l): cur = "altro_membri"
+            out.append([cur, lab, tag, v]); continue
+        if in_membro:
+            out.append([cur, lab, tag, v]); continue
         if v is None:
             l = lab.lower()
             if re.search(r"supplemental|non-?cash (investing|financing)|disclosure", l): cur = "riepilogo"
@@ -192,7 +201,13 @@ def segno(tag, v):
 
 def capex(rows):
     rows = [[a, b, c, (segno(c, d) if d is not None and not re.match(r"netcash", tagp(c)[0]) else d)] for a, b, c, d in rows]
-    inv = [r for r in rows if r[0] == "investimenti" and r[3] is not None]
+    inv = []
+    for r in rows:
+        if r[0] == "investimenti" and r[3] is not None:
+            inv.append(r)
+            t_ = tagp(r[2])[0]
+            if re.match(r"netcashprovidedbyusedininvestingactivities", t_) and "continuingoperations" not in t_ and "discontinued" not in t_:
+                break   # un solo blocco: i bilanci con piu' registranti (capogruppo + controllate) ripetono la sezione
     totrow = [r for r in inv if re.match(r"netcashprovidedbyusedininvestingactivities", tagp(r[2])[0])]
     tot = totrow[-1][3] if totrow else None
     linee = [r for r in inv if r not in totrow]
@@ -212,8 +227,23 @@ def capex(rows):
         if not done: ris.append([tg, v, chk])
     cap = sum(x[1] for x in ris) if ris else None
     somma = -(cap or 0) + sum(v for _, v in esc)
+    # righe capex dentro blocchi 'Member' (es. VLO: 'excluding VIEs', 'DGD', 'Other VIEs'): si aggiungono SOLO se fanno quadrare col totale
+    membri = [r for r in rows if r[0] == "investimenti_membri" and r[3] is not None]
+    cap_m = 0.0; membri_usati = []
+    tol0 = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
+    if membri and tot is not None and abs(somma - tot) > tol0:
+        neg = [r for r in membri if r[3] < 0 and not RE_ESCL.search(tagp(r[2])[0] + re.sub(r"[^a-z]", "", r[1].lower()) if tagp(r[2])[1] else tagp(r[2])[0])]
+        resto = sum(r[3] for r in membri) - sum(r[3] for r in neg)
+        if abs((somma + sum(r[3] for r in membri)) - tot) <= tol0:
+            cap_m = -sum(r[3] for r in neg); membri_usati = [r[2] or r[1] for r in neg]
+            cap = (cap or 0) + cap_m; somma = somma + sum(r[3] for r in membri)
     tol = max(REG_CAPEX["tolleranza_assoluta_mln"] * 1e6, REG_CAPEX["tolleranza_relativa"] * abs(tot or 0))
     quadra = None if tot is None else abs(somma - tot) <= tol
+    if quadra is False:   # righe duplicate (stesso importo con due tag diversi, es. costi di rimozione = spese non-utility): si prova togliendo una copia
+        vals = [r[3] for r in linee]
+        for v_ in set(round(x, -3) for x in vals if x):
+            if sum(1 for x in vals if round(x, -3) == v_) >= 2 and (abs(somma - tot - v_) <= tol or abs(somma - tot + v_) <= tol):
+                quadra = True; break
     if quadra is False:   # totali parziali (es. 'continuing operations'): la somma deve quadrare con uno dei totali
         corr = 0.0; ok = False
         for r in inv:
@@ -225,7 +255,7 @@ def capex(rows):
         quadra = ok
     dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
     return {"capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
-            "voci": [x[0] for x in ris], "escluse": [e[0] for e in esc], "dubbie": dubbie}
+            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie}
 
 def trova_report(fs):
     out = {}
@@ -264,12 +294,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 9: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 11: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 9, "fine_esercizio": rd, "report": rp}
+        e = {"v": 11, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
