@@ -1567,7 +1567,7 @@
 "passivo_corrente": 16
 },
 "bs|us-gaap_AccountsPayableCurrent": {
-"passivo_corrente": 1046,
+"passivo_corrente": 1045,
 "patrimonio": 113,
 "passivo": 17
 },
@@ -1605,7 +1605,7 @@
 "attivo": 7
 },
 "bs|us-gaap_AccountsReceivableNetCurrent": {
-"attivo_corrente": 1139,
+"attivo_corrente": 1138,
 "attivo": 9,
 "null": 1,
 "patrimonio": 4
@@ -1650,7 +1650,7 @@
 "passivo_corrente": 12
 },
 "bs|us-gaap_AccruedLiabilitiesCurrent": {
-"passivo_corrente": 458,
+"passivo_corrente": 457,
 "patrimonio": 58,
 "passivo": 3
 },
@@ -1693,12 +1693,12 @@
 "patrimonio": 25
 },
 "bs|us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax": {
-"patrimonio": 1541,
+"patrimonio": 1540,
 "passivo": 7,
 "passivo_corrente": 2
 },
 "bs|us-gaap_AdditionalPaidInCapital": {
-"patrimonio": 581,
+"patrimonio": 580,
 "passivo_corrente": 1,
 "passivo": 1
 },
@@ -1736,14 +1736,14 @@
 "passivo": 203
 },
 "bs|us-gaap_Assets": {
-"attivo": 1521,
+"attivo": 1520,
 "attivo_corrente": 189,
 "null": 47,
 "patrimonio": 28,
 "passivo": 1
 },
 "bs|us-gaap_AssetsCurrent": {
-"attivo_corrente": 1496,
+"attivo_corrente": 1495,
 "patrimonio": 2
 },
 "bs|us-gaap_AssetsHeldForSaleNotPartOfDisposalGroup": {
@@ -1889,7 +1889,7 @@
 "null": 1
 },
 "bs|us-gaap_CashAndCashEquivalentsAtCarryingValue": {
-"attivo_corrente": 1359,
+"attivo_corrente": 1358,
 "attivo": 127,
 "null": 37,
 "patrimonio": 10
@@ -1928,7 +1928,7 @@
 "passivo": 1
 },
 "bs|us-gaap_CommitmentsAndContingencies": {
-"patrimonio": 15,
+"patrimonio": 14,
 "passivo": 1,
 "passivo_corrente": 5
 },
@@ -1968,7 +1968,7 @@
 "passivo": 1
 },
 "bs|us-gaap_CommonStockValue": {
-"patrimonio": 1402,
+"patrimonio": 1401,
 "passivo_corrente": 1,
 "passivo": 1
 },
@@ -2066,7 +2066,7 @@
 "patrimonio": 1
 },
 "bs|us-gaap_DebtCurrent": {
-"passivo_corrente": 300,
+"passivo_corrente": 299,
 "patrimonio": 63,
 "passivo": 27
 },
@@ -2148,7 +2148,7 @@
 "passivo": 5
 },
 "bs|us-gaap_DeferredIncomeTaxAssetsNet": {
-"attivo": 325,
+"attivo": 324,
 "null": 1,
 "patrimonio": 2,
 "attivo_corrente": 19
@@ -2486,7 +2486,7 @@
 "patrimonio": 40
 },
 "bs|us-gaap_Goodwill": {
-"attivo": 1110,
+"attivo": 1109,
 "attivo_corrente": 68,
 "null": 27,
 "patrimonio": 15
@@ -2537,7 +2537,7 @@
 "attivo": 25
 },
 "bs|us-gaap_IntangibleAssetsNetExcludingGoodwill": {
-"attivo": 728,
+"attivo": 727,
 "attivo_corrente": 12,
 "null": 1,
 "patrimonio": 2
@@ -2588,7 +2588,7 @@
 "attivo_corrente": 10
 },
 "bs|us-gaap_InventoryNet": {
-"attivo_corrente": 943,
+"attivo_corrente": 942,
 "attivo": 39,
 "null": 1,
 "patrimonio": 4
@@ -2663,17 +2663,17 @@
 "attivo": 6
 },
 "bs|us-gaap_Liabilities": {
-"passivo": 1038,
+"passivo": 1037,
 "passivo_corrente": 106,
 "patrimonio": 65
 },
 "bs|us-gaap_LiabilitiesAndStockholdersEquity": {
-"patrimonio": 1656,
+"patrimonio": 1655,
 "passivo": 25,
 "passivo_corrente": 3
 },
 "bs|us-gaap_LiabilitiesCurrent": {
-"passivo_corrente": 1364,
+"passivo_corrente": 1363,
 "patrimonio": 134
 },
 "bs|us-gaap_LiabilitiesNoncurrent": {
@@ -2807,7 +2807,7 @@
 "passivo_corrente": 1
 },
 "bs|us-gaap_LongTermDebtNoncurrent": {
-"passivo": 694,
+"passivo": 693,
 "passivo_corrente": 135,
 "patrimonio": 40
 },
@@ -2857,7 +2857,7 @@
 "attivo_corrente": 6
 },
 "bs|us-gaap_MarketableSecuritiesCurrent": {
-"attivo_corrente": 169
+"attivo_corrente": 168
 },
 "bs|us-gaap_MarketableSecuritiesNoncurrent": {
 "attivo_corrente": 8,
@@ -2988,11 +2988,11 @@
 "patrimonio": 20
 },
 "bs|us-gaap_OperatingLeaseLiabilityNoncurrent": {
-"passivo": 317,
+"passivo": 316,
 "passivo_corrente": 112
 },
 "bs|us-gaap_OperatingLeaseRightOfUseAsset": {
-"attivo": 379,
+"attivo": 378,
 "attivo_corrente": 81,
 "null": 8,
 "patrimonio": 10
@@ -3021,7 +3021,7 @@
 "attivo": 5
 },
 "bs|us-gaap_OtherAssetsNoncurrent": {
-"attivo": 1229,
+"attivo": 1228,
 "attivo_corrente": 185,
 "passivo_corrente": 4,
 "patrimonio": 3
@@ -3071,7 +3071,7 @@
 "passivo": 3
 },
 "bs|us-gaap_OtherLiabilitiesNoncurrent": {
-"passivo": 1107,
+"passivo": 1106,
 "passivo_corrente": 155,
 "patrimonio": 1
 },
@@ -3194,7 +3194,7 @@
 "passivo": 1
 },
 "bs|us-gaap_PreferredStockValueOutstanding": {
-"patrimonio": 61,
+"patrimonio": 60,
 "passivo": 1
 },
 "bs|us-gaap_PreferredUnitsPreferredPartnersCapitalAccounts": {
@@ -3209,7 +3209,7 @@
 "attivo_corrente": 10
 },
 "bs|us-gaap_PrepaidExpenseAndOtherAssetsCurrent": {
-"attivo_corrente": 559
+"attivo_corrente": 558
 },
 "bs|us-gaap_PrepaidExpenseCurrent": {
 "attivo_corrente": 181
@@ -3249,7 +3249,7 @@
 "patrimonio": 4
 },
 "bs|us-gaap_PropertyPlantAndEquipmentNet": {
-"attivo": 1215,
+"attivo": 1214,
 "attivo_corrente": 42,
 "null": 12,
 "patrimonio": 2
@@ -3441,7 +3441,7 @@
 "passivo": 2
 },
 "bs|us-gaap_RetainedEarningsAccumulatedDeficit": {
-"patrimonio": 1580,
+"patrimonio": 1579,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -3544,7 +3544,7 @@
 "passivo": 11
 },
 "bs|us-gaap_StockholdersEquity": {
-"patrimonio": 1414,
+"patrimonio": 1413,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -12897,7 +12897,7 @@
 "null": 73
 },
 "is|us-gaap_CommonStockDividendsPerShareDeclared": {
-"null": 147
+"null": 146
 },
 "is|us-gaap_Communication": {
 "null": 3
@@ -12939,7 +12939,7 @@
 "null": 78
 },
 "is|us-gaap_CostOfGoodsAndServicesSold": {
-"null": 1080
+"null": 1079
 },
 "is|us-gaap_CostOfGoodsAndServicesSoldDepreciationAndAmortization": {
 "null": 9
@@ -13125,13 +13125,13 @@
 "null": 14
 },
 "is|us-gaap_EarningsPerShareBasic": {
-"null": 1358
+"null": 1357
 },
 "is|us-gaap_EarningsPerShareBasicAndDiluted": {
 "null": 12
 },
 "is|us-gaap_EarningsPerShareDiluted": {
-"null": 1327
+"null": 1326
 },
 "is|us-gaap_ElectricDomesticRegulatedRevenue": {
 "null": 6
@@ -13320,7 +13320,7 @@
 "null": 96
 },
 "is|us-gaap_GrossProfit": {
-"null": 389
+"null": 388
 },
 "is|us-gaap_HealthCareOrganizationResidentServiceRevenue": {
 "null": 3
@@ -13359,7 +13359,7 @@
 "null": 26
 },
 "is|us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": {
-"null": 995
+"null": 994
 },
 "is|us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments": {
 "null": 446
@@ -13407,7 +13407,7 @@
 "null": 24
 },
 "is|us-gaap_IncomeTaxExpenseBenefit": {
-"null": 1529
+"null": 1528
 },
 "is|us-gaap_IncrementalCommonSharesAttributableToShareBasedPaymentArrangements": {
 "null": 19
@@ -13461,7 +13461,7 @@
 "null": 8
 },
 "is|us-gaap_InterestExpense": {
-"null": 856
+"null": 855
 },
 "is|us-gaap_InterestExpenseDebt": {
 "null": 61
@@ -13545,7 +13545,7 @@
 "null": 87
 },
 "is|us-gaap_InvestmentIncomeNet": {
-"null": 74
+"null": 73
 },
 "is|us-gaap_InvestmentIncomeNonoperating": {
 "null": 24
@@ -13611,7 +13611,7 @@
 "null": 1292
 },
 "is|us-gaap_NetIncomeLossAttributableToNoncontrollingInterest": {
-"null": 749
+"null": 748
 },
 "is|us-gaap_NetIncomeLossAttributableToNonredeemableNoncontrollingInterest": {
 "null": 27
@@ -13620,7 +13620,7 @@
 "null": 18
 },
 "is|us-gaap_NetIncomeLossAvailableToCommonStockholdersBasic": {
-"null": 432
+"null": 431
 },
 "is|us-gaap_NetIncomeLossAvailableToCommonStockholdersDiluted": {
 "null": 25
@@ -13680,10 +13680,10 @@
 "null": 73
 },
 "is|us-gaap_OperatingExpenses": {
-"null": 342
+"null": 341
 },
 "is|us-gaap_OperatingIncomeLoss": {
-"null": 1185
+"null": 1184
 },
 "is|us-gaap_OperatingLeaseExpense": {
 "null": 14
@@ -13839,7 +13839,7 @@
 "null": 42
 },
 "is|us-gaap_ProfitLoss": {
-"null": 957
+"null": 956
 },
 "is|us-gaap_ProfitLossFromRealEstateOperations": {
 "null": 2
@@ -13929,7 +13929,7 @@
 "null": 9
 },
 "is|us-gaap_RestructuringAndRelatedCostIncurredCost": {
-"null": 19
+"null": 18
 },
 "is|us-gaap_RestructuringCharges": {
 "null": 79
@@ -13998,7 +13998,7 @@
 "null": 72
 },
 "is|us-gaap_SalesRevenueNet": {
-"null": 126
+"null": 125
 },
 "is|us-gaap_SalesRevenueServicesNet": {
 "null": 46
@@ -14013,7 +14013,7 @@
 "null": 92
 },
 "is|us-gaap_SellingGeneralAndAdministrativeExpense": {
-"null": 742
+"null": 741
 },
 "is|us-gaap_ServiceManagementCosts": {
 "null": 4
@@ -14094,13 +14094,13 @@
 "null": 32
 },
 "is|us-gaap_WeightedAverageNumberOfDilutedSharesOutstanding": {
-"null": 1042
+"null": 1041
 },
 "is|us-gaap_WeightedAverageNumberOfShareOutstandingBasicAndDiluted": {
 "null": 7
 },
 "is|us-gaap_WeightedAverageNumberOfSharesOutstandingBasic": {
-"null": 1071
+"null": 1070
 },
 "is|v_DataProcessingFees": {
 "null": 2

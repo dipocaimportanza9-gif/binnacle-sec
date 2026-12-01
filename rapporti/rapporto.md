@@ -32,32 +32,32 @@ Aziende: 141 · 10-K letti: 1390
 - cf us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease: riepilogo=352, altro_membri=103, operativa=2, investimenti_membri=2
 - cf us-gaap_IncomeTaxesPaidNet: riepilogo=543, altro_membri=96, operativa=9, investimenti_membri=2
 - cf us-gaap_InterestPaid: riepilogo=109, operativa=1, None=1
-- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1359, attivo=127, None=37, patrimonio=10
-- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=1139, attivo=9, patrimonio=4, None=1
-- bs us-gaap_InventoryNet: attivo_corrente=943, attivo=39, patrimonio=4, None=1
+- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1358, attivo=127, None=37, patrimonio=10
+- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=1138, attivo=9, patrimonio=4, None=1
+- bs us-gaap_InventoryNet: attivo_corrente=942, attivo=39, patrimonio=4, None=1
 - bs us-gaap_OtherAssetsCurrent: attivo_corrente=888, attivo=3, patrimonio=2, None=1
-- bs us-gaap_AssetsCurrent: attivo_corrente=1496, patrimonio=2
+- bs us-gaap_AssetsCurrent: attivo_corrente=1495, patrimonio=2
 - bs us-gaap_AvailableForSaleSecuritiesNoncurrent: attivo=13, attivo_corrente=1
-- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1215, attivo_corrente=42, None=12, patrimonio=2
-- bs us-gaap_Goodwill: attivo=1110, attivo_corrente=68, None=27, patrimonio=15
-- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=728, attivo_corrente=12, patrimonio=2, None=1
-- bs us-gaap_OtherAssetsNoncurrent: attivo=1229, attivo_corrente=185, passivo_corrente=4, patrimonio=3
-- bs us-gaap_Assets: attivo=1521, attivo_corrente=189, None=47, patrimonio=28, passivo=1
-- bs us-gaap_AccountsPayableCurrent: passivo_corrente=1046, patrimonio=113, passivo=17
-- bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=458, patrimonio=58, passivo=3
+- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1214, attivo_corrente=42, None=12, patrimonio=2
+- bs us-gaap_Goodwill: attivo=1109, attivo_corrente=68, None=27, patrimonio=15
+- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=727, attivo_corrente=12, patrimonio=2, None=1
+- bs us-gaap_OtherAssetsNoncurrent: attivo=1228, attivo_corrente=185, passivo_corrente=4, patrimonio=3
+- bs us-gaap_Assets: attivo=1520, attivo_corrente=189, None=47, patrimonio=28, passivo=1
+- bs us-gaap_AccountsPayableCurrent: passivo_corrente=1045, patrimonio=113, passivo=17
+- bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=457, patrimonio=58, passivo=3
 - bs us-gaap_DeferredRevenueCurrent: passivo_corrente=132, patrimonio=12, attivo_corrente=1
 - bs us-gaap_CommercialPaper: passivo_corrente=58, passivo=1
 - bs us-gaap_LongTermDebtCurrent: passivo_corrente=475, patrimonio=31, attivo_corrente=8
-- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1364, patrimonio=134
+- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1363, patrimonio=134
 - bs us-gaap_DeferredRevenueNoncurrent: passivo=60, passivo_corrente=1
-- bs us-gaap_LongTermDebtNoncurrent: passivo=694, passivo_corrente=135, patrimonio=40
-- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1107, passivo_corrente=155, patrimonio=1
-- bs us-gaap_Liabilities: passivo=1038, passivo_corrente=106, patrimonio=65
+- bs us-gaap_LongTermDebtNoncurrent: passivo=693, passivo_corrente=135, patrimonio=40
+- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1106, passivo_corrente=155, patrimonio=1
+- bs us-gaap_Liabilities: passivo=1037, passivo_corrente=106, patrimonio=65
 - bs us-gaap_CommonStocksIncludingAdditionalPaidInCapital: patrimonio=167, passivo_corrente=1
-- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1580, passivo=7, passivo_corrente=2
-- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1541, passivo=7, passivo_corrente=2
-- bs us-gaap_StockholdersEquity: patrimonio=1414, passivo=7, passivo_corrente=2
-- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=1656, passivo=25, passivo_corrente=3
+- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1579, passivo=7, passivo_corrente=2
+- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1540, passivo=7, passivo_corrente=2
+- bs us-gaap_StockholdersEquity: patrimonio=1413, passivo=7, passivo_corrente=2
+- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=1655, passivo=25, passivo_corrente=3
 - cf us-gaap_DepreciationDepletionAndAmortization: operativa=672, riepilogo=47, altro_membri=25, None=6
 - cf us-gaap_ProceedsFromSaleAndMaturityOfOtherInvestments: investimenti=83, investimenti_membri=5
 - cf us-gaap_InterestPaidNet: riepilogo=716, altro_membri=98, operativa=12, investimenti_membri=2
@@ -127,9 +127,13 @@ Aziende: 141 · 10-K letti: 1390
 - F 2019->2020: us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
 - … altre 72
 
-## Righe contate come capex ma dal nome dubbie (98)
+## Righe contate come capex ma dal nome dubbie (104)
 - C 2023: c_NetCashDivestedFromDeconsolidation
+- COP 2016: cop_Increasedecreaseincapitalaccrual
 - COP 2017: us-gaap_PaymentsForProceedsFromShortTermInvestments
+- COP 2018: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2019: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
+- COP 2020: cop_IncreaseDecreaseInCapitalAccrualAssociatedWithInvestingActivities
 - CRM 2017: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
 - CRM 2018: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
 - CRM 2019: crm_PaymentsForInvestmentsInPrivatelyHeldCompanies
@@ -163,7 +167,9 @@ Aziende: 141 · 10-K letti: 1390
 - LLY 2023: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2024: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
 - LLY 2025: us-gaap_PaymentsToAcquireInProcessResearchAndDevelopment
-- OXY 2019: oxy_PaymentsforProceedsfromEquityInvestmentsandOtherNet
+- OXY 2016: oxy_IncreaseDecreaseInCapitalAccrual
+- OXY 2019: oxy_IncreaseDecreaseinCapitalAccrual, oxy_PaymentsforProceedsfromEquityInvestmentsandOtherNet
+- OXY 2020: oxy_IncreaseDecreaseinCapitalAccrual
 - OXY 2022: oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
 - OXY 2023: oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
 - OXY 2024: us-gaap_PaymentsToAcquireAssetsInvestingActivities, oxy_PaymentsForProceedsFromEquityInvestmentsAndOtherNet
@@ -182,38 +188,24 @@ Aziende: 141 · 10-K letti: 1390
 - PLD 2022: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
 - PLD 2023: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
 - PLD 2024: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
-- PLD 2025: us-gaap_PaymentsForLeasingCostsCommissionsAndTenantImprovements
-- PM 2019: us-gaap_CashDivestedFromDeconsolidation
-- QCOM 2017: us-gaap_PaymentsToAcquireRestrictedInvestments
-- SLB 2024: us-gaap_PaymentsForProceedsFromShortTermInvestments
-- SLB 2025: us-gaap_PaymentsForProceedsFromShortTermInvestments
-- SO 2016: so_PrepaidLongTermServiceAgreement
-- … altre 38
+- … altre 44
 
-## Sezione investimenti NON quadra col totale (60)
+## Sezione investimenti NON quadra col totale (49)
 - AEP 2021: somma righe -5667M vs totale -6434M
 - AEP 2022: somma righe -6544M vs totale -7752M
-- AXP 2016: somma righe 1723M vs totale 1868M
-- BA 2025: somma righe 1161M vs totale 499M
 - BAC 2016: somma righe -25140M vs totale -63143M
 - BAC 2017: somma righe -28009M vs totale -52007M
 - BAC 2018: somma righe -16542M vs totale -71468M
 - BAC 2019: somma righe -43544M vs totale -80630M
-- BAC 2022: somma righe -2414M vs totale -2529M
-- BAC 2023: somma righe -34300M vs totale -35387M
-- COP 2022: somma righe -9261M vs totale -8741M
-- CVX 2018: somma righe -11340M vs totale -12290M
-- CVX 2019: somma righe -12408M vs totale -11458M
 - D 2020: somma righe -6603M vs totale -2916M
 - DD 2019: somma righe -1492M vs totale -2313M
-- ED 2016: somma righe -3481M vs totale -4976M
+- ED 2016: somma righe -3498M vs totale -4976M
 - ED 2018: somma righe -5204M vs totale -5471M
 - ED 2019: somma righe -3567M vs totale -3782M
 - FCX 2016: somma righe -2382M vs totale 3550M
 - FCX 2018: somma righe -5475M vs totale -5018M
 - FCX 2019: somma righe -2555M vs totale -2103M
 - FCX 2020: somma righe -1968M vs totale -1264M
-- GOOGL 2016: somma righe -28737M vs totale -31165M
 - JPM 2017: somma righe -5413M vs totale -10283M
 - JPM 2018: somma righe -68369M vs totale -197993M
 - JPM 2019: somma righe -116405M vs totale -54013M
@@ -228,15 +220,12 @@ Aziende: 141 · 10-K letti: 1390
 - MS 2023: somma righe 7220M vs totale -3084M
 - MS 2024: somma righe 5130M vs totale -29460M
 - MS 2025: somma righe 7276M vs totale -46779M
-- PG 2017: somma righe -4815M vs totale -5689M
 - PLD 2020: somma righe -1380M vs totale -3074M
 - RTX 2016: somma righe -3105M vs totale -2509M
 - RTX 2017: somma righe -2849M vs totale -3019M
 - RTX 2019: somma righe -3274M vs totale -3092M
 - SBUX 2017: somma righe 150M vs totale -850M
 - SBUX 2019: somma righe -720M vs totale -1011M
-- TSLA 2016: somma righe -1637M vs totale -1416M
-- TSLA 2017: somma righe -4196M vs totale -4419M
 - VICI 2023: somma righe -2114196M vs totale -2899095M
 - WEC 2016: somma righe -1114M vs totale -1270M
 - WFC 2016: somma righe -59842M vs totale -122119M
@@ -293,35 +282,26 @@ Aziende: 141 · 10-K letti: 1390
 - YUM 2017
 - YUM 2018
 
-## PESO degli scarti di quadratura (scarto / capex): <5%: 0, <10%: 8, <25%: 18, <50%: 23, <100%: 26, totale 28 (28)
+## PESO degli scarti di quadratura (scarto / capex): <5%: 0, <10%: 4, <25%: 10, <50%: 14, <100%: 17, totale 19 (19)
 - VICI 2023: 318.2%
 - FCX 2016: 210.9%
 - SBUX 2017: 65.8%
 - D 2020: 58.2%
 - DD 2019: 55.0%
 - PLD 2020: 48.0%
-- ED 2016: 40.6%
+- ED 2016: 40.2%
 - FCX 2020: 35.9%
 - RTX 2016: 28.6%
-- PG 2017: 25.8%
-- GOOGL 2016: 23.8%
 - FCX 2018: 23.2%
-- BA 2025: 22.4%
 - AEP 2022: 17.8%
 - FCX 2019: 17.0%
 - SBUX 2019: 16.1%
-- TSLA 2016: 15.3%
 - AEP 2021: 13.3%
 - WEC 2016: 11.0%
-- AXP 2016: 10.5%
 - ED 2018: 7.6%
 - RTX 2017: 7.1%
 - RTX 2019: 7.0%
-- CVX 2018: 6.9%
-- CVX 2019: 6.7%
 - ED 2019: 6.2%
-- TSLA 2017: 5.5%
-- COP 2022: 5.1%
 
 ## Reddito da partecipazioni in faccia ma utile operativo non trovato (14)
 - ADM
@@ -351,8 +331,14 @@ Aziende: 141 · 10-K letti: 1390
 - TMUS: acquisti 4056M
 - TSN: acquisti 559M
 
+## Conto economico non trovato (1)
+- EL 2018
+
 ## Totale investimenti non trovato (1)
 - LIN 2017
+
+## Bilancio non trovato (1)
+- NVDA 2025
 
 ## Partecipazioni equity method — dove sta il reddito e quanto si compra
 - ABBV 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investments in companies over which AbbVie has a significant influence but not a controlling interest are accounted for using the equity method with AbbVie's share of earnings or losses reported in ot»
