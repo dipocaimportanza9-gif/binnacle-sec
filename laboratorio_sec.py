@@ -219,7 +219,7 @@ def capex(rows):
     inv = []
     for r in rows:
         if r[0] == "investimenti" and r[3] is not None:
-            if re.match(r"increasedecrease", tagp(r[2])[0]): continue   # variazioni di circolante: sono del rendiconto operativo (sezione assegnata male), mai capex
+            if re.match(r"increasedecreasein(receivables|accountsreceivable|inventor|accountspayable|accruedliabilit|accruedincometax|otheroperating|deferredrevenue|otherdeferredrevenue|prepaid|employeerelated|contractwithcustomer|otheraccrued)", tagp(r[2])[0]): continue   # variazioni di circolante: sono del rendiconto operativo (sezione assegnata male), mai capex
             inv.append(r)
             t_ = tagp(r[2])[0]
             if re.match(r"netcashprovidedbyusedininvestingactivities", t_) and "continuingoperations" not in t_ and "discontinued" not in t_:
@@ -323,12 +323,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 16: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 17: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 16, "fine_esercizio": rd, "report": rp}
+        e = {"v": 17, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
