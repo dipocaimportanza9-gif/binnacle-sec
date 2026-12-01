@@ -180,14 +180,29 @@ def trova_note(fs, massimo=4, ampia=False):
         if (RE_EQ_NOTA.search(nm) or (ampia and RE_NOTA_AMPIA.search(nm))) and not re.search(r"details|tables|narrative|parenthetical", nm, re.I): out.append((nm, f.group(1)))
     return out[:massimo]
 
+def note_tutte(fs, base, massimo=150):
+    """Fallback: se le note mirate non danno frasi, si leggono TUTTE le pagine di testo del 10-K (come un 'cerca' su tutto il documento)."""
+    out = []; n = 0
+    for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
+        nm_ = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
+        if not nm_ or not f: continue
+        nm = html.unescape(nm_.group(1))
+        if re.search(r"details|tables|parenthetical|cover|balance sheet|statements? of|cash flows", nm, re.I): continue
+        n += 1
+        if n > massimo: break
+        hh = get(base + f.group(1))
+        fr = frasi_note(hh) if hh else []
+        if fr: out.append({"nota": nm, "frasi": fr})
+    return out
+
 def frasi_note(h):
     t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
     out = []
     for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
         l = fr.lower()
-        if re.search(r"equity|investee|affiliate|share of (the )?net (income|loss|earnings)", l) and re.search(r"income|earnings", l) \
+        if re.search(r"equity|investee|affiliate|(proportionate )?share of (the )?(net )?(income|loss|earnings)", l) and re.search(r"income|earnings", l) \
            and re.search(r"recorded|included|reported|presented|classified|recognized|within", l) \
-           and re.search(r"operating|other (income|expense)|non-?operating|equity in|below|above", l):
+           and re.search(r"operating|other[ ,]*\(?(income|expense)|non-?operating|equity in|below|above", l):
             out.append(fr.strip()[:380])
     return out[:3]
 
@@ -336,6 +351,7 @@ def lavora(tk, cik):
                 for nm, fn_ in trova_note(fs):
                     hh = get(base + fn_)
                     if hh: note.append({"nota": nm, "frasi": frasi_note(hh)})
+                if not any(n["frasi"] for n in note): note = note_tutte(fs, base) or note
                 e["note_partecipazioni"] = note
         except Exception as ex:
             e["partecipazioni_errore"] = str(ex)[:120]
@@ -421,6 +437,7 @@ def note_solo(tks):
             hh = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{fn_}")
             fr = frasi_note(hh) if hh else []
             if fr: note.append({"nota": nm, "frasi": fr})
+        if not note: note = note_tutte(fs, f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/")
         imp["anni"][acc]["note_partecipazioni"] = note
         json.dump(imp, open(fn, "w"), separators=(",", ":"))
         print(tk, "note con frasi:", len(note), flush=True)
