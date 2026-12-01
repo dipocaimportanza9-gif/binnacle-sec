@@ -169,6 +169,46 @@ def acquisti_partecipazioni(rows_cf):
             tot += abs(v); voci.append(tag)
     return {"acquisti": tot, "voci": voci}
 
+RE_GAIN_AZ = re.compile(r"^gain(loss)?on(saleof|dispositionof|divestitureof|deconsolidationof)?.*(business|subsidiar|disposalgroup|divestiture|deconsolidation)")
+RE_GAIN_IM = re.compile(r"^gain(loss)?on(saleof|dispositionof)(property|properties|assets|productiveassets|otherassets|propertyplant|realestate|plantandequipment)")
+
+def plusvalenze(e):
+    """Plusvalenze/minusvalenze da cessione: importo, e posizione rispetto all'utile operativo se la riga e' in faccia al conto economico
+    (sopra = dentro il NOPAT, sotto = fuori). Se e' solo nel rendiconto: 'non_in_faccia' (si cerca nelle note)."""
+    is_ = e.get("is") or []; cf = e.get("cf") or []
+    tags = [tagp(r[1])[0] for r in is_]
+    op = [i for i, t in enumerate(tags) if t == "operatingincomeloss"]
+    ebit = is_[op[0]][2] if op else None
+    voci, visti = [], set()
+    def cl(t): return "aziende" if RE_GAIN_AZ.match(t) else ("immobilizzazioni" if RE_GAIN_IM.match(t) else None)
+    for i, r in enumerate(is_):
+        c = cl(tags[i])
+        if c and r[2]:
+            voci.append({"classe": c, "sede": "conto_economico", "tag": r[1], "valore": abs(r[2]),
+                         "pos": "utile_operativo_non_trovato" if not op else ("sotto" if i > op[0] else "sopra")}); visti.add(tags[i])
+    for r in cf:
+        if r[0] != "operativa": continue
+        t = tagp(r[1])[0]; c = cl(t)
+        if c and t not in visti and r[2]:
+            voci.append({"classe": c, "sede": "rendiconto", "tag": r[1], "valore": abs(r[2]), "pos": "non_in_faccia"}); visti.add(t)
+    for v in voci: v["pct_ebit"] = None if not ebit else round(100 * v["valore"] / abs(ebit), 1)
+    return {"ebit": ebit, "voci": voci}
+
+def pos_da_frase_plus(l):
+    """'sopra' = la plusvalenza e' dentro l'utile operativo; 'sotto' = fuori; None = non deciso."""
+    if not re.search(r"gain|loss", l) or not re.search(r"sale|dispos|divest", l) or not re.search(r"business|subsidiar|divestiture|disposal group", l): return None
+    if re.search(r"non-?operating|below operating|interest and other|other,? net|other[ ,]*\(?(income|expense)", l) and not re.search(r"other operating", l): return "sotto"
+    if re.search(r"other operating|operating (income|expense|costs)|selling, general|general and administrative|cost of (sales|goods|revenue|services)|within (net )?(sales|revenue)", l): return "sopra"
+    return None
+
+def frasi_plus(h):
+    t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
+    out = []
+    for fr in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
+        p = pos_da_frase_plus(fr.lower())
+        if p and re.search(r"recorded|included|reported|presented|classified|recognized|within|reflected", fr.lower()): out.append({"frase": fr.strip()[:380], "pos": p})
+    return out[:3]
+
 RE_NOTA_AMPIA = re.compile(r"accounting polic|significant accounting|basis of presentation|nature of operations|investments?|other (income|expense)|supplemental|segment", re.I)
 
 def trova_note(fs, massimo=4, ampia=False):
@@ -180,7 +220,7 @@ def trova_note(fs, massimo=4, ampia=False):
         if (RE_EQ_NOTA.search(nm) or (ampia and RE_NOTA_AMPIA.search(nm))) and not re.search(r"details|tables|narrative|parenthetical", nm, re.I): out.append((nm, f.group(1)))
     return out[:massimo]
 
-def note_tutte(fs, base, massimo=150):
+def note_tutte(fs, base, massimo=150, finder=None):
     """Fallback: se le note mirate non danno frasi, si leggono TUTTE le pagine di testo del 10-K (come un 'cerca' su tutto il documento)."""
     out = []; n = 0
     for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
@@ -191,7 +231,7 @@ def note_tutte(fs, base, massimo=150):
         n += 1
         if n > massimo: break
         hh = get(base + f.group(1))
-        fr = frasi_note(hh) if hh else []
+        fr = (finder or frasi_note)(hh) if hh else []
         if fr: out.append({"nota": nm, "frasi": fr})
     return out
 
@@ -263,6 +303,23 @@ def capex(rows):
         for v_ in set(round(abs(x), -3) for x in vals if x):
             if sum(1 for x in vals if round(abs(x), -3) == v_) >= 2 and (abs(somma - tot - v_) <= tol or abs(somma - tot + v_) <= tol):
                 quadra = True; break
+    recupero = None
+    if quadra is False and tot is not None:   # righe di capex finite fuori dal blocco investimenti (riepilogo / blocchi [Member]): si recuperano solo se fanno quadrare in modo stretto
+        tol2 = max(5e6, 0.005 * abs(tot)); cand = []; visti = set()
+        for r in rows:
+            t_ = tagp(r[2])[0]
+            if r[0] in ("riepilogo", "investimenti_membri") and r[3] and r[3] < 0 and re.match(r"paymentstoacquire", t_) and not RE_ESCL.search(t_) and (r[2], r[3]) not in visti:
+                visti.add((r[2], r[3])); cand.append(r)
+        import itertools
+        for sub in ([cand] if cand else []) + [[c] for c in cand] + [list(p) for p in itertools.combinations(cand, 2)]:
+            if abs(somma + sum(x[3] for x in sub) - tot) <= tol2:
+                cap = (cap or 0) - sum(x[3] for x in sub); somma += sum(x[3] for x in sub); quadra = True
+                membri_usati = membri_usati + [x[2] for x in sub]; recupero = "capex da riepilogo/membri"; break
+    if quadra is False and tot is not None:   # una riga non-capex spuria (non esiste nel rendiconto): se togliendola la somma quadra in modo stretto
+        tol2 = max(5e6, 0.005 * abs(tot))
+        for tg_, v_ in esc:
+            if v_ and abs(somma - v_ - tot) <= tol2:
+                quadra = True; recupero = "riga spuria: " + tg_; break
     inversione = None
     if quadra is False:   # segno sbagliato di UNA riga non-capex (e/o del totale): si accetta solo se con l'inversione la somma quadra in modo stretto
         tol2 = max(5e6, 0.005 * abs(tot))
@@ -283,7 +340,7 @@ def capex(rows):
     dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
     scarto_pct = None if (tot is None or not cap) else round(100 * abs(somma - tot) / cap, 1)
     return {"scarto_pct_capex": scarto_pct, "capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
-            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie, "inversione_segno": inversione,
+            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie, "inversione_segno": inversione, "recupero": recupero,
             "righe_importi": ([[(r[2] or r[1])[:70], round(r[3] / 1e6, 1)] for r in inv if r[3] is not None] if quadra is False else None)}
 
 def trova_report(fs):
@@ -345,6 +402,8 @@ def lavora(tk, cik):
                     rows = f(r) if f else [[None, a, b, c] for a, b, c in r]
                     e[k] = [[a, c, d] for a, b, c, d in rows if d is not None and c]
                     if k == "is": e["is_righe"] = [(a, c, d) for a, b, c, d in rows if c]
+        try: e["plusvalenze"] = plusvalenze(e)
+        except Exception as ex: e["plusvalenze_errore"] = str(ex)[:100]
         # --- partecipazioni (equity method): posizione del reddito, acquisti, frasi dalle note (solo ultimo 10-K)
         try:
             if "is_righe" in e: e["partecipazioni"] = posizione_partecipazioni(e.pop("is_righe"))
@@ -409,6 +468,21 @@ def rapporto(tutti):
             righe_p.append(f"- {tk} {ult['fine_esercizio'][:4]}: {p.get('posizione','?')}; acquisti partecipazioni (10 anni) {acq/1e6:.0f}M" + (f"; nota: «{frasi[0][:200]}»" if frasi else ""))
         if p.get("posizione") == "non_in_faccia" and acq: anomalie["Compra partecipazioni ma il reddito NON e' in faccia al conto economico (serve la nota)"].append(f"{tk}: acquisti {acq/1e6:.0f}M")
         if p.get("posizione") == "utile_operativo_non_trovato": anomalie["Reddito da partecipazioni in faccia ma utile operativo non trovato"].append(tk)
+    # plusvalenze da cessione: tasso di successo nel decidere dove stanno
+    pr = {"aziende": [], "immobilizzazioni": []}
+    for tk, imp in sorted(tutti.items()):
+        for e in imp["anni"].values():
+            pv = e.get("plusvalenze") or {}
+            for v in pv.get("voci", []):
+                if v["pct_ebit"] is None or v["pct_ebit"] >= 5:
+                    pos = v["pos"] if v["pos"] != "non_in_faccia" else (pv.get("pos_nota") or "non_deciso")
+                    pr[v["classe"]].append((tk, e["fine_esercizio"][:4], v["pct_ebit"], pos))
+    for cl_, lst in pr.items():
+        if not lst: continue
+        dec = [x for x in lst if x[3] in ("sopra", "sotto")]
+        cnt = Counter(x[3] for x in lst)
+        anomalie[f"PLUSVALENZE da cessione ({cl_}) >= 5% dell'utile operativo: {len(lst)} casi, posizione decisa {len(dec)} ({100*len(dec)//len(lst)}%): " + ", ".join(f"{k}={v}" for k, v in cnt.most_common())] = \
+            [f"{tk} {y}: {p}% dell'EBIT -> {pos}" for tk, y, p, pos in lst if pos not in ("sotto",)][:50]
     # voci in sezione insolita
     for (stmt, tag), cn in cat.items():
         tot = sum(cn.values())
@@ -442,6 +516,19 @@ def note_solo(tks):
             if fr: note.append({"nota": nm, "frasi": fr})
         if not note: note = note_tutte(fs, f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/")
         imp["anni"][acc]["note_partecipazioni"] = note
+        # plusvalenze da cessione di aziende: per ogni anno con importo >= 5% dell'utile operativo e solo nel rendiconto, si cercano le frasi in TUTTE le pagine di quel 10-K
+        for acc2, e2 in imp["anni"].items():
+            try:
+                pv = plusvalenze(e2); e2["plusvalenze"] = pv
+                need = [v for v in pv["voci"] if v["classe"] == "aziende" and v["pos"] == "non_in_faccia" and (v["pct_ebit"] is None or v["pct_ebit"] >= 5)]
+                if need and not pv.get("frasi_cercate"):
+                    fs2 = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc2.replace('-', '')}/FilingSummary.xml")
+                    pv["frasi"] = note_tutte(fs2, f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc2.replace('-', '')}/", finder=frasi_plus) if fs2 else []
+                    pv["frasi_cercate"] = True
+                    ps = [f["pos"] for n in pv["frasi"] for f in n["frasi"]]
+                    pv["pos_nota"] = (ps[0] if len(set(ps)) == 1 else ("in_contrasto" if ps else None))
+            except Exception as ex:
+                e2["plusvalenze_errore"] = str(ex)[:100]
         json.dump(imp, open(fn, "w"), separators=(",", ":"))
         print(tk, "note con frasi:", len(note), flush=True)
 
