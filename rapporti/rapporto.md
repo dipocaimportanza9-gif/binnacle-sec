@@ -190,7 +190,59 @@ Aziende: 141 · 10-K letti: 1390
 - SO 2023: so_PrepaidLongTermServiceAgreement
 - … altre 44
 
-## PLUSVALENZE da cessione (immobilizzazioni) >= 5% dell'utile operativo: 217 casi, posizione decisa 48 (22%): non_deciso=147, sotto=26, sopra=22, utile_operativo_non_trovato=22 (50)
+## PLUSVALENZE da cessione (aziende) >= 5% dell'utile operativo: 64 casi, posizione decisa 29 (45%): non_deciso=33, sopra=19, sotto=10, utile_operativo_non_trovato=2 (50)
+- ABT 2017: 67.4% dell'EBIT -> non_deciso
+- APD 2025: 7.7% dell'EBIT -> sopra
+- APD 2024: 35.3% dell'EBIT -> sopra
+- D 2020: 117.0% dell'EBIT -> non_deciso
+- DE 2020: None% dell'EBIT -> non_deciso
+- DE 2019: None% dell'EBIT -> non_deciso
+- ECL 2024: 13.6% dell'EBIT -> non_deciso
+- ECL 2017: 8.1% dell'EBIT -> non_deciso
+- ED 2023: 27.1% dell'EBIT -> sopra
+- ES 2024: 12.3% dell'EBIT -> sopra
+- GE 2023: None% dell'EBIT -> non_deciso
+- GE 2022: None% dell'EBIT -> non_deciso
+- GE 2021: None% dell'EBIT -> non_deciso
+- GIS 2026: 118.5% dell'EBIT -> sopra
+- GIS 2023: 12.9% dell'EBIT -> sopra
+- GIS 2022: 5.6% dell'EBIT -> sopra
+- HON 2024: None% dell'EBIT -> non_deciso
+- HON 2023: None% dell'EBIT -> non_deciso
+- HON 2022: None% dell'EBIT -> non_deciso
+- HON 2021: None% dell'EBIT -> non_deciso
+- HON 2019: None% dell'EBIT -> non_deciso
+- KLAC 2023: None% dell'EBIT -> non_deciso
+- KLAC 2021: None% dell'EBIT -> non_deciso
+- LIN 2019: 5.6% dell'EBIT -> sopra
+- LIN 2018: 62.8% dell'EBIT -> sopra
+- LMT 2016: 22.4% dell'EBIT -> non_deciso
+- MCD 2022: 7.8% dell'EBIT -> sopra
+- MCD 2017: 12.1% dell'EBIT -> sopra
+- MDLZ 2017: 5.3% dell'EBIT -> sopra
+- MDLZ 2016: None% dell'EBIT -> non_deciso
+- MDT 2018: 10.5% dell'EBIT -> sopra
+- MKC 2022: 7.3% dell'EBIT -> non_deciso
+- MMM 2022: 41.7% dell'EBIT -> sopra
+- MMM 2020: 5.4% dell'EBIT -> sopra
+- MMM 2020: 5.4% dell'EBIT -> non_deciso
+- MMM 2018: 7.6% dell'EBIT -> sopra
+- MMM 2018: 7.6% dell'EBIT -> non_deciso
+- MMM 2017: 7.5% dell'EBIT -> sopra
+- OKE 2023: 19.1% dell'EBIT -> non_deciso
+- PEP 2022: 28.8% dell'EBIT -> sopra
+- PG 2019: 12.4% dell'EBIT -> non_deciso
+- PG 2017: 39.3% dell'EBIT -> non_deciso
+- PSA 2018: None% dell'EBIT -> non_deciso
+- PSX 2022: None% dell'EBIT -> non_deciso
+- SHW 2023: None% dell'EBIT -> non_deciso
+- SHW 2021: None% dell'EBIT -> non_deciso
+- SLB 2020: None% dell'EBIT -> utile_operativo_non_trovato
+- SLB 2018: None% dell'EBIT -> utile_operativo_non_trovato
+- TSN 2021: 17.8% dell'EBIT -> non_deciso
+- UNH 2024: 10.3% dell'EBIT -> non_deciso
+
+## PLUSVALENZE da cessione (immobilizzazioni) >= 5% dell'utile operativo: 217 casi, posizione decisa 46 (21%): non_deciso=149, sotto=24, sopra=22, utile_operativo_non_trovato=22 (50)
 - ADM 2025: None% dell'EBIT -> non_deciso
 - ADM 2024: None% dell'EBIT -> non_deciso
 - AMD 2019: 6.7% dell'EBIT -> non_deciso
@@ -293,53 +345,6 @@ Aziende: 141 · 10-K letti: 1390
 - D 2020: somma righe -6603M vs totale -2916M
 - WEC 2016: somma righe -1114M vs totale -1270M
 
-## PLUSVALENZE da cessione (aziende) >= 5% dell'utile operativo: 64 casi, posizione decisa 40 (62%): sopra=21, sotto=19, non_deciso=15, in_contrasto=7, utile_operativo_non_trovato=2 (45)
-- APD 2025: 7.7% dell'EBIT -> sopra
-- APD 2024: 35.3% dell'EBIT -> sopra
-- AWK 2021: 62.5% dell'EBIT -> in_contrasto
-- D 2020: 117.0% dell'EBIT -> in_contrasto
-- DE 2020: None% dell'EBIT -> non_deciso
-- DE 2019: None% dell'EBIT -> non_deciso
-- ECL 2024: 13.6% dell'EBIT -> in_contrasto
-- ECL 2017: 8.1% dell'EBIT -> sopra
-- ED 2023: 27.1% dell'EBIT -> sopra
-- ES 2024: 12.3% dell'EBIT -> sopra
-- GIS 2026: 118.5% dell'EBIT -> sopra
-- GIS 2023: 12.9% dell'EBIT -> sopra
-- GIS 2022: 5.6% dell'EBIT -> sopra
-- HON 2024: None% dell'EBIT -> non_deciso
-- HON 2023: None% dell'EBIT -> non_deciso
-- HON 2022: None% dell'EBIT -> non_deciso
-- HON 2021: None% dell'EBIT -> non_deciso
-- HON 2019: None% dell'EBIT -> non_deciso
-- KLAC 2023: None% dell'EBIT -> non_deciso
-- KLAC 2021: None% dell'EBIT -> non_deciso
-- LIN 2019: 5.6% dell'EBIT -> sopra
-- LIN 2018: 62.8% dell'EBIT -> sopra
-- LMT 2016: 22.4% dell'EBIT -> in_contrasto
-- MCD 2022: 7.8% dell'EBIT -> in_contrasto
-- MCD 2017: 12.1% dell'EBIT -> sopra
-- MDLZ 2017: 5.3% dell'EBIT -> sopra
-- MDLZ 2016: None% dell'EBIT -> in_contrasto
-- MDT 2018: 10.5% dell'EBIT -> sopra
-- MKC 2022: 7.3% dell'EBIT -> sopra
-- MMM 2022: 41.7% dell'EBIT -> sopra
-- MMM 2020: 5.4% dell'EBIT -> sopra
-- MMM 2020: 5.4% dell'EBIT -> in_contrasto
-- MMM 2018: 7.6% dell'EBIT -> sopra
-- MMM 2018: 7.6% dell'EBIT -> non_deciso
-- MMM 2017: 7.5% dell'EBIT -> sopra
-- OKE 2023: 19.1% dell'EBIT -> non_deciso
-- PEP 2022: 28.8% dell'EBIT -> sopra
-- PSA 2018: None% dell'EBIT -> non_deciso
-- PSX 2022: None% dell'EBIT -> non_deciso
-- SLB 2020: None% dell'EBIT -> utile_operativo_non_trovato
-- SLB 2018: None% dell'EBIT -> utile_operativo_non_trovato
-- TSN 2021: 17.8% dell'EBIT -> non_deciso
-- UNH 2024: 10.3% dell'EBIT -> non_deciso
-- VZ 2017: 6.5% dell'EBIT -> sopra
-- WMB 2017: 121.1% dell'EBIT -> sopra
-
 ## Capex = 0 / nessuna riga (39)
 - JPM 2016
 - JPM 2017
@@ -441,7 +446,6 @@ Aziende: 141 · 10-K letti: 1390
 
 ## Partecipazioni equity method — dove sta il reddito e quanto si compra
 - ABBV 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investments in companies over which AbbVie has a significant influence but not a controlling interest are accounted for using the equity method with AbbVie's share of earnings or losses reported in ot»
-- ABT 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Abbott also holds certain investments as of December 31, 2025, with a carrying value of $131 million that are accounted for under the equity method of accounting and other equity investments with a ca»
 - ADM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 1246M; nota: «The Company recorded its proportionate share of this one-time non-cash gain of $254 million, in Equity in loss (earnings) of unconsolidated affiliates within the Consolidated Statements of Earnings, f»
 - AEP 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Power purchased by the Registrant Subsidiaries from OVEC is included in Purchased Electricity, Fuel and Other Consumables Used for Electric Generation and Purchased Electricity for Resale on the state»
 - AMD 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «During 2025, 2024 and 2023, the Company recorded income related to the ATMP JV of $26 million, $33 million and $16 million in Equity income in investee on its Consolidated Statement of Operations, res»
@@ -450,89 +454,81 @@ Aziende: 141 · 10-K letti: 1390
 - AMZN 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Equity investments that have readily determinable fair values, including investments for which we have elected the fair value option, are included in “Marketable securities” on our consolidated balanc»
 - APD 2026: sotto_utile_operativo; acquisti partecipazioni (10 anni) 1774M; nota: «Refer below for a reconciliation of total segment operating income to consolidated results. (D) Segment equity affiliates’ income excludes impairment charges of $2.0 million recorded during the fourth»
 - AWK 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Presented in the tables below are the fair values and asset allocations of the pension plan assets as of December 31, 2025 and 2024, respectively, by asset category: Asset Category Total Quoted Prices»
-- AXP 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 53 R35.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
 - BA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Other Equity investments are recorded at fair value, with gains and losses recorded through net earnings.»
 - BAC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Corporation’s share of earnings (losses) from these investments is included in other income.»
 - BMY 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity Investments Equity investments with readily determinable fair values are recorded at fair value with changes in fair value recorded in Other (income)/expense, net.»
 - BRK-B 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «In the second quarter of 2025, we recorded a pre-tax impairment loss of approximately $ 5.0 billion on our investment in Kraft Heinz common stock as a component of our equity in the earnings of Kraft »
 - C 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Below is the carrying value of non-marketable equity securities measured using the measurement alternative: In millions of dollars December 31, 2025 December 31, 2024 Measurement alternative: Carrying»
-- CAT 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «X - Definition Income (Loss) from Continuing Operations less Income Taxes and before Income (Loss) from Equity Method Investments + References No definition available. + Details Name: cat_ProfitOfCons»
-- CLX 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Certain other segment disclosures were as follows: Fiscal Year Health and Wellness Household Lifestyle International Corporate and Other Total Company (Income) Loss from equity investees included in O»
-- CMCSA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 51 R17.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- CAT 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
+- CMCSA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Gains or losses on the sale of equity method investments are recorded to other income (loss), net.»
 - CMG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 10M; nota: «Our share of the earnings or losses as reported by the investees is included in interest and other income, net on the consolidated statements of income and comprehensive income.»
-- COP 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Summarized 100 percent earnings information for equity method investments in affiliated companies, combined, was as follows: Millions of Dollars 2025 2024 2023 Revenues $ 13,607 15,286 15,314 Income (»
-- COST 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The following is a supplemental schedule of cash paid for income taxes, net of refunds: 2026 U.S. federal $ 1,377 U.S. state and local: California 209 Other 322 Foreign: Canada 430 Mexico 185 Other 31»
+- COP 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Changes in the fair value of the dedesignated hedging instruments are reported in the "Equity in earnings of affiliates" line on our consolidated income statement.»
 - CRM 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Expected credit losses on securities are recognized in other income on the consolidated statements of operations and any remaining unrealized losses, net of taxes, are included in accumulated other co»
 - CSCO 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «We classify our investments as current based on the nature of the investments and their availability for use in current operations. (c) Marketable equity securities Our marketable equity securities ha»
 - CSX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Future payments due to Conrail under the shared asset area agreements are shown in the table below. (Dollars in Millions) Conrail Shared Years Asset Agreement 2026 $ 39 2027 39 2028 39 2029 16 2030 — »
-- CVS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 42 R24.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
-- CVX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «For such affiliates, the equity in earnings does not include these taxes, which are reported on the Consolidated Statement of Income as “Income tax expense.” Investments and Advances Equity in Earning»
-- D 2025: non_in_faccia; acquisti partecipazioni (10 anni) 2545M; nota: «The following table details the impact of the restatement adjustment to each affected line item in the Companies' Consolidated Statements of Equity for the periods presented: Dominion Energy Virginia »
-- DD 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 780M; nota: «For the Years Ended December 31, In millions 2025 2024 2023 Net sales $ 3,940 $ 4,335 $ 4,036 Cost of sales 2,109 2,326 2,273 Research and development expenses 277 297 285 Selling, general and adminis»
+- CVX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
+- D 2025: non_in_faccia; acquisti partecipazioni (10 anni) 2545M; nota: «For all other equity securities, including those held in Dominion Energy’s nonregulated generation nuclear decommissioning trusts and rabbi trusts, net realized and unrealized gains and losses are inc»
+- DD 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 780M; nota: «For the year ended December 31, 2025 and 2024, the Company recorded a loss of $8 million and $7 million in "Equity in earnings of nonconsolidated affiliates" on the Consolidated Statement of Operation»
 - DE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Equity securities are carried at fair value with changes in fair value recorded in “Other income.” We generally determine realized gains or losses on sales of investments based on specific identificat»
 - DHR 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company recorded net realized and unrealized gains and losses related to changes in the fair value of these investments, as well as impairments to equity-method investments in other income (expens»
 - DIS 2026: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 2152M; nota: «The Company’s share of JioStar’s results are reported in “Equity in the income of investees” in the Company’s Consolidated Statement of Income.»
-- DLR 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 1717M; nota: «Includes, but is not limited to, losses from tangible assets, intangible assets and goodwill. + References Reference 1: http://fasb.org/us-gaap/role/ref/legacyRef -Name Accounting Standards Codificati»
-- DOW 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «XML 57 R32.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- DLR 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 1717M; nota: «As a result of the sale, we recognized a total gain on disposition of approximately $200.5 million, of which $191.6 million is included within Gain on disposition of properties, net and $8.9 million i»
+- DOW 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Distributions to noncontrolling interests are net of $8 million in 2025 ($8 million in 2024 and 2023) in dividends paid to a joint venture, which were reclassified to "Equity in earnings (losses) of n»
 - DUK 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 2395M; nota: «AFUDC equity is reported on the Consolidated Statements of Operations as non-cash income in Other income and expenses, net.»
-- ECL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «As noted in the table below, certain stock options and units outstanding under these equity compensation plans were not included in the computation of diluted earnings attributable to Ecolab per commo»
+- ECL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The net discrete tax expense was primarily related to the filing of federal, state and foreign tax returns and other income tax adjustments including the impact of changes in tax laws, audit settlemen»
 - ED 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Summary of Investment Balances The following investment assets are included in the Companies' consolidated balance sheets at December 31, 2025 and 2024: Con Edison CECONY (Millions of Dollars) 2025 20»
 - EIX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «SCE's nuclear decommissioning trust investments primarily consist of fixed income investments that are classified as available-for-sale and equity investments.»
-- EOG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 31 R14.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
 - EQIX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 158M; nota: «Our proportionate shares of the income or loss from our equity method investments are recorded in other income (expense) in the consolidated statements of operations.»
 - ES 2025: non_in_faccia; acquisti partecipazioni (10 anni) 4337M; nota: «Operating Expenses The cost of natural gas included in Purchased Power, Purchased Natural Gas and Transmission on the statements of income was as follows: For the Years Ended December 31, (Millions of»
 - EXC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «AFUDC is recorded to construction work in progress and as a non-cash credit to an allowance that is included in interest expense for debt-related funds and other income and deductions for equity-relat»
-- F 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 6966M; nota: «XML 36 R15.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
-- FCX 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 33M; nota: «A summary of the fair value for pension plan assets, including those measured at net asset value (NAV) as a practical expedient, associated with the FMC plans follows: Fair Value at December 31, 2025 »
+- F 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 6966M; nota: «Equity in net income/(loss) of affiliated companies is included in Income/(Loss) before income taxes , based primarily on which segment the entity supports or has the majority of the entity’s purchase»
+- FCX 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 33M
 - GE 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Our share of the results of equity method investments is recognized within Other income (loss) in our Statement Comprehensive Income (Loss) since the activities of the investee are closely aligned wit»
 - GILD 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity Securities Equity securities with readily determinable fair values, including those for which we have elected the fair value option, are recorded at fair market value, and unrealized and realiz»
 - GIS 2026: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
 - GM 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Our share of earnings or losses of nonconsolidated affiliates is included in our consolidated operating results using the equity method of accounting when we are able to exercise significant influence»
-- GOOGL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Accumulated Other Comprehensive Income (Loss) Components of AOCI, net of income tax, were as follows (in millions): Foreign Currency Translation Adjustments Unrealized Gains (Losses) on Available-for-»
-- GS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 41 R11.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
+- GOOGL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The following table summarizes gains and losses for debt securities, reflected as a component of OI&E (in millions): Year Ended December 31, 2023 2024 2025 Unrealized gain (loss) on fair value option »
+- GS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The following provides a description of the primary components of the firm’s segment results disclosed in the table below. • The firm fully allocates its revenues, expenses, assets and shareholders’ e»
 - HON 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity income of affiliated companies is included in segment profit.»
 - HSY 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1289M; nota: «The equity investment write-down is reflected within other (income) expense, net in the Consolidated Statements of Income (see Note 17 ).»
 - IBM 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investments in business entities in which the company does not have control but has the ability to exercise significant influence over operating and financial policies, are accounted for using the equ»
-- INTC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Years Ended (In Millions, Except Per Share Amounts) Dec 27, 2025 Dec 28, 2024 Dec 30, 2023 Net income (loss) $ 26 $ (19,233) $ 1,675 Less: net income (loss) attributable to non-controlling interests 2»
 - ISRG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company recognizes equity investments with readily determinable fair values at the quoted market price with changes in value recorded in interest and other income, net.»
-- JNJ 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The following table is a summary of the activity related to derivatives and hedges for the fiscal years ended December 28, 2025 and December 29, 2024, net of tax: December 28, 2025 December 29, 2024 (»
+- JNJ 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «In addition, acquisition-related costs before tax incurred during the fiscal 2025 were $0.4 billion, of which $0.1 billion related to post-closing compensation expense due to the acceleration of equit»
 - JPM 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity securities without readily determinable fair values The Firm measures certain equity securities without readily determinable fair values at cost less impairment (if any), plus or minus observab»
 - KHC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Accordingly, we recognized an insignificant tax expense in our consolidated statements of income in 2025, 2024, and 2023 related to the exercise of stock options and other equity instruments.»
 - KLAC 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Realized and unrealized gains and losses resulting from changes in fair value or the sale of our marketable and non-marketable equity securities are recorded in Other expense (income), net.»
-- KMB 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «This excludes costs incurred during the reporting period related to financial services rendered and other revenue generating activities. + References Reference 1: http://www.xbrl.org/2003/role/example»
+- KMB 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
 - KMI 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 3988M; nota: «For the each of the years ended December 31, 2025, 2024, and 2023, we recognized $25 million of interest within “Earnings from equity investments” on our accompanying consolidated statements of income»
 - KO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «We measure all equity investments that do not result in consolidation and are not accounted for under the equity method at fair value with the change in fair value included in net income.»
 - LIN 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Income from equity investments in corporations is reported on an after-tax basis.»
 - LLY 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Investment Our equity investments are accounted for using three different methods depending on the type of equity investment: • Investments in companies over which we have significant influence but no»
 - LMT 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Under this method of accounting, our share of the net earnings or losses of the investee is included in operating profit in other income, net on our consolidated statements of earnings since the activ»
 - MA 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The amortization of the excess of the cost over the underlying net equity of investments and Mastercard’s share of net earnings or losses of entities accounted for under the equity method of accountin»
-- MCD 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1837M; nota: «The following table presents the fair values of derivative instruments included on the Consolidated Balance Sheet as of December 31, 2025 and 2024: Derivative Assets Derivative Liabilities In millions»
-- MDLZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Non-U.S. dollar debt designated as net investment hedges Pre-tax gains/(losses) related to non-U.S. dollar debt designated as hedges of net investments in international operations, which are recorded »
+- MCD 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1837M; nota: «Realized and unrealized translation adjustments from these hedges are included in shareholders' equity in the foreign currency translation component of Other comprehensive income ("OCI") and offset tr»
+- MDLZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
 - MDT 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The change in fair value of marketable equity securities is recognized within other non-operating expense (income), net in the consolidated statements of income.»
 - META 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Allowance for credit losses on AFS debt securities are recognized as a charge in interest and other income (expense), net on our consolidated statements of income, and any remaining unrealized losses,»
-- MKC 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «This excludes costs incurred during the reporting period related to financial services rendered and other revenue generating activities. + References Reference 1: http://www.xbrl.org/2003/role/example»
-- MO 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1899M; nota: «XML 36 R16.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
-- MPC 2025: sopra_utile_operativo; acquisti partecipazioni (10 anni) 2458M; nota: «Assets by segment are not a measure used to assess the performance of the company by the CODM and thus are not reported in our disclosures. (Millions of dollars) 2025 2024 2023 Segment adjusted EBITDA»
+- MKC 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
+- MO 2025: non_in_faccia; acquisti partecipazioni (10 anni) 1899M
+- MPC 2025: sopra_utile_operativo; acquisti partecipazioni (10 anni) 2458M; nota: «Upon acquisition of the remaining 55 percent interest in BANGL, MPLX’s existing equity investment was remeasured to fair value resulting in the recognition of a $ 484 million gain, which is included i»
 - MRK 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Realized gains and losses for equity securities are included in Other (income) expense, net .»
-- MS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «X - Definition Amount of fee revenue for the management of an investment fund portfolio, including performance-based fees. + References No definition available. + Details Name: ms_AssetManagementFees »
-- MSFT 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «XML 26 R13.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibl»
-- MU 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «For the year ended 2026 CMBU CDBU MCBU AEBU All Other Unallocated Total Revenue $ 43,085 $ 37,592 $ 36,601 $ 15,886 $ 24 $ — $ 133,188 Cost of goods sold 8,802 6,031 6,413 3,891 19 528 25,684 Gross ma»
+- MS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Net Benefits Attributable to Tax Equity Investments under the Proportional Amortization Method $ in millions 2025 2024 2023 Income tax credits and other income tax benefits $ 290 $ 301 $ 237 Proportio»
 - NEE 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Amounts representing NEE's interest in entities it does not control, but over which it exercises significant influence, are included in investment in equity method investees; the earnings/losses of th»
 - NEM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 667M; nota: «Equity method investments are included in Investments and income (loss) from the Company's equity method investments is recognized in Equity income (loss) of affiliates .»
 - NFLX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Short-term investments are reported at fair value, with allowances for credit losses included in “Interest and other income (expense)” in the Consolidated Statements of Operations and unrealized gains»
-- NUE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «The following table is a reconciliation of the federal statutory rate ( 21 %) to the total provision for the years ended December 31, 2024 and 2023 as previously reported and unadjusted for the new gu»
+- NUE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
 - NVDA 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Publicly-held equity securities and money market funds have readily determinable fair values with changes in fair value recorded in Other income, net.»
 - OKE 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Distributions paid to us from our unconsolidated affiliates are classified as operating activities on our Consolidated Statements of Cash Flows until the cumulative distributions exceed our proportion»
 - ORCL 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «We carry these securities at fair value, and report the unrealized gains and losses, net of taxes, as a component of stockholders’ equity, except for unrealized losses, if any, determined to be relate»
-- OXY 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «The following table presents the amounts reported in discontinued operations, net of income taxes, for the years ended December 31: millions 2025 2024 2023 Revenues and other income Net Sales $ 4,368 »
+- OXY 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
 - PCG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «AFUDC related to the cost of equity is recorded in other income.»
 - PEP 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Based on current market conditions, we expect to reclassify net gains of $100 million related to our cash flow hedges from accumulated other comprehensive loss within common shareholders’ equity into »
-- PFE 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Our investments are primarily comprised of the following: • Public equity securities with readily determinable fair values, which are carried at fair value, with changes in fair value reported in Othe»
+- PFE 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Through the third quarter of 2024, we accounted for our Haleon investment under the equity method and recorded our share of earnings from Haleon on a quarterly basis on a one-quarter lag in Other (inc»
 - PG 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Other equity investments that are not controlled, over which we do not have the ability to exercise significant influence, and for which there is a readily determinable market value, are recorded at f»
 - PLD 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «If the total notional amount of the derivative and nonderivative financial instruments exceeds the net equity available, that excess portion is considered unhedged and the translation of that excess p»
 - PM 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 399M; nota: «The difference related to the definite-lived intangibles and other assets at December 31, 2025 and 2024 of $161 million and $152 million, respectively, is amortized on a straight-line basis and is inc»
 - PSA 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 113M; nota: «Equity in earnings of unconsolidated real estate entity presented on our income statements represents our pro-rata share of the earnings of the Unconsolidated Real Estate Entity.»
-- PSX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «The measure of segment assets reported on our consolidated balance sheet reviewed by our CODM is “Total Assets.” Analysis of Results by Operating Segment Millions of Dollars Year Ended December 31, 20»
+- PSX 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M
 - QCOM 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Marketable securities are stated at fair value with all realized and unrealized gains and losses on investments in marketable equity securities and realized gains and losses on available-for-sale debt»
 - REGN 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The Company also has investments in equity securities that are carried at fair value, with changes in fair value recognized within other income (expense), net.»
 - RTX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Income and losses from these investments are included in Other income (expense), net in our Consolidated Statement of Operations, as the activities of the investees are closely aligned with our operat»
@@ -541,19 +537,17 @@ Aziende: 141 · 10-K letti: 1390
 - SLB 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «SLB’s share of the after-tax earnings of equity method investees is included in Interest & other income .»
 - SO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 2419M; nota: «Investments accounted for under the equity method are recorded within equity investments in unconsolidated subsidiaries in the balance sheets and, for Southern Company and Southern Company Gas, the eq»
 - SPG 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «We separately report investments in partnerships and joint ventures for which accumulated distributions have exceeded investments in and our share of net income of the partnerships and joint ventures »
-- SRE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «RECLASSIFICATIONS OUT OF ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (Dollars in millions) Details about AOCI components Amounts reclassified from AOCI Affected line item on Consolidated Statements »
-- T 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «For the year ended December 31, 2025 Revenues Operations and Support Expenses Depreciation and Amortization Operating Income (Loss) Communications Mobility $ 89,482 $ 51,864 $ 10,422 $ 27,196 Business»
+- SRE 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 0M; nota: «Sempra’s income tax on earnings from these equity method investees, other than Oncor Holdings as we discuss below, is included in Income Tax Expense on the Consolidated Statements of Operations.»
+- T 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «As we were not committed, implicitly or explicitly, to provide financial or other support to DIRECTV, we recorded cash distributions received in excess of our share of DIRECTV’s earnings in “Equity in»
 - TMO 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Marketable securities are stated at fair value with all realized and unrealized gains and losses on investments in marketable equity securities and realized gains and losses on available-for-sale debt»
 - TMUS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 4056M; nota: «We record our proportionate share of our equity method investees’ earnings (losses) within Other (expense) income, net on our Consolidated Statements of Comprehensive Income.»
 - TSN 2026: non_in_faccia; acquisti partecipazioni (10 anni) 559M; nota: «Under the equity method of accounting, the initial investment is recorded at cost and the investment is subsequently adjusted for our proportionate share of earnings or losses and distributions, inclu»
 - UNH 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Changes in fair value of equity investments are recognized in net earnings.»
 - UNP 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Our portion of income/loss on equity method investments that are integral to our operations are recorded in operating expenses.»
 - UPS 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «The asset categories within equity securities, fixed income securities, and alternative and other investments in the table below have been collapsed from prior year presentation to align with the natu»
-- VRTX 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Significant Customers Gross p roduct revenues and net accounts receivable from each of our customers who individually accounted for 10% or more of total gross product revenues and/or 10% or more of to»
-- VZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Excludes expenses associated with special or contractual termination benefits, a discontinued operation or an asset retirement obligation. + References Reference 1: http://fasb.org/us-gaap/role/ref/le»
+- VZ 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M
 - WEC 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Any distributions received up to the amount of cumulative equity earnings are considered a return on investment and classified in operating activities.»
 - WELL 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «To the extent that our cost basis is different from the basis reflected at the entity level, the basis difference is generally amortized over the lives of the related assets and liabilities, and such »
-- WFC 2025: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Table 15.5: Income Statement Impacts for Affordable Housing and Renewable Energy Tax Credit Investments (1) Year ended December 31, (in millions) 2025 2024 2023 Income (loss) before income tax expense»
 - WMB 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 3266M; nota: «The former is included in Interest expense and the latter is included in Other income (expense) – net below Operating income (loss) in Williams’ Consolidated Statement of Income and Allowance for equi»
 - WMT 2026: non_in_faccia; acquisti partecipazioni (10 anni) 0M; nota: «Equity investments without readily determinable fair values are carried at cost and adjusted for any observable price changes or impairments within other gains and losses in the Consolidated Statement»
 - XEL 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 21M
