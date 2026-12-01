@@ -245,6 +245,14 @@ def capex(rows):
         for v_ in set(round(x, -3) for x in vals if x):
             if sum(1 for x in vals if round(x, -3) == v_) >= 2 and (abs(somma - tot - v_) <= tol or abs(somma - tot + v_) <= tol):
                 quadra = True; break
+    inversione = None
+    if quadra is False:   # segno sbagliato di UNA riga non-capex (e/o del totale): si accetta solo se con l'inversione la somma quadra in modo stretto
+        tol2 = max(5e6, 0.005 * abs(tot))
+        for st in (1, -1):
+            for tg_, v_ in [(None, 0.0)] + [(a, b) for a, b in esc if b]:
+                if abs((somma - 2 * v_) - st * tot) <= tol2 and (st == -1 or tg_ is not None):
+                    quadra = True; inversione = ("totale" if st == -1 else "") + ("+" if st == -1 and tg_ else "") + (tg_ or ""); break
+            if inversione: break
     if quadra is False:   # totali parziali (es. 'continuing operations'): la somma deve quadrare con uno dei totali
         corr = 0.0; ok = False
         for r in inv:
@@ -257,7 +265,7 @@ def capex(rows):
     dubbie = [x[0] for x in ris if not RE_CAPEX_OK.search(x[2])]
     scarto_pct = None if (tot is None or not cap) else round(100 * abs(somma - tot) / cap, 1)
     return {"scarto_pct_capex": scarto_pct, "capex": cap, "tot_inv": tot, "somma_righe": somma, "quadra": quadra,
-            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie,
+            "voci": [x[0] for x in ris] + membri_usati, "escluse": [e[0] for e in esc], "dubbie": dubbie, "inversione_segno": inversione,
             "righe_importi": ([[(r[2] or r[1])[:70], round(r[3] / 1e6, 1)] for r in inv if r[3] is not None] if quadra is False else None)}
 
 def trova_report(fs):
@@ -297,12 +305,12 @@ def lavora(tk, cik):
     nuovi = 0
     lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
     for rd, acc in lst:
-        if acc in imp["anni"] and imp["anni"][acc].get("v") == 13: continue
+        if acc in imp["anni"] and imp["anni"][acc].get("v") == 14: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 13, "fine_esercizio": rd, "report": rp}
+        e = {"v": 14, "fine_esercizio": rd, "report": rp}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
