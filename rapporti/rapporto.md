@@ -363,6 +363,9 @@ Aziende: 141 · 10-K letti: 1390
 ## Totale investimenti non trovato (1)
 - LIN 2017
 
+## Conto economico non trovato (1)
+- VZ 2021
+
 ## Partecipazioni equity method — dove sta il reddito e quanto si compra
 - ADM 2025: utile_operativo_non_trovato; acquisti partecipazioni (10 anni) 1246M; nota: «The Company recorded its proportionate share of this one-time non-cash gain of $254 million, in Equity in loss (earnings) of unconsolidated affiliates within the Consolidated Statements of Earnings, f»
 - AEP 2025: sotto_utile_operativo; acquisti partecipazioni (10 anni) 0M; nota: «Power purchased by the Registrant Subsidiaries from OVEC is included in Purchased Electricity, Fuel and Other Consumables Used for Electric Generation and Purchased Electricity for Resale on the state»
