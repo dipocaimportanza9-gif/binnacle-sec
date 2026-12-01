@@ -1228,13 +1228,13 @@
 "attivo": 2
 },
 "bs|pm_EquityMethodInvestmentsAndEquitySecuritiesFVNI": {
-"attivo": 1
+"attivo": 2
 },
 "bs|pm_IncomeTaxesAndOtherLiabilitiesNoncurrent": {
-"passivo": 7
+"passivo": 8
 },
 "bs|pm_InventoryLeafTobacco": {
-"attivo_corrente": 9
+"attivo_corrente": 10
 },
 "bs|psa_RealEstateFacilitiesNet": {
 "attivo": 10
@@ -1567,7 +1567,7 @@
 "passivo_corrente": 16
 },
 "bs|us-gaap_AccountsPayableCurrent": {
-"passivo_corrente": 1044,
+"passivo_corrente": 1046,
 "patrimonio": 113,
 "passivo": 17
 },
@@ -1605,7 +1605,7 @@
 "attivo": 7
 },
 "bs|us-gaap_AccountsReceivableNetCurrent": {
-"attivo_corrente": 1137,
+"attivo_corrente": 1139,
 "attivo": 9,
 "null": 1,
 "patrimonio": 4
@@ -1638,7 +1638,7 @@
 "passivo_corrente": 2
 },
 "bs|us-gaap_AccruedIncomeTaxesCurrent": {
-"passivo_corrente": 316,
+"passivo_corrente": 318,
 "patrimonio": 12
 },
 "bs|us-gaap_AccruedIncomeTaxesNoncurrent": {
@@ -1660,7 +1660,7 @@
 },
 "bs|us-gaap_AccruedMarketingCostsCurrent": {
 "patrimonio": 10,
-"passivo_corrente": 19
+"passivo_corrente": 20
 },
 "bs|us-gaap_AccruedParticipationLiabilitiesDueInNextOperatingCycle": {
 "passivo_corrente": 1
@@ -1673,7 +1673,7 @@
 "passivo_corrente": 29
 },
 "bs|us-gaap_AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment": {
-"attivo": 363,
+"attivo": 364,
 "attivo_corrente": 11,
 "patrimonio": 1
 },
@@ -1693,7 +1693,7 @@
 "patrimonio": 25
 },
 "bs|us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax": {
-"patrimonio": 1539,
+"patrimonio": 1541,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -1703,7 +1703,7 @@
 "passivo": 1
 },
 "bs|us-gaap_AdditionalPaidInCapitalCommonStock": {
-"patrimonio": 654,
+"patrimonio": 656,
 "passivo": 6
 },
 "bs|us-gaap_AdvancesToAffiliate": {
@@ -1736,14 +1736,14 @@
 "passivo": 203
 },
 "bs|us-gaap_Assets": {
-"attivo": 1519,
+"attivo": 1521,
 "attivo_corrente": 189,
 "null": 47,
 "patrimonio": 28,
 "passivo": 1
 },
 "bs|us-gaap_AssetsCurrent": {
-"attivo_corrente": 1494,
+"attivo_corrente": 1496,
 "patrimonio": 2
 },
 "bs|us-gaap_AssetsHeldForSaleNotPartOfDisposalGroup": {
@@ -1819,7 +1819,7 @@
 "passivo": 20
 },
 "bs|us-gaap_BuildingsAndImprovementsGross": {
-"attivo": 64
+"attivo": 65
 },
 "bs|us-gaap_BusinessCombinationContingentConsiderationLiability": {
 "passivo_corrente": 1
@@ -1889,7 +1889,7 @@
 "null": 1
 },
 "bs|us-gaap_CashAndCashEquivalentsAtCarryingValue": {
-"attivo_corrente": 1357,
+"attivo_corrente": 1359,
 "attivo": 127,
 "null": 37,
 "patrimonio": 10
@@ -1924,7 +1924,7 @@
 "null": 3
 },
 "bs|us-gaap_CommercialPaper": {
-"passivo_corrente": 57,
+"passivo_corrente": 58,
 "passivo": 1
 },
 "bs|us-gaap_CommitmentsAndContingencies": {
@@ -1968,7 +1968,7 @@
 "passivo": 1
 },
 "bs|us-gaap_CommonStockValue": {
-"patrimonio": 1400,
+"patrimonio": 1402,
 "passivo_corrente": 1,
 "passivo": 1
 },
@@ -1984,7 +1984,7 @@
 "patrimonio": 10
 },
 "bs|us-gaap_ConstructionInProgressGross": {
-"attivo": 196,
+"attivo": 197,
 "attivo_corrente": 4
 },
 "bs|us-gaap_ConstructionPayableCurrent": {
@@ -2148,13 +2148,13 @@
 "passivo": 5
 },
 "bs|us-gaap_DeferredIncomeTaxAssetsNet": {
-"attivo": 324,
+"attivo": 325,
 "null": 1,
 "patrimonio": 2,
 "attivo_corrente": 19
 },
 "bs|us-gaap_DeferredIncomeTaxLiabilitiesNet": {
-"passivo": 595,
+"passivo": 596,
 "passivo_corrente": 57,
 "patrimonio": 12
 },
@@ -2194,7 +2194,7 @@
 "passivo_corrente": 2
 },
 "bs|us-gaap_DeferredRevenueCurrent": {
-"passivo_corrente": 131,
+"passivo_corrente": 132,
 "patrimonio": 12,
 "attivo_corrente": 1
 },
@@ -2232,7 +2232,7 @@
 "passivo": 5
 },
 "bs|us-gaap_DeferredTaxLiabilitiesNoncurrent": {
-"passivo": 211,
+"passivo": 212,
 "passivo_corrente": 56
 },
 "bs|us-gaap_DefinedBenefitPensionPlanLiabilitiesNoncurrent": {
@@ -2322,7 +2322,7 @@
 "attivo": 10
 },
 "bs|us-gaap_DividendsPayableCurrent": {
-"passivo_corrente": 128,
+"passivo_corrente": 129,
 "patrimonio": 20
 },
 "bs|us-gaap_DividendsPayableCurrentAndNoncurrent": {
@@ -2372,7 +2372,7 @@
 "passivo_corrente": 3
 },
 "bs|us-gaap_EmployeeRelatedLiabilitiesCurrent": {
-"passivo_corrente": 389,
+"passivo_corrente": 391,
 "patrimonio": 15
 },
 "bs|us-gaap_EnergyMarketingAccountsPayable": {
@@ -2486,7 +2486,7 @@
 "patrimonio": 40
 },
 "bs|us-gaap_Goodwill": {
-"attivo": 1108,
+"attivo": 1110,
 "attivo_corrente": 68,
 "null": 27,
 "patrimonio": 15
@@ -2537,7 +2537,7 @@
 "attivo": 25
 },
 "bs|us-gaap_IntangibleAssetsNetExcludingGoodwill": {
-"attivo": 727,
+"attivo": 728,
 "attivo_corrente": 12,
 "null": 1,
 "patrimonio": 2
@@ -2573,7 +2573,7 @@
 "passivo": 1
 },
 "bs|us-gaap_InventoryFinishedGoods": {
-"attivo_corrente": 18
+"attivo_corrente": 19
 },
 "bs|us-gaap_InventoryFinishedGoodsAndWorkInProcess": {
 "attivo_corrente": 10
@@ -2588,7 +2588,7 @@
 "attivo_corrente": 10
 },
 "bs|us-gaap_InventoryNet": {
-"attivo_corrente": 941,
+"attivo_corrente": 943,
 "attivo": 39,
 "null": 1,
 "patrimonio": 4
@@ -2600,7 +2600,7 @@
 "attivo": 10
 },
 "bs|us-gaap_InventoryRawMaterials": {
-"attivo_corrente": 54
+"attivo_corrente": 55
 },
 "bs|us-gaap_InventoryRawMaterialsAndSupplies": {
 "attivo_corrente": 99
@@ -2650,7 +2650,7 @@
 "patrimonio": 4
 },
 "bs|us-gaap_LandAndLandImprovements": {
-"attivo": 26,
+"attivo": 27,
 "null": 10
 },
 "bs|us-gaap_LandAvailableForDevelopment": {
@@ -2663,17 +2663,17 @@
 "attivo": 6
 },
 "bs|us-gaap_Liabilities": {
-"passivo": 1036,
+"passivo": 1038,
 "passivo_corrente": 106,
 "patrimonio": 65
 },
 "bs|us-gaap_LiabilitiesAndStockholdersEquity": {
-"patrimonio": 1654,
+"patrimonio": 1656,
 "passivo": 25,
 "passivo_corrente": 3
 },
 "bs|us-gaap_LiabilitiesCurrent": {
-"passivo_corrente": 1362,
+"passivo_corrente": 1364,
 "patrimonio": 134
 },
 "bs|us-gaap_LiabilitiesNoncurrent": {
@@ -2787,12 +2787,12 @@
 "patrimonio": 10
 },
 "bs|us-gaap_LongTermDebtAndCapitalLeaseObligations": {
-"passivo": 515,
+"passivo": 517,
 "passivo_corrente": 43,
 "patrimonio": 40
 },
 "bs|us-gaap_LongTermDebtAndCapitalLeaseObligationsCurrent": {
-"passivo_corrente": 363,
+"passivo_corrente": 365,
 "patrimonio": 46
 },
 "bs|us-gaap_LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities": {
@@ -2847,7 +2847,7 @@
 "attivo": 9
 },
 "bs|us-gaap_MachineryAndEquipmentGross": {
-"attivo": 62
+"attivo": 63
 },
 "bs|us-gaap_MarginDepositAssets": {
 "attivo_corrente": 20
@@ -2876,7 +2876,7 @@
 "patrimonio": 9
 },
 "bs|us-gaap_MinorityInterest": {
-"patrimonio": 910,
+"patrimonio": 911,
 "passivo": 6,
 "passivo_corrente": 1
 },
@@ -2998,7 +2998,7 @@
 "patrimonio": 10
 },
 "bs|us-gaap_OtherAccruedLiabilitiesCurrent": {
-"passivo_corrente": 84,
+"passivo_corrente": 86,
 "patrimonio": 1
 },
 "bs|us-gaap_OtherAdditionalCapital": {
@@ -3011,7 +3011,7 @@
 "attivo_corrente": 1
 },
 "bs|us-gaap_OtherAssetsCurrent": {
-"attivo_corrente": 886,
+"attivo_corrente": 888,
 "attivo": 3,
 "patrimonio": 2,
 "null": 1
@@ -3021,7 +3021,7 @@
 "attivo": 5
 },
 "bs|us-gaap_OtherAssetsNoncurrent": {
-"attivo": 1227,
+"attivo": 1229,
 "attivo_corrente": 185,
 "passivo_corrente": 4,
 "patrimonio": 3
@@ -3071,7 +3071,7 @@
 "passivo": 3
 },
 "bs|us-gaap_OtherLiabilitiesNoncurrent": {
-"passivo": 1106,
+"passivo": 1107,
 "passivo_corrente": 155,
 "patrimonio": 1
 },
@@ -3115,7 +3115,7 @@
 "attivo_corrente": 32
 },
 "bs|us-gaap_OtherReceivablesNetCurrent": {
-"attivo_corrente": 147
+"attivo_corrente": 148
 },
 "bs|us-gaap_OtherSecuredFinancings": {
 "patrimonio": 10,
@@ -3145,7 +3145,7 @@
 "patrimonio": 2
 },
 "bs|us-gaap_PensionAndOtherPostretirementAndPostemploymentBenefitPlansLiabilitiesNoncurrent": {
-"passivo": 29
+"passivo": 30
 },
 "bs|us-gaap_PensionAndOtherPostretirementDefinedBenefitPlansLiabilitiesNoncurrent": {
 "passivo": 306,
@@ -3244,12 +3244,12 @@
 "attivo_corrente": 3
 },
 "bs|us-gaap_PropertyPlantAndEquipmentGross": {
-"attivo": 333,
+"attivo": 334,
 "attivo_corrente": 6,
 "patrimonio": 4
 },
 "bs|us-gaap_PropertyPlantAndEquipmentNet": {
-"attivo": 1213,
+"attivo": 1215,
 "attivo_corrente": 42,
 "null": 12,
 "patrimonio": 2
@@ -3441,7 +3441,7 @@
 "passivo": 2
 },
 "bs|us-gaap_RetainedEarningsAccumulatedDeficit": {
-"patrimonio": 1578,
+"patrimonio": 1580,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -3458,7 +3458,7 @@
 "passivo": 3
 },
 "bs|us-gaap_SalesAndExciseTaxPayableCurrent": {
-"passivo_corrente": 30
+"passivo_corrente": 32
 },
 "bs|us-gaap_SalesTypeLeaseNetInvestmentInLeaseAfterAllowanceForCreditLoss": {
 "null": 2
@@ -3531,7 +3531,7 @@
 "passivo_corrente": 32
 },
 "bs|us-gaap_ShortTermBorrowings": {
-"passivo_corrente": 434,
+"passivo_corrente": 435,
 "passivo": 49,
 "patrimonio": 75
 },
@@ -3544,15 +3544,15 @@
 "passivo": 11
 },
 "bs|us-gaap_StockholdersEquity": {
-"patrimonio": 1412,
+"patrimonio": 1414,
 "passivo": 7,
 "passivo_corrente": 2
 },
 "bs|us-gaap_StockholdersEquityBeforeTreasuryStock": {
-"patrimonio": 36
+"patrimonio": 37
 },
 "bs|us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
-"patrimonio": 1116,
+"patrimonio": 1117,
 "passivo": 6,
 "passivo_corrente": 2
 },
@@ -3609,7 +3609,7 @@
 "patrimonio": 29
 },
 "bs|us-gaap_TreasuryStockValue": {
-"patrimonio": 639,
+"patrimonio": 641,
 "passivo": 6
 },
 "bs|us-gaap_UnamortizedDebtIssuanceExpense": {
