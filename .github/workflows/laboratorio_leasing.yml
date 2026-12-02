@@ -1,0 +1,19 @@
+name: Laboratorio SEC - solo leasing
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  leasing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python laboratorio_sec.py
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+          LAB_LEASING: "1"
+      - if: always()
+        run: git config user.name sec-bot && git config user.email sec-bot@users.noreply.github.com && git add impronte && (git diff --cached --quiet || git commit -m "leasing dalle note") && git pull --rebase && git push
