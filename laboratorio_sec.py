@@ -541,7 +541,7 @@ def note_solo(tks):
         print(tk, "note con frasi:", len(note), flush=True)
 
 # ---------------- LEASING dalle note (LAB_LEASING=1) ----------------
-RE_IMP_TAG = re.compile(r"(operatingleasesfutureminimumpaymentsdue|lesseeoperatingleaseliabilitypaymentsdue|operatingleasesfutureminimumpaymentsreceivable|lesseeoperatingleaseliabilitypaymentsremainderoffiscalyear|operatingleaserentalpayments|leasesfuturemininimum)", re.I)
+RE_IMP_TAG = re.compile(r"(operatingleasesfutureminimumpaymentsdue|lesseeoperatingleaseliabilitypaymentsdue|operatingleasesfutureminimumpaymentsreceivable|lesseeoperatingleaseliabilitypaymentsremainderoffiscalyear|operatingleaserentalpayments|operatingleasesrentexpense|leasesfuturemininimum)", re.I)
 RE_IMP_RIGA = re.compile(r"^(20\d\d|19\d\d|thereafter|later years|after \d{4}|there ?after|total( minimum| future)?( lease)?( payments| commitments| rentals)?|year \w+|\d+ year|within one year|one year|two years|three years|four years|five years|beyond|over five years)\b", re.I)
 RE_TRANS = re.compile(r"(?=[^.]*\b(adopt|adoption|transition|january 1|beginning of))(?=[^.]*\b(operating lease (liabilit|obligation)|lease liabilit))[^.]*\$\s?[\d.,]+\s?(million|billion|thousand)?[^.]*\.", re.I)
 
@@ -595,7 +595,7 @@ def leasing_solo(tks):
         imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
         for acc, e in imp["anni"].items():
             if e.get("leasing_v") == 1: continue
-            if not ("2016" <= str(e.get("fine_esercizio", ""))[:4] <= "2020"): continue
+            if not ("2016" <= str(e.get("fine_esercizio", ""))[:4] <= "2019"): continue
             base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
             fs = get(base + "FilingSummary.xml")
             if not fs: continue
@@ -609,7 +609,8 @@ def leasing_solo(tks):
 def main():
     if os.environ.get("LAB_LEASING") == "1":
         os.makedirs(P("impronte"), exist_ok=True)
-        leasing_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()]); return
+        fl = P("leasing_tickers.txt") if os.path.exists(P("leasing_tickers.txt")) else P("lab_tickers.txt")
+        leasing_solo(sys.argv[1:] or [l.strip() for l in open(fl) if l.strip()]); return
     if os.environ.get("LAB_NOTE_SOLO") == "1":
         os.makedirs(P("impronte"), exist_ok=True); os.makedirs(P("rapporti"), exist_ok=True)
         note_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()])
