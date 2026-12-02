@@ -1,0 +1,11 @@
+name: Treasury 10Y
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sf "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2005-01-01" -o data/dgs10.csv
+      - run: git config user.name bot && git config user.email bot@x && git add data/dgs10.csv && git commit -m "dgs10" && git push
