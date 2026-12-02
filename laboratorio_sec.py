@@ -560,18 +560,27 @@ def leasing_pagina(h):
     if not (tagr or labr or fr): return None
     return {"tag": tagr[:20], "etichette": labr[:20], "frasi": fr[:3]}
 
+RE_NOME_L = re.compile(r"lease|commitment|contingenc|rent|obligation|supplement|debt|financing|property|other|accounting polic|summary of|significant", re.I)
+
 def leasing_10k(fs, base):
-    out = []; n = 0
+    pagine = []
     for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
         nm_ = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
         if not nm_ or not f: continue
         nm = html.unescape(nm_.group(1))
-        if re.search(r"parenthetical|cover|document and entity|balance sheet|statements? of (operations|income|earnings|cash|comprehensive|shareholders|stockholders|equity)|income statement", nm, re.I): continue
-        n += 1
-        if n > 160: break
-        hh = get(base + f.group(1))
-        r = leasing_pagina(hh)
-        if r: r["nota"] = nm; out.append(r)
+        if re.search(r"parenthetical|cover|document and entity|balance sheet|statements? of (operations|income|earnings|cash|comprehensive|shareholders|stockholders|equity)|income statement|stockholders|shareholders", nm, re.I): continue
+        pagine.append((nm, f.group(1)))
+    def passata(lista):
+        out = []
+        for nm, fn_ in lista:
+            r = leasing_pagina(get(base + fn_))
+            if r: r["nota"] = nm; out.append(r)
+        return out
+    prima = [p for p in pagine if RE_NOME_L.search(p[0])][:60]
+    out = passata(prima)
+    if not any(r["tag"] or r["etichette"] for r in out):
+        resto = [p for p in pagine if p not in prima][:70]
+        out += passata(resto)
     return out
 
 def leasing_solo(tks):
@@ -581,6 +590,7 @@ def leasing_solo(tks):
         imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
         for acc, e in imp["anni"].items():
             if e.get("leasing_v") == 1: continue
+            if not ("2016" <= str(e.get("fine_esercizio", ""))[:4] <= "2020"): continue
             base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
             fs = get(base + "FilingSummary.xml")
             if not fs: continue
