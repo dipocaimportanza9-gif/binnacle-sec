@@ -537,7 +537,64 @@ def note_solo(tks):
         json.dump(imp, open(fn, "w"), separators=(",", ":"))
         print(tk, "note con frasi:", len(note), flush=True)
 
+# ---------------- LEASING dalle note (LAB_LEASING=1) ----------------
+RE_IMP_TAG = re.compile(r"(operatingleasesfutureminimumpaymentsdue|lesseeoperatingleaseliabilitypaymentsdue|operatingleasesfutureminimumpaymentsreceivable|lesseeoperatingleaseliabilitypaymentsremainderoffiscalyear|operatingleaserentalpayments|leasesfuturemininimum)", re.I)
+RE_IMP_RIGA = re.compile(r"^(20\d\d|19\d\d|thereafter|later years|after \d{4}|there ?after|total( minimum| future)?( lease)?( payments| commitments| rentals)?|year \w+|\d+ year|within one year|one year|two years|three years|four years|five years|beyond|over five years)\b", re.I)
+RE_TRANS = re.compile(r"(?=[^.]*\b(adopt|adoption|transition|january 1|beginning of))(?=[^.]*\b(operating lease (liabilit|obligation)|lease liabilit))[^.]*\$\s?[\d.,]+\s?(million|billion|thousand)?[^.]*\.", re.I)
+
+def leasing_pagina(h):
+    """-> (tag_rows, righe_etichetta, frasi_transizione) da una pagina R"""
+    if not h or RE_RUMORE.search(h[:0]): return None
+    try: _, rows = parse_r(h)
+    except Exception: return None
+    testo = html.unescape(re.sub(r"<[^>]+>", " ", h)); testo = re.sub(r"\s+", " ", testo)
+    if not re.search(r"lease|rent", testo, re.I): return None
+    tagr = [[l, t, v] for l, t, v in rows if t and v is not None and RE_IMP_TAG.search(t)]
+    labr = []
+    if re.search(r"operating lease|minimum (lease|rental|future)|future minimum|rental commitments|lease commitments", testo, re.I):
+        labr = [[l, t, v] for l, t, v in rows if v is not None and RE_IMP_RIGA.search(l.strip())]
+    fr = []
+    for f in re.split(r"(?<=[.!?])\s+(?=[A-Z])", testo):
+        if RE_RUMORE.search(f) or len(f) > 700: continue
+        if RE_TRANS.search(f): fr.append(f.strip()[:400])
+    if not (tagr or labr or fr): return None
+    return {"tag": tagr[:20], "etichette": labr[:20], "frasi": fr[:3]}
+
+def leasing_10k(fs, base):
+    out = []; n = 0
+    for rep in re.findall(r"<Report[^>]*>(.*?)</Report>", fs, re.S):
+        nm_ = re.search(r"<ShortName>(.*?)</ShortName>", rep, re.S); f = re.search(r"<HtmlFileName>(.*?)</HtmlFileName>", rep, re.S)
+        if not nm_ or not f: continue
+        nm = html.unescape(nm_.group(1))
+        if re.search(r"parenthetical|cover|document and entity|balance sheet|statements? of (operations|income|earnings|cash|comprehensive|shareholders|stockholders|equity)|income statement", nm, re.I): continue
+        n += 1
+        if n > 160: break
+        hh = get(base + f.group(1))
+        r = leasing_pagina(hh)
+        if r: r["nota"] = nm; out.append(r)
+    return out
+
+def leasing_solo(tks):
+    for tk in tks:
+        fn = P("impronte", tk + ".json")
+        if not os.path.exists(fn): continue
+        imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
+        for acc, e in imp["anni"].items():
+            if e.get("leasing_v") == 1: continue
+            base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+            fs = get(base + "FilingSummary.xml")
+            if not fs: continue
+            try:
+                e["leasing"] = leasing_10k(fs, base); e["leasing_v"] = 1; fatti += 1
+            except Exception as ex:
+                e["leasing_errore"] = str(ex)[:120]
+        json.dump(imp, open(fn, "w"), separators=(",", ":"))
+        print(tk, "10-K letti per i leasing:", fatti, flush=True)
+
 def main():
+    if os.environ.get("LAB_LEASING") == "1":
+        os.makedirs(P("impronte"), exist_ok=True)
+        leasing_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()]); return
     if os.environ.get("LAB_NOTE_SOLO") == "1":
         os.makedirs(P("impronte"), exist_ok=True); os.makedirs(P("rapporti"), exist_ok=True)
         note_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()])
