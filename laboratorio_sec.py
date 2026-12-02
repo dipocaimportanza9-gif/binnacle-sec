@@ -594,13 +594,13 @@ def leasing_solo(tks):
         if not os.path.exists(fn): continue
         imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
         for acc, e in imp["anni"].items():
-            if e.get("leasing_v") == 1: continue
+            if e.get("leasing_v") == 2: continue
             if not ("2016" <= str(e.get("fine_esercizio", ""))[:4] <= "2019"): continue
             base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
             fs = get(base + "FilingSummary.xml")
             if not fs: continue
             try:
-                e["leasing"] = leasing_10k(fs, base); e["leasing_v"] = 1; fatti += 1
+                e["leasing"] = leasing_10k(fs, base); e["leasing_v"] = 2; fatti += 1
             except Exception as ex:
                 e["leasing_errore"] = str(ex)[:120]
         json.dump(imp, open(fn, "w"), separators=(",", ":"))
