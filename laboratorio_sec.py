@@ -19,12 +19,15 @@ REG_SEZ = json.load(open(P("regole", "sezioni.json")))
 RE_ESCL = re.compile(REG_CAPEX["escludi_tag"])
 RE_CAPEX_OK = re.compile(r"construction|nuclear|projects|rights|themepark|propertyplant|capitalexpend|productiveassets|software|intangible|plantandequipment|propertyandequipment|capitalizedcomputer|developmentofrealestate|realestate|constructioninprogress|utilityplant|oilandgas|explorationanddevelopment|vessels|aircraft|rentalequipment|equipment|capitalimprovements|additionstoproperty|property")
 _last = [0.0]
+import threading
+_lock = threading.Lock()
 
 def get(url, testo=True):
     for k in range(5):
-        dt = time.time() - _last[0]
-        if dt < 0.13: time.sleep(0.13 - dt)
-        _last[0] = time.time()
+        with _lock:
+            dt = time.time() - _last[0]
+            if dt < 0.13: time.sleep(0.13 - dt)
+            _last[0] = time.time()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -571,11 +574,13 @@ def leasing_10k(fs, base):
         if re.search(r"parenthetical|cover|document and entity|balance sheet|statements? of (operations|income|earnings|cash|comprehensive|shareholders|stockholders|equity)|income statement|stockholders|shareholders", nm, re.I): continue
         pagine.append((nm, f.group(1)))
     def passata(lista):
-        out = []
-        for nm, fn_ in lista:
-            r = leasing_pagina(get(base + fn_))
-            if r: r["nota"] = nm; out.append(r)
-        return out
+        from concurrent.futures import ThreadPoolExecutor
+        def uno(p):
+            r = leasing_pagina(get(base + p[1]))
+            if r: r["nota"] = p[0]
+            return r
+        with ThreadPoolExecutor(6) as ex:
+            return [r for r in ex.map(uno, lista) if r]
     prima = [p for p in pagine if RE_NOME_L.search(p[0])][:60]
     out = passata(prima)
     if not any(r["tag"] or r["etichette"] for r in out):
