@@ -560,8 +560,12 @@ def leasing_pagina(h):
     for f in re.split(r"(?<=[.!?])\s+(?=[A-Z])", testo):
         if RE_RUMORE.search(f) or len(f) > 700: continue
         if RE_TRANS.search(f): fr.append(f.strip()[:400])
-    if not (tagr or labr or fr): return None
-    return {"tag": tagr[:20], "etichette": labr[:20], "frasi": fr[:3]}
+    aff = [[l, t, v] for l, t, v in rows if v is not None and re.search(r"(rent|rental|lease) (expense|cost)|rent expense|rentals?$", l.strip(), re.I)]
+    fa = []
+    for f in re.split(r"(?<=[.!?])\s+(?=[A-Z])", testo):
+        if len(f) <= 500 and re.search(r"\b(rent|rental|lease) (expense|cost)s?\b", f, re.I) and re.search(r"\$\s?[\d.,]+", f): fa.append(f.strip()[:400])
+    if not (tagr or labr or fr or aff or fa): return None
+    return {"tag": tagr[:20], "etichette": labr[:20], "frasi": fr[:3], "aff_righe": aff[:10], "aff_frasi": fa[:3]}
 
 RE_NOME_L = re.compile(r"lease|commitment|contingenc|rent|obligation|supplement|debt|financing|property|other|accounting polic|summary of|significant", re.I)
 
@@ -594,13 +598,13 @@ def leasing_solo(tks):
         if not os.path.exists(fn): continue
         imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
         for acc, e in imp["anni"].items():
-            if e.get("leasing_v") == 2: continue
+            if e.get("leasing_v") == 3: continue
             if not ("2016" <= str(e.get("fine_esercizio", ""))[:4] <= "2019"): continue
             base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
             fs = get(base + "FilingSummary.xml")
             if not fs: continue
             try:
-                e["leasing"] = leasing_10k(fs, base); e["leasing_v"] = 2; fatti += 1
+                e["leasing"] = leasing_10k(fs, base); e["leasing_v"] = 3; fatti += 1
             except Exception as ex:
                 e["leasing_errore"] = str(ex)[:120]
         json.dump(imp, open(fn, "w"), separators=(",", ":"))
