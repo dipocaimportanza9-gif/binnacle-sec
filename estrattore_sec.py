@@ -521,6 +521,7 @@ def main(TK):
     ks = sorted(ks, reverse=True)[:NK10]
     acqx, dbgx = {}, []
     storico, stor_src = {}, {}
+    versioni = {}   # per ogni anno: i prospetti letti in ogni 10-K che lo contiene (serve a segnalare le riesposizioni)
     ctraw = {}
     try:
         for tag, byy in contenuti_da_companyfacts(cfs).items(): ctraw.setdefault(tag, {}).update(byy)
@@ -529,9 +530,18 @@ def main(TK):
         try: html = get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (int(cc), acc.replace("-", ""), doc), True)
         except Exception as e: print("10-K %s non scaricato: %s" % (d, e)); continue
         try:
-            for y, o in prospetti_da_ixbrl(html).items():
-                # ogni anno si prende dal SUO 10-K (come "as reported"); i 10-K sono in ordine dal piu' recente: se l'anno e' gia' stato preso dal 10-K proprio non si cambia
+            pr = prospetti_da_ixbrl(html)
+            for y, o in pr.items():
+                versioni.setdefault(y, []).append((d, y == max(pr), o))
+                # ogni anno si prende dal SUO 10-K (come "as reported"). I 10-K arrivano dal piu' recente: un anno preso da un 10-K successivo e' un dato RIESPOSTO (es. MSFT 2025: D&A 29.433 nel 10-K 2026 contro 34.153 nel suo 10-K),
+                # quindi il 10-K proprio (anno piu' recente del documento) SOSTITUISCE il dato gia' preso; i 10-K successivi riempiono solo cio' che manca.
+                propio = (y == max(pr))
                 if y not in storico: storico[y] = o; stor_src[y] = d
+                elif propio:
+                    nuovo = dict(o)
+                    for k in ("i", "b", "c"):
+                        if k not in nuovo and k in storico[y]: nuovo[k] = storico[y][k]
+                    storico[y] = nuovo; stor_src[y] = d
                 else:
                     for k in ("i", "b", "c"):
                         if k in o and k not in storico[y]: storico[y][k] = o[k]
@@ -550,6 +560,25 @@ def main(TK):
                 if y not in t: t[y] = round(v / 1e6, 1)
     # riserva 2: azioni date per acquisizioni lette dal prospetto del patrimonio netto del 10-K (dove la SEC non ha il valore senza colonna)
     res["debug_acq_ixbrl"] = dbgx
+    # riesposizioni: stesso dato di un anno riportato diversamente in un 10-K successivo. Il calcolo usa sempre il dato del 10-K proprio; qui si segnalano solo i salti oltre soglia.
+    rie = []
+    for y, vs in versioni.items():
+        own = [o for dd_, p_, o in vs if p_]
+        if not own: continue
+        own = own[0]; tot_att = (own.get("b") or {}).get("assets") or (own.get("i") or {}).get("revenues") or 0
+        soglia = max(5e7, 0.005 * abs(tot_att))
+        gia = set()
+        for dd_, p_, o in sorted(vs, key=lambda v: v[0]):
+            if p_: continue
+            for k in ("i", "b", "c"):
+                for t, v0 in (own.get(k) or {}).items():
+                    v1 = (o.get(k) or {}).get(t)
+                    if v1 is None or (k, t) in gia: continue
+                    if abs(v1 - v0) >= soglia and abs(v1 - v0) >= 0.02 * abs(v0):
+                        gia.add((k, t)); rie.append({"anno": y, "prospetto": k, "voce": t, "originale": round(v0 / 1e6, 1), "riesposto": round(v1 / 1e6, 1), "nel_10k_del": dd_})
+    rie.sort(key=lambda r: -abs(r["riesposto"] - r["originale"]))
+    res["riesposizioni"] = rie[:60]
+    if rie: res["avvisi"].append("Riesposizioni oltre soglia (>=2%% e >=0,5%% del totale attivo): %d voci in %d anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)" % (len(rie), len({r["anno"] for r in rie})))
     # prospetti as-reported dal 10-K (conto economico, stato patrimoniale, rendiconto) dal 2016: servono a completare gli anni che FMP non ha
     ann_min = max(storico) - 11 if storico else 0
     res["storico"] = {str(y): o for y, o in sorted(storico.items(), reverse=True) if y > ann_min}
