@@ -67,6 +67,12 @@ aig:Shortterminvestmentsatfairvalue                                  .        . 
 --- AVVISI ---
 Debiti finanziari a breve: ultimo anno 2023 (mancano anni recenti)
 Partecipazioni a patrimonio netto (equity method): ultimo anno 2023 (mancano anni recenti)
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 51 voci in 4 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 FUORI PORTATA (SIC 6331 Fire, Marine & Casualty Insurance)
 
@@ -98,4 +104,4 @@ afsDeb: SecuritiesReceivedAsCollateral {2023: 1200, 2024: 2900, 2025: 3600}
 afsDeb: RealEstateInvestmentPropertyNet {2023: 2237}
 afsDeb: TradingSecuritiesDebt {2023: 663, 2024: 745, 2025: 741}
 
-Tempo: 17 s. File scritto: sec_AIG.json
+Tempo: 23 s. File scritto: sec_AIG.json

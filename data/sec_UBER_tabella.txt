@@ -74,10 +74,16 @@ uber:OperatingLeaseRightOfUseAssetPercentageOfLeasedAssetsFore       .        . 
 Beni acquisiti con capital lease (non cash): ultimo anno 2023 (mancano anni recenti)
 Azioni emesse non in contanti (rendiconto, voce supplementare; riserva per acquisizioni): ultimo anno 2023 (mancano anni recenti)
 Svalutazione di immobilizzazioni: ultimo anno 2022 (mancano anni recenti)
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 5 voci in 2 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
 ltInv: RestrictedInvestments {2023: 4779, 2024: 7019, 2025: 8874}
 ltInv: EquityMethodInvestmentOtherThanTemporaryImpairment {2023: 0, 2024: 0}
 
-Tempo: 5 s. File scritto: sec_UBER.json
+Tempo: 7 s. File scritto: sec_UBER.json

@@ -77,6 +77,12 @@ t:PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetBefor       .        . 
 --- AVVISI ---
 Svalutazione di avviamento: ultimo anno 2022 (mancano anni recenti)
 Il tag del debito include i leasing finanziari negli anni 2012-2025: non sommarli di nuovo
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 32 voci in 3 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 Righe sui contenuti trovate ma non riconosciute (vedi contenuti_letti): controllare i nomi
 
@@ -86,4 +92,4 @@ eqPriv: EquityMethodInvestmentOtherThanTemporaryImpairment {2023: 450, 2024: 155
 ltInv: EquityMethodInvestmentDividendsOrDistributions {2023: 1668, 2024: 2033, 2025: 1937}
 ltInv: EquityMethodInvestmentOtherThanTemporaryImpairment {2023: 450, 2024: 155, 2025: 0}
 
-Tempo: 7 s. File scritto: sec_T.json
+Tempo: 9 s. File scritto: sec_T.json

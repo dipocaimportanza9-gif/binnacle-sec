@@ -65,10 +65,16 @@ unh:InvestmentsGrossUnrealizedGains                                  .        . 
 unh:InvestmentsGrossUnrealizedLosses                                 .        .        .      445       30       22      276    3,681    2,698    2,962    1,628        .
 
 --- AVVISI ---
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 1 voci in 1 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 FUORI PORTATA (SIC 6324 Hospital & Medical Service Plans)
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
 finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 1077, 2024: 1305, 2025: 1391}
 
-Tempo: 6 s. File scritto: sec_UNH.json
+Tempo: 11 s. File scritto: sec_UNH.json

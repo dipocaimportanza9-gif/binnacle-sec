@@ -84,6 +84,11 @@ snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        . 
 
 --- AVVISI ---
 Azioni emesse non in contanti (rendiconto, voce supplementare; riserva per acquisizioni): ultimo anno 2022 (mancano anni recenti)
+2021 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2020 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2020 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2019 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2019 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
 Prospetti 10-K letti per gli anni: 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
@@ -91,4 +96,4 @@ finLiab: OperatingLeaseRightOfUseAsset {2023: 231, 2024: 252, 2025: 359, 2026: 2
 finLiab: RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability {2023: 72, 2024: 56, 2025: 148, 2026: 44}
 finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 85, 2024: 77, 2025: 144, 2026: 129}
 
-Tempo: 5 s. File scritto: sec_SNOW.json
+Tempo: 7 s. File scritto: sec_SNOW.json

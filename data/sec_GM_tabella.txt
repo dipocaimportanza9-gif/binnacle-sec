@@ -89,6 +89,11 @@ gm:ProductLiabilityWarrantyAndOtherLegalAndEnvironmentalRelate       .        . 
 
 --- AVVISI ---
 Il tag del debito include i leasing finanziari negli anni 2014-2025: non sommarli di nuovo
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
@@ -109,4 +114,4 @@ eqPriv: FinancingReceivableRecordedInvestmentNonaccrualStatus {2023: 0}
 ltInv: EquityMethodInvestmentDifferenceBetweenCarryingAmountAndUnderlyingEquity {2023: 4200, 2024: 1900, 2025: 1600}
 ltInv: FinancingReceivableRecordedInvestmentNonaccrualStatus {2023: 0}
 
-Tempo: 6 s. File scritto: sec_GM.json
+Tempo: 8 s. File scritto: sec_GM.json

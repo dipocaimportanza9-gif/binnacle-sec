@@ -61,6 +61,9 @@ brka:DeferredTaxLiabilitiesPropertyPlantAndEquipmentEquipmentH       .        . 
 brka:RepaymentsOfDebtPrincipalInNextTwelveMonths                     .        .        .        .   10,420    9,398    6,139   12,962   13,859    9,366    9,782        .
 
 --- AVVISI ---
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 14 voci in 5 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 FUORI PORTATA (SIC 6331 Fire, Marine & Casualty Insurance)
 
@@ -73,4 +76,4 @@ finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 919, 2024:
 ltInv: EquityMethodInvestmentOtherThanTemporaryImpairment {2025: 10681}
 ltInv: EquityMethodInvestmentDividendsOrDistributions {2023: 721, 2024: 793, 2025: 875}
 
-Tempo: 9 s. File scritto: sec_BRK-B.json
+Tempo: 11 s. File scritto: sec_BRK-B.json

@@ -60,6 +60,12 @@ Debiti a breve = debito corrente totale - quota corrente LT          .        . 
 nflx:OperatingLeaseLiabilityLeasesNotCommenced                       .        .        .        .      699      256      366      419      343       38        .        .
 
 --- AVVISI ---
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 5 voci in 3 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 Contenuti capitalizzati letti: reinvestimento netto in contenuti (ctNet) dal 2017 al 2025; se non e' una grande media/tv controllare che sia davvero un investimento
 
@@ -75,4 +81,4 @@ eqMeth: DerivativeCollateralObligationToReturnSecurities {2023: 27, 2024: 316, 2
 ltInv: DerivativeCollateralRightToReclaimSecurities {2023: 27, 2024: 316, 2025: 282}
 ltInv: DerivativeCollateralObligationToReturnSecurities {2023: 27, 2024: 316, 2025: 282}
 
-Tempo: 6 s. File scritto: sec_NFLX.json
+Tempo: 7 s. File scritto: sec_NFLX.json

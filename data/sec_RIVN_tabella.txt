@@ -63,6 +63,11 @@ rivn:OperatingLeaseLiabilityAndOtherLiabilitiesCurrent               .        . 
 
 --- AVVISI ---
 Debito a lungo termine: quota corrente: ultimo anno 2023 (mancano anni recenti)
+2020 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2020 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2020 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2019 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2019 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
 Prospetti 10-K letti per gli anni: 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
@@ -73,4 +78,4 @@ eqMeth: StockIssuedDuringPeriodValueConversionOfConvertibleSecurities {2024: 113
 afsDeb: StockIssuedDuringPeriodValueConversionOfConvertibleSecurities {2024: 1133}
 ltInv: StockIssuedDuringPeriodValueConversionOfConvertibleSecurities {2024: 1133}
 
-Tempo: 4 s. File scritto: sec_RIVN.json
+Tempo: 5 s. File scritto: sec_RIVN.json

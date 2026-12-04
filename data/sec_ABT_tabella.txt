@@ -68,6 +68,10 @@ abt:OperatingLeaseAssetOriginalCost                                  .        . 
 
 --- AVVISI ---
 Svalutazione di immobilizzazioni: ultimo anno 2022 (mancano anni recenti)
+2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 2017: acquisizione pagata in azioni letta dal prospetto del patrimonio netto del 10-K: 9835 mln, da verificare nella nota Acquisizioni
 
@@ -76,4 +80,4 @@ finLiab: OperatingLeaseRightOfUseAsset {2023: 1122, 2024: 1075, 2025: 1126}
 finLiab: RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability {2023: 253, 2024: 253, 2025: 300}
 finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 168, 2024: 168, 2025: 184}
 
-Tempo: 6 s. File scritto: sec_ABT.json
+Tempo: 7 s. File scritto: sec_ABT.json

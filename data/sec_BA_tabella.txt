@@ -82,6 +82,11 @@ ba:TotalFinancingReceivablesNet                                      .        . 
 
 --- AVVISI ---
 Il tag del debito include i leasing finanziari negli anni 2008-2025: non sommarli di nuovo
+2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2017 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2016 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2016 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
 Prospetti 10-K letti per gli anni: 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
@@ -98,4 +103,4 @@ afsDeb: OtherInvestments {2023: 69, 2024: 34, 2025: 34}
 afsDeb: EquityMethodInvestmentDividendsOrDistributions {2023: 31, 2024: 55, 2025: 14}
 afsDeb: FinancingReceivableRecordedInvestment90DaysPastDueAndStillAccruing {2023: 9, 2024: 0}
 
-Tempo: 9 s. File scritto: sec_BA.json
+Tempo: 8 s. File scritto: sec_BA.json
