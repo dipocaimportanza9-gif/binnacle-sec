@@ -11,7 +11,7 @@ from collections import defaultdict, Counter
 
 UA = os.environ.get("SEC_UA", "").strip()
 if not UA: sys.exit('Imposta SEC_UA="Nome email"')
-N = int(os.environ.get("LAB_N", "10"))
+N = int(os.environ.get("LAB_N", "12"))   # 12 10-K: servono 11 anni di prospetti per avere 10 anni di motore (+ 1 anno iniziale)
 HERE = os.path.dirname(os.path.abspath(__file__))
 def P(*a): return os.path.join(HERE, *a)
 REG_CAPEX = json.load(open(P("regole", "capex.json")))
@@ -599,7 +599,7 @@ def leasing_solo(tks):
         imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
         for acc, e in imp["anni"].items():
             if e.get("leasing_v") == 3: continue
-            if not ("2016" <= str(e.get("fine_esercizio", ""))[:4] <= "2019"): continue
+            if not ("2014" <= str(e.get("fine_esercizio", ""))[:4] <= "2019"): continue
             base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
             fs = get(base + "FilingSummary.xml")
             if not fs: continue
