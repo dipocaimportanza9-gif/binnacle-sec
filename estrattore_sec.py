@@ -521,6 +521,7 @@ def main(TK):
     ks = sorted(ks, reverse=True)[:NK10]
     acqx, dbgx = {}, []
     storico, stor_src = {}, {}
+    fonti = {}
     versioni = {}   # per ogni anno: i prospetti letti in ogni 10-K che lo contiene (serve a segnalare le riesposizioni)
     ctraw = {}
     try:
@@ -536,15 +537,20 @@ def main(TK):
                 # ogni anno si prende dal SUO 10-K (come "as reported"). I 10-K arrivano dal piu' recente: un anno preso da un 10-K successivo e' un dato RIESPOSTO (es. MSFT 2025: D&A 29.433 nel 10-K 2026 contro 34.153 nel suo 10-K),
                 # quindi il 10-K proprio (anno piu' recente del documento) SOSTITUISCE il dato gia' preso; i 10-K successivi riempiono solo cio' che manca.
                 propio = (y == max(pr))
-                if y not in storico: storico[y] = o; stor_src[y] = d
-                elif propio:
-                    nuovo = dict(o)
+                # fonti[(anno, prospetto)] = (data del 10-K, True se e' il 10-K proprio). Un prospetto non si mescola mai tra 10-K diversi: arriva TUTTO da un solo 10-K.
+                if propio:
+                    nuovo = {"date": o.get("date")}
                     for k in ("i", "b", "c"):
-                        if k not in nuovo and k in storico[y]: nuovo[k] = storico[y][k]
+                        if k in o: nuovo[k] = o[k]; fonti[(y, k)] = (d, True)
+                        elif k in storico.get(y, {}): nuovo[k] = storico[y][k]   # resta quello preso da un 10-K successivo (segnalato come riesposto in fonti_storico)
                     storico[y] = nuovo; stor_src[y] = d
+                elif y not in storico:
+                    storico[y] = o; stor_src[y] = d
+                    for k in ("i", "b", "c"):
+                        if k in o: fonti[(y, k)] = (d, False)
                 else:
                     for k in ("i", "b", "c"):
-                        if k in o and k not in storico[y]: storico[y][k] = o[k]
+                        if k in o and k not in storico[y]: storico[y][k] = o[k]; fonti[(y, k)] = (d, False)
         except Exception as e: print("  prospetti dal 10-K: non letti (%s)" % e)
         try:
             for y, v in acq_azioni_da_ixbrl(html, dbgx).items(): acqx.setdefault(y, v)
@@ -560,6 +566,9 @@ def main(TK):
                 if y not in t: t[y] = round(v / 1e6, 1)
     # riserva 2: azioni date per acquisizioni lette dal prospetto del patrimonio netto del 10-K (dove la SEC non ha il valore senza colonna)
     res["debug_acq_ixbrl"] = dbgx
+    res["fonti_storico"] = {"%s%s" % (y, k): ("10-K proprio del %s" % dd_ if p_ else "10-K SUCCESSIVO del %s (dato riesposto, il proprio non letto)" % dd_) for (y, k), (dd_, p_) in sorted(fonti.items())}
+    for (y, k), (dd_, p_) in fonti.items():
+        if not p_ and str(y) in {str(x) for x in storico}: res["avvisi"].append("%s %s: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto" % (y, {"i": "conto economico", "b": "stato patrimoniale", "c": "rendiconto"}[k]))
     # riesposizioni: stesso dato di un anno riportato diversamente in un 10-K successivo. Il calcolo usa sempre il dato del 10-K proprio; qui si segnalano solo i salti oltre soglia.
     rie = []
     for y, vs in versioni.items():
