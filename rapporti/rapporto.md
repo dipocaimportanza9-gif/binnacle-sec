@@ -1,4 +1,4 @@
-# Rapporto laboratorio — 2026-12-03
+# Rapporto laboratorio — 2026-12-04
 Aziende: 141 · 10-K letti: 1390
 
 ## Voce con sezioni diverse nel catalogo (608)
