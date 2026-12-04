@@ -364,6 +364,7 @@ def trova_report(fs):
     return out
 
 lista_cache = {}
+ALIAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cik_alias.json"))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cik_alias.json")) else {}
 def lista_10k(cik):
     s = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
     if not s: return []
@@ -372,7 +373,7 @@ def lista_10k(cik):
     res = []
     def add(b):
         for i, f in enumerate(b["form"]):
-            if f == "10-K": res.append((b["reportDate"][i], b["accessionNumber"][i]))
+            if f == "10-K": res.append((b["reportDate"][i], b["accessionNumber"][i], cik))
     add(blocchi[0])
     for fl in j["filings"].get("files", []):
         if len(res) >= N: break
@@ -386,14 +387,19 @@ def lavora(tk, cik):
     fn = P("impronte", tk + ".json")
     imp = json.load(open(fn)) if os.path.exists(fn) else {"ticker": tk, "cik": cik, "anni": {}}
     nuovi = 0
-    lst = lista_10k(cik); ultimo = lst[0][1] if lst else None
-    for rd, acc in lst:
+    lst = lista_10k(cik)
+    # CIK precedenti (cambio di capogruppo, es. Disney 2019): si leggono anche i loro 10-K, in coda ai piu' recenti
+    for alt in ALIAS.get(tk.upper(), []):
+        try: lst += lista_10k(int(alt))
+        except Exception as ex: print("alias non letto", tk, alt, ex, flush=True)
+    lst = sorted(set(lst), reverse=True)[:N]; ultimo = lst[0][1] if lst else None
+    for rd, acc, cik in lst:
         if acc in imp["anni"] and imp["anni"][acc].get("v") == 17: continue
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
         fs = get(base + "FilingSummary.xml")
         if not fs: continue
         rp = trova_report(fs)
-        e = {"v": 17, "fine_esercizio": rd, "report": rp}
+        e = {"v": 17, "fine_esercizio": rd, "report": rp, "cik": cik}
         if "cf" in rp:
             h = get(base + rp["cf"])
             if h:
@@ -600,7 +606,7 @@ def leasing_solo(tks):
         for acc, e in imp["anni"].items():
             if e.get("leasing_v") == 3: continue
             if not ("2014" <= str(e.get("fine_esercizio", ""))[:4] <= "2019"): continue
-            base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+            base = f"https://www.sec.gov/Archives/edgar/data/{e.get('cik') or cik}/{acc.replace('-', '')}/"
             fs = get(base + "FilingSummary.xml")
             if not fs: continue
             try:
