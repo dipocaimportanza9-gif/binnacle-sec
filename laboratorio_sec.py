@@ -616,7 +616,75 @@ def leasing_solo(tks):
         json.dump(imp, open(fn, "w"), separators=(",", ":"))
         print(tk, "10-K letti per i leasing:", fatti, flush=True)
 
+
+# ---------------- VOCI NON RICORRENTI NEL TESTO DEL 10-K (LAB_NR=1) ----------------
+# Il testo principale del 10-K (commento della direzione, note) e' scansionato per frasi che dicono di una voce eccezionale CON un importo.
+# Regola dell'utente: contano solo le voci PRIMA dell'utile operativo (lo influenzano); quelle sotto non interessano. Qui NON si rettifica niente: si segnala frase e importo.
+NR_KW = re.compile(r"(non-?recurring|one-?time|one time|unusual|infrequent|not expected to recur|do not expect .{0,30}recur|restructuring|severance|termination benefits|workforce reduction|impairment|settlement|litigation|legal (charge|accrual|matter)|recovery of|refund|reimbursement|gain on (the )?(sale|disposal|divestiture)|loss on (the )?(sale|disposal|divestiture)|write-?(off|down)|acquisition-related|integration (costs|expenses)|transition (tax|costs)|tariff|pension (settlement|curtailment)|product recall|fine|penalt)", re.I)
+NR_SOPRA = re.compile(r"(cost of (sales|goods sold|revenues?|products)|gross (profit|margin)|selling|general and administrative|administrative expense|SG&A|operating (income|expenses?|costs?|loss|profit|margin)|research and development|demand creation|opex)", re.I)
+NR_SOTTO = re.compile(r"(other\s*\(?\s*(income|expense)|non-?operating|below operating|interest (income|expense)|income tax|provision for income|tax (expense|benefit)|equity (method|in earnings)|discontinued operations|other, net)", re.I)
+NR_MODALE = re.compile(r"\b(may|might|could|would|should|can result|if we|no assurance|risk)\b", re.I)
+NR_IMPORTO = re.compile(r"\$\s?([\d]{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)\s?(million|billion|thousand)", re.I)
+
+def importi_mln(f):
+    out = []
+    for m in NR_IMPORTO.finditer(f):
+        v = float(m.group(1).replace(",", "")); u = m.group(2).lower()
+        out.append(v * (1000 if u == "billion" else 0.001 if u == "thousand" else 1))
+    return out
+
+def frasi_non_ricorrenti(testo, soglia_mln=50.0):
+    """-> lista di {frase, importo_mln, posizione} dalle frasi del testo; posizione: 'sopra' (dentro l'utile operativo), 'incerta'. Le frasi 'sotto' si scartano."""
+    res, viste = [], set()
+    for f in re.split(r"(?<=[.!?])\s+(?=[A-Z])", testo):
+        if len(f) > 600 or len(f) < 40: continue
+        if not NR_KW.search(f) or NR_MODALE.search(f): continue
+        imp = [x for x in importi_mln(f) if x >= soglia_mln]
+        if not imp: continue
+        sopra, sotto = bool(NR_SOPRA.search(f)), bool(NR_SOTTO.search(f))
+        if sotto and not sopra: continue
+        chiave = f[:80]
+        if chiave in viste: continue
+        viste.add(chiave)
+        res.append({"frase": f.strip()[:420], "importo_mln": round(max(imp), 1), "posizione": "sopra" if sopra else "incerta"})
+    return res[:25]
+
+def documento_principale(cik, acc):
+    j = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/index.json")
+    if not j: return None
+    try: voci = json.loads(j)["directory"]["item"]
+    except Exception: return None
+    cand = []
+    for v in voci:
+        n = v.get("name", "")
+        if not n.lower().endswith((".htm", ".html")) or re.match(r"(R\d+|ex[-_]?\d|.*exhibit)", n, re.I): continue
+        try: cand.append((int(v.get("size") or 0), n))
+        except ValueError: continue
+    return max(cand)[1] if cand else None
+
+def nr_solo(tks):
+    for tk in tks:
+        fn = P("impronte", tk + ".json")
+        if not os.path.exists(fn): continue
+        imp = json.load(open(fn)); cik = imp.get("cik"); fatti = 0
+        for acc, e in imp["anni"].items():
+            if e.get("nr_v") == 1 or str(e.get("fine_esercizio", ""))[:4] < "2014": continue
+            try:
+                doc = documento_principale(e.get("cik") or cik, acc)
+                if not doc: e["nr_errore"] = "documento principale non trovato"; continue
+                h = get(f"https://www.sec.gov/Archives/edgar/data/{e.get('cik') or cik}/{acc.replace('-', '')}/{doc}")
+                if not h: e["nr_errore"] = "documento non scaricato"; continue
+                t = html.unescape(re.sub(r"<[^>]+>", " ", h)); t = re.sub(r"\s+", " ", t)
+                e["non_ric"] = frasi_non_ricorrenti(t); e["nr_v"] = 1; fatti += 1
+            except Exception as ex:
+                e["nr_errore"] = str(ex)[:120]
+        json.dump(imp, open(fn, "w"), separators=(",", ":"))
+        print(tk, "10-K letti per le voci non ricorrenti:", fatti, flush=True)
+
 def main():
+    if os.environ.get("LAB_NR") == "1":
+        os.makedirs(P("impronte"), exist_ok=True)
+        nr_solo(sys.argv[1:] or [l.strip() for l in open(P("lab_tickers.txt")) if l.strip()]); return
     if os.environ.get("LAB_LEASING") == "1":
         os.makedirs(P("impronte"), exist_ok=True)
         fl = P("leasing_tickers.txt") if os.path.exists(P("leasing_tickers.txt")) else P("lab_tickers.txt")
