@@ -122,12 +122,48 @@ def _segni_ticker(S, imp):
                     elif abs(l + v) < 0.01 * abs(v): c[1] += 1
     return {kt: (-1 if c[1] > c[0] else 1) for kt, c in ev.items() if c[0] + c[1] >= 2}
 
+
+RE_WC_ATT = re.compile(r'(receivable|inventor|prepaid)')
+RE_WC_PAS = re.compile(r'(payable|deferredrevenue|revenueshare|accrued)')
+RE_WC_NO = re.compile(r'(property|equipment|deposit|derivative|equitysecur|restricted|lease|construction|investing|financing|noncurrent|tax|pension|hedg)')
+def corregge_segni_cf(S, imp, sg):
+    """Righe del circolante nel rendiconto: la pagina R mostra il segno di presentazione (cassa), l'XBRL il segno del tag. Per le attivita' il tag ('aumento') ha segno OPPOSTO alla presentazione, per le passivita' lo stesso.
+    Se in un 10-K il tag ha il segno invertito rispetto a questa convenzione (errore del dichiarante, es. GOOGL 2016 'prepaid revenue share'), vale il segno stampato. Segnalato in fonti_storico."""
+    if not imp or not _r_affidabili(S, imp, sg): return []
+    out = []
+    for e in imp['anni'].values():
+        fe = e.get('fine_esercizio')
+        if not fe or not e.get('cf'): continue
+        y = str(int(fe[:4])); c = (S['storico'].get(y) or {}).get('c')
+        if not c: continue
+        visti = set()
+        for r in e['cf']:
+            t, l = r[1], r[2]
+            if not t or l is None or '_' not in t: continue
+            tt = t.split('_', 1)[1].lower()
+            if tt in visti or not tt.startswith('increasedecreasein') or tt not in c: continue
+            visti.add(tt); v = c[tt]
+            if not isinstance(v, (int, float)) or abs(v) < 5e7 or abs(l) < 5e7: continue
+            f = SEGNI.get('c:' + tt)
+            if f is None and not RE_WC_NO.search(tt):   # solo righe di circolante a segno NON noto: quelle della tabella sono gia' verificate su molti 10-K
+                a, p_ = bool(RE_WC_ATT.search(tt)), bool(RE_WC_PAS.search(tt))
+                if a and p_ and 'prepaid' in tt: p_ = False   # 'prepaid revenue share ... assets' e' un'attivita'
+                if a == p_: continue
+                f = -1 if a else 1
+            if f is None or 'c:' + tt in SEGNI: continue
+            oss = 1 if abs(l - v) < 0.02 * abs(v) else (-1 if abs(l + v) < 0.02 * abs(v) else 0)
+            if oss and oss != f:   # tag = presentazione * f ; l'osservato e' l'opposto
+                c[tt] = l * f
+                S.setdefault('fonti_storico', {})[y + 'segno_' + tt] = 'segno del tag invertito rispetto alla presentazione: valore corretto da %s a %s' % (round(v / 1e6), round(l * f / 1e6))
+                out.append((y, tt, round(v / 1e6), round(l * f / 1e6)))
+    return out
+
 RE_DA_OK = re.compile(r'^depreciation(depletion)?(and)?amortization')
 RE_DA_RIPIEGO = re.compile(r'(depreciation|amortization)')
 RE_DA_NO = re.compile(r'(financingcost|rightofuse|operatinglease|accumulated|deferred|discount|premium|debt|contractcost|capitalizedcontract|intangibleassetsacquired|stockbased|sharebased|accretionof|incometax|royalt|prepaid)')
 def completa_da(S):
     """D&A di ripiego: se il rendiconto di un anno non ha la voce D&A riconoscibile, si sommano le righe operative di ammortamento (esclusi diritti d'uso, costi di finanziamento, ecc.). Segnalato in fonti_storico."""
-    n = 0
+    n = {}
     for y, st in S.get('storico', {}).items():
         c = st.get('c') or {}
         if not c or any(RE_DA_OK.match(k) and 'lease' not in k and 'intangible' not in k and 'accumulated' not in k for k in c): continue
@@ -135,7 +171,7 @@ def completa_da(S):
         righe = [k for k in ks[:iO] if RE_DA_RIPIEGO.search(k) and not RE_DA_NO.search(k) and isinstance(c[k], (int, float))]
         tot = sum(c[k] for k in righe)
         if righe and tot > 0:
-            S['storico'][y]['c'] = {'depreciationandamortization': tot, **c}; n += 1
+            n[int(y)] = tot   # NON si inserisce nel rendiconto: la quadratura col flusso operativo conterebbe due volte le stesse righe
             S.setdefault('fonti_storico', {})[y + 'da'] = 'D&A: somma di ' + ', '.join(righe)
     return n
 
@@ -340,13 +376,17 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
     imp = json.load(open(f'{DATA}/../impronte/{tk}.json')) if os.path.exists(f'{DATA}/../impronte/{tk}.json') else None
     normalizza_anni(S, imp)
     agg_st = completa_storico(S, imp)
-    completa_da(S)
+    if imp: segni_corr = corregge_segni_cf(S, imp, _segni_ticker(S, imp))
+    da_rip = completa_da(S)
     completa_ricavi(S, imp)
     os.makedirs(WORK, exist_ok=True); json.dump(S, open(f'{WORK}/sec_{tk}_unito.json', 'w'))
     subprocess.run(['node', os.path.join(H, 'dati_da_storico.js'), tk], check=True, capture_output=True, env={**os.environ, 'BSEC_SEC': f'{WORK}/sec_{tk}_unito.json', 'BINNACLE_WORK': WORK})
     M = json.load(open(f'{WORK}/dati_{tk}.json')); voci, out = M['voci'], M['out']
     years = sorted((int(y) for y in out if (S['storico'].get(y) or {}).get('b')), reverse=True)
     dati = {y: {4 + j: out[str(y)].get(k) for j, k in enumerate(voci)} for y in years}
+    jda = 4 + voci.index('da')
+    for y, tot in da_rip.items():
+        if y in dati and dati[y].get(jda) is None: dati[y][jda] = tot / 1e6
     av_x = extra_dati(S, imp, dati, years)
     c = S['concetti']; completa_impegni(c, imp); g = lambda k, y: (c.get(k) or {}).get(str(y))
     tb = tb_override
@@ -355,6 +395,8 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
     cv = {}
     for y, x in R.items():
         invv = [g(k, y) for k in ('eqPriv', 'eqMeth', 'mktNon')]
+        # se 'mktNon' e' la riga di bilancio aggregata (OtherLongTermInvestments / LongTermInvestments), contiene gia' le partecipazioni non quotate e a patrimonio netto: sommarle di nuovo le conterebbe due volte
+        if (S.get('tag_usato', {}).get('mktNon') or {}).get(str(y)) in ('OtherLongTermInvestments', 'LongTermInvestments') and invv[2] is not None: invv = [None, None, invv[2]]
         cv[y] = {'ebit': x['ebit'], 'capTot': x['capTot'], 'dcn': g('dCur', y),
                  'inv': sum(v for v in invv if v is not None) if any(v is not None for v in invv) else None}
     # Valutazione automatica: NESSUNA rettifica scritta a mano per singola azienda. Il registro del foglio si passa solo esplicitamente (confronti col foglio).
