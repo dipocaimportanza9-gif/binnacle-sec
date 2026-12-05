@@ -72,4 +72,4 @@ msft:PremiumOnDebtExchange1                                          .        . 
 Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 2 voci in 1 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026
 
-Tempo: 9 s. File scritto: sec_MSFT.json
+Tempo: 11 s. File scritto: sec_MSFT.json

@@ -79,4 +79,4 @@ Il tag del debito include i leasing finanziari negli anni 2009-2026: non sommarl
 Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 1 voci in 1 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
-Tempo: 8 s. File scritto: sec_HD.json
+Tempo: 7 s. File scritto: sec_HD.json
