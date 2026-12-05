@@ -53,7 +53,10 @@ def parse_r(h):
     """-> (moltiplicatore, righe[(etichetta, tag|None, valore|None)])"""
     mult = 1.0
     head = h[:3000].lower()
-    if "in millions" in head: mult = 1e6
+    # unita' dei DOLLARI (non delle azioni): "$ in Thousands, shares in Millions" non deve leggersi come milioni
+    mu = re.search(r"\$\s*in\s*(millions|thousands|billions)", head) or re.search(r"(?:usd|dollars?)[^<]{0,20}in\s*(millions|thousands|billions)", head)
+    if mu: mult = {"millions": 1e6, "thousands": 1e3, "billions": 1e9}[mu.group(1)]
+    elif "in millions" in head: mult = 1e6
     elif "in thousands" in head: mult = 1e3
     elif "in billions" in head: mult = 1e9
     brut = []
