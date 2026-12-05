@@ -1,0 +1,315 @@
+/* FG2Dati.gs - 10-K, passo 1: raccolta dati INDIPENDENTE da Reinvestment 2.0, CASHFLOWSTATEMENT, INCOMESTATEMENT e Indicatori Finanziari.
+ * Legge solo i bilanci "as reported" del 10-K (tag XBRL di FMP) e scrive il foglio "Crescita 10-K - Dati": una riga per voce, una colonna per anno (piu recente a sinistra),
+ * in milioni, con accanto il tag usato (tracciabilita'). Non modifica nessun altro foglio.
+ * costruisciFG2Dati(): usa il ticker di TICKER!C2. */
+
+var FG2D = 'Crescita 10-K - Dati';
+
+/* Ogni voce: lista di alternative (si prende la prima presente nell'anno) oppure 'somma' di liste non sovrapposte.
+ * stm: i = conto economico, b = stato patrimoniale, c = rendiconto finanziario. */
+var FG2_VOCI = [
+  { k: 'rev',    l: 'Ricavi',                         s: 'i', t: [['revenues', 'revenuefromcontractwithcustomerexcludingassessedtax', 'revenuefromcontractwithcustomerincludingassessedtax', 'salesrevenuenet', 'salesrevenuegoodsnet', 'revenuesnetofinterestexpense', 'totalrevenuesandotherincome', 'netsales', 'sales']], re: /^(revenues|salesrevenue|revenuefromcontract)/, ex: /(cost|deferred|unearned|remaining|receivable|segment|percent|tax)/ },
+  { k: 'oi',     l: 'Utile operativo',                s: 'i', t: [['operatingincomeloss', 'incomelossfromoperations', 'operatingincome', 'incomefromoperations', 'operatingprofitloss', 'operatingprofit', 'ebit', 'earningsbeforeinterestandtaxes', 'incomelossfromcontinuingoperationsbeforeinterestandtaxes']], re: /^(operatingincome|incomefromoperations|incomelossfromoperations|operatingprofit)/ },
+  { k: 'gp',     l: 'Utile lordo',                    s: 'i', t: [['grossprofit']] },
+  { k: 'opex',   l: 'Costi operativi totali (se presenti)', s: 'i', t: [['operatingexpenses', 'costsandexpenses']] },
+  { k: 'pti',    l: 'Utile ante imposte',             s: 'i', t: [['incomelossfromcontinuingoperationsbeforeincometaxesextraordinaryitemsnoncontrollinginterest', 'incomelossfromcontinuingoperationsbeforeincometaxesminorityinterestandincomelossfromequitymethodinvestments', 'incomelossfromcontinuingoperationsbeforeincometaxesdomestic', 'incomelossbeforeincometaxes', 'incomebeforeincometaxes', 'profitlossbeforetax']], re: /^incomelossfromcontinuingoperationsbeforeincometax/ },
+  { k: 'taxe',   l: 'Imposte',                        s: 'i', t: [['incometaxexpensebenefit', 'incometaxexpensebenefitcontinuingoperations', 'provisionforincometaxes', 'incometaxesprovision']], re: /^incometaxexpensebenefit/, ex: /(deferred|current|domestic|foreign|state|federal)/ },
+  { k: 'rd',     l: 'Spesa R&S',                      s: 'i', t: [['researchanddevelopmentexpense', 'researchanddevelopmentexpenseexcludingacquiredinprocesscost', 'researchanddevelopmentexpensesoftwareexcludingacquiredinprocesscost', 'researchanddevelopment', 'researchdevelopmentandrelatedexpenses', 'technologyandinfrastructureexpense', 'technologyandcontentexpense', 'technologyandinfrastructure', 'technologyandcontent', 'technologyanddevelopmentexpense', 'productdevelopmentexpense']], re: /^(researchanddevelopmentexpense|technologyandinfrastructure|technologyandcontent|technologyanddevelopment|productdevelopmentexpense)/, ex: /(acquiredinprocess|share|tax|credit|reimburs)/ },
+  { k: 'sga',    l: 'Spese generali e vendita (SG&A)', s: 'i', t: [['sellinggeneralandadministrativeexpense']] },
+  { k: 'mkt',    l: 'Pubblicita\' e marketing',       s: 'i', t: [['advertisingexpense', 'marketingandadvertisingexpense', 'sellingandmarketingexpense', 'marketingexpense', 'advertisingandpromotionexpense', 'advertisingandmarketingexpense']] },
+  { k: 'ocf',    l: 'Flusso di cassa operativo',      s: 'c', t: [['netcashprovidedbyusedinoperatingactivities', 'netcashprovidedbyusedinoperatingactivitiescontinuingoperations']] },
+  { k: 'capex',  l: 'Capex (pagamenti per immobilizzazioni)', s: 'c', t: [['paymentstoacquirepropertyplantandequipment', 'paymentstoacquireproductiveassets', 'paymentsforcapitalimprovements', 'paymentstoacquireotherpropertyplantandequipment', 'capitalexpenditures', 'purchasesofpropertyandequipment', 'paymentsforpropertyplantandequipment', 'paymentsforproceedsfromproductiveassets', 'paymentsforproceedsfrompropertyplantandequipment']], re: /^(paymentstoacquire(propertyplant|productive|capital)|paymentsforproceedsfrom(productive|propertyplant)|capitalexpenditure|purchasesof(propertyplant|propertyandequipment))/, ex: /(proceeds|incurredbutnot|sale)/ },
+  { k: 'lsp',    l: 'Leasing finanziario: rimborsi di capitale (proxy degli acquisti non cash)', s: 'c', somma: true, t: [['financeleaseprincipalpayments', 'repaymentsoffinanceleaseliability', 'repaymentsoffinanceleaseprincipal', 'repaymentsoflongtermcapitalleaseobligations', 'repaymentsofcapitalleaseobligations', 'repaymentsoffinanceleaseobligations'], ['repaymentsoflongtermfinancingobligations', 'repaymentsoffinancingobligations']] },
+  { k: 'da',     l: 'Ammortamenti e svalutazioni di routine (D&A)', s: 'c', t: [['depreciationdepletionandamortization', 'depreciationamortizationandaccretionnet', 'depreciationandamortization', 'depreciationamortizationandother', 'depreciationamortizationandimpairment', 'depreciation', 'depreciationandamortizationexpense']], re: /^depreciation(depletion)?(and)?amortization/, ex: /(accumulated|lease|intangible|deferred|impair|accretion)/ },
+  { k: 'amint',  l: 'Ammortamento intangibili (solo se separato dal D&A)', s: 'c', t: [['amortizationofintangibleassets']] },
+  { k: 'acq',    l: 'Acquisizioni di aziende (cassa)', s: 'c', t: [['paymentstoacquirebusinessesnetofcashacquired', 'paymentstoacquirebusinessesgross', 'paymentstoacquirebusinessesandinterestinaffiliates', 'paymentsforacquisitionsnetofcashacquired', 'paymentstoacquirebusinesses', 'acquisitionsnetofcashacquiredandpurchasesofintangibleandotherassets', 'acquisitionsnetofcashacquired', 'paymentstoacquirebusinessesandintangibleassets', 'paymentstoacquirebusinessesnetofcashacquiredandpurchasesofintangibleandotherassets', 'paymentsforacquisitionofbusinessesnetofcashacquired', 'acquisitionofbusinessesnetofcashacquired', 'acquisitionofbusinessnetofcashacquired', 'paymentsforbusinessacquisitionsnetofcashacquired', 'cashpaidforacquisitions']], re: /^(paymentstoacquire.*business|paymentsfor.*acquisition|acquisitions?.*netofcash|acquisitionof.*business|businessacquisition.*(payment|cash)|cashpaidforacquisition)/, ex: /(proceeds|contingent|earnout|accrued|noncash|equityinterest|stockissued|sharesissued|liabilitiesassumed|sale|dispos|divest|receivable|equitymethod|investmentsin|deposit|realestate|propertyplant)/ },
+  { k: 'disp',   l: 'Cessioni di aziende (incasso)',  s: 'c', t: [['proceedsfromdivestitureofbusinessesnetofcashdivested', 'proceedsfromdivestitureofbusinesses', 'proceedsfromsaleofbusinessesnetofcashdivested']], re: /^proceedsfrom(divestiture|saleof)(of)?business/ },
+  { k: 'cash',   l: 'Cassa e equivalenti',            s: 'b', t: [['cashandcashequivalentsatcarryingvalue', 'cashcashequivalentsandshortterminvestments', 'cashandduefrombanks', 'cashandcashequivalents', 'cash']], re: /^cashandcashequivalents(atcarryingvalue)?$/ },
+  { k: 'sti',    l: 'Titoli e investimenti a breve',  s: 'b', somma: true, t: [
+      ['marketablesecuritiescurrent', 'marketablesecurities', 'marketablesecuritiesandequitysecuritiesfvni', 'availableforsalesecuritiesdebtsecuritiescurrent', 'availableforsalesecuritiescurrent', 'debtsecuritiesavailableforsaleexcludingaccruedinterestcurrent', 'shortterminvestmentsandmarketablesecurities'],
+      ['shortterminvestments', 'othershortterminvestments']], re: /(marketablesecurit|shortterminvest|availableforsale|heldtomaturity|tradingsecurit)[a-z]*(current|fvni)$/, ex: /(noncurrent|unrealized|gainloss|amortizedcost|allowance|accumulated)/ },
+  { k: 'ca',     l: 'Attivo corrente',                s: 'b', t: [['assetscurrent']] },
+  { k: 'cl',     l: 'Passivo corrente',               s: 'b', t: [['liabilitiescurrent']] },
+  { k: 'dcur',   l: 'Debito corrente (finanziario)',  s: 'b', somma: true, t: [
+      ['longtermdebtandcapitalleaseobligationscurrent', 'longtermdebtcurrent', 'debtcurrent'],
+      ['shorttermborrowings', 'shortterminvestmentsdebt', 'notesandloanspayable', 'loanspayablecurrent'], ['commercialpaper'], ['convertiblenotespayablecurrent', 'convertibledebtcurrent'],
+      ['leaseliabilitycurrent', 'operatingleaseliabilitycurrent'], ['financeleaseliabilitycurrent']] },
+  { k: 'dlt',    l: 'Debito non corrente (finanziario, leasing inclusi)', s: 'b', somma: true, t: [
+      ['longtermdebtandcapitalleaseobligations', 'longtermdebtnoncurrent', 'longtermdebt'],
+      ['convertiblenotespayable', 'convertibledebtnoncurrent'], ['leaseliabilitynoncurrent', 'operatingleaseliabilitynoncurrent'], ['financeleaseliabilitynoncurrent'], ['longtermnotespayable']] },
+  { k: 'eq',     l: 'Patrimonio netto (con minoranze)', s: 'b', t: [['stockholdersequityincludingportionattributabletononcontrollinginterest', 'stockholdersequity']] },
+  { k: 'gw',     l: 'Goodwill',                       s: 'b', t: [['goodwill']] },
+  { k: 'intg',   l: 'Immobilizzazioni immateriali (escluso goodwill)', s: 'b', t: [['intangibleassetsnetexcludinggoodwill', 'finitelivedintangibleassetsnet']] },
+  { k: 'lti',    l: 'Investimenti a lungo termine (da togliere dal capitale)', s: 'b', t: [['longterminvestments', 'marketablesecuritiesnoncurrent', 'availableforsalesecuritiesdebtsecuritiesnoncurrent', 'equitymethodinvestments', 'longterminvestmentsandreceivablesnet', 'otherlongterminvestments']], re: /^(longterminvestments|otherlongterminvestments|marketablesecuritiesnoncurrent|availableforsale.*noncurrent)/ },
+  { k: 'fxc',    l: 'Effetto cambi sulla cassa (rendiconto)', s: 'c', t: [['effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents', 'effectofexchangerateoncashandcashequivalents', 'effectofexchangeratechangesoncashandcashequivalents', 'effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalentsincludingdisposalgroupandcontinuingoperations']], re: /^effectofexchangerate.*cash/, ex: /(disposalgroup|discontinued)/ },
+  { k: 'wcf',    l: 'Variazione circolante operativo CORRENTE da rendiconto as-reported (positivo = assorbe cassa)', s: 'c', calc: true, t: [[]] },
+  { k: 'wcnc',   l: 'Altre voci operative NON correnti da rendiconto as-reported (positivo = assorbe cassa)', s: 'c', calc: true, t: [[]] },
+  { k: 'eqpos',  l: 'Reddito da partecipazioni: 1 = riga del conto economico SOPRA l\'utile operativo (dentro il NOPAT), 0 = SOTTO (fuori dal NOPAT), vuoto = non e\' una riga propria del conto economico', s: 'i', calc: true, t: [[]] },
+  { k: 'pgain', l: 'Plusvalenze (minusvalenze) da cessione di aziende DENTRO l\'utile operativo, > 5% dell\'utile operativo: da togliere dal NOPAT (milioni)', s: 'i', calc: true, t: [[]] },
+  { k: 'pgnd',  l: 'Plusvalenze da cessione di aziende > 5% dell\'utile operativo con posizione NON decisa (solo avviso, milioni)', s: 'i', calc: true, t: [[]] },
+  { k: 'wcq',    l: 'Rendiconto verificato: 1 = quadra col flusso operativo (allora e\' la fonte del circolante)', s: 'c', calc: true, t: [[]] },
+  { k: 'ppe',    l: 'Immobilizzazioni materiali nette', s: 'b', t: [['propertyplantandequipmentnet', 'propertyplantandequipmentandfinanceleaserightofuseassetafteraccumulateddepreciationandamortization']] },
+  { k: 'dcd',    l: 'Debito corrente SENZA leasing (solo tag di debito; per il confronto con la nota Debt del Convertitore)', s: 'b', somma: true, t: [['longtermdebtandcapitalleaseobligationscurrent', 'longtermdebtcurrent', 'debtcurrent'], ['shorttermborrowings', 'shortterminvestmentsdebt', 'notesandloanspayable', 'loanspayablecurrent'], ['commercialpaper'], ['convertiblenotespayablecurrent', 'convertibledebtcurrent']] },
+  { k: 'aocs',   l: 'OCI accumulato SOLO titoli disponibili per la vendita (per il controllo investimenti non operativi; cambi e coperture esclusi)', s: 'b', t: [['accumulatedothercomprehensiveincomelossavailableforsalesecuritiesadjustmentnetoftax', 'accumulatedothercomprehensiveincomeunrealizedholdinggainlossonsecuritiesnetoftax']] },
+  { k: 'aoci',   l: 'Altre componenti di conto economico complessivo accumulate (OCI: utili/perdite non realizzati)', s: 'b', t: [['accumulatedothercomprehensiveincomelossnetoftax']] },
+  { k: 'lsd',    l: 'Leasing GIA\' dentro dcur/dlt (solo tag di leasing; per evitare doppi conteggi col Convertitore)', s: 'b', somma: true, t: [['leaseliabilitycurrent', 'operatingleaseliabilitycurrent'], ['financeleaseliabilitycurrent'], ['leaseliabilitynoncurrent', 'operatingleaseliabilitynoncurrent'], ['financeleaseliabilitynoncurrent']] },
+  { k: 'intx',   l: 'Interessi passivi (per la copertura degli interessi nel controllo di perimetro)', s: 'i', t: [['interestexpense', 'interestexpensenonoperating', 'interestexpensedebt', 'interestanddebtexpense', 'interestexpenserelatedparty']], re: /^interestexpense/, ex: /(capitalized|deposit|relatedparty|operating|lease|finance)/ }
+];
+
+/* CAPEX dalla sezione "investimenti" del rendiconto as-reported (v4). Le voci arrivano nell'ordine del documento: gli investimenti sono le righe tra il totale operativo e il totale investimenti.
+ * Si sommano le USCITE che non sono: titoli/investimenti finanziari, prestiti, acquisizioni di aziende, partecipazioni, fondi, depositi, altre voci. Incassi e valori negativi non contano.
+ * Lo stesso importo con due tag (es. capitalexpendituresoffpl / ofpublicutility) conta una volta. Controllo: uscite - incassi deve quadrare col totale investimenti. */
+function fg2CapexInv_(data) {
+  var keys = Object.keys(data), iO = -1, iI = -1, i;
+  for (i = 0; i < keys.length; i++) if (iI < 0 && /^netcashprovidedbyusedininvestingactivities/.test(keys[i])) iI = i;
+  if (iI < 0) return null;
+  for (i = 0; i < iI; i++) if (/^netcashprovidedbyusedinoperatingactivities/.test(keys[i])) iO = i;      // ultimo totale operativo prima della sezione investimenti
+  // alcune societa' (es. MSFT) riportano il finanziamento PRIMA degli investimenti: la sezione investimenti parte dopo l'ultimo totale (operativo o finanziamento) che precede il totale investimenti
+  for (i = 0; i < iI; i++) if (/^netcashprovidedbyusedinfinancingactivities/.test(keys[i]) && i > iO) iO = i;
+  if (iO < 0 || iO >= iI) return null;
+  var tot = Number(data[keys[iI]]) / 1e6;
+  var reInflow = /^(proceeds|receipts|cash)/;      // 'cash...' = es. cashacquiredfrommerger (cassa acquisita: e' un incasso)
+  var reNo = /dividend|repurchase|repaymentsof|issuanceof|financing|business|acquisition|receivable|leasesheldforinvestment|inprocess|creditsupport|loan|notesreceivable|advance|affiliat|subsidiar|equitymethod|marketable|securit|availableforsale|heldtomaturity|fund|deposit|restrictedcash|derivative|hedg|collateral|otherinvesting|investingactivitiesother|^paymentstoacquireinvestments|^paymentsforproceedsfrominvestments|^paymentstoacquireshortterm|^paymentstoacquirelongterm|^additionalinvestments|^purchase(s)?ofinvestment|^investmentsin|discontinued/;
+  var righe = [], sumOut = 0, sumIn = 0;
+  for (i = iO + 1; i < iI; i++) {
+    var t = keys[i], v = Number(data[keys[i]]) / 1e6; if (!isFinite(v) || v === 0) continue;
+    if (reInflow.test(t)) { sumIn += v; continue; }
+    if (v < 0) { sumIn += -v; continue; }
+    sumOut += v; righe.push({ tag: t, v: v, capex: !reNo.test(t) });
+  }
+  // voci ripetute: una riga uguale alla somma delle 1-4 righe di capex che la precedono e' il loro SUBTOTALE (o la stessa voce con un altro tag, es. capitalexpendituresoffpl / ofpublicutility):
+  // si tiene la riga di riepilogo e si scartano le componenti, cosi' non si conta due volte
+  var cand = [], esc = [], dupOut = 0;
+  righe.forEach(function (r) { if (r.capex) cand.push(r); else esc.push(r.tag); });
+  var sel = [];
+  cand.forEach(function (r) {
+    for (var m = 1; m <= 4 && m <= sel.length; m++) {
+      var s = 0; for (var j = sel.length - m; j < sel.length; j++) s += sel[j].v;
+      if (Math.abs(s - r.v) <= (m === 1 ? 0.0015 : Math.max(0.0015, 0.0005 * r.v))) { for (var j2 = sel.length - m; j2 < sel.length; j2++) dupOut += sel[j2].v; sel.splice(sel.length - m, m); break; }
+    }
+    sel.push(r);
+  });
+  var net = sumOut - dupOut - sumIn, quadra = Math.abs(net + tot) <= Math.max(75, 0.03 * Math.abs(tot));
+  if (!sel.length) return null;
+  var v = 0; sel.forEach(function (r) { v += r.v; });
+  return { v: v, tags: sel.map(function (r) { return r.tag; }), esclusi: esc, quadra: quadra, tot: tot, net: -net };
+}
+
+function fg2Pick_(d, lista) {
+  for (var i = 0; i < lista.length; i++) { var v = d[lista[i]]; if (v !== undefined && v !== null && isFinite(Number(v))) return { v: Number(v) / 1e6, tag: lista[i] }; }
+  return null;
+}
+
+/* Funzione pura: per ogni anno restituisce {k: {v, tag}} date tre serie di record as-reported (ognuno {fiscalYear, date, data}). */
+/* ripiego generico: cerca per famiglia di nome (regex) tra i tag dell'anno; tra i candidati prende il valore assoluto piu grande */
+/* come fg2Pick_, ma tra le alternative prende la piu grande in valore assoluto (il totale contiene la quota parziale) */
+function fg2PickMax_(d, lista) {
+  var best = null; lista.forEach(function (t) { var v = d[t]; if (v === undefined || v === null || !isFinite(Number(v))) return; if (!best || Math.abs(Number(v)) > Math.abs(best.v * 1e6)) best = { v: Number(v) / 1e6, tag: t }; }); return best;
+}
+
+function fg2PickRe_(d, re, ex) {
+  var best = null; Object.keys(d).forEach(function (k) {
+    if (!re.test(k) || (ex && ex.test(k))) return; var n = Number(d[k]); if (!isFinite(n)) return;
+    if (!best || Math.abs(n) > Math.abs(best.v * 1e6)) best = { v: n / 1e6, tag: 'REGEX: ' + k };
+  }); return best;
+}
+
+function fg2Estrai_(serie) {
+  var anni = {};
+  ['i', 'b', 'c'].forEach(function (s) { (serie[s] || []).forEach(function (r) { var y = String(r.fiscalYear || String(r.date).slice(0, 4)); if (!anni[y]) anni[y] = { date: r.date, v: {} }; anni[y]['d' + s] = r.data || {}; if (r.date) anni[y].date = r.date; }); });
+  Object.keys(anni).forEach(function (y) {
+    FG2_VOCI.forEach(function (voce) {
+      if (voce.calc) return;
+      var d = anni[y]['d' + voce.s]; if (!d) return;
+      if (voce.somma) {
+        var tot = 0, tags = [], trovato = false;
+        voce.t.forEach(function (lst) { var p = fg2PickMax_(d, lst); if (p) { tot += p.v; tags.push(p.tag); trovato = true; } });
+        if (!trovato && voce.re) { var pr = fg2PickRe_(d, voce.re, voce.ex); if (pr) { tot = pr.v; tags.push(pr.tag); trovato = true; } }
+        if (trovato) anni[y].v[voce.k] = { v: tot, tag: tags.join(' + ') };
+      } else { var p = fg2Pick_(d, voce.t[0]) || (voce.re ? fg2PickRe_(d, voce.re, voce.ex) : null); if (p) anni[y].v[voce.k] = p; }
+    });
+    // capex dalla sezione investimenti del rendiconto (sostituisce la lettura per nome, che puo' prendere una sola riga quando il capex e' diviso in piu' voci)
+    if (anni[y].dc) {
+      var ci = fg2CapexInv_(anni[y].dc);
+      if (ci && (ci.quadra || !anni[y].v.capex)) anni[y].v.capex = { v: ci.v, tag: 'SEZIONE INVESTIMENTI: ' + ci.tags.join(' + ') + (ci.quadra ? '' : ' [NON QUADRA col totale investimenti]') };
+    }
+    // circolante dal rendiconto as-reported: solo voci operative CORRENTI (fuori: non correnti, imposte, pensioni, leasing, derivati, interessi, dividendi)
+    var rc = anni[y].dc ? fg2CfLinee_(anni[y].dc) : null;
+    if (rc && rc.lines.length) {
+      var ESC = /noncurrent|pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring/, somma = 0;
+      rc.lines.forEach(function (x) { if (!ESC.test(x.tag)) somma += x.d; });
+      var ESCNC = /pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring/, nc = 0;
+      rc.lines.forEach(function (x) { if (/noncurrent/.test(x.tag) && !ESCNC.test(x.tag)) nc += x.d; });
+      anni[y].v.wcnc = { v: nc, tag: 'RENDICONTO as-reported (calcolato, voci operative non correnti: altre attivita\'/passivita\' a lungo termine)' };
+      anni[y].v.wcf = { v: somma, tag: 'RENDICONTO as-reported (calcolato, voci operative correnti)' };
+      anni[y].v.wcq = { v: Math.abs(rc.res) <= rc.tol ? 1 : 0, tag: 'quadratura col flusso operativo' };
+    }
+    // se la cassa e' gia' il totale cassa + titoli a breve, i titoli non vanno sommati due volte
+    if (anni[y].v.cash && /cashcashequivalentsandshortterminvestments|cashandshortterminvestments|cashandcashequivalentsandshortterminvestments/.test(anni[y].v.cash.tag)) delete anni[y].v.sti;
+    // utile operativo assente (es. NKE): catena di derivazioni, dalla piu alla meno precisa; il tag mostra quale e' stata usata
+    var v = anni[y].v, d = anni[y].di || {}, N = function (k) { var x = Number(d[k]); return isFinite(x) ? x / 1e6 : 0; };
+    if (!v.oi) {
+      if (v.gp && v.opex && v.opex.tag === 'operatingexpenses') v.oi = { v: v.gp.v - v.opex.v, tag: 'DERIVATO: utile lordo - costi operativi' };
+      else if (v.gp && v.sga) v.oi = { v: v.gp.v - v.sga.v - (v.rd ? v.rd.v : 0), tag: 'DERIVATO: utile lordo - SG&A' + (v.rd ? ' - R&S' : '') };
+      else if (v.pti) {
+        // utile operativo = ante imposte + oneri finanziari - proventi non operativi (interessi netti e altri non operativi); se nulla e' riportato vale l'ante imposte (ripiego approssimato)
+        var ie = N('interestexpense') || N('interestexpensenonoperating') || N('interestanddebtexpense') || N('interestexpensedebt') || N('financinginterestexpense'), nonop = 0, usato = [];
+        if ('interestincomeexpensenonoperatingnet' in d) { nonop += N('interestincomeexpensenonoperatingnet'); usato.push('interessi netti'); }
+        else if (ie || N('investmentincomeinterest')) { nonop += N('investmentincomeinterest') - ie; usato.push('interessi'); }
+        if ('othernonoperatingincomeexpense' in d) { nonop += N('othernonoperatingincomeexpense'); usato.push('altri non operativi'); }
+        else if (!usato.length && 'nonoperatingincomeexpense' in d) { nonop += N('nonoperatingincomeexpense'); usato.push('non operativi'); }
+        v.oi = { v: v.pti.v - nonop, tag: 'DERIVATO: ante imposte - proventi non operativi netti' + (usato.length ? ' (' + usato.join(', ') + ')' : ' (nessuna voce trovata: = ante imposte)') };
+      }
+      else if (v.rev && v.opex && v.opex.tag === 'costsandexpenses') v.oi = { v: v.rev.v - v.opex.v, tag: 'DERIVATO: ricavi - costi totali' };
+    }
+    // v7: dove sta il reddito da partecipazioni (equity method) rispetto all'utile operativo, dall'ORDINE delle righe del conto economico as-reported
+    try {
+      var di7 = anni[y].di;
+      if (di7) {
+        var k7 = Object.keys(di7), ie7 = -1, io7 = k7.indexOf('operatingincomeloss'), ic7 = -1;
+        for (var q7 = 0; q7 < k7.length; q7++) {
+          if (ie7 < 0 && /^(incomelossfromequitymethodinvestments|equitymethodinvestmentincome)/.test(k7[q7])) ie7 = q7;
+          if (ic7 < 0 && /^(costofgoods|costofrevenue|costofservices|costofsales|operatingcostsandexpenses|costsandexpenses|costofgoodsandservicessold)/.test(k7[q7])) ic7 = q7;
+        }
+        // 1 = il reddito sta prima dei costi (dentro i ricavi / ricavi e altri proventi) o prima dell'utile operativo: e' dentro il NOPAT. 0 = dopo
+        if (ie7 >= 0 && (io7 >= 0 || ic7 >= 0)) {
+          var rif7 = io7 >= 0 ? io7 : ic7, dentro7 = ie7 < rif7;
+          anni[y].v.eqpos = { v: dentro7 ? 1 : 0, tag: (dentro7 ? 'DENTRO ' : 'SOTTO ') + (io7 >= 0 ? 'l\'utile operativo' : 'i ricavi (prima dei costi)') + ': ' + k7[ie7] };
+        }
+      }
+    } catch (e7) { }
+  });
+  return anni;
+}
+
+/* Completa gli anni che FMP non ha con i prospetti as-reported letti dal 10-K (JSON SEC, chiave "storico"; stesso ordine delle righe e stessi tag minuscoli di FMP).
+ * stm: 'i' conto economico, 'b' stato patrimoniale, 'c' rendiconto. Un anno gia' presente in FMP non viene toccato. */
+function fg2Integra_(recs, tk, stm, S) {
+  recs = recs || [];
+  try {
+    if (!S) S = (typeof clsLeggiSec_ === 'function') ? clsLeggiSec_(tk) : null;
+    if (!S || !S.storico) return recs;
+    var have = {}; recs.forEach(function (r) { have[String(r.fiscalYear || String(r.date).slice(0, 4))] = 1; });
+    var out = recs.slice(), agg = [];
+    Object.keys(S.storico).forEach(function (y) {
+      var o = S.storico[y]; if (have[y] || !o || !o[stm] || !Object.keys(o[stm]).length) return;
+      out.push({ symbol: tk, fiscalYear: Number(y), period: 'FY', date: o.date, data: o[stm], fonte: 'SEC 10-K' }); agg.push(y);
+    });
+    if (agg.length) Logger.log('Anni completati dal 10-K (' + stm + '): ' + agg.sort().join(', '));
+    return out;
+  } catch (e) { return recs; }
+}
+
+/* v9: se il reddito da partecipazioni NON e' una riga del conto economico, la posizione si legge dalle NOTE del 10-K (laboratorio: impronte/<TK>.json, frasi sulle partecipazioni).
+ * Regola generale sulla frase: "other operating", "operating income/expense", "within revenues/sales" => DENTRO (1); "other income", "non-operating", "below" => FUORI (0); altrimenti non si decide. */
+function fg2PosDaFrase_(fr) {
+  var l = String(fr || '').toLowerCase();
+  // la frase deve parlare del reddito delle partecipate (non di titoli azionari o di costi)
+  if (!/equity method|equity in (the )?(earnings|loss)|equity income|equity earnings|income from equity|share of (the )?(net )?(income|earnings|loss)|proportionate share|equity investments? (are|is|were)|earnings impacts? from/.test(l)) return null;
+  if (/securities|fair value|marketable|publicly traded|cost of (natural )?gas|purchased/.test(l)) return null;
+  if (/non-?operating/.test(l)) return 0;
+  if (/other operating|operating (income|expenses?|\(income\))|within (total |net )?(revenues?|sales)|(included|recorded|reported|presented) (in|within) (total |net )?(revenues?|sales)/.test(l)) return 1;
+  if (/other,? ?\(?(income|expenses?)\)?|other \(expense\) income|\(income\) expenses?|other, net|interest and other|below operating|after operating/.test(l)) return 0;
+  return null;
+}
+function fg2PlusDaImpronte_(tk) {
+  // plusvalenze da cessione di aziende dalle impronte del laboratorio: 'AAAA-MM' di chiusura -> [{ tag, pos }] (solo posizione: l'IMPORTO e il SEGNO si leggono dal 10-K as-reported dell'FMP, valore XBRL: positivo = plusvalenza)
+  try {
+    var t = String(tk).trim().toUpperCase().replace(/\./g, '-');
+    var r = UrlFetchApp.fetch('https://raw.githubusercontent.com/dipocaimportanza9-gif/binnacle-sec/main/impronte/' + encodeURIComponent(t) + '.json?t=' + new Date().getTime(), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null;
+    var J = JSON.parse(r.getContentText()), out = {};
+    Object.keys(J.anni || {}).forEach(function (a) {
+      var e = J.anni[a], pv = e.plusvalenze; if (!pv || !pv.voci) return;
+      var L = [];
+      pv.voci.forEach(function (v) {
+        if (v.classe !== 'aziende' || (v.pct_ebit !== null && v.pct_ebit < 5)) return;
+        L.push({ tag: v.tag, pos: v.pos !== 'non_in_faccia' ? v.pos : (pv.pos_nota || 'nd'), sede: v.sede });
+      });
+      out[String(e.fine_esercizio).slice(0, 7)] = L;
+    });
+    return out;
+  } catch (e) { return null; }
+}
+
+function fg2NotaPartecipazioni_(tk) {
+  try {
+    var t = String(tk).trim().toUpperCase().replace(/\./g, '-');
+    var r = UrlFetchApp.fetch('https://raw.githubusercontent.com/dipocaimportanza9-gif/binnacle-sec/main/impronte/' + encodeURIComponent(t) + '.json?t=' + new Date().getTime(), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null;
+    var J = JSON.parse(r.getContentText()), best = null;
+    Object.keys(J.anni || {}).forEach(function (a) { var e = J.anni[a]; if (e.note_partecipazioni && (!best || e.fine_esercizio > best.fine_esercizio)) best = e; });
+    if (!best) return null;
+    var voti = [], esempio = '';
+    best.note_partecipazioni.forEach(function (n) { (n.frasi || []).forEach(function (f) { var p = fg2PosDaFrase_(f); if (p !== null) { voti.push(p); if (!esempio) esempio = f; } }); });
+    if (!voti.length) return null;
+    var uno = voti.filter(function (x) { return x === 1; }).length, zero = voti.length - uno;
+    if (uno && zero) return { v: null, tag: 'NOTA 10-K: frasi in contrasto, posizione non decisa' };
+    return { v: uno ? 1 : 0, tag: 'NOTA 10-K (' + (uno ? 'DENTRO' : 'FUORI') + ' utile operativo): ' + esempio.slice(0, 160) };
+  } catch (e) { return null; }
+}
+
+function costruisciFG2Dati() {
+  var ss = SpreadsheetApp.getActive(), tk = String(ss.getSheetByName('TICKER').getRange('C2').getValue()).trim();
+  if (!tk) throw new Error('Ticker vuoto in TICKER!C2');
+  var serie = {
+    i: fmp('income-statement-as-reported', { symbol: tk, period: 'annual' }, [11]),
+    b: fmp('balance-sheet-statement-as-reported', { symbol: tk, period: 'annual' }, [11]),
+    c: fmp('cash-flow-statement-as-reported', { symbol: tk, period: 'annual' }, [11])
+  };
+  var SECJ = (typeof clsLeggiSec_ === 'function') ? clsLeggiSec_(tk) : null;
+  serie.i = fg2Integra_(serie.i, tk, 'i', SECJ); serie.b = fg2Integra_(serie.b, tk, 'b', SECJ); serie.c = fg2Integra_(serie.c, tk, 'c', SECJ);
+  if (!serie.b.length && !serie.c.length) throw new Error('Nessun dato as-reported per ' + tk);
+  var anni = fg2Estrai_(serie), ys = Object.keys(anni).sort().reverse().slice(0, 11);
+  // v9: reddito da partecipazioni non in faccia al conto economico -> si legge dalle note (solo ultimo anno)
+  try { if (ys.length && !anni[ys[0]].v.eqpos) { var nP = fg2NotaPartecipazioni_(tk); if (nP && nP.v !== null) anni[ys[0]].v.eqpos = { v: nP.v, tag: nP.tag }; } } catch (eN) { }
+  // v12: plusvalenze da cessione di aziende (impronte del laboratorio per la POSIZIONE, 10-K as-reported dell'FMP per importo e segno): dentro l'utile operativo -> da togliere dal NOPAT; non decise -> avviso
+  try {
+    var pgM = fg2PlusDaImpronte_(tk);
+    if (pgM) ys.forEach(function (y) {
+      var L = pgM[String(anni[y].date || '').slice(0, 7)] || pgM[Object.keys(pgM).filter(function (k) { return k.slice(0, 4) === String(y); })[0]];
+      if (!L || !L.length) return;
+      var g = 0, nd = 0, nota = '';
+      L.forEach(function (x) {
+        var k1 = String(x.tag).split('_').slice(1).join('_').toLowerCase(), k2 = String(x.tag).replace('_', '').toLowerCase(), val = null;
+        [anni[y].di, anni[y].dc].forEach(function (d) { if (d && val === null) { var q = d[k1] !== undefined ? d[k1] : d[k2]; if (q !== undefined && q !== null && isFinite(Number(q))) val = Number(q) / 1e6; } });
+        if (val === null) { nd += 1; return; }
+        if (x.pos === 'sopra') { g += val; nota = x.tag + (x.sede === 'conto_economico' ? ' (riga sopra l\'utile operativo)' : ' (nota 10-K)'); }
+        else if (x.pos !== 'sotto') nd += Math.abs(val);
+      });
+      if (g) anni[y].v.pgain = { v: g, tag: 'LAB 10-K: ' + nota };
+      if (nd) anni[y].v.pgnd = { v: nd, tag: 'LAB 10-K: posizione non decisa o importo non letto' };
+    });
+  } catch (eG) { }
+  // decisione dell'utente nel registro Rettifiche: tipo EQ_DENTRO (reddito partecipazioni dentro il NOPAT) o EQ_SOTTO (sotto); vince su tutto
+  try {
+    var regE = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Crescita 10-K - Rettifiche');
+    if (regE && ys.length && regE.getLastRow() > 1) {
+      regE.getRange(2, 1, regE.getLastRow() - 1, 3).getValues().forEach(function (r) {
+        var t = String(r[2]).trim().toUpperCase();
+        if (String(r[0]).trim().toUpperCase() === String(tk).trim().toUpperCase() && (t === 'EQ_DENTRO' || t === 'EQ_SOTTO'))
+          anni[ys[0]].v.eqpos = { v: t === 'EQ_DENTRO' ? 1 : 0, tag: 'DECISIONE UTENTE (registro Rettifiche): ' + (t === 'EQ_DENTRO' ? 'DENTRO' : 'SOTTO') };
+      });
+    }
+  } catch (eR) { }
+  var sh = ss.getSheetByName(FG2D); if (sh) ss.deleteSheet(sh); sh = ss.insertSheet(FG2D);
+  var righe = [['10-K DATI - ' + tk + ' (da bilanci as-reported del 10-K, milioni; anni piu recenti a sinistra)'].concat(new Array(ys.length).fill('')).concat(['Tag usato (ultimo anno)'])];
+  righe.push(['Anno fiscale'].concat(ys).concat(['']));
+  righe.push(['Data chiusura'].concat(ys.map(function (y) { return anni[y].date || ''; })).concat(['']));
+  FG2_VOCI.forEach(function (voce) {
+    var riga = [voce.l], tagUlt = '';
+    ys.forEach(function (y) { var x = anni[y].v[voce.k]; riga.push(x ? Math.round(x.v * 10) / 10 : ''); if (x && !tagUlt) tagUlt = x.tag; });
+    righe.push(riga.concat([tagUlt]));
+  });
+  sh.getRange(1, 1, righe.length, righe[0].length).setValues(righe);
+  var n = righe.length, c = righe[0].length;
+  sh.getRange(1, 1, 1, c).setBackground('#e06666').setFontColor('#000000').setFontWeight('bold');
+  sh.getRange(2, 1, 2, c).setBackground('#f4cccc').setFontWeight('bold');
+  sh.getRange(4, 1, n - 3, 1).setBackground('#000000').setFontColor('#ffffff').setFontWeight('bold');
+  sh.getRange(4, 2, n - 3, ys.length).setNumberFormat('#,##0;-#,##0');
+  sh.setColumnWidth(1, 330); sh.setFrozenRows(3); sh.setFrozenColumns(1);
+  // voci mancanti: evidenziale, cosi' si vede dove il tag non e' stato riconosciuto
+  var vuote = [];
+  FG2_VOCI.forEach(function (voce, j) { var vals = righe[3 + j].slice(1, 1 + ys.length); if (vals.every(function (z) { return z === ''; })) { vuote.push(voce.l); sh.getRange(4 + j, 1, 1, c).setBackground('#fff2cc'); sh.getRange(4 + j, 1).setFontColor('#000000'); } });
+  Logger.log('Crescita 10-K - Dati: ' + tk + ', ' + ys.length + ' anni, ' + FG2_VOCI.length + ' voci. Voci senza dati (gialle): ' + (vuote.join('; ') || 'nessuna'));
+}

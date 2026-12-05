@@ -1,0 +1,80 @@
+{
+ "att_escl": [
+  [
+   "restricted|^cash|cashandcash|cashequivalent",
+   "cassa"
+  ],
+  [
+   "marketablesecurit|shortterminvest|availableforsale|heldtomaturity|tradingsecurit|investment|equitysecurit|debtsecurit",
+   "titoli e investimenti finanziari"
+  ],
+  [
+   "derivative|fairvaluehedge|cashflowhedge|netinvestmenthedge|hedginginstrument|hedgingactivit|hedgeinstrument|hedgingasset|hedgingliabilit",
+   "derivati e hedging"
+  ],
+  [
+   "heldforsale|disposalgroup|discontinued",
+   "attivita' destinate alla vendita o cessate"
+  ],
+  [
+   "financingreceivable|loansreceivable|notesreceivable|loansandleases|loanreceivable",
+   "crediti finanziari"
+  ],
+  [
+   "deferredtax|deferredincometax",
+   "imposte differite"
+  ],
+  [
+   "pension|postretirement|postemployment",
+   "pensioni"
+  ],
+  [
+   "^(?!.*inventor).*(contentassets|filmcost|filmandtelevision|televisioncost|programmingrights|producedcontent|licensedcontent|streamingcontent|contentcost)",
+   "contenuti capitalizzati: sono un investimento (reinvestimento letto dalla SEC), non circolante"
+  ],
+  [
+   "incometaxesreceivable|taxesreceivable|othertaxassets|prepaidtax|prepaidincometax|incometaxesrefund|taxassets|incometaxes",
+   "imposte sul reddito correnti (timing fiscale, non circolante)"
+  ]
+ ],
+ "pas_escl": [
+  [
+   "debt|borrowing|notespayable|commercialpaper|convertible|capitalleaseobligation|financingobligation|currentportionoflong|longtermdebt|bankoverdraft|loanspayable",
+   "debito finanziario"
+  ],
+  [
+   "lease",
+   "leasing (trattato come debito)"
+  ],
+  [
+   "dividend",
+   "dividendi da pagare"
+  ],
+  [
+   "interestpayable|accruedinterest|interestandfees|interestandotherpayable|interestanddividendpayable",
+   "interessi da pagare"
+  ],
+  [
+   "derivative|fairvaluehedge|cashflowhedge|netinvestmenthedge|hedginginstrument|hedgingactivit|hedgeinstrument|hedgingasset|hedgingliabilit",
+   "derivati e hedging"
+  ],
+  [
+   "heldforsale|disposalgroup|discontinued",
+   "passivita' destinate alla vendita o cessate"
+  ],
+  [
+   "pension|postretirement|postemployment|retirementbenefit|retirementplan",
+   "pensioni"
+  ],
+  [
+   "deferredtax|deferredincometax",
+   "imposte differite"
+  ],
+  [
+   "incometax|taxespayable|accruedtaxes|taxespayablecurrent",
+   "imposte sul reddito correnti (timing fiscale, non circolante)"
+  ]
+ ],
+ "att_op": "receivable|inventor|prepaid|otherassetscurrent|contractwithcustomerasset|supplies|deferredcost|costsincurred|advances|taxesreceivable|incometaxesreceivable|capitalizedcontractcost|assetscurrent$",
+ "pas_op": "accountspayable|tradepayable|payable|accrued|employee|compensation|salar|payroll|contractwithcustomerliab|deferredrevenue|unearned|customerdeposit|advancesfromcustomer|taxespayable|incometaxes|otherliabilitiescurrent|marketing|rebate|warranty|insuranceclaim|productliabil|royalt|insurancereserve|selfinsurance|salesdiscount|liabilitiescurrent$"
+}

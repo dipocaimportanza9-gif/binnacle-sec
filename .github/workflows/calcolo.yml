@@ -1,0 +1,42 @@
+name: Calcolo Binnacle
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Estrai dati SEC", "Laboratorio SEC", "Laboratorio SEC - solo note"]
+    types: [completed]
+  push:
+    paths: ["binnacle/**", "sito/**", "data/**", "impronte/**"]
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: write
+concurrency: calcolo
+jobs:
+  calcolo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Quotazioni (se c'e' FMP_KEY)
+        env:
+          FMP_KEY: ${{ secrets.FMP_KEY }}
+        run: python binnacle/quotazioni.py
+      - name: Calcolo e sito
+        run: |
+          Q=$(ls binnacle/quotes_*.json | sort | tail -1)
+          python binnacle/batch.py "$Q"
+          python sito/build.py
+      - name: Salva
+        run: |
+          git config user.name "binnacle-bot"
+          git config user.email "binnacle-bot@users.noreply.github.com"
+          git add web binnacle/quotes_*.json
+          git diff --cached --quiet || git commit -m "Calcolo: dati e sito aggiornati"
+          git pull --rebase
+          git push

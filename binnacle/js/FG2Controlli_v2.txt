@@ -1,0 +1,131 @@
+/* FG2Controlli.gs - 10-K, passo 2c: CONTROLLI di coerenza tra rendiconto (cash flow) e stato patrimoniale, anche sul SEGNO.
+ * A) Quadratura del flusso operativo: utile netto + rettifiche non circolante - circolante (as-reported) deve dare il flusso operativo dichiarato. Se non quadra, segnala le voci il cui segno invertito chiuderebbe la differenza.
+ * B) Circolante usato da FMP (rendiconto standard FMP) contro rendiconto as-reported del 10-K contro variazione dello stato patrimoniale (Crescita 10-K - Circolante).
+ * C) Gruppo per gruppo (crediti, magazzino, altre attivita', passivita' operative): variazione di bilancio contro flusso di cassa, con segnalazione di SEGNO DIVERSO.
+ * Convenzione: valori positivi = assorbimento di cassa (reinvestimento). Sola lettura: crea il foglio "Crescita 10-K - Controlli". Richiede Crescita 10-K - Dati e Crescita 10-K - Circolante.
+ * costruisciFG2Controlli() */
+
+var FG2X = 'Crescita 10-K - Controlli';
+
+/* Funzione pura: da "data" as-reported del rendiconto di un anno.
+ * Le voci increasedecreasein* nella sezione operativa sono il circolante. Convenzione XBRL: il valore positivo e' un AUMENTO (attivita': assorbe cassa; passivita': genera cassa).
+ * Alcune societa' riportano invece il segno "di cassa": si prova entrambe e si tiene quella che quadra meglio col flusso operativo dichiarato.
+ * I tag gain/loss e utili da partecipazioni possono avere segno opposto tra societa': si prova ogni combinazione (max 8 tag) e si tiene la migliore. */
+function fg2CfLinee_(data) {
+  var keys = Object.keys(data), iO = -1;
+  ['netcashprovidedbyusedinoperatingactivities', 'netcashprovidedbyusedinoperatingactivitiescontinuingoperations'].forEach(function (t) { if (iO < 0 && keys.indexOf(t) >= 0) iO = keys.indexOf(t); });
+  if (iO < 0) return null;
+  var base = 0, gl = [], wc = [], niVisto = false;
+  var reGl = /gainloss|gainsloss|incomelossfromequitymethod|equitymethod.*income|unrealized|extinguishment|^gain|^loss|othernoncash|^otheroperatingactivities|^othernon|pensionand|postretirement|^pension/;
+  for (var i = 0; i < iO; i++) {
+    var t = keys[i], v = Number(data[t]) / 1e6; if (!isFinite(v)) continue;
+    if (/^netcashprovidedbyused/.test(t) || /^(cash|restrictedcash)(and)?cashequivalents|^cashandcashequivalents|^cashcashequivalents|^restrictedcash/.test(t)) continue;      // saldi di cassa (non sono flussi)
+    if (/^netcashprovidedbyused/.test(t)) continue;      // subtotali del flusso operativo (es. 'continuingoperations'): mai da sommare
+    if (/^increasedecreasein/.test(t) || /^recognitionof.*(deferredrevenue|unearnedrevenue)/.test(t)) {      // la 'rilevazione di ricavi differiti' (lordo, MSFT 2017) fa parte dello stesso movimento dei ricavi differiti
+      var liab = /payable|accrued|liabilit|deferredrevenue|unearned|customerdeposit|customeradvance|contractwithcustomerliab|incometax|employee|compensation/.test(t) && !/otherassets|prepaid/.test(t);
+      var grp = /receivable/.test(t) && !liab ? 'AR' : /inventor/.test(t) && !liab ? 'INV' : liab ? 'PAS' : 'ATT';
+      wc.push({ tag: t, grp: grp, liab: liab, v: v });
+    } else if (/^(netincomeloss|profitloss|incomelossfromcontinuingoperations|incomelossfromdiscontinuedoperations)/.test(t)) {
+      if (!niVisto) { base += v; niVisto = true; }      // utile netto una sola volta (esclude i subtotali)
+    } else if (reGl.test(t)) gl.push({ tag: t, v: v });
+    else base += v;
+  }
+  gl.sort(function (a, b) { return Math.abs(b.v) - Math.abs(a.v); });
+  var glSmall = gl.slice(8); glSmall.forEach(function (x) { base += x.v; }); gl = gl.slice(0, 8);
+  var ocf = Number(data[keys[iO]]) / 1e6, tol = Math.max(75, 0.03 * Math.abs(ocf)), best = null;
+  var resByConv = {};
+  ['XBRL', 'CASSA'].forEach(function (conv) {
+    var drain = function (x) { return conv === 'XBRL' ? (x.liab ? -x.v : x.v) : -x.v; }, tot = 0;
+    wc.forEach(function (x) { tot += drain(x); });
+    var bestMask = 0, bestRes = null, bestNf = 99, bestLv = -1;
+    for (var m = 0; m < (1 << gl.length); m++) {
+      var nw = base; gl.forEach(function (x, j) { nw += (m & (1 << j)) ? -x.v : x.v; });
+      var res = ocf - (nw - tot), nf = 0; for (var q = 0; q < gl.length; q++) if (m & (1 << q)) nf++;
+      // livelli: 2 = chiude quasi esattamente (max(5, 0,1% del flusso)); 1 = entro la tolleranza; 0 = non chiude.
+      // Si preferisce il livello piu' alto; a parita' di livello, MENO inversioni di segno (evita chiusure casuali); poi il residuo minore.
+      var tight = Math.max(5, 0.001 * Math.abs(ocf)), lv = Math.abs(res) <= tight ? 2 : (Math.abs(res) <= tol ? 1 : 0);
+      var meglio = bestRes === null || lv > bestLv || (lv === bestLv && lv > 0 && (nf < bestNf || (nf === bestNf && Math.abs(res) < Math.abs(bestRes) - 1e-9))) || (lv === bestLv && lv === 0 && Math.abs(res) < Math.abs(bestRes) - 1e-9);
+      if (meglio) { bestRes = res; bestMask = m; bestNf = nf; bestLv = lv; }
+    }
+    var cand = { conv: conv, drain: drain, tot: tot, res: bestRes, mask: bestMask }; resByConv[conv] = bestRes;
+    if (!best || (Math.abs(best.res) > tol && Math.abs(cand.res) <= tol)) best = cand;      // XBRL di default; CASSA solo se chiude davvero
+  });
+  var g = { AR: 0, INV: 0, ATT: 0, PAS: 0 }; wc.forEach(function (x) { g[x.grp] += best.drain(x); });
+  var nw2 = base; gl.forEach(function (x, j) { nw2 += (best.mask & (1 << j)) ? -x.v : x.v; });
+  var sosp = [];
+  if (Math.abs(best.res) > tol) wc.forEach(function (x) { var rk = best.res + 2 * best.drain(x); if (Math.abs(rk) <= tol) sosp.push(x.tag); });
+  var inv = []; gl.forEach(function (x, j) { if (best.mask & (1 << j)) inv.push(x.tag); });
+  var lines = wc.map(function (x) { return { tag: x.tag, grp: x.grp, d: best.drain(x) }; });
+  return { lines: lines, nonWc: nw2, tot: best.tot, ocf: ocf, res: best.res, sosp: sosp, g: g, conv: best.conv, inv: inv, tol: tol, alt: resByConv[best.conv === 'XBRL' ? 'CASSA' : 'XBRL'] };
+}
+
+function costruisciFG2Controlli() {
+  var ss = SpreadsheetApp.getActive(), dati = ss.getSheetByName(FG2D);
+  if (!dati || !ss.getSheetByName(FG2K) || !ss.getSheetByName('Crescita FMP - Motore')) throw new Error('Servono Crescita 10-K - Dati, Crescita 10-K - Circolante e Crescita FMP - Motore');
+  var tk = String(ss.getSheetByName('TICKER').getRange('C2').getValue()).trim();
+  var nCol = dati.getLastColumn(), hdr = dati.getRange(2, 2, 1, nCol - 2).getValues()[0], years = [];
+  hdr.forEach(function (y) { if (/^\d{4}$/.test(String(y).trim())) years.push(String(y).trim()); });
+  var NY = years.length;
+  var cf = fg2Integra_(fmp('cash-flow-statement-as-reported', { symbol: tk, period: 'annual' }, [11]), tk, 'c', null), byY = {};
+  cf.forEach(function (r) { byY[String(r.fiscalYear || String(r.date).slice(0, 4))] = r.data || {}; });
+  var DARK = '#e06666', LIGHT = '#f4cccc', FMT = '#,##0;-#,##0';
+  var old = ss.getSheetByName(FG2X); if (old) ss.deleteSheet(old);
+  var sh = ss.insertSheet(FG2X), K = "'" + FG2K + "'!", FM = "'Crescita FMP - Motore'!";
+  var L = {}, R = [], bold = [], head = [];
+  var col = fg2Col_;
+  var ris = years.map(function (y) { return byY[y] ? fg2CfLinee_(byY[y]) : null; });
+  var add = function (key, lab, vals, o) { R.push([lab].concat(vals)); L[key] = R.length; if (o && o.b) bold.push(R.length); if (o && o.h) head.push(R.length); };
+  var vv = function (f) { return ris.map(function (r) { return r ? f(r) : ''; }); };
+  var fx = function (f) { return years.map(function (y, i) { return f(col(2 + i), col(3 + i), i); }); };
+  var rr = function (k) { return L[k] + 3; };      // riga del foglio (le righe dati partono dalla 4)
+  add('h1', 'A) QUADRATURA CON IL FLUSSO OPERATIVO (rendiconto as-reported)', years.map(function () { return ''; }), { h: 1 });
+  add('nw', 'Utile netto + rettifiche non circolante', vv(function (r) { return Math.round(r.nonWc); }));
+  add('wc', 'Circolante da rendiconto as-reported (positivo = assorbe cassa)', vv(function (r) { return Math.round(r.tot); }));
+  add('ocf', 'Flusso operativo dichiarato', vv(function (r) { return Math.round(r.ocf); }));
+  add('res', 'Residuo = flusso operativo - (utile e rettifiche - circolante)', fx(function (c) { return '=' + c + rr('ocf') + '-(' + c + rr('nw') + '-' + c + rr('wc') + ')'; }));
+  add('alt', 'Residuo con la convenzione di segno alternativa (se chiude: i segni del rendiconto sono quelli dell\'altra convenzione)', vv(function (r) { return Math.round(r.alt); }));
+  add('ver', 'Verdetto (tolleranza: 3% del flusso operativo o 75; NON QUADRA = voci mancanti nel dato FMP)', fx(function (c) { return '=IF(' + c + rr('nw') + '="","",IF(ABS(' + c + rr('res') + ')<=MAX(75,0.03*ABS(' + c + rr('ocf') + ')),"QUADRA","NON QUADRA"))'; }), { b: 1 });
+  add('sos', 'Voci del circolante il cui segno invertito chiuderebbe la differenza', vv(function (r) { return r.sosp.join(', '); }));
+  add('conv', 'Convenzione di segno del rendiconto (XBRL = positivo e\' un aumento; CASSA = positivo e\' un incasso)', vv(function (r) { return r.conv; }));
+  add('inv', 'Tag gain/loss con segno invertito per far quadrare', vv(function (r) { return r.inv.join(', '); }));
+  add('b0', '', years.map(function () { return ''; }));
+  add('h2', 'B) CIRCOLANTE: FMP contro 10-K as-reported contro BILANCIO', years.map(function () { return ''; }), { h: 1 });
+  add('fg', 'FMP (rendiconto standard FMP, da Crescita FMP - Motore)', fx(function (c, p, i) { if (i >= NY - 1) return ''; return '=IFERROR(INDEX(' + FM + col(4 + i) + ':' + col(4 + i) + ',MATCH("Variazione circolante non cash (rendiconto)",' + FM + 'A:A,0)),"")'; }));
+  add('as', 'Rendiconto as-reported del 10-K', fx(function (c) { return '=' + c + rr('wc'); }));
+  add('d1', 'Scarto FMP - as-reported', fx(function (c) { return '=IF(' + c + rr('fg') + '="","",' + c + rr('fg') + '-' + c + rr('as') + ')'; }), { b: 1 });
+  add('j1', 'Giudizio FMP', fx(function (c) { return '=IF(' + c + rr('d1') + '="","",IF(ABS(' + c + rr('d1') + ')<=MAX(30,0.02*ABS(' + c + rr('ocf') + ')),"OK","FMP DIVERSO DAL 10-K: dato FMP standard sospetto"))'; }));
+  add('bs', 'Bilancio: variazione circolante operativo (Crescita 10-K - Circolante riga 14)', fx(function (c) { return '=IFERROR(' + K + c + '14,"")'; }));
+  add('d2', 'Scarto bilancio - as-reported (cambi, M&A, voci non correnti)', fx(function (c) { return '=IFERROR(' + c + rr('bs') + '-' + c + rr('as') + ',"")'; }), { b: 1 });
+  add('b1', '', years.map(function () { return ''; }));
+  add('h3', 'C) GRUPPO PER GRUPPO: bilancio contro rendiconto (positivo = assorbe cassa)', years.map(function () { return ''; }), { h: 1 });
+  var grp = [['AR', 'Crediti', '*receivable*'], ['INV', 'Magazzino', '*inventor*']];
+  var sum = function (c, pat) { return 'SUMIFS(' + K + c + '$20:' + c + '$400,' + K + '$A$20:$A$400,"' + pat + '",' + K + '$M$20:$M$400,"Attività",' + K + '$Q$20:$Q$400,"OPERATIVA")'; };
+  grp.forEach(function (g) {
+    add('bs' + g[0], g[1] + ' - bilancio', fx(function (c, p, i) { return i === NY - 1 ? '' : '=' + sum(c, g[2]) + '-' + sum(p, g[2]); }));
+    add('cf' + g[0], g[1] + ' - rendiconto', vv(function (r) { return Math.round(r.g[g[0]]); }));
+  });
+  add('bsATT', 'Altre attivita\' correnti - bilancio', fx(function (c, p, i) { return i === NY - 1 ? '' : '=(' + K + c + '4-' + K + p + '4)-' + c + rr('bsAR') + '-' + c + rr('bsINV'); }));
+  add('cfATT', 'Altre attivita\' - rendiconto (include anche non correnti)', vv(function (r) { return Math.round(r.g.ATT); }));
+  add('bsPAS', 'Passivita\' operative - bilancio (aumento = genera cassa, quindi segno cambiato)', fx(function (c, p, i) { return i === NY - 1 ? '' : '=-(' + K + c + '5-' + K + p + '5)'; }));
+  add('cfPAS', 'Passivita\' operative - rendiconto (include anche non correnti)', vv(function (r) { return Math.round(r.g.PAS); }));
+  var nSeg = fx(function (c) { return '=' + ['AR', 'INV', 'ATT', 'PAS'].map(function (k) { return 'IF(AND(ISNUMBER(' + c + rr('bs' + k) + '),ABS(' + c + rr('bs' + k) + ')>50,ABS(' + c + rr('cf' + k) + ')>50,SIGN(' + c + rr('bs' + k) + ')<>SIGN(' + c + rr('cf' + k) + ')),1,0)'; }).join('+'); });
+  add('seg', 'Gruppi con SEGNO DIVERSO tra bilancio e rendiconto (n)', nSeg, { b: 1 });
+  // scrittura
+  var out = R.map(function (r) { return r.slice(0, 1 + NY); });
+  sh.getRange(1, 1).setValue('10-K CONTROLLI - ' + tk + ' (rendiconto contro bilancio, anche sul segno; milioni; anni piu recenti a sinistra)').setFontWeight('bold');
+  sh.getRange(2, 1).setValue('Anno fiscale'); sh.getRange(2, 2, 1, NY).setValues([years]); sh.getRange(2, 1, 1, NY + 1).setBackground(DARK).setFontWeight('bold');
+  var vals = out.map(function (r) { return r.map(function (x) { return (typeof x === 'string' && x.charAt(0) === '=') ? '' : x; }); });
+  var frm = out.map(function (r) { return r.map(function (x) { return (typeof x === 'string' && x.charAt(0) === '=') ? x : ''; }); });
+  sh.getRange(4, 1, out.length, NY + 1).setValues(vals);
+  out.forEach(function (r, i) { r.forEach(function (x, j) { if (j > 0 && typeof x === 'string' && x.charAt(0) === '=') sh.getRange(4 + i, 1 + j).setFormula(x); }); });
+  sh.getRange(4, 2, out.length, NY).setNumberFormat(FMT);
+  head.forEach(function (h) { sh.getRange(h + 3, 1, 1, NY + 1).setBackground(LIGHT).setFontWeight('bold'); });
+  bold.forEach(function (b) { sh.getRange(b + 3, 1, 1, NY + 1).setFontWeight('bold'); });
+  var cr = sh.getRange(4, 2, out.length, NY);
+  sh.setConditionalFormatRules([
+    SpreadsheetApp.newConditionalFormatRule().whenTextContains('NON QUADRA').setBackground('#f4cccc').setRanges([cr]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextContains('FMP DIVERSO').setBackground('#f4cccc').setRanges([cr]).build()]);
+  sh.setColumnWidth(1, 520); for (var c2 = 2; c2 <= NY + 1; c2++) sh.setColumnWidth(c2, 95);
+  sh.setFrozenRows(2); sh.setFrozenColumns(1);
+  Logger.log('Crescita 10-K - Controlli: ' + tk + ', ' + NY + ' anni');
+}
