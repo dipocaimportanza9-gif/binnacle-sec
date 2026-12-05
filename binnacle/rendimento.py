@@ -1,26 +1,49 @@
-"""Binnacle - Rendimento atteso: il tasso di rendimento annuo che si ottiene comprando oggi al prezzo di mercato se l'azienda realizza i flussi dell'Autopilota
-(crescita fondamentale per 10 anni, poi crescita terminale = tasso privo di rischio). E' il tasso che rende il valore dell'azienda uguale al suo prezzo (IRR implicito).
-Per le societa' dove l'Autopilota non e' calcolabile non si da' un numero."""
-def irr_implicito(flussi, fT, g, ev, lo=None, hi=0.60):
-    """flussi: FCFF anni 1..n; fT: FCFF del primo anno dopo l'orizzonte; g: crescita terminale. Risolve per bisezione r > g."""
-    n = len(flussi)
-    def val(r): return sum(f / (1 + r) ** (i + 1) for i, f in enumerate(flussi)) + fT / (r - g) / (1 + r) ** n
-    lo = (g + 0.0005) if lo is None else lo
-    if ev <= 0 or val(hi) > ev or val(lo) < ev: return None
-    for _ in range(80):
-        m = (lo + hi) / 2
-        if val(m) > ev: lo = m
-        else: hi = m
-    return (lo + hi) / 2
+"""Binnacle - Rendimento atteso · Autopilota (Franchise 5 anni, crescita fondamentale): traduzione del foglio 'Rendimento atteso · Autopilota' del Master Console.
+Blocco 'Total Expected Return (FG ADJ)'. Il blocco con le stime degli analisti non c'e': Binnacle non usa stime.
+Passi (nomi del foglio):
+  Stable Margin      = margine operativo con R&S capitalizzata, ultimo anno
+  NOPAT Before Maint = Ricavi x Stable Margin x (1 - 25%)
+  Organic Growth     = crescita fondamentale (10 anni) scalata verso il 4% di lungo periodo, CAGR a 30 anni (5 anni piatti, poi sfuma fino all'anno 11)
+  Sales to Capital   = mediana 5 anni di Ricavi / (capitale + asset R&S)
+  Maintenance $      = Ricavi x Organic Growth / Sales to Capital ;  Owner's Earnings = NOPAT x (1 - Maintenance %)
+  Cash Yield         = Owner's Earnings / EV
+  Total Expected Return = Cash Yield + Organic Growth
+  Franchise Fade     = 72 / (anni dalla quotazione / 2) / 100
+  Margin of Safety (COC) = Expected Return - costo del capitale ; (COC and Fade) = ... - Fade"""
+import statistics, datetime
+LT = 0.04
+def scalata_cagr(g, lt=LT, piatti=5, anni=30):
+    step = (g - lt) / (piatti + 1); p = 1.0
+    for t in range(1, anni + 1):
+        gt = g if t <= piatti else (g - (t - piatti) * step if t <= 2 * piatti else lt)
+        p *= 1 + gt
+    return p ** (1 / anni) - 1
 
-def rendimento_atteso(v, prezzo):
-    """v: risultato di autopilota.autopilota. Ritorna dict o None."""
-    if not v or v.get('valore_per_azione') is None or not prezzo or not v.get('azioni'): return None
-    ter = v['terminale']; fl = [r['fcff'] for r in v['tabella']]
-    ev = prezzo * v['azioni'] + (v.get('debito') or 0) + (v.get('minoranze') or 0) - (v.get('cassa') or 0) - (v.get('non_operativi') or 0)
-    g = ter['g']; fT = ter['fcff']
-    r = irr_implicito(fl, fT, g, ev)
-    if r is None: return {'irr': None, 'motivo': 'il prezzo e i flussi previsti non danno un tasso calcolabile (flussi negativi o prezzo fuori scala)'}
-    w = v['wacc']['wacc'] if isinstance(v['wacc'], dict) else v['wacc']
-    return {'irr': r, 'wacc': w, 'spread': r - w, 'ev_mercato': ev, 'g_terminale': g,
-            'quota_terminale': (fT / (r - g) / (1 + r) ** len(fl)) / ev if ev else None}
+def franchise(o, dati, years, ev, wacc, ipo_anno=None, aliq=0.25, oggi=None):
+    N = lambda x: x if isinstance(x, (int, float)) else 0.0
+    n = len(o[29]); rev = [N(dati[years[i]].get(4)) for i in range(n)]
+    if not rev[0] or rev[0] <= 0: return {'irr': None, 'motivo': 'ricavi non disponibili'}
+    # crescita fondamentale 10 anni = tasso di reinvestimento (R&S e acquisizioni incluse) x mediana del ROIC annuo (R&S capitalizzata)
+    # reinvestimento come nel foglio 'Reinvestment 2.0' (Accountant + Aqs + Rnd): capex netto + circolante + acquisizioni in cassa + variazione asset R&S (+ contenuti); senza leasing
+    nop = sum(o[97]); rein = sum(o[41][i] + o[42][i] + o[49][i] + o[58][i] + o[54][i] for i in range(n))
+    roics = [x for x in o[100] if isinstance(x, (int, float)) and x > 0]
+    if nop <= 0 or rein <= 0 or not roics: return {'irr': None, 'motivo': 'crescita fondamentale non calcolabile (ROIC o reinvestimento non positivi)'}
+    g = (rein / nop) * statistics.median(roics)
+    crescita = scalata_cagr(g)
+    marg = (o[29][0] / (1 - o[13][0])) / rev[0]
+    nopat = rev[0] * marg * (1 - aliq)
+    stc = [rev[i] / (o[34][i] + o[21][i]) for i in range(min(5, n)) if rev[i] > 0 and (o[34][i] + o[21][i]) > 0]
+    if not stc: return {'irr': None, 'motivo': 'rapporto ricavi/capitale non calcolabile'}
+    s2c = statistics.median(stc)
+    manut = rev[0] * crescita / s2c; manut_pct = manut / nopat if nopat > 0 else None
+    if manut_pct is None or nopat <= 0: return {'irr': None, 'motivo': 'utile operativo normalizzato non positivo'}
+    owner = nopat * (1 - manut_pct)
+    if ev <= 0: return {'irr': None, 'motivo': 'valore dell\'azienda non positivo'}
+    rend = owner / ev + crescita
+    oggi = oggi or datetime.date.today()
+    anni_q = (oggi.year - ipo_anno) if ipo_anno else None
+    fade = 72 / (anni_q / 2) / 100 if anni_q else None
+    return {'irr': rend, 'rendimento': rend, 'wacc': wacc, 'spread': rend - wacc, 'crescita_fondamentale': g, 'crescita_organica': crescita,
+            'margine': marg, 'aliquota': aliq, 'nopat': nopat, 'ricavi': rev[0], 'sales_to_capital': s2c, 'manutenzione': manut, 'manutenzione_pct': manut_pct,
+            'owner_earnings': owner, 'rendimento_cassa': owner / ev, 'ev_mercato': ev, 'anni_quotazione': anni_q, 'fade': fade,
+            'spread_fade': (rend - wacc - fade) if fade is not None else None}

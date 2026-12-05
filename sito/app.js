@@ -123,13 +123,16 @@ function pAncora() {
 function pRend() {
   const r = R[tk]; let h = intest('Rendimento atteso · Autopilota'); const e = r.rendimento;
   if (!e) return h + '<div class="box warn">Non disponibile per questa azienda.</div>';
-  if (e.irr == null) return h + '<div class="box warn">' + (e.motivo || 'Non calcolabile.') + '</div>';
-  const rf = r.ginzu ? r.ginzu.riskfree : null;
-  h += '<p class="sub">Il rendimento annuo che ottieni comprando oggi al prezzo di mercato, se l\'azienda realizza i flussi dell\'Autopilota: crescita fondamentale per 10 anni, poi crescita pari al tasso privo di rischio. È il tasso che rende il valore dell\'azienda uguale al suo prezzo.</p>' +
-    '<div class="cards"><div class="card big"><small>Rendimento atteso</small><b class="' + tx(e.spread) + '">' + pc(e.irr, 1) + '</b></div><div class="card big"><small>Costo del capitale</small><b>' + pc(e.wacc, 1) + '</b></div><div class="card big"><small>Differenza</small><b class="' + tx(e.spread) + '">' + (e.spread >= 0 ? '+' : '') + pc(e.spread, 1) + '</b></div></div>';
-  const rw = [['Valore dell\'azienda al prezzo di mercato (milioni)', nf(e.ev_mercato)], ['Crescita dopo l\'anno 10', pc(e.g_terminale, 2)], ['Peso del valore dopo l\'anno 10 sul prezzo', pc(e.quota_terminale, 0)]];
-  if (rf != null) rw.push(['Tasso privo di rischio', pc(rf, 2)]);
-  return h + '<div class="tw"><table><tbody>' + rw.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</tbody></table></div><p class="nota">Se il rendimento atteso supera il costo del capitale, il prezzo sconta meno di quanto i flussi promettono. Rendimento operativo (prima del debito): non è il rendimento delle sole azioni. Vale solo se i flussi previsti si realizzano.</p>';
+  if (e.rendimento == null) return h + '<div class="box warn">' + (e.motivo || 'Non calcolabile.') + '</div>';
+  h += '<p class="sub">Franchise a 5 anni con la crescita fondamentale. Rendimento atteso = rendimento di cassa di oggi (flusso del proprietario ÷ valore dell\'azienda) + crescita organica. Il modello con le stime degli analisti non c\'è: Binnacle non usa stime.</p>' +
+    '<div class="cards"><div class="card big"><small>Rendimento atteso</small><b class="' + tx(e.spread) + '">' + pc(e.rendimento, 1) + '</b></div><div class="card big"><small>Costo del capitale</small><b>' + pc(e.wacc, 1) + '</b></div><div class="card big"><small>Margine di sicurezza (costo del capitale)</small><b class="' + tx(e.spread) + '">' + (e.spread >= 0 ? '+' : '') + pc(e.spread, 1) + '</b></div>' +
+    (e.spread_fade != null ? '<div class="card big"><small>Margine di sicurezza (anche col fade)</small><b class="' + tx(e.spread_fade) + '">' + (e.spread_fade >= 0 ? '+' : '') + pc(e.spread_fade, 1) + '</b></div>' : '') + '</div>';
+  const rw = [['Ricavi ultimo anno', nf(e.ricavi)], ['Margine operativo con R&S capitalizzata (Stable Margin)', pc(e.margine)], ['Aliquota stabile', pc(e.aliquota, 0)], ['NOPAT prima della manutenzione', nf(e.nopat)],
+    ['Crescita fondamentale a 10 anni (reinvestimento × ROIC mediano)', pc(e.crescita_fondamentale)], ['Crescita organica (scalata verso il 4%, CAGR a 30 anni)', pc(e.crescita_organica, 2)],
+    ['Sales to capital (mediana 5 anni, con R&S)', nf(e.sales_to_capital, 2)], ['Manutenzione: ricavi × crescita ÷ sales to capital', nf(e.manutenzione)], ['Manutenzione sul NOPAT', pc(e.manutenzione_pct)],
+    ['Flusso del proprietario (owner\'s earnings)', nf(e.owner_earnings)], ['Valore dell\'azienda al prezzo di mercato (EV)', nf(e.ev_mercato)], ['Rendimento di cassa (owner\'s earnings ÷ EV)', pc(e.rendimento_cassa, 2)]];
+  if (e.fade != null) rw.push(['Anni dalla quotazione', nf(e.anni_quotazione)], ['Franchise Fade (Greenwald)', pc(e.fade, 2)]);
+  return h + '<div class="tw"><table><tbody>' + rw.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</tbody></table></div><p class="nota">Rendimento atteso = rendimento di cassa + crescita organica. Margine di sicurezza = rendimento atteso − costo del capitale' + (e.fade != null ? ' (− fade)' : '; il fade si aggiunge appena è nota la data di quotazione') + '. Importi in milioni.</p>';
 }
 
 /* ---------- MANUALE (Ginzu) ---------- */
