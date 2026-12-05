@@ -11,12 +11,12 @@ const usabile = r => r.punteggio != null && r.punteggio >= 4 && !fuori(r);
 const PAGES = [
   ['INIZIO', [['home', 'Bussola'], ['rotta', 'La rotta (scorrimento)']]],
   ['DATI STORICI', [['aziende', 'Aziende'], ['scheda', 'Scheda titolo'], ['fgs', 'Crescita fondamentale · Sintesi'], ['fgm', 'Crescita fondamentale · Motore'], ['fga', 'Crescita fondamentale · Anomalie']]],
-  ['VALUTAZIONI', [['watchlist', 'Watchlist'], ['auto', 'Valore intrinseco · Autopilota'], ['ancora', 'Ancora · Autopilota'], ['manuale', 'Valore intrinseco · Decidi la rotta']]],
+  ['VALUTAZIONI', [['watchlist', 'Watchlist'], ['auto', 'Valore intrinseco · Autopilota'], ['ancora', 'Ancora · Autopilota'], ['rend', 'Rendimento atteso · Autopilota'], ['manuale', 'Valore intrinseco · Decidi la rotta']]],
   ['GUIDA', [['guida', 'Guida ai modelli']]],
   ['GIORNALE DI BORDO', [['bordo', 'Le nostre mappe']]]
 ];
 const NOMI = {}; PAGES.forEach(g => g[1].forEach(p => NOMI[p[0]] = p[1]));
-const NEEDT = { scheda: 1, auto: 1, ancora: 1, manuale: 1, fgs: 1, fgm: 1, fga: 1 };
+const NEEDT = { scheda: 1, auto: 1, ancora: 1, rend: 1, manuale: 1, fgs: 1, fgm: 1, fga: 1 };
 
 let page = 'home', tk = 'KO';
 function route() {
@@ -120,6 +120,18 @@ function pAncora() {
   return h + '<div class="tw"><table><tbody>' + rw.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</tbody></table></div><p class="nota">Margine di sicurezza = 1 − prezzo ÷ valore. Importi in milioni.</p>';
 }
 
+function pRend() {
+  const r = R[tk]; let h = intest('Rendimento atteso · Autopilota'); const e = r.rendimento;
+  if (!e) return h + '<div class="box warn">Non disponibile per questa azienda.</div>';
+  if (e.irr == null) return h + '<div class="box warn">' + (e.motivo || 'Non calcolabile.') + '</div>';
+  const rf = r.ginzu ? r.ginzu.riskfree : null;
+  h += '<p class="sub">Il rendimento annuo che ottieni comprando oggi al prezzo di mercato, se l\'azienda realizza i flussi dell\'Autopilota: crescita fondamentale per 10 anni, poi crescita pari al tasso privo di rischio. È il tasso che rende il valore dell\'azienda uguale al suo prezzo.</p>' +
+    '<div class="cards"><div class="card big"><small>Rendimento atteso</small><b class="' + tx(e.spread) + '">' + pc(e.irr, 1) + '</b></div><div class="card big"><small>Costo del capitale</small><b>' + pc(e.wacc, 1) + '</b></div><div class="card big"><small>Differenza</small><b class="' + tx(e.spread) + '">' + (e.spread >= 0 ? '+' : '') + pc(e.spread, 1) + '</b></div></div>';
+  const rw = [['Valore dell\'azienda al prezzo di mercato (milioni)', nf(e.ev_mercato)], ['Crescita dopo l\'anno 10', pc(e.g_terminale, 2)], ['Peso del valore dopo l\'anno 10 sul prezzo', pc(e.quota_terminale, 0)]];
+  if (rf != null) rw.push(['Tasso privo di rischio', pc(rf, 2)]);
+  return h + '<div class="tw"><table><tbody>' + rw.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</tbody></table></div><p class="nota">Se il rendimento atteso supera il costo del capitale, il prezzo sconta meno di quanto i flussi promettono. Rendimento operativo (prima del debito): non è il rendimento delle sole azioni. Vale solo se i flussi previsti si realizzano.</p>';
+}
+
 /* ---------- MANUALE (Ginzu) ---------- */
 const CAMPI = [
   ['Punto di partenza', [['ricavi', 'Ricavi ultimo anno', 0], ['ebit', 'Utile operativo (EBIT) rettificato', 0], ['patrimonio', 'Patrimonio netto', 0], ['debito', 'Debito (finanziario + leasing)', 0], ['cassa', 'Cassa e titoli', 0], ['partecipazioni', 'Investimenti non operativi', 0], ['minoranze', 'Minoranze', 0], ['azioni', 'Azioni (milioni)', 1], ['prezzo', 'Prezzo', 2], ['aliq_eff', 'Aliquota effettiva', 'p'], ['aliq_marg', 'Aliquota marginale', 'p']]],
@@ -164,7 +176,7 @@ function pFga() {
 }
 
 /* ---------- render ---------- */
-const PG = { home: pHome, rotta: pRotta, guida: pGuida, bordo: pBordo, aziende: pAziende, scheda: pScheda, watchlist: pWatch, auto: pAuto, ancora: pAncora, manuale: pManuale, fgs: pFgs, fgm: pFgm, fga: pFga };
+const PG = { home: pHome, rotta: pRotta, guida: pGuida, bordo: pBordo, aziende: pAziende, scheda: pScheda, watchlist: pWatch, auto: pAuto, ancora: pAncora, rend: pRend, manuale: pManuale, fgs: pFgs, fgm: pFgm, fga: pFga };
 function render() {
   if (ROT && ROT.stop) { ROT.stop(); ROT = null; } route(); chrome(); $('main').innerHTML = PG[page](); if (page === 'manuale') gzCalc(); wire(); if (page === 'home') bussola(); if (page === 'rotta') rotta();
 }

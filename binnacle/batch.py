@@ -1,8 +1,8 @@
 """Binnacle - lancio su tutte le aziende: scrive web/dati.json (indice) e web/<TK>.json (dettaglio). uso: python3 batch.py quotes.json"""
 import sys, os, glob, json, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run_ticker as rt, motore, autopilota, conv, modelli_extra
-OUT = os.environ.get('BINNACLE_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
+import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento
+OUT = os.environ.get('BINNACLE_OUT', '/tmp/outputs/web')
 ESTERE = {'BABA', 'TSM'}
 def r2(x, n=4): return None if x is None else round(float(x), n)
 def main(qf):
@@ -47,6 +47,7 @@ def main(qf):
                     rec['autopilota'] = {'tabella': [{k: r2(x, 5) for k, x in row.items()} for row in v['tabella']], 'terminale': {k: r2(x, 5) for k, x in v['terminale'].items()},
                         'ingressi': {k: r2(v[k], 5) for k in ('ebit_base', 'debito', 'cassa', 'non_operativi', 'valore_operativo', 'pv_flussi', 'pv_terminale')} | {'minoranze': v['minoranze'], 'azioni': r2(v['azioni'], 3)},
                         'costo_capitale': {k: (r2(x, 5) if isinstance(x, float) else x) for k, x in v['wacc'].items()}}
+                    rec['rendimento'] = {k: (r2(x, 5) if isinstance(x, float) else x) for k, x in (rendimento.rendimento_atteso(v, pr) or {}).items()} or None
                     rec['ancora'] = modelli_extra.ancora(o, dd, ys, v['wacc']['wacc'], rf, pr, mc / pr, v['debito'], v['cassa'], v['non_operativi'], 0.0)
                     if rec['ancora']: rec['ancora'] = {k: (r2(x, 5) if isinstance(x, float) else x) for k, x in rec['ancora'].items()}
                     if rec['ancora'] and rec['ancora'].get('valore_per_azione') is not None and rec['ancora']['valore_per_azione'] <= 0:
