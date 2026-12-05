@@ -2,7 +2,7 @@
 import sys, os, glob, json, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento
-OUT = os.environ.get('BINNACLE_OUT', '/tmp/outputs/web')
+OUT = os.environ.get('BINNACLE_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
 ESTERE = {'BABA', 'TSM'}
 ANAG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json')) else {}   # anno di quotazione (FMP)
 def r2(x, n=4): return None if x is None else round(float(x), n)

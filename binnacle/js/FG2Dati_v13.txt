@@ -8,7 +8,7 @@ var FG2D = 'Crescita 10-K - Dati';
 /* Ogni voce: lista di alternative (si prende la prima presente nell'anno) oppure 'somma' di liste non sovrapposte.
  * stm: i = conto economico, b = stato patrimoniale, c = rendiconto finanziario. */
 var FG2_VOCI = [
-  { k: 'rev',    l: 'Ricavi',                         s: 'i', t: [['revenues', 'revenuefromcontractwithcustomerexcludingassessedtax', 'revenuefromcontractwithcustomerincludingassessedtax', 'salesrevenuenet', 'salesrevenuegoodsnet', 'revenuesnetofinterestexpense', 'totalrevenuesandotherincome', 'netsales', 'sales']], re: /^(revenues|salesrevenue|revenuefromcontract)/, ex: /(cost|deferred|unearned|remaining|receivable|segment|percent|tax)/ },
+  { k: 'rev',    l: 'Ricavi',                         s: 'i', t: [['revenues', 'revenuefromcontractwithcustomerexcludingassessedtax', 'revenuefromcontractwithcustomerincludingassessedtax', 'salesrevenuenet', 'salesrevenuegoodsnet', 'revenuesnetofinterestexpense', 'totalrevenuesandotherincome', 'netsales', 'sales', 'regulatedandunregulatedoperatingrevenue', 'realestaterevenuenet']], re: /^(revenues|salesrevenue|revenuefromcontract)/, ex: /(cost|deferred|unearned|remaining|receivable|segment|percent|tax)/ },
   { k: 'oi',     l: 'Utile operativo',                s: 'i', t: [['operatingincomeloss', 'incomelossfromoperations', 'operatingincome', 'incomefromoperations', 'operatingprofitloss', 'operatingprofit', 'ebit', 'earningsbeforeinterestandtaxes', 'incomelossfromcontinuingoperationsbeforeinterestandtaxes']], re: /^(operatingincome|incomefromoperations|incomelossfromoperations|operatingprofit)/ },
   { k: 'gp',     l: 'Utile lordo',                    s: 'i', t: [['grossprofit']] },
   { k: 'opex',   l: 'Costi operativi totali (se presenti)', s: 'i', t: [['operatingexpenses', 'costsandexpenses']] },
@@ -69,7 +69,7 @@ function fg2CapexInv_(data) {
   if (iO < 0 || iO >= iI) return null;
   var tot = Number(data[keys[iI]]) / 1e6;
   var reInflow = /^(proceeds|receipts|cash)/;      // 'cash...' = es. cashacquiredfrommerger (cassa acquisita: e' un incasso)
-  var reNo = /dividend|repurchase|repaymentsof|issuanceof|financing|business|acquisition|receivable|leasesheldforinvestment|inprocess|creditsupport|loan|notesreceivable|advance|affiliat|subsidiar|equitymethod|marketable|securit|availableforsale|heldtomaturity|fund|deposit|restrictedcash|derivative|hedg|collateral|otherinvesting|investingactivitiesother|^paymentstoacquireinvestments|^paymentsforproceedsfrominvestments|^paymentstoacquireshortterm|^paymentstoacquirelongterm|^additionalinvestments|^purchase(s)?ofinvestment|^investmentsin|discontinued/;
+  var reNo = /otherinvestments|nonmarketable|longterminvestments|paymentstoacquireinvestments|dividend|repurchase|repaymentsof|issuanceof|financing|business|acquisition|receivable|leasesheldforinvestment|inprocess|creditsupport|loan|notesreceivable|advance|affiliat|subsidiar|equitymethod|marketable|securit|availableforsale|heldtomaturity|fund|deposit|restrictedcash|derivative|hedg|collateral|otherinvesting|investingactivitiesother|^paymentstoacquireinvestments|^paymentsforproceedsfrominvestments|^paymentstoacquireshortterm|^paymentstoacquirelongterm|^additionalinvestments|^purchase(s)?ofinvestment|^investmentsin|discontinued/;
   var righe = [], sumOut = 0, sumIn = 0;
   for (i = iO + 1; i < iI; i++) {
     var t = keys[i], v = Number(data[keys[i]]) / 1e6; if (!isFinite(v) || v === 0) continue;

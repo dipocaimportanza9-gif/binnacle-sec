@@ -122,6 +122,44 @@ def _segni_ticker(S, imp):
                     elif abs(l + v) < 0.01 * abs(v): c[1] += 1
     return {kt: (-1 if c[1] > c[0] else 1) for kt, c in ev.items() if c[0] + c[1] >= 2}
 
+RE_DA_OK = re.compile(r'^depreciation(depletion)?(and)?amortization')
+RE_DA_RIPIEGO = re.compile(r'(depreciation|amortization)')
+RE_DA_NO = re.compile(r'(financingcost|rightofuse|operatinglease|accumulated|deferred|discount|premium|debt|contractcost|capitalizedcontract|intangibleassetsacquired|stockbased|sharebased|accretionof|incometax|royalt|prepaid)')
+def completa_da(S):
+    """D&A di ripiego: se il rendiconto di un anno non ha la voce D&A riconoscibile, si sommano le righe operative di ammortamento (esclusi diritti d'uso, costi di finanziamento, ecc.). Segnalato in fonti_storico."""
+    n = 0
+    for y, st in S.get('storico', {}).items():
+        c = st.get('c') or {}
+        if not c or any(RE_DA_OK.match(k) and 'lease' not in k and 'intangible' not in k and 'accumulated' not in k for k in c): continue
+        ks = list(c); iO = next((i for i, k in enumerate(ks) if k.startswith('netcashprovidedbyusedinoperatingactivities')), len(ks))
+        righe = [k for k in ks[:iO] if RE_DA_RIPIEGO.search(k) and not RE_DA_NO.search(k) and isinstance(c[k], (int, float))]
+        tot = sum(c[k] for k in righe)
+        if righe and tot > 0:
+            S['storico'][y]['c'] = {'depreciationandamortization': tot, **c}; n += 1
+            S.setdefault('fonti_storico', {})[y + 'da'] = 'D&A: somma di ' + ', '.join(righe)
+    return n
+
+REV_TAGS = ('revenues', 'revenuefromcontractwithcustomerexcludingassessedtax', 'revenuefromcontractwithcustomerincludingassessedtax', 'salesrevenuenet', 'salesrevenuegoodsnet',
+            'revenuesnetofinterestexpense', 'totalrevenuesandotherincome', 'netsales', 'sales', 'regulatedandunregulatedoperatingrevenue', 'realestaterevenuenet')
+def completa_ricavi(S, imp):
+    """Se nel conto economico di un anno manca la riga dei ricavi (es. GOOGL 2022), la si prende dalla pagina R dello STESSO 10-K, purche' le pagine R siano affidabili."""
+    st = S['storico']; sg = _segni_ticker(S, imp)
+    if not _r_affidabili(S, imp, sg): return 0
+    n = 0
+    for e in imp['anni'].values():
+        fe = e.get('fine_esercizio')
+        if not fe: continue
+        y = str(int(fe[:4])); i_ = (st.get(y) or {}).get('i')
+        if not i_ or any(k in i_ for k in REV_TAGS): continue
+        for r in e.get('is') or []:
+            t, v = r[1], r[2]
+            if not t or v is None or '_' not in t: continue
+            tt = t.split('_', 1)[1].lower()
+            if tt in REV_TAGS:
+                st[y]['i'] = {tt: v * sg.get(('i', tt), SEGNI.get(f'i:{tt}', 1)), **i_}
+                S.setdefault('fonti_storico', {})[y + 'ricavi'] = '10-K proprio (pagina R): ' + tt; n += 1; break
+    return n
+
 def normalizza_anni(S, imp=None):
     """Un solo modo di numerare gli anni: quello del prospetto (storico), cioe' l'anno fiscale dell'azienda (HD, LOW, TGT: l'esercizio chiuso a feb-2026 e' il 2025; JNJ: 52/53 settimane).
     L'estrattore numera i concetti (debito, leasing...) e fine_anno con l'anno di chiusura e le pagine R pure: qui si riportano tutti allo stesso anno, partendo dalla DATA di chiusura."""
@@ -302,6 +340,8 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
     imp = json.load(open(f'{DATA}/../impronte/{tk}.json')) if os.path.exists(f'{DATA}/../impronte/{tk}.json') else None
     normalizza_anni(S, imp)
     agg_st = completa_storico(S, imp)
+    completa_da(S)
+    completa_ricavi(S, imp)
     os.makedirs(WORK, exist_ok=True); json.dump(S, open(f'{WORK}/sec_{tk}_unito.json', 'w'))
     subprocess.run(['node', os.path.join(H, 'dati_da_storico.js'), tk], check=True, capture_output=True, env={**os.environ, 'BSEC_SEC': f'{WORK}/sec_{tk}_unito.json', 'BINNACLE_WORK': WORK})
     M = json.load(open(f'{WORK}/dati_{tk}.json')); voci, out = M['voci'], M['out']
