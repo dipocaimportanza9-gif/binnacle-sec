@@ -468,12 +468,12 @@ def ttm_da_fatti(gaap, storico, fy_end):
     GLo = {k.lower(): k for k in gaap}
     # trimestre piu' recente: la data di fine piu' recente tra i fatti da 10-Q successivi all'esercizio
     fine = None
-    for tg in ("revenues", "revenuefromcontractwithcustomerexcludingassessedtax", "netincomeloss", "operatingincomeloss", "assets"):
-        o = gaap.get(GLo.get(tg))
-        if not o: continue
-        for x in o["units"].get("USD", []):
-            if x.get("form") == "10-Q" and x["end"] > fy_end and (fine is None or x["end"] > fine): fine = x["end"]
-        if fine: break
+    for blk in ("i", "c", "b"):
+        for tg in last.get(blk, {}):
+            o = gaap.get(GLo.get(tg))
+            if not o: continue
+            for x in o["units"].get("USD", []):
+                if x.get("form") == "10-Q" and x["end"] > fy_end and (fine is None or x["end"] > fine): fine = x["end"]
     if not fine: return None
     mesi = round((D(fine) - D(fy_end)).days / 30.4)
     if not 1 <= mesi <= 11: return None
@@ -652,7 +652,7 @@ def main(TK):
     ann_min = max(storico) - 11 if storico else 0
     res["storico"] = {str(y): o for y, o in sorted(storico.items(), reverse=True) if y > ann_min}
     try:
-        _fy = res["fine_anno"].get(max(storico)) if storico else None
+        _fy = max(res["fine_anno"].values()) if storico and res.get("fine_anno") else None   # ultimo esercizio chiuso (vale anche per esercizi a gennaio, etichettati con l'anno prima)
         _t = ttm_da_fatti(gaap, storico, _fy) if _fy else None
         if _t: res["ttm"] = _t
         else: res["avvisi"].append("TTM: nessun 10-Q piu' recente del 10-K")
