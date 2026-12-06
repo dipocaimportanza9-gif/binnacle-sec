@@ -458,6 +458,61 @@ def predecessori(cik, TK, ciks_noti, avvisi, anni_min=10):
         print("  predecessori: ricerca non riuscita (%s)" % e); return []
 
 MP = None
+def ttm_da_fatti(gaap, storico, fy_end):
+    """TTM dai 10-Q (stessi companyfacts, nessun download in piu'): per le voci di conto economico e rendiconto dell'ultimo 10-K
+    TTM = ultimo esercizio + periodo dell'anno in corso (da inizio anno) - stesso periodo dell'anno prima; il bilancio e' quello dell'ultimo trimestre.
+    Ritorna None se non c'e' un 10-Q piu' recente del 10-K. Valori in dollari, stessi nomi-tag di storico."""
+    if not storico: return None
+    ly = max(storico); last = storico[ly]
+    D = datetime.date.fromisoformat
+    GLo = {k.lower(): k for k in gaap}
+    # trimestre piu' recente: la data di fine piu' recente tra i fatti da 10-Q successivi all'esercizio
+    fine = None
+    for tg in ("revenues", "revenuefromcontractwithcustomerexcludingassessedtax", "netincomeloss", "operatingincomeloss", "assets"):
+        o = gaap.get(GLo.get(tg))
+        if not o: continue
+        for x in o["units"].get("USD", []):
+            if x.get("form") == "10-Q" and x["end"] > fy_end and (fine is None or x["end"] > fine): fine = x["end"]
+        if fine: break
+    if not fine: return None
+    mesi = round((D(fine) - D(fy_end)).days / 30.4)
+    if not 1 <= mesi <= 11: return None
+    def fatti(tg):
+        o = gaap.get(GLo.get(tg))
+        return o["units"].get("USD", []) if o else []
+    out = {"i": {}, "c": {}, "b": {}}
+    for blk in ("i", "c"):
+        for tg in last.get(blk, {}):
+            fl = fatti(tg)
+            if not fl: continue
+            def per(end_lo, end_hi, d_lo, d_hi, forms):
+                best = None
+                for x in fl:
+                    if "start" not in x or x.get("form") not in forms: continue
+                    if not end_lo <= x["end"] <= end_hi: continue
+                    d = (D(x["end"]) - D(x["start"])).days
+                    if d_lo <= d <= d_hi and (best is None or x["filed"] > best["filed"]): best = x
+                return best
+            cur = per(fine, fine, 60, 290, ("10-Q", "10-K"))
+            if not cur: continue
+            d = (D(cur["end"]) - D(cur["start"])).days
+            e0 = D(fine); e1 = D("%04d-%02d-%02d" % (e0.year - 1, e0.month, min(e0.day, 28)))
+            pri = per((e1 - datetime.timedelta(days=12)).isoformat(), (e1 + datetime.timedelta(days=12)).isoformat(), d - 12, d + 12, ("10-Q", "10-K"))
+            fy = per(fy_end, fy_end, 350, 380, ("10-K",))
+            if not pri or not fy: continue
+            out[blk][tg] = fy["val"] + cur["val"] - pri["val"]
+    for tg in last.get("b", {}):
+        best = None
+        for x in fatti(tg):
+            if "start" in x or x["end"] != fine: continue
+            if best is None or x["filed"] > best["filed"]: best = x
+        if best: out["b"][tg] = best["val"]
+    if not out["i"] and not out["c"]: return None
+    out["fine"] = fine; out["mesi_da_fine_esercizio"] = mesi; out["fine_esercizio"] = fy_end; out["anno_base"] = ly
+    out["voci_lette"] = {k: len(v) for k, v in out.items() if isinstance(v, dict)}
+    out["voci_nel_10k"] = {k: len(last.get(k, {})) for k in ("i", "c", "b")}
+    return out
+
 def main(TK):
     global MP
     t0 = time.time()
@@ -596,6 +651,12 @@ def main(TK):
     # prospetti as-reported dal 10-K (conto economico, stato patrimoniale, rendiconto) dal 2016: servono a completare gli anni che FMP non ha
     ann_min = max(storico) - 11 if storico else 0
     res["storico"] = {str(y): o for y, o in sorted(storico.items(), reverse=True) if y > ann_min}
+    try:
+        _fy = res["fine_anno"].get(max(storico)) if storico else None
+        _t = ttm_da_fatti(gaap, storico, _fy) if _fy else None
+        if _t: res["ttm"] = _t
+        else: res["avvisi"].append("TTM: nessun 10-Q piu' recente del 10-K")
+    except Exception as e: print("  TTM dai 10-Q: non calcolato (%s)" % e)
     res["avvisi"].append("Prospetti 10-K letti per gli anni: %s" % ", ".join(str(y) for y in sorted(storico))) if storico else None
     # contenuti capitalizzati (film, serie): aggiunte, ammortamento, passivita'. Il motore usa aggiunte - ammortamento come reinvestimento.
     try:
