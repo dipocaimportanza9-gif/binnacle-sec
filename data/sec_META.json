@@ -1396,6 +1396,84 @@
    }
   }
  },
+ "ttm": {
+  "i": {
+   "revenuefromcontractwithcustomerexcludingassessedtax": 241605000000,
+   "costofrevenue": 45823000000,
+   "researchanddevelopmentexpense": 76544000000,
+   "sellingandmarketingexpense": 13082000000,
+   "generalandadministrativeexpense": 26776000000,
+   "costsandexpenses": 162225000000,
+   "operatingincomeloss": 79380000000,
+   "nonoperatingincomeexpense": -517000000,
+   "incomelossfromcontinuingoperationsbeforeincometaxesextraordinaryitemsnoncontrollinginterest": 78863000000,
+   "incometaxexpensebenefit": 3614000000,
+   "netincomeloss": 75249000000
+  },
+  "c": {
+   "netincomeloss": 75249000000,
+   "depreciationdepletionandamortization": 24920000000,
+   "sharebasedcompensation": 26943000000,
+   "othernoncashincomeexpense": 459000000,
+   "increasedecreaseinaccountsreceivable": 5747000000,
+   "increasedecreaseinprepaiddeferredexpenseandotherassets": 3907000000,
+   "increasedecreaseinotheroperatingassets": 5245000000,
+   "increasedecreaseinaccountspayabletrade": 1865000000,
+   "increasedecreaseinaccruedliabilities": 11562000000,
+   "increasedecreaseinothernoncurrentliabilities": 2479000000,
+   "netcashprovidedbyusedinoperatingactivities": 133087000000,
+   "paymentstoacquirepropertyplantandequipment": 104438000000,
+   "paymentsforproceedsfromotherinvestingactivities": -1309000000,
+   "netcashprovidedbyusedininvestingactivities": -148496000000,
+   "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 17040000000,
+   "paymentsforrepurchaseofcommonstock": 0,
+   "paymentsofdividends": 5398000000,
+   "proceedsfromissuanceoflongtermdebt": 54816000000,
+   "financeleaseprincipalpayments": 3523000000,
+   "proceedsfrompaymentsforotherfinancingactivities": -1024000000,
+   "netcashprovidedbyusedinfinancingactivities": 27831000000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -9000000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 12413000000
+  },
+  "b": {
+   "cashandcashequivalentsatcarryingvalue": 11222000000,
+   "marketablesecuritiescurrent": 71227000000,
+   "accountsreceivablenetcurrent": 22716000000,
+   "prepaidexpenseandotherassetscurrent": 14735000000,
+   "assetscurrent": 119900000000,
+   "propertyplantandequipmentandfinanceleaserightofuseassetafteraccumulateddepreciationandamortization": 253222000000,
+   "operatingleaserightofuseasset": 26576000000,
+   "goodwill": 23421000000,
+   "otherassetsnoncurrent": 23093000000,
+   "assets": 478836000000,
+   "operatingleaseliabilitycurrent": 2522000000,
+   "accruedliabilitiescurrent": 41392000000,
+   "liabilitiescurrent": 63011000000,
+   "operatingleaseliabilitynoncurrent": 28651000000,
+   "longtermdebtnoncurrent": 80922000000,
+   "accruedincometaxesnoncurrent": 20521000000,
+   "otherliabilitiesnoncurrent": 13345000000,
+   "liabilities": 206450000000,
+   "accumulatedothercomprehensiveincomelossnetoftax": -1200000000,
+   "retainedearningsaccumulateddeficit": 165342000000,
+   "stockholdersequity": 272386000000,
+   "liabilitiesandstockholdersequity": 478836000000
+  },
+  "fine": "2026-09-30",
+  "mesi_da_fine_esercizio": 9,
+  "fine_esercizio": "2025-12-31",
+  "anno_base": 2025,
+  "voci_lette": {
+   "i": 11,
+   "c": 23,
+   "b": 22
+  },
+  "voci_nel_10k": {
+   "i": 15,
+   "c": 32,
+   "b": 27
+  }
+ },
  "contenuti_letti": {},
  "ambito": "ok"
 }

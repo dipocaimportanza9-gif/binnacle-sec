@@ -1,26 +1,26 @@
 AMZN    SIC 5961   debito:si  leasing:si  invest:si  avvisi:8  
 MSFT    SIC 7372   debito:si  leasing:si  invest:si  avvisi:7  
 KO      SIC 2080   debito:si  leasing:si  invest:si  avvisi:10  
-HD      SIC 5211   debito:si  leasing:si  invest:NO  avvisi:10  
+HD      SIC 5211   debito:si  leasing:si  invest:NO  avvisi:11  
 XOM     SIC 2911   debito:si  leasing:si  invest:si  avvisi:10  
-AAPL    SIC 3571   debito:si  leasing:si  invest:si  avvisi:7  
+AAPL    SIC 3571   debito:si  leasing:si  invest:si  avvisi:8  
 NVDA    SIC 3674   debito:si  leasing:si  invest:si  avvisi:8  
 GOOGL   SIC 7370   debito:si  leasing:si  invest:si  avvisi:9  
 META    SIC 7370   debito:si  leasing:si  invest:si  avvisi:7  
 ORCL    SIC 7372   debito:si  leasing:si  invest:si  avvisi:8  
-CRM     SIC 7372   debito:si  leasing:si  invest:si  avvisi:10  
+CRM     SIC 7372   debito:si  leasing:si  invest:si  avvisi:11  
 ADBE    SIC 7372   debito:si  leasing:si  invest:NO  avvisi:8  
 INTC    SIC 3674   debito:si  leasing:NO  invest:si  avvisi:9  
 AMD     SIC 3674   debito:si  leasing:si  invest:si  avvisi:13  
 WMT     SIC 5331   debito:si  leasing:si  invest:si  avvisi:7  
-COST    SIC 5331   debito:si  leasing:si  invest:si  avvisi:8  
-TGT     SIC 5331   debito:si  leasing:si  invest:NO  avvisi:7  
-LOW     SIC 5211   debito:si  leasing:si  invest:si  avvisi:10  
+COST    SIC 5331   debito:si  leasing:si  invest:si  avvisi:9  
+TGT     SIC 5331   debito:si  leasing:si  invest:NO  avvisi:8  
+LOW     SIC 5211   debito:si  leasing:si  invest:si  avvisi:11  
 PG      SIC 2840   debito:si  leasing:si  invest:NO  avvisi:7  
 PEP     SIC 2080   debito:si  leasing:si  invest:si  avvisi:8  
 MCD     SIC 5812   debito:si  leasing:si  invest:si  avvisi:12  
 NKE     SIC 3021   debito:si  leasing:si  invest:NO  avvisi:7  
-SBUX    SIC 5810   debito:si  leasing:si  invest:si  avvisi:8  
+SBUX    SIC 5810   debito:si  leasing:si  invest:si  avvisi:9  
 JNJ     SIC 2834   debito:si  leasing:si  invest:si  avvisi:9  
 PFE     SIC 2834   debito:si  leasing:si  invest:si  avvisi:8  
 UNH     SIC 6324   debito:si  leasing:si  invest:si  avvisi:8  [finanziario/immobiliare: le regole su de]
@@ -28,7 +28,7 @@ LLY     SIC 2834   debito:si  leasing:si  invest:si  avvisi:11
 ABT     SIC 2834   debito:si  leasing:si  invest:si  avvisi:7  
 JPM     SIC 6021   debito:si  leasing:si  invest:si  avvisi:9  [finanziario/immobiliare: le regole su de]
 BAC     SIC 6021   debito:si  leasing:si  invest:si  avvisi:7  [finanziario/immobiliare: le regole su de]
-WFC     SIC 6021   debito:si  leasing:si  invest:NO  avvisi:3  [finanziario/immobiliare: le regole su de]
+WFC     SIC 6021   debito:si  leasing:si  invest:NO  avvisi:4  [finanziario/immobiliare: le regole su de]
 AIG     SIC 6331   debito:si  leasing:si  invest:si  avvisi:10  [finanziario/immobiliare: le regole su de]
 BRK-B   SIC 6331   debito:NO  leasing:si  invest:si  avvisi:5  [finanziario/immobiliare: le regole su de]
 O       SIC 6798   debito:si  leasing:si  invest:NO  avvisi:9  [finanziario/immobiliare: le regole su de]
@@ -47,7 +47,7 @@ VZ      SIC 4813   debito:si  leasing:si  invest:si  avvisi:8
 F       SIC 3711   debito:NO  leasing:si  invest:si  avvisi:7  
 TSLA    SIC 3711   debito:si  leasing:si  invest:NO  avvisi:10  
 GM      SIC 3711   debito:si  leasing:si  invest:si  avvisi:7  
-DIS     SIC 7990   debito:si  leasing:si  invest:si  avvisi:9  
+DIS     SIC 7990   debito:si  leasing:si  invest:si  avvisi:10  
 NFLX    SIC 7841   debito:si  leasing:si  invest:si  avvisi:8  
 DAL     SIC 4512   debito:si  leasing:si  invest:si  avvisi:8  
 UBER    SIC 7389   debito:si  leasing:si  invest:si  avvisi:10  
@@ -55,5 +55,5 @@ PLTR    SIC 7372   debito:NO  leasing:si  invest:si  avvisi:7
 SNOW    SIC 7372   debito:si  leasing:si  invest:si  avvisi:7  
 ETSY    SIC 7389   debito:si  leasing:si  invest:si  avvisi:7  
 RIVN    SIC 3711   debito:si  leasing:si  invest:NO  avvisi:7  
-TSM     SIC 3674   debito:NO  leasing:NO  invest:NO  avvisi:2  [senza dati us-gaap: probabile emittente ]
-BABA    SIC 7389   debito:NO  leasing:NO  invest:NO  avvisi:1  
+TSM     SIC 3674   debito:NO  leasing:NO  invest:NO  avvisi:3  [senza dati us-gaap: probabile emittente ]
+BABA    SIC 7389   debito:NO  leasing:NO  invest:NO  avvisi:2  

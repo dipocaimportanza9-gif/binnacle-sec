@@ -971,6 +971,49 @@
    }
   }
  },
+ "ttm": {
+  "i": {},
+  "c": {
+   "profitloss": 77404000000,
+   "gainlossoninvestments": 43628000000,
+   "depreciationdepletionandamortization": 14242000000,
+   "accretionamortizationofdiscountsandpremiumsinvestments": 12374000000,
+   "othernoncashincomeexpense": 3876000000,
+   "increasedecreaseinliabilityforclaimsandclaimsadjustmentexpensereserve": 1081000000,
+   "increasedecreaseinunearnedpremiums": 362000000,
+   "increasedecreaseinreceivables": 3484000000,
+   "increasedecreaseinotheroperatingassets": 3620000000,
+   "increasedecreaseinotheroperatingliabilities": 3026000000,
+   "increasedecreaseinincometaxes": 4187000000,
+   "netcashprovidedbyusedinoperatingactivities": 45106000000,
+   "paymentstoacquireequitysecuritiesfvni": 45247000000,
+   "proceedsfromsaleofequitysecuritiesfvni": 37212000000,
+   "paymentstoacquirebusinessesnetofcashacquired": 16361000000,
+   "paymentstoacquirepropertyplantandequipment": 22339000000,
+   "paymentsforproceedsfromotherinvestingactivities": -808000000,
+   "netcashprovidedbyusedininvestingactivities": -68987000000,
+   "proceedsfromrepaymentsofshorttermdebt": -724000000,
+   "proceedsfrompaymentsforotherfinancingactivities": -347000000,
+   "netcashprovidedbyusedinfinancingactivities": -11626000000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 54000000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -35453000000
+  },
+  "b": {},
+  "fine": "2026-09-30",
+  "mesi_da_fine_esercizio": 9,
+  "fine_esercizio": "2025-12-31",
+  "anno_base": 2025,
+  "voci_lette": {
+   "i": 0,
+   "c": 23,
+   "b": 0
+  },
+  "voci_nel_10k": {
+   "i": 0,
+   "c": 28,
+   "b": 0
+  }
+ },
  "contenuti_letti": {},
  "ambito": "finanziario/immobiliare: le regole su debito e capitale non valgono"
 }

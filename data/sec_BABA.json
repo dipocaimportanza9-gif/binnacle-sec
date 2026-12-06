@@ -92,6 +92,7 @@
  },
  "custom": {},
  "avvisi": [
+  "TTM: nessun 10-Q piu' recente del 10-K",
   "NESSUN DATO: possibile cambio di CIK (aggiungere l'alias in cik_alias.json)"
  ],
  "candidati": {},

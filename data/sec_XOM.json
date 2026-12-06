@@ -1710,6 +1710,88 @@
    }
   }
  },
+ "ttm": {
+  "i": {
+   "revenues": 396627000000,
+   "sellinggeneralandadministrativeexpense": 10872000000,
+   "depreciationdepletionandamortization": 29978000000,
+   "explorationexpense": 940000000,
+   "netperiodicdefinedbenefitsexpensereversalofexpenseexcludingservicecostcomponent": 152000000,
+   "interestexpense": 868000000,
+   "taxesother": 22318000000,
+   "costsandexpenses": 340969000000,
+   "incomelossfromcontinuingoperationsbeforeincometaxesextraordinaryitemsnoncontrollinginterest": 55658000000,
+   "incometaxexpensebenefit": 13674000000,
+   "profitloss": 41984000000,
+   "netincomelossattributabletononcontrollinginterest": 1362000000,
+   "netincomeloss": 40622000000
+  },
+  "c": {
+   "profitloss": 41984000000,
+   "depreciationdepletionandamortization": 29978000000,
+   "otheroperatingactivitiescashflowstatement": 1832000000,
+   "netcashprovidedbyusedinoperatingactivities": 70589000000,
+   "paymentstoacquirepropertyplantandequipment": 27625000000,
+   "proceedsfromsalesofbusinessaffiliateandproductiveassets": 2477000000,
+   "proceedsfromsaleandcollectionofreceivables": 3888000000,
+   "netcashprovidedbyusedininvestingactivities": -25999000000,
+   "proceedsfromissuanceoflongtermdebt": 2244000000,
+   "repaymentsoflongtermdebt": 2988000000,
+   "proceedsfromshorttermdebtmaturinginmorethanthreemonths": 1601000000,
+   "repaymentsofshorttermdebtmaturinginmorethanthreemonths": 7126000000,
+   "proceedsfromrepaymentsofotherdebt": -291000000,
+   "paymentforcontingentconsiderationliabilityfinancingactivities": 125000000,
+   "paymentsofdividendscommonstock": 17263000000,
+   "paymentsofdividendsminorityinterest": 902000000,
+   "proceedsfrompaymentstominorityshareholders": -766000000,
+   "paymentsforrepurchaseofcommonstock": 20489000000,
+   "netcashprovidedbyusedinfinancingactivities": -46085000000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -221000000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1716000000
+  },
+  "b": {
+   "cashandcashequivalentsatcarryingvalue": 12153000000,
+   "receivablesnetcurrent": 66533000000,
+   "energyrelatedinventory": 21532000000,
+   "inventorypartsandcomponentsnetofreserves": 3270000000,
+   "otherassetscurrent": 4137000000,
+   "assetscurrent": 107625000000,
+   "longterminvestmentsandreceivablesnet": 44293000000,
+   "propertyplantandequipmentnet": 296955000000,
+   "otherassetsnoncurrent": 22044000000,
+   "assets": 470917000000,
+   "debtcurrent": 4523000000,
+   "accountspayableandaccruedliabilitiescurrent": 78642000000,
+   "accruedincometaxescurrent": 7044000000,
+   "liabilitiescurrent": 90209000000,
+   "longtermdebtandcapitalleaseobligations": 29727000000,
+   "pensionandotherpostretirementdefinedbenefitplansliabilitiesnoncurrent": 9111000000,
+   "deferredincometaxliabilitiesnet": 39320000000,
+   "liabilities": 198397000000,
+   "commonstockvalue": 4000000,
+   "retainedearningsaccumulateddeficit": 237289000000,
+   "accumulatedothercomprehensiveincomelossnetoftax": -11430000000,
+   "treasurystockcommonvalue": 5100000000,
+   "stockholdersequity": 265789000000,
+   "minorityinterest": 6731000000,
+   "stockholdersequityincludingportionattributabletononcontrollinginterest": 272520000000,
+   "liabilitiesandstockholdersequity": 470917000000
+  },
+  "fine": "2026-09-30",
+  "mesi_da_fine_esercizio": 9,
+  "fine_esercizio": "2025-12-31",
+  "anno_base": 2025,
+  "voci_lette": {
+   "i": 13,
+   "c": 21,
+   "b": 26
+  },
+  "voci_nel_10k": {
+   "i": 17,
+   "c": 34,
+   "b": 30
+  }
+ },
  "contenuti_letti": {},
  "ambito": "ok"
 }

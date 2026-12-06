@@ -1246,6 +1246,59 @@
    }
   }
  },
+ "ttm": {
+  "i": {
+   "revenuefromcontractwithcustomerexcludingassessedtax": 48229000000,
+   "costofgoodsandservicessold": 20765000000,
+   "amortizationofintangibleassets": 2343000000,
+   "researchanddevelopmentexpense": 3314000000,
+   "sellinggeneralandadministrativeexpense": 15160000000,
+   "costsandexpenses": 41582000000,
+   "operatingincomeloss": 6647000000,
+   "interestexpensenonoperating": 995000000,
+   "investmentincomeinterest": 289000000,
+   "foreigncurrencytransactiongainlossbeforetax": 30000000,
+   "othernonoperatingincomeexpense": 591000000,
+   "incomelossfromcontinuingoperationsbeforeincometaxesextraordinaryitemsnoncontrollinginterest": 6562000000,
+   "incometaxexpensebenefit": 1861000000,
+   "netincomeloss": 4701000000
+  },
+  "c": {
+   "netincomeloss": 4701000000,
+   "depreciation": 1568000000,
+   "amortizationofintangibleassets": 2343000000,
+   "sharebasedcompensation": 735000000,
+   "increasedecreaseinaccountsreceivable": 682000000,
+   "increasedecreaseininventories": 538000000,
+   "netcashprovidedbyusedinoperatingactivities": 8855000000,
+   "paymentstoacquirepropertyplantandequipment": 2098000000,
+   "paymentsforproceedsfromotherinvestingactivities": -55000000,
+   "netcashprovidedbyusedininvestingactivities": -22295000000,
+   "proceedsfromrepaymentsofshorttermdebt": -45000000,
+   "paymentsforrepurchaseofcommonstock": 1538000000,
+   "proceedsfromstockoptionsexercised": 224000000,
+   "paymentsofdividendscommonstock": 4324000000,
+   "proceedsfrompaymentsforotherfinancingactivities": 0,
+   "netcashprovidedbyusedinfinancingactivities": 9993000000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalentsincludingdisposalgroupanddiscontinuedoperations": -12000000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -3459000000
+  },
+  "b": {},
+  "fine": "2026-09-30",
+  "mesi_da_fine_esercizio": 9,
+  "fine_esercizio": "2025-12-31",
+  "anno_base": 2025,
+  "voci_lette": {
+   "i": 14,
+   "c": 18,
+   "b": 0
+  },
+  "voci_nel_10k": {
+   "i": 20,
+   "c": 30,
+   "b": 0
+  }
+ },
  "contenuti_letti": {},
  "ambito": "ok"
 }

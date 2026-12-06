@@ -1425,6 +1425,85 @@
    }
   }
  },
+ "ttm": {
+  "i": {
+   "revenues": 49734633000,
+   "costofrevenue": 24526840000,
+   "sellingandmarketingexpense": 3616482000,
+   "researchanddevelopmentexpense": 3890813000,
+   "generalandadministrativeexpense": 2135628000,
+   "operatingincomeloss": 15564870000,
+   "interestexpensenonoperating": 856858000,
+   "nonoperatingincomeexpense": 2992306000,
+   "incomelossfromcontinuingoperationsbeforeincometaxesextraordinaryitemsnoncontrollinginterest": 17700318000,
+   "incometaxexpensebenefit": 2933665000,
+   "netincomeloss": 14766653000
+  },
+  "c": {
+   "netincomeloss": 14766653000,
+   "depreciationdepletionandamortization": 392188000,
+   "sharebasedcompensation": 540064000,
+   "foreigncurrencytransactiongainlossbeforetax": 37815000,
+   "othernoncashincomeexpense": -659620000,
+   "increasedecreaseinothercurrentassets": 1042356000,
+   "increasedecreaseinaccountspayable": 6858000,
+   "increasedecreaseinaccruedliabilities": 266509000,
+   "increasedecreaseincontractwithcustomerliability": 54958000,
+   "increasedecreaseinothernoncurrentassetsandliabilitiesnet": 942554000,
+   "netcashprovidedbyusedinoperatingactivities": 12307938000,
+   "paymentstoacquirepropertyplantandequipment": 932875000,
+   "paymentstoacquirebusinessesnetofcashacquired": 602938000,
+   "paymentstoacquireinvestments": 60995000,
+   "proceedsfromsalematurityandcollectionsofinvestments": 8450000,
+   "netcashprovidedbyusedininvestingactivities": -1588358000,
+   "proceedsfromissuanceofdebt": 992550000,
+   "repaymentsoflongtermdebt": 0,
+   "proceedsfromstockoptionsexercised": 260046000,
+   "paymentsforrepurchaseofcommonstock": 12861275000,
+   "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 47011000,
+   "proceedsfrompaymentsforotherfinancingactivities": -77133000,
+   "netcashprovidedbyusedinfinancingactivities": -11732823000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -79848000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1093091000
+  },
+  "b": {
+   "cashandcashequivalentsatcarryingvalue": 8194275000,
+   "shortterminvestments": 28678000,
+   "otherassetscurrent": 4999384000,
+   "assetscurrent": 13222337000,
+   "propertyplantandequipmentnet": 2560619000,
+   "otherassetsnoncurrent": 8293521000,
+   "assets": 58681954000,
+   "accountspayablecurrent": 860098000,
+   "accruedliabilitiescurrent": 3301264000,
+   "contractwithcustomerliabilitycurrent": 1779633000,
+   "shorttermborrowings": 2474796000,
+   "liabilitiescurrent": 12300860000,
+   "longtermdebtnoncurrent": 12657598000,
+   "otherliabilitiesnoncurrent": 2714209000,
+   "liabilities": 29395701000,
+   "commonstockvalue": 7898264000,
+   "treasurystockcommonvalue": 33232809000,
+   "accumulatedothercomprehensiveincomelossnetoftax": -9452000,
+   "retainedearningsaccumulateddeficit": 54630250000,
+   "stockholdersequity": 29286253000,
+   "liabilitiesandstockholdersequity": 58681954000
+  },
+  "fine": "2026-09-30",
+  "mesi_da_fine_esercizio": 9,
+  "fine_esercizio": "2025-12-31",
+  "anno_base": 2025,
+  "voci_lette": {
+   "i": 11,
+   "c": 25,
+   "b": 21
+  },
+  "voci_nel_10k": {
+   "i": 15,
+   "c": 30,
+   "b": 32
+  }
+ },
  "contenuti_letti": {
   "nflx:AdditionstoStreamingContentAssets": {
    "2025": 17096.6,

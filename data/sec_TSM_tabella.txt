@@ -65,6 +65,7 @@ Debiti a breve = debito corrente totale - quota corrente LT          .        . 
 --- TAG PROPRI DELL'AZIENDA (estensioni, dai 10-K in iXBRL) ---
 
 --- AVVISI ---
+TTM: nessun 10-Q piu' recente del 10-K
 FUORI PORTATA: nessun dato us-gaap (probabile 20-F)
 NESSUN DATO: possibile cambio di CIK (aggiungere l'alias in cik_alias.json)
 
