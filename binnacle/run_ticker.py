@@ -179,6 +179,7 @@ REV_TAGS = ('revenues', 'revenuefromcontractwithcustomerexcludingassessedtax', '
             'revenuesnetofinterestexpense', 'totalrevenuesandotherincome', 'netsales', 'sales', 'regulatedandunregulatedoperatingrevenue', 'realestaterevenuenet')
 def completa_ricavi(S, imp):
     """Se nel conto economico di un anno manca la riga dei ricavi (es. GOOGL 2022), la si prende dalla pagina R dello STESSO 10-K, purche' le pagine R siano affidabili."""
+    if not imp: return 0   # senza pagine R del laboratorio non c'e' nulla da completare
     st = S['storico']; sg = _segni_ticker(S, imp)
     if not _r_affidabili(S, imp, sg): return 0
     n = 0
