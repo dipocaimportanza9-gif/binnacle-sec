@@ -201,6 +201,10 @@
    "2023": 0.0
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2018": 0.0,
    "2019": 0.0,
@@ -418,6 +422,10 @@
    "2023": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2018": "GoodwillImpairmentLoss",
    "2019": "GoodwillImpairmentLoss",

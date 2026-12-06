@@ -334,6 +334,10 @@
   "acqTot": {
    "2021": 13100.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2007": 0.0,
    "2008": 25443.0,
@@ -692,6 +696,10 @@
   "acqTot": {
    "2021": "BusinessCombinationConsiderationTransferred1"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2007": "GoodwillImpairmentLoss",
    "2008": "GoodwillImpairmentLoss",

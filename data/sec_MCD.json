@@ -236,6 +236,10 @@
   "acqStock": {},
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2015": 80.4,
    "2016": 39.9,
@@ -491,6 +495,10 @@
   "acqStock": {},
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2015": "GoodwillImpairmentLoss",
    "2016": "GoodwillImpairmentLoss",

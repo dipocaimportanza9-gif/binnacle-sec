@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     .        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .   13,100        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           .        .        .        .        .        .        .        .        .        .        .        .
 Svalutazione di immobilizzazioni                                 2,245      139    6,601       27      405      813      674      -12       14       80       26        .
@@ -88,4 +94,4 @@ eqPriv: EquityMethodInvestmentDividendsOrDistributions {2023: 2684, 2024: 2283, 
 eqPriv: RetainedEarningsUndistributedEarningsFromEquityMethodInvestees {2023: 60, 2024: 96, 2025: 112}
 eqPriv: OtherInvestments {2023: 93, 2024: 90, 2025: 94}
 
-Tempo: 8 s. File scritto: sec_COP.json
+Tempo: 7 s. File scritto: sec_COP.json

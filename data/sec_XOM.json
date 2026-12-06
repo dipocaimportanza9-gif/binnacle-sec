@@ -285,6 +285,10 @@
   "acqTot": {
    "2010": 24659.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2020": 611.0
   },
@@ -582,6 +586,10 @@
   "acqTot": {
    "2010": "BusinessCombinationConsiderationTransferred"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2020": "GoodwillImpairmentLoss"
   },

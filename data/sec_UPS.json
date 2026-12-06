@@ -292,6 +292,10 @@
   "acqTot": {
    "2024": 71.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2016": 0.0,
    "2017": 0.0,
@@ -609,6 +613,10 @@
   "acqTot": {
    "2024": "BusinessCombinationConsiderationTransferred1"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2016": "GoodwillImpairmentLoss",
    "2017": "GoodwillImpairmentLoss",

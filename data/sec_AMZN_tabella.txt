@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     5        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           .        .        0        0        0        0        0        0        0        0        0        .
 Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .    1,100        .        .    1,300        .
@@ -104,4 +110,4 @@ Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 11 voci in 4 anni;
 Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 Righe sui contenuti trovate ma non riconosciute (vedi contenuti_letti): controllare i nomi
 
-Tempo: 6 s. File scritto: sec_AMZN.json
+Tempo: 8 s. File scritto: sec_AMZN.json

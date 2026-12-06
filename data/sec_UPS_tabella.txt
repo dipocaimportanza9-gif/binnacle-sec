@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     .        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .       71        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           .        0        0        0        0      494        .        0      125        0        .        .
 Svalutazione di immobilizzazioni                                     0        0        0        0        0        0       71        0        0      108      201        .
@@ -104,4 +110,4 @@ afsDeb: CollateralSecuritiesRepledgedDeliveredOrUsed {2023: 13, 2024: 0, 2025: 0
 ltInv: TradingSecurities {2023: 2866, 2024: 206, 2025: 3}
 ltInv: CollateralSecuritiesRepledgedDeliveredOrUsed {2023: 13, 2024: 0, 2025: 0}
 
-Tempo: 8 s. File scritto: sec_UPS.json
+Tempo: 7 s. File scritto: sec_UPS.json

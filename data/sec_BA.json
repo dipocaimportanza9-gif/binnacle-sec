@@ -283,6 +283,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2007": 51.0,
@@ -586,6 +590,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2007": "AssetImpairmentCharges",

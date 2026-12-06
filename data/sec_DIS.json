@@ -324,6 +324,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2020": 3074.0,
    "2023": 721.0,
@@ -736,6 +740,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2020": "GoodwillImpairmentLoss",
    "2023": "GoodwillImpairmentLoss",

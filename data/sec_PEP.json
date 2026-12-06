@@ -247,6 +247,12 @@
   "acqTot": {
    "2018": 3343.0
   },
+  "wcaAR": {},
+  "wcaInv": {
+   "2018": 176.0
+  },
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2019": 0.0,
    "2020": 0.0,
@@ -524,6 +530,12 @@
   "acqTot": {
    "2018": "BusinessCombinationConsiderationTransferred1"
   },
+  "wcaAR": {},
+  "wcaInv": {
+   "2018": "BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedInventory"
+  },
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2019": "GoodwillImpairmentLoss",
    "2020": "GoodwillImpairmentLoss",

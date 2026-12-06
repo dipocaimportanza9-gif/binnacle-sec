@@ -299,6 +299,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2008": 0.0,
    "2009": 0.0,
@@ -620,6 +624,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2008": "GoodwillImpairmentLoss",
    "2009": "GoodwillImpairmentLoss",

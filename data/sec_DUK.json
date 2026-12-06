@@ -321,6 +321,10 @@
    "2012": 18071.0
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2009": 130.0,
    "2010": 175.0,
@@ -682,6 +686,10 @@
    "2012": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2009": "GoodwillImpairmentLoss",
    "2010": "GoodwillImpairmentLoss",

@@ -278,6 +278,10 @@
   "acqTot": {
    "2013": 30.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2020": 4400.0,
@@ -574,6 +578,10 @@
   "acqTot": {
    "2013": "BusinessCombinationConsiderationTransferred1"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2020": "AssetImpairmentCharges",

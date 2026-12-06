@@ -279,6 +279,10 @@
   "acqStock": {},
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2012": 6.0,
    "2024": 2984.0,
@@ -589,6 +593,10 @@
   "acqStock": {},
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2012": "GoodwillImpairmentLoss",
    "2024": "GoodwillImpairmentLoss",

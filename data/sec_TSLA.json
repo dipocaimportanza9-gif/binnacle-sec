@@ -265,6 +265,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2017": 0.0,
    "2018": 0.0,
@@ -549,6 +553,10 @@
   },
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2017": "GoodwillImpairmentLoss",
    "2018": "GoodwillImpairmentLoss",

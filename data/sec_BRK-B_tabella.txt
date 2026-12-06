@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     .        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           .        .        .        .       90   10,033        .        .        .        .        .        .
 Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        .        .        .
@@ -76,4 +82,4 @@ finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 919, 2024:
 ltInv: EquityMethodInvestmentOtherThanTemporaryImpairment {2025: 10681}
 ltInv: EquityMethodInvestmentDividendsOrDistributions {2023: 721, 2024: 793, 2025: 875}
 
-Tempo: 9 s. File scritto: sec_BRK-B.json
+Tempo: 8 s. File scritto: sec_BRK-B.json

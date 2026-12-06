@@ -107,6 +107,10 @@
    "2025": 47.0
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {},
   "nrRs": {}
@@ -214,6 +218,10 @@
    "2025": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {},
   "nrRs": {}

@@ -268,6 +268,10 @@
    "2023": 10200.0,
    "2025": 4800.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2010": 172.0,
    "2016": 0.0,
@@ -560,6 +564,10 @@
    "2023": "BusinessCombinationConsiderationTransferred1",
    "2025": "BusinessCombinationConsiderationTransferred1"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2010": "GoodwillImpairmentLoss",
    "2016": "GoodwillImpairmentLoss",

@@ -188,6 +188,10 @@
   "acqTot": {
    "2011": 5794.1
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2010": 368.5,
    "2009": 163.6,
@@ -384,6 +388,10 @@
   "acqTot": {
    "2011": "BusinessCombinationConsiderationTransferred"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2010": "GoodwillImpairmentLoss",
    "2009": "GoodwillAndIntangibleAssetImpairment",

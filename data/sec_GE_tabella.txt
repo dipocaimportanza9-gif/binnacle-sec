@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     .        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           .        0    2,550   22,136    1,486      877        0        0        0      251        0        .
 Svalutazione di immobilizzazioni                                   168       99      145        .        .        .        .        .        .        .        .        .
@@ -109,4 +115,4 @@ finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 329, 2024:
 finLiab: RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability {2023: 275, 2024: 196, 2025: 238}
 finLiab: IncreaseDecreaseInOperatingLeaseLiability {2024: -109}
 
-Tempo: 9 s. File scritto: sec_GE.json
+Tempo: 10 s. File scritto: sec_GE.json

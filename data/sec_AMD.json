@@ -288,6 +288,12 @@
   "acqTot": {
    "2012": 312.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {
+   "2012": 8.0
+  },
   "nrGw": {
    "2012": 0.0,
    "2013": 0.0,
@@ -612,6 +618,12 @@
   },
   "acqTot": {
    "2012": "BusinessCombinationConsiderationTransferred1"
+  },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {
+   "2012": "BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCurrentLiabilities"
   },
   "nrGw": {
    "2012": "GoodwillImpairmentLoss",

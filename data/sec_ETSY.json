@@ -205,6 +205,10 @@
    "2018": 0.0
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2014": 0.0,
    "2015": 0.0,
@@ -440,6 +444,10 @@
    "2018": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2014": "GoodwillImpairmentLoss",
    "2015": "GoodwillImpairmentLoss",

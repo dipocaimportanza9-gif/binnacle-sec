@@ -360,6 +360,10 @@
   "acqTot": {
    "2011": 3400.0
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2013": 382.0,
@@ -737,6 +741,10 @@
   "acqTot": {
    "2011": "BusinessCombinationConsiderationTransferred"
   },
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2013": "AssetImpairmentCharges",

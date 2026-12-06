@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     .        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           .        .        .        .        .        .        .        .        .        .        .        .
 Svalutazione di immobilizzazioni                                     .        .        .        .        .        .       84      118        .        .        .        .
@@ -72,4 +78,4 @@ Svalutazione di immobilizzazioni: ultimo anno 2022 (mancano anni recenti)
 2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
 Prospetti 10-K letti per gli anni: 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026
 
-Tempo: 6 s. File scritto: sec_COST.json
+Tempo: 4 s. File scritto: sec_COST.json

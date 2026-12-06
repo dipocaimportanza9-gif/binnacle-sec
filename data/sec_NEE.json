@@ -182,6 +182,10 @@
   "acqStock": {},
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2009": 0.0,
@@ -376,6 +380,10 @@
   "acqStock": {},
   "stkNC": {},
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2009": "ImpairmentOfLongLivedAssetsHeldForUse",

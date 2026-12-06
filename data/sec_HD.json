@@ -305,6 +305,10 @@
    "2026": 0.0
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2011": 0.0,
    "2012": 0.0,
@@ -648,6 +652,10 @@
    "2026": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2011": "GoodwillImpairmentLoss",
    "2012": "GoodwillImpairmentLoss",

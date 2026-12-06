@@ -290,6 +290,10 @@
    "2009": 23303.0
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2007": 2220.0,
@@ -616,6 +620,10 @@
    "2009": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {},
   "nrAs": {
    "2007": "AssetImpairmentCharges",

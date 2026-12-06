@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     1        1 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       0        7        0        0        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           0        0        0        0        0        0        0    1,045        0        0      102        .
 Svalutazione di immobilizzazioni                                     0        1        3        0        0        0        0    1,045       68        0      102        .
@@ -91,4 +97,4 @@ eqPriv: StockIssuedDuringPeriodValueConversionOfConvertibleSecurities {2023: 0}
 eqMeth: StockIssuedDuringPeriodValueConversionOfConvertibleSecurities {2023: 0}
 ltInv: StockIssuedDuringPeriodValueConversionOfConvertibleSecurities {2023: 0}
 
-Tempo: 8 s. File scritto: sec_ETSY.json
+Tempo: 7 s. File scritto: sec_ETSY.json

@@ -340,6 +340,10 @@
    "2017": 1088.9
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2011": 0.0,
    "2012": 0.0,
@@ -711,6 +715,10 @@
    "2017": "StockIssued1"
   },
   "acqTot": {},
+  "wcaAR": {},
+  "wcaInv": {},
+  "wcaOA": {},
+  "wcaCL": {},
   "nrGw": {
    "2011": "GoodwillImpairmentLoss",
    "2012": "GoodwillImpairmentLoss",

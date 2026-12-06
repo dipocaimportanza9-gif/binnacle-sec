@@ -21,7 +21,7 @@ PEP     SIC 2080   debito:si  leasing:si  invest:si  avvisi:8
 MCD     SIC 5812   debito:si  leasing:si  invest:si  avvisi:12  
 NKE     SIC 3021   debito:si  leasing:si  invest:NO  avvisi:7  
 SBUX    SIC 5810   debito:si  leasing:si  invest:si  avvisi:8  
-JNJ     SIC 2834   debito:si  leasing:si  invest:si  avvisi:8  
+JNJ     SIC 2834   debito:si  leasing:si  invest:si  avvisi:9  
 PFE     SIC 2834   debito:si  leasing:si  invest:si  avvisi:8  
 UNH     SIC 6324   debito:si  leasing:si  invest:si  avvisi:8  [finanziario/immobiliare: le regole su de]
 LLY     SIC 2834   debito:si  leasing:si  invest:si  avvisi:11  

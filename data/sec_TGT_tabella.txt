@@ -47,6 +47,12 @@ Azioni emesse per acquisizioni (non in contanti)                     .        . 
 Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
 Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
 
+--- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
 Svalutazione di avviamento                                           0        0        0        0        0        0        0        0        0        0        0        0
 Svalutazione di immobilizzazioni                                   124       39       43       91       92       23       62       87       66      102       68       69
@@ -86,4 +92,4 @@ Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 202
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
 dBrev: ShorttermDebtAverageOutstandingAmount {2023: 709, 2024: 1}
 
-Tempo: 7 s. File scritto: sec_TGT.json
+Tempo: 5 s. File scritto: sec_TGT.json
