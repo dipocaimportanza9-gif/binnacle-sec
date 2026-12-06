@@ -812,7 +812,6 @@
   "2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto",
   "2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto",
   "2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto",
-  "TTM: nessun 10-Q piu' recente del 10-K",
   "Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025"
  ],
  "candidati": {
@@ -1546,6 +1545,83 @@
     "rightofuseassetobtainedinexchangeforfinanceleaseliability": 139000000.0,
     "rightofuseassetobtainedinexchangeforoperatingleaseliability": 212000000.0
    }
+  }
+ },
+ "ttm": {
+  "i": {
+   "revenuefromcontractwithcustomerexcludingassessedtax": 109502000000,
+   "costofgoodsandservicessold": 76815000000,
+   "sellinggeneralandadministrativeexpense": 23257000000,
+   "depreciationandamortization": 2683000000,
+   "operatingincomeloss": 6747000000,
+   "interestexpensenonoperating": 409000000,
+   "othernonoperatingincomeexpense": 54000000,
+   "incomelossfromcontinuingoperationsbeforeincometaxesextraordinaryitemsnoncontrollinginterest": 6392000000,
+   "incometaxexpensebenefit": 1478000000,
+   "netincomeloss": 4914000000
+  },
+  "c": {
+   "netincomeloss": 4914000000,
+   "depreciationdepletionandamortization": 3208000000,
+   "sharebasedcompensation": 328000000,
+   "deferredincometaxexpensebenefit": 283000000,
+   "othernoncashincomeexpense": 82000000,
+   "increasedecreaseininventories": 1248000000,
+   "increasedecreaseinotheroperatingassets": 331000000,
+   "increasedecreaseinaccountspayable": 1636000000,
+   "increasedecreaseinotheraccruedliabilities": 96000000,
+   "netcashprovidedbyusedinoperatingactivities": 8804000000,
+   "paymentstoacquirepropertyplantandequipment": 4647000000,
+   "paymentsforproceedsfromotherinvestingactivities": -59000000,
+   "netcashprovidedbyusedininvestingactivities": -4588000000,
+   "proceedsfromissuanceoflongtermdebt": 0,
+   "repaymentsoflongtermdebt": 1145000000,
+   "paymentsofdividendscommonstock": 2077000000,
+   "paymentsforrepurchaseofcommonstock": 253000000,
+   "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 99000000,
+   "netcashprovidedbyusedinfinancingactivities": -3574000000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 642000000,
+   "rightofuseassetobtainedinexchangeforfinanceleaseliability": 49000000,
+   "rightofuseassetobtainedinexchangeforoperatingleaseliability": 255000000
+  },
+  "b": {
+   "cashcashequivalentsandshortterminvestments": 4464000000,
+   "inventorynet": 16144000000,
+   "otherassetscurrent": 2512000000,
+   "assetscurrent": 23120000000,
+   "propertyplantandequipmentandfinanceleaserightofuseassetafteraccumulateddepreciationandamortization": 35408000000,
+   "operatingleaserightofuseasset": 3557000000,
+   "otherassetsnoncurrent": 1964000000,
+   "assets": 64049000000,
+   "accountspayablecurrent": 15514000000,
+   "accruedliabilitiescurrent": 6639000000,
+   "longtermdebtandcapitalleaseobligationscurrent": 1143000000,
+   "liabilitiescurrent": 23296000000,
+   "longtermdebtandcapitalleaseobligations": 14187000000,
+   "operatingleaseliabilitynoncurrent": 3336000000,
+   "deferredincometaxliabilitiesnet": 2589000000,
+   "otherliabilitiesnoncurrent": 2274000000,
+   "liabilitiesnoncurrent": 22386000000,
+   "commonstockvalue": 38000000,
+   "additionalpaidincapitalcommonstock": 7425000000,
+   "retainedearningsaccumulateddeficit": 11314000000,
+   "accumulatedothercomprehensiveincomelossnetoftax": -410000000,
+   "stockholdersequity": 18367000000,
+   "liabilitiesandstockholdersequity": 64049000000
+  },
+  "fine": "2026-10-31",
+  "mesi_da_fine_esercizio": 9,
+  "fine_esercizio": "2026-01-31",
+  "anno_base": 2025,
+  "voci_lette": {
+   "i": 10,
+   "c": 22,
+   "b": 23
+  },
+  "voci_nel_10k": {
+   "i": 15,
+   "c": 23,
+   "b": 23
   }
  },
  "contenuti_letti": {},
