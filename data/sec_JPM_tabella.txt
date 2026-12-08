@@ -144,4 +144,4 @@ ltInv: SecuritiesLoanedAsset {2023: 43610, 2024: 48371, 2025: 71170}
 ltInv: SecuritiesBorrowedLiability {2023: 43610, 2024: 48371, 2025: 71170}
 ltInv: SecuritiesBorrowedNotSubjectToMasterNettingArrangementDeduction {2023: 50700}
 
-Tempo: 60 s. File scritto: sec_JPM.json
+Tempo: 50 s. File scritto: sec_JPM.json
