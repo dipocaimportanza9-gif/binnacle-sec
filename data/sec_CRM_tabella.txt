@@ -85,4 +85,4 @@ Svalutazione di immobilizzazioni: ultimo anno 2022 (mancano anni recenti)
 Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 54 voci in 3 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
-Tempo: 8 s. File scritto: sec_CRM.json
+Tempo: 9 s. File scritto: sec_CRM.json
