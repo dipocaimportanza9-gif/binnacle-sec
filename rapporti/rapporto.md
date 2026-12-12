@@ -1,67 +1,67 @@
-# Rapporto laboratorio — 2026-12-11
-Aziende: 141 · 10-K letti: 1672
+# Rapporto laboratorio — 2026-12-12
+Aziende: 141 · 10-K letti: 1673
 
 ## Voce con sezioni diverse nel catalogo (672)
-- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: riepilogo=1378, altro_membri=374, operativa=26, investimenti_membri=12, membro=1
-- cf us-gaap_NetIncomeLoss: operativa=628, riepilogo=70, altro_membri=48, None=11, investimenti=1
+- cf us-gaap_CashAndCashEquivalentsAtCarryingValue: riepilogo=1379, altro_membri=374, operativa=26, investimenti_membri=12, membro=1
+- cf us-gaap_NetIncomeLoss: operativa=629, riepilogo=70, altro_membri=48, None=11, investimenti=1
 - cf us-gaap_DepreciationAmortizationAndAccretionNet: operativa=183, altro_membri=76, riepilogo=24
-- cf us-gaap_ShareBasedCompensation: operativa=1174, altro_membri=21, riepilogo=14, None=8
+- cf us-gaap_ShareBasedCompensation: operativa=1175, altro_membri=21, riepilogo=14, None=8
 - cf us-gaap_DeferredIncomeTaxExpenseBenefit: operativa=876, altro_membri=126, riepilogo=44
-- cf us-gaap_IncreaseDecreaseInAccountsReceivable: operativa=759, riepilogo=15, finanziamento=5, altro_membri=3
-- cf us-gaap_IncreaseDecreaseInInventories: operativa=1148, altro_membri=192, riepilogo=43, finanziamento=5, investimenti=1
-- cf us-gaap_IncreaseDecreaseInOtherOperatingAssets: operativa=528, altro_membri=63, finanziamento=2, riepilogo=1
+- cf us-gaap_IncreaseDecreaseInAccountsReceivable: operativa=760, riepilogo=15, finanziamento=5, altro_membri=3
+- cf us-gaap_IncreaseDecreaseInInventories: operativa=1149, altro_membri=192, riepilogo=43, finanziamento=5, investimenti=1
+- cf us-gaap_IncreaseDecreaseInOtherOperatingAssets: operativa=529, altro_membri=63, finanziamento=2, riepilogo=1
 - cf us-gaap_IncreaseDecreaseInAccountsPayable: operativa=896, altro_membri=146, finanziamento=3, riepilogo=3, investimenti=1
-- cf us-gaap_IncreaseDecreaseInOtherOperatingLiabilities: operativa=405, altro_membri=62, riepilogo=2, finanziamento=2
+- cf us-gaap_IncreaseDecreaseInOtherOperatingLiabilities: operativa=406, altro_membri=62, riepilogo=2, finanziamento=2
 - cf us-gaap_PaymentsToAcquireAvailableForSaleSecurities: investimenti=90, investimenti_membri=25, riepilogo=4
 - cf us-gaap_ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities: investimenti=229, riepilogo=16
 - cf us-gaap_ProceedsFromSaleOfAvailableForSaleSecurities: investimenti=92, riepilogo=4
-- cf us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired: investimenti=917, investimenti_membri=41, riepilogo=19
-- cf us-gaap_PaymentsToAcquirePropertyPlantAndEquipment: investimenti=1193, investimenti_membri=177, riepilogo=27
+- cf us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired: investimenti=918, investimenti_membri=41, riepilogo=19
+- cf us-gaap_PaymentsToAcquirePropertyPlantAndEquipment: investimenti=1194, investimenti_membri=177, riepilogo=27
 - cf us-gaap_PaymentsToAcquireIntangibleAssets: investimenti=91, investimenti_membri=7
 - cf us-gaap_PaymentsForProceedsFromOtherInvestingActivities: investimenti=1368, investimenti_membri=227
-- cf us-gaap_ProceedsFromIssuanceOfCommonStock: finanziamento=557, altro_membri=8, riepilogo=5
+- cf us-gaap_ProceedsFromIssuanceOfCommonStock: finanziamento=558, altro_membri=8, riepilogo=5
 - cf us-gaap_ExcessTaxBenefitFromShareBasedCompensationFinancingActivities: finanziamento=168, riepilogo=2, altro_membri=1
-- cf us-gaap_PaymentsRelatedToTaxWithholdingForShareBasedCompensation: finanziamento=368, altro_membri=7, riepilogo=7
-- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=1222, altro_membri=28, riepilogo=7
-- cf us-gaap_ProceedsFromIssuanceOfLongTermDebt: finanziamento=985, altro_membri=241, riepilogo=42
+- cf us-gaap_PaymentsRelatedToTaxWithholdingForShareBasedCompensation: finanziamento=369, altro_membri=7, riepilogo=7
+- cf us-gaap_PaymentsForRepurchaseOfCommonStock: finanziamento=1223, altro_membri=28, riepilogo=7
+- cf us-gaap_ProceedsFromIssuanceOfLongTermDebt: finanziamento=986, altro_membri=241, riepilogo=42
 - cf us-gaap_ProceedsFromRepaymentsOfCommercialPaper: finanziamento=136, altro_membri=12
 - cf us-gaap_CashAndCashEquivalentsPeriodIncreaseDecrease: riepilogo=618, altro_membri=160, investimenti_membri=6, operativa=4
 - cf us-gaap_IncomeTaxesPaidNet: riepilogo=629, altro_membri=132, operativa=9, investimenti_membri=6
 - cf us-gaap_InterestPaid: riepilogo=189, operativa=3, altro_membri=1, None=1
-- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1654, attivo=155, None=41, patrimonio=12
+- bs us-gaap_CashAndCashEquivalentsAtCarryingValue: attivo_corrente=1655, attivo=155, None=41, patrimonio=12
 - bs us-gaap_AvailableForSaleSecuritiesCurrent: attivo_corrente=67, attivo=2
-- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=1350, attivo=15, patrimonio=4, None=1
-- bs us-gaap_InventoryNet: attivo_corrente=1126, attivo=53, patrimonio=4, None=1
-- bs us-gaap_OtherAssetsCurrent: attivo_corrente=1079, attivo=3, patrimonio=2, None=1
-- bs us-gaap_AssetsCurrent: attivo_corrente=1813, patrimonio=2
+- bs us-gaap_AccountsReceivableNetCurrent: attivo_corrente=1351, attivo=15, patrimonio=4, None=1
+- bs us-gaap_InventoryNet: attivo_corrente=1127, attivo=53, patrimonio=4, None=1
+- bs us-gaap_OtherAssetsCurrent: attivo_corrente=1080, attivo=3, patrimonio=2, None=1
+- bs us-gaap_AssetsCurrent: attivo_corrente=1814, patrimonio=2
 - bs us-gaap_AvailableForSaleSecuritiesNoncurrent: attivo=25, attivo_corrente=1
-- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1531, attivo_corrente=54, None=14, patrimonio=2
-- bs us-gaap_Goodwill: attivo=1336, attivo_corrente=77, None=32, patrimonio=18
-- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=872, attivo_corrente=17, patrimonio=2, None=1
+- bs us-gaap_PropertyPlantAndEquipmentNet: attivo=1532, attivo_corrente=54, None=14, patrimonio=2
+- bs us-gaap_Goodwill: attivo=1337, attivo_corrente=77, None=32, patrimonio=18
+- bs us-gaap_IntangibleAssetsNetExcludingGoodwill: attivo=873, attivo_corrente=17, patrimonio=2, None=1
 - bs us-gaap_OtherAssetsNoncurrent: attivo=1503, attivo_corrente=211, patrimonio=5, passivo_corrente=4
-- bs us-gaap_Assets: attivo=1860, attivo_corrente=215, None=55, patrimonio=40, passivo=1
+- bs us-gaap_Assets: attivo=1861, attivo_corrente=215, None=55, patrimonio=40, passivo=1
 - bs us-gaap_AccountsPayableCurrent: passivo_corrente=1263, patrimonio=140, passivo=17
 - bs us-gaap_AccruedLiabilitiesCurrent: passivo_corrente=549, patrimonio=75, passivo=3
 - bs us-gaap_DeferredRevenueCurrent: passivo_corrente=188, patrimonio=16, attivo_corrente=1
 - bs us-gaap_CommercialPaper: passivo_corrente=76, passivo=3
 - bs us-gaap_LongTermDebtCurrent: passivo_corrente=586, patrimonio=35, attivo_corrente=8
-- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1655, patrimonio=160
+- bs us-gaap_LiabilitiesCurrent: passivo_corrente=1656, patrimonio=160
 - bs us-gaap_DeferredRevenueNoncurrent: passivo=82, passivo_corrente=1
-- bs us-gaap_LongTermDebtNoncurrent: passivo=831, passivo_corrente=156, patrimonio=57
-- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1347, passivo_corrente=187, patrimonio=3
-- bs us-gaap_Liabilities: passivo=1254, passivo_corrente=123, patrimonio=83
+- bs us-gaap_LongTermDebtNoncurrent: passivo=832, passivo_corrente=156, patrimonio=57
+- bs us-gaap_OtherLiabilitiesNoncurrent: passivo=1348, passivo_corrente=187, patrimonio=3
+- bs us-gaap_Liabilities: passivo=1255, passivo_corrente=123, patrimonio=83
 - bs us-gaap_CommonStocksIncludingAdditionalPaidInCapital: patrimonio=201, passivo_corrente=1
-- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1912, passivo=7, passivo_corrente=2
-- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1874, passivo=7, passivo_corrente=2
-- bs us-gaap_StockholdersEquity: patrimonio=1724, passivo=7, passivo_corrente=2
-- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=2002, passivo=33, passivo_corrente=3
+- bs us-gaap_RetainedEarningsAccumulatedDeficit: patrimonio=1913, passivo=7, passivo_corrente=2
+- bs us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax: patrimonio=1875, passivo=7, passivo_corrente=2
+- bs us-gaap_StockholdersEquity: patrimonio=1725, passivo=7, passivo_corrente=2
+- bs us-gaap_LiabilitiesAndStockholdersEquity: patrimonio=2003, passivo=33, passivo_corrente=3
 - cf us-gaap_IncreaseDecreaseInOtherReceivables: operativa=48, altro_membri=1
 - cf us-gaap_PaymentsToAcquireOtherInvestments: investimenti=122, investimenti_membri=7
-- cf us-gaap_RepaymentsOfLongTermDebt: finanziamento=927, altro_membri=232, riepilogo=56
+- cf us-gaap_RepaymentsOfLongTermDebt: finanziamento=928, altro_membri=232, riepilogo=56
 - cf us-gaap_OtherNoncashIncomeExpense: operativa=803, altro_membri=110, riepilogo=78, None=5, finanziamento=3
-- cf us-gaap_PaymentsOfDividends: finanziamento=585, altro_membri=25, riepilogo=2
+- cf us-gaap_PaymentsOfDividends: finanziamento=586, altro_membri=25, riepilogo=2
 - cf us-gaap_DepreciationDepletionAndAmortization: operativa=798, riepilogo=51, altro_membri=43, None=8
-- cf us-gaap_ProceedsFromSaleAndMaturityOfOtherInvestments: investimenti=92, investimenti_membri=7
+- cf us-gaap_ProceedsFromSaleAndMaturityOfOtherInvestments: investimenti=93, investimenti_membri=7
 - … altre 612
 
 ## Voce spostata di sezione fra due anni (cambio schema) (155)
