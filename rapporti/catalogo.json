@@ -465,19 +465,19 @@
 "attivo": 1
 },
 "bs|de_LongTermDebtAndFinanceLeasesNoncurrent": {
-"passivo": 4
+"passivo": 5
 },
 "bs|de_LongTermDebtNoncurrentExcludingDebtIssuanceCosts": {
 "passivo": 1
 },
 "bs|de_NotesReceivableAndNetInvestmentInLeaseNet": {
-"attivo": 8
+"attivo": 10
 },
 "bs|de_PensionAndOtherPostretirementDefinedBenefitPlansAndOtherLiabilitiesCurrentAndNoncurrent": {
-"passivo": 9
+"passivo": 10
 },
 "bs|de_PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetExcludingLessorAssetUnderOperatingLeaseAfterAccumulatedDepreciationAndAmortization": {
-"attivo": 5
+"attivo": 6
 },
 "bs|de_RetirementBenefitsAndOtherLiabilities": {
 "passivo": 3
@@ -1789,7 +1789,7 @@
 "patrimonio": 24
 },
 "bs|us-gaap_AccountsPayableAndAccruedLiabilitiesCurrentAndNoncurrent": {
-"passivo": 88,
+"passivo": 89,
 "patrimonio": 38,
 "passivo_corrente": 1
 },
@@ -1832,7 +1832,7 @@
 },
 "bs|us-gaap_AccountsReceivableNet": {
 "null": 18,
-"attivo": 9
+"attivo": 10
 },
 "bs|us-gaap_AccountsReceivableNetCurrent": {
 "attivo_corrente": 1352,
@@ -1926,7 +1926,7 @@
 "patrimonio": 36
 },
 "bs|us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax": {
-"patrimonio": 1876,
+"patrimonio": 1877,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -1969,7 +1969,7 @@
 "passivo": 257
 },
 "bs|us-gaap_Assets": {
-"attivo": 1862,
+"attivo": 1864,
 "attivo_corrente": 215,
 "null": 55,
 "patrimonio": 40,
@@ -2131,7 +2131,7 @@
 },
 "bs|us-gaap_CashAndCashEquivalentsAtCarryingValue": {
 "attivo_corrente": 1656,
-"attivo": 155,
+"attivo": 156,
 "null": 41,
 "patrimonio": 12
 },
@@ -2213,7 +2213,7 @@
 "passivo": 1
 },
 "bs|us-gaap_CommonStockValue": {
-"patrimonio": 1718,
+"patrimonio": 1719,
 "passivo_corrente": 1,
 "passivo": 1
 },
@@ -2320,7 +2320,7 @@
 "bs|us-gaap_DebtCurrent": {
 "passivo_corrente": 376,
 "patrimonio": 77,
-"passivo": 27
+"passivo": 28
 },
 "bs|us-gaap_DebtInstrumentCarryingAmount": {
 "passivo": 1,
@@ -2413,7 +2413,7 @@
 "passivo": 5
 },
 "bs|us-gaap_DeferredIncomeTaxAssetsNet": {
-"attivo": 327,
+"attivo": 328,
 "null": 1,
 "patrimonio": 2,
 "attivo_corrente": 19
@@ -2422,7 +2422,7 @@
 "passivo": 8
 },
 "bs|us-gaap_DeferredIncomeTaxLiabilitiesNet": {
-"passivo": 604,
+"passivo": 605,
 "passivo_corrente": 57,
 "patrimonio": 12
 },
@@ -2534,7 +2534,7 @@
 "passivo_corrente": 11
 },
 "bs|us-gaap_DefinedBenefitPlanAssetsForPlanBenefitsNoncurrent": {
-"attivo": 154,
+"attivo": 155,
 "attivo_corrente": 5
 },
 "bs|us-gaap_DepositLiabilityCurrent": {
@@ -2776,7 +2776,7 @@
 "patrimonio": 1
 },
 "bs|us-gaap_FiniteLivedIntangibleAssetsNet": {
-"attivo": 123,
+"attivo": 124,
 "null": 12,
 "attivo_corrente": 13
 },
@@ -2793,7 +2793,7 @@
 "patrimonio": 46
 },
 "bs|us-gaap_Goodwill": {
-"attivo": 1338,
+"attivo": 1339,
 "attivo_corrente": 77,
 "null": 32,
 "patrimonio": 18
@@ -2896,7 +2896,7 @@
 },
 "bs|us-gaap_InventoryNet": {
 "attivo_corrente": 1128,
-"attivo": 53,
+"attivo": 54,
 "null": 1,
 "patrimonio": 4
 },
@@ -2979,12 +2979,12 @@
 "attivo": 8
 },
 "bs|us-gaap_Liabilities": {
-"passivo": 1256,
+"passivo": 1257,
 "passivo_corrente": 123,
 "patrimonio": 83
 },
 "bs|us-gaap_LiabilitiesAndStockholdersEquity": {
-"patrimonio": 2004,
+"patrimonio": 2005,
 "passivo": 33,
 "passivo_corrente": 3
 },
@@ -3184,7 +3184,7 @@
 "attivo_corrente": 24
 },
 "bs|us-gaap_MarketableSecurities": {
-"attivo": 27,
+"attivo": 28,
 "attivo_corrente": 6
 },
 "bs|us-gaap_MarketableSecuritiesCurrent": {
@@ -3210,7 +3210,7 @@
 "passivo": 1
 },
 "bs|us-gaap_MinorityInterest": {
-"patrimonio": 1109,
+"patrimonio": 1110,
 "passivo": 6,
 "passivo_corrente": 1
 },
@@ -3349,7 +3349,7 @@
 },
 "bs|us-gaap_OtherAssets": {
 "null": 54,
-"attivo": 210,
+"attivo": 212,
 "patrimonio": 12,
 "attivo_corrente": 1
 },
@@ -3457,7 +3457,7 @@
 "bs|us-gaap_OtherReceivables": {
 "attivo_corrente": 164,
 "null": 5,
-"attivo": 41
+"attivo": 42
 },
 "bs|us-gaap_OtherReceivablesGrossCurrent": {
 "attivo_corrente": 32
@@ -3616,7 +3616,7 @@
 "attivo": 23
 },
 "bs|us-gaap_PropertySubjectToOrAvailableForOperatingLeaseNet": {
-"attivo": 33,
+"attivo": 34,
 "attivo_corrente": 10,
 "null": 1
 },
@@ -3802,7 +3802,7 @@
 "passivo": 6
 },
 "bs|us-gaap_RetainedEarningsAccumulatedDeficit": {
-"patrimonio": 1914,
+"patrimonio": 1915,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -3825,7 +3825,7 @@
 "null": 2
 },
 "bs|us-gaap_SecuredDebt": {
-"passivo": 23,
+"passivo": 24,
 "patrimonio": 31
 },
 "bs|us-gaap_SecuredDebtOther": {
@@ -3908,7 +3908,7 @@
 "passivo": 15
 },
 "bs|us-gaap_StockholdersEquity": {
-"patrimonio": 1725,
+"patrimonio": 1726,
 "passivo": 7,
 "passivo_corrente": 2
 },
@@ -3916,7 +3916,7 @@
 "patrimonio": 45
 },
 "bs|us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
-"patrimonio": 1365,
+"patrimonio": 1366,
 "passivo": 6,
 "passivo_corrente": 2
 },
@@ -3966,7 +3966,7 @@
 "patrimonio": 13
 },
 "bs|us-gaap_TreasuryStockCommonValue": {
-"patrimonio": 225,
+"patrimonio": 226,
 "passivo_corrente": 1
 },
 "bs|us-gaap_TreasuryStockShares": {
@@ -5463,19 +5463,19 @@
 "operativa": 2
 },
 "cf|de_IncreaseDecreaseInPensionAndPostretirement": {
-"operativa": 9
+"operativa": 10
 },
 "cf|de_IncreaseDecreaseInRetirementBenefits": {
 "operativa": 3
 },
 "cf|de_ProceedsFromOrPaymentsForCollateralOnDerivativeInstrumentsInvestingActivities": {
-"investimenti": 6
+"investimenti": 7
 },
 "cf|de_ProceedsFromSaleAndMaturityOfAvailableForSaleDebtEquitySecurities": {
 "investimenti": 1
 },
 "cf|de_ProceedsFromSalesOfEquipmentOnOperatingLeases": {
-"investimenti": 10
+"investimenti": 11
 },
 "cf|dhr_AmortizationOfInventoryStepUp": {
 "operativa": 6
@@ -9412,7 +9412,7 @@
 },
 "cf|us-gaap_CashAndCashEquivalentsAtCarryingValue": {
 "operativa": 26,
-"riepilogo": 1379,
+"riepilogo": 1380,
 "altro_membri": 374,
 "investimenti_membri": 12,
 "membro": 1
@@ -9440,7 +9440,7 @@
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": {
 "operativa": 50,
-"riepilogo": 2058,
+"riepilogo": 2061,
 "altro_membri": 169,
 "finanziamento": 4
 },
@@ -9456,7 +9456,7 @@
 "altro_membri": 41
 },
 "cf|us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": {
-"riepilogo": 1024,
+"riepilogo": 1025,
 "altro_membri": 29,
 "operativa": 5
 },
@@ -9573,7 +9573,7 @@
 "investimenti_membri": 3
 },
 "cf|us-gaap_DeferredIncomeTaxExpenseBenefit": {
-"operativa": 876,
+"operativa": 877,
 "altro_membri": 126,
 "riepilogo": 44
 },
@@ -9617,7 +9617,7 @@
 "riepilogo": 15
 },
 "cf|us-gaap_DepreciationDepletionAndAmortization": {
-"operativa": 798,
+"operativa": 799,
 "null": 8,
 "riepilogo": 51,
 "altro_membri": 43
@@ -9694,7 +9694,7 @@
 "riepilogo": 2
 },
 "cf|us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": {
-"riepilogo": 548,
+"riepilogo": 549,
 "operativa": 3,
 "altro_membri": 2
 },
@@ -10041,7 +10041,7 @@
 "riepilogo": 3
 },
 "cf|us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities": {
-"operativa": 470,
+"operativa": 471,
 "finanziamento": 2,
 "altro_membri": 70
 },
@@ -10241,7 +10241,7 @@
 "finanziamento": 1
 },
 "cf|us-gaap_IncreaseDecreaseInIncomeTaxesPayableNetOfIncomeTaxesReceivable": {
-"operativa": 70,
+"operativa": 71,
 "altro_membri": 4
 },
 "cf|us-gaap_IncreaseDecreaseInIncomeTaxesReceivable": {
@@ -10262,7 +10262,7 @@
 "operativa": 80
 },
 "cf|us-gaap_IncreaseDecreaseInInventories": {
-"operativa": 1150,
+"operativa": 1151,
 "finanziamento": 5,
 "altro_membri": 192,
 "investimenti": 1,
@@ -10367,7 +10367,7 @@
 "finanziamento": 2
 },
 "cf|us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet": {
-"operativa": 599,
+"operativa": 600,
 "finanziamento": 1,
 "investimenti": 1,
 "altro_membri": 82
@@ -10447,7 +10447,7 @@
 "altro_membri": 6
 },
 "cf|us-gaap_IncreaseDecreaseInReceivables": {
-"operativa": 488,
+"operativa": 489,
 "investimenti": 1,
 "altro_membri": 129,
 "riepilogo": 28
@@ -10628,19 +10628,19 @@
 "operativa": 5
 },
 "cf|us-gaap_NetCashProvidedByUsedInFinancingActivities": {
-"finanziamento": 1852
+"finanziamento": 1853
 },
 "cf|us-gaap_NetCashProvidedByUsedInFinancingActivitiesContinuingOperations": {
 "finanziamento": 274
 },
 "cf|us-gaap_NetCashProvidedByUsedInInvestingActivities": {
-"investimenti": 1851
+"investimenti": 1852
 },
 "cf|us-gaap_NetCashProvidedByUsedInInvestingActivitiesContinuingOperations": {
 "investimenti": 294
 },
 "cf|us-gaap_NetCashProvidedByUsedInOperatingActivities": {
-"operativa": 1861
+"operativa": 1862
 },
 "cf|us-gaap_NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": {
 "operativa": 319
@@ -10729,7 +10729,7 @@
 "operativa": 17
 },
 "cf|us-gaap_OriginationOfNotesReceivableFromRelatedParties": {
-"investimenti": 17,
+"investimenti": 18,
 "riepilogo": 5
 },
 "cf|us-gaap_OtherAdjustmentsToIncomeDiscontinuedOperations": {
@@ -10927,7 +10927,7 @@
 "investimenti_membri": 11
 },
 "cf|us-gaap_PaymentsForProceedsFromOtherInvestingActivities": {
-"investimenti": 1369,
+"investimenti": 1370,
 "investimenti_membri": 227
 },
 "cf|us-gaap_PaymentsForProceedsFromOtherLoansAndLeases": {
@@ -10948,7 +10948,7 @@
 "investimenti": 17
 },
 "cf|us-gaap_PaymentsForRepurchaseOfCommonStock": {
-"finanziamento": 1224,
+"finanziamento": 1225,
 "altro_membri": 28,
 "riepilogo": 7
 },
@@ -11017,7 +11017,7 @@
 "riepilogo": 2
 },
 "cf|us-gaap_PaymentsOfDividendsCommonStock": {
-"finanziamento": 850,
+"finanziamento": 851,
 "altro_membri": 110,
 "riepilogo": 3,
 "investimenti_membri": 5
@@ -11101,7 +11101,7 @@
 "finanziamento": 3
 },
 "cf|us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired": {
-"investimenti": 919,
+"investimenti": 920,
 "investimenti_membri": 41,
 "riepilogo": 19
 },
@@ -11109,7 +11109,7 @@
 "investimenti": 12
 },
 "cf|us-gaap_PaymentsToAcquireEquipmentOnLease": {
-"investimenti": 33,
+"investimenti": 34,
 "investimenti_membri": 2,
 "riepilogo": 1
 },
@@ -11122,7 +11122,7 @@
 "investimenti": 11
 },
 "cf|us-gaap_PaymentsToAcquireFinanceReceivables": {
-"investimenti": 59
+"investimenti": 60
 },
 "cf|us-gaap_PaymentsToAcquireHeldToMaturitySecurities": {
 "riepilogo": 27,
@@ -11173,7 +11173,7 @@
 "investimenti": 6
 },
 "cf|us-gaap_PaymentsToAcquireMarketableSecurities": {
-"investimenti": 266,
+"investimenti": 267,
 "riepilogo": 1,
 "investimenti_membri": 17
 },
@@ -11216,7 +11216,7 @@
 "riepilogo": 15
 },
 "cf|us-gaap_PaymentsToAcquirePropertyPlantAndEquipment": {
-"investimenti": 1195,
+"investimenti": 1196,
 "investimenti_membri": 177,
 "riepilogo": 27
 },
@@ -11327,7 +11327,7 @@
 "investimenti": 6
 },
 "cf|us-gaap_ProceedsFromCollectionOfFinanceReceivables": {
-"investimenti": 58,
+"investimenti": 59,
 "riepilogo": 2
 },
 "cf|us-gaap_ProceedsFromCollectionOfLoansReceivable": {
@@ -11378,7 +11378,7 @@
 },
 "cf|us-gaap_ProceedsFromDebtMaturingInMoreThanThreeMonths": {
 "riepilogo": 9,
-"finanziamento": 38,
+"finanziamento": 39,
 "altro_membri": 2
 },
 "cf|us-gaap_ProceedsFromDebtNetOfIssuanceCosts": {
@@ -11631,7 +11631,7 @@
 "investimenti_membri": 7
 },
 "cf|us-gaap_ProceedsFromPaymentsForOtherFinancingActivities": {
-"finanziamento": 1373,
+"finanziamento": 1374,
 "altro_membri": 201,
 "investimenti_membri": 6
 },
@@ -11714,7 +11714,7 @@
 "investimenti": 1
 },
 "cf|us-gaap_ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess": {
-"finanziamento": 247,
+"finanziamento": 248,
 "altro_membri": 70,
 "riepilogo": 3
 },
@@ -11751,7 +11751,7 @@
 "investimenti": 3
 },
 "cf|us-gaap_ProceedsFromSaleAndMaturityOfMarketableSecurities": {
-"investimenti": 208,
+"investimenti": 209,
 "riepilogo": 1,
 "investimenti_membri": 9
 },
@@ -11933,7 +11933,7 @@
 "operativa": 6
 },
 "cf|us-gaap_ProfitLoss": {
-"operativa": 982,
+"operativa": 983,
 "null": 20,
 "altro_membri": 205,
 "riepilogo": 93,
@@ -11956,7 +11956,7 @@
 "operativa": 14
 },
 "cf|us-gaap_ProvisionForLoanLeaseAndOtherLosses": {
-"operativa": 58
+"operativa": 59
 },
 "cf|us-gaap_ProvisionForLoanLossesExpensed": {
 "operativa": 17
@@ -11995,7 +11995,7 @@
 },
 "cf|us-gaap_RepaymentOfNotesReceivableFromRelatedParties": {
 "riepilogo": 3,
-"investimenti": 15
+"investimenti": 16
 },
 "cf|us-gaap_RepaymentsOfAccountsReceivableSecuritization": {
 "riepilogo": 1,
@@ -12024,7 +12024,7 @@
 "altro_membri": 19
 },
 "cf|us-gaap_RepaymentsOfDebtMaturingInMoreThanThreeMonths": {
-"finanziamento": 48,
+"finanziamento": 49,
 "riepilogo": 10,
 "altro_membri": 3
 },
@@ -12129,7 +12129,7 @@
 "operativa": 2
 },
 "cf|us-gaap_RestrictedCashAndCashEquivalents": {
-"riepilogo": 71
+"riepilogo": 72
 },
 "cf|us-gaap_RestrictedCashAndCashEquivalentsAtCarryingValue": {
 "riepilogo": 15
@@ -12212,7 +12212,7 @@
 "operativa": 1
 },
 "cf|us-gaap_ShareBasedCompensation": {
-"operativa": 1176,
+"operativa": 1177,
 "null": 8,
 "riepilogo": 14,
 "altro_membri": 21
@@ -13203,7 +13203,7 @@
 "null": 1
 },
 "is|de_IncomeLossFromContinuingOperationsBeforeIncomeLossFromEquityMethodInvestments": {
-"null": 12
+"null": 13
 },
 "is|dlr_BusinessCombinationAcquisitionAndIntegrationRelatedCosts": {
 "null": 16
@@ -14379,10 +14379,10 @@
 "null": 4
 },
 "is|us-gaap_CommonStockDividendsPerShareCashPaid": {
-"null": 112
+"null": 113
 },
 "is|us-gaap_CommonStockDividendsPerShareDeclared": {
-"null": 240
+"null": 241
 },
 "is|us-gaap_Communication": {
 "null": 5
@@ -14466,7 +14466,7 @@
 "null": 82
 },
 "is|us-gaap_CostOfRevenue": {
-"null": 334
+"null": 335
 },
 "is|us-gaap_CostOfServices": {
 "null": 65
@@ -14487,7 +14487,7 @@
 "null": 3
 },
 "is|us-gaap_CostsAndExpenses": {
-"null": 758
+"null": 759
 },
 "is|us-gaap_CostsAndExpensesRelatedParty": {
 "null": 5
@@ -14628,13 +14628,13 @@
 "null": 14
 },
 "is|us-gaap_EarningsPerShareBasic": {
-"null": 1630
+"null": 1631
 },
 "is|us-gaap_EarningsPerShareBasicAndDiluted": {
 "null": 19
 },
 "is|us-gaap_EarningsPerShareDiluted": {
-"null": 1595
+"null": 1596
 },
 "is|us-gaap_ElectricDomesticRegulatedRevenue": {
 "null": 12
@@ -14880,7 +14880,7 @@
 "null": 1169
 },
 "is|us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments": {
-"null": 580
+"null": 581
 },
 "is|us-gaap_IncomeLossFromContinuingOperationsBeforeInterestExpenseInterestIncomeIncomeTaxesExtraordinaryItemsNoncontrollingInterestsNet": {
 "null": 5
@@ -14916,7 +14916,7 @@
 "null": 213
 },
 "is|us-gaap_IncomeLossFromEquityMethodInvestments": {
-"null": 603
+"null": 604
 },
 "is|us-gaap_IncomeLossFromSubsidiariesNetOfTax": {
 "null": 3
@@ -14925,7 +14925,7 @@
 "null": 24
 },
 "is|us-gaap_IncomeTaxExpenseBenefit": {
-"null": 1863
+"null": 1864
 },
 "is|us-gaap_IncrementalCommonSharesAttributableToShareBasedPaymentArrangements": {
 "null": 21
@@ -14985,7 +14985,7 @@
 "null": 10
 },
 "is|us-gaap_InterestExpense": {
-"null": 1074
+"null": 1075
 },
 "is|us-gaap_InterestExpenseDebt": {
 "null": 71
@@ -15138,10 +15138,10 @@
 "null": 3
 },
 "is|us-gaap_NetIncomeLoss": {
-"null": 1595
+"null": 1596
 },
 "is|us-gaap_NetIncomeLossAttributableToNoncontrollingInterest": {
-"null": 910
+"null": 911
 },
 "is|us-gaap_NetIncomeLossAttributableToNonredeemableNoncontrollingInterest": {
 "null": 29
@@ -15255,7 +15255,7 @@
 "null": 25
 },
 "is|us-gaap_OtherCostAndExpenseOperating": {
-"null": 239
+"null": 240
 },
 "is|us-gaap_OtherCostOfOperatingRevenue": {
 "null": 38
@@ -15375,7 +15375,7 @@
 "null": 50
 },
 "is|us-gaap_ProfitLoss": {
-"null": 1164
+"null": 1165
 },
 "is|us-gaap_ProfitLossFromRealEstateOperations": {
 "null": 2
@@ -15453,7 +15453,7 @@
 "null": 28
 },
 "is|us-gaap_ResearchAndDevelopmentExpense": {
-"null": 456
+"null": 457
 },
 "is|us-gaap_ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost": {
 "null": 85
@@ -15522,7 +15522,7 @@
 "null": 8
 },
 "is|us-gaap_Revenues": {
-"null": 1483
+"null": 1487
 },
 "is|us-gaap_RevenuesNetOfInterestExpense": {
 "null": 49
@@ -15558,7 +15558,7 @@
 "null": 1
 },
 "is|us-gaap_SellingGeneralAndAdministrativeExpense": {
-"null": 901
+"null": 902
 },
 "is|us-gaap_ServiceManagementCosts": {
 "null": 8
@@ -15642,13 +15642,13 @@
 "null": 40
 },
 "is|us-gaap_WeightedAverageNumberOfDilutedSharesOutstanding": {
-"null": 1243
+"null": 1244
 },
 "is|us-gaap_WeightedAverageNumberOfShareOutstandingBasicAndDiluted": {
 "null": 9
 },
 "is|us-gaap_WeightedAverageNumberOfSharesOutstandingBasic": {
-"null": 1277
+"null": 1278
 },
 "is|v_DataProcessingFees": {
 "null": 4
