@@ -48,7 +48,7 @@ header nav a.on{background:var(--mint);color:#02221a;font-weight:600}
 .scrim{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(0deg,#020c12f0 0%,#020c1299 28%,transparent 58%)}
 #hud{position:absolute;left:0;top:0;pointer-events:none;z-index:1;will-change:transform}
 #hud svg{width:100%;height:100%;overflow:visible}
-#hud .ret{stroke:#F2D28B;stroke-width:1;opacity:.8;fill:none}
+#hud .ret{stroke:#F2D28B;stroke-width:1;opacity:.55;fill:none}
 #hud text{font:600 11px var(--f);letter-spacing:.14em;fill:#F2D28B;text-anchor:middle}
 #tape{stroke:#F2D28B;stroke-width:1}
 #tape text{font-size:9px;stroke:none;opacity:.85}
@@ -159,6 +159,8 @@ input[type=range]{width:100%;accent-color:var(--mint);height:44px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
 .seg button{min-height:38px;padding:4px 16px;border-radius:99px;border:0;background:none;color:var(--soft);font:500 14px var(--f);cursor:pointer}
 .seg button[aria-pressed=true]{background:#ffffff1f;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}.chips button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:500 13px var(--f);cursor:pointer}.chips button[aria-pressed=false]{opacity:.4;text-decoration:line-through}.chips i{width:9px;height:9px;border-radius:50%}
+#ch{touch-action:pan-y;cursor:crosshair}
 .chn{font-size:13px;color:var(--soft);margin:10px 0 0;max-width:none}
 @media(max-width:640px){.lane{gap:6px}.lane .who{font-size:14px}.lane .who small{display:none}.lane .w{height:36px}.rate{min-height:30px;width:64px}.race{gap:10px}.yr b{font-size:34px}.boat svg{width:36px;height:26px}.boat{font-size:13px}.chart{padding:14px}}
 #cd[hidden]{display:none}
@@ -228,7 +230,7 @@ h1,h2{text-wrap:balance}
   <canvas id="sea" role="img" aria-label="Mare notturno nella nebbia visto da un binocolo di bordo: fuori dalle lenti si intuiscono solo pinne di squalo e scogli, dentro le lenti appare nitida la rotta che porta al faro"></canvas>
   <div class="scrim"></div>
   <div id="hud" aria-hidden="true"></div>
-  <p class="hint">Muovi il binocolo sul mare. Nella nebbia vedi squali e scogli: nelle lenti, la rotta.</p>
+  <p class="hint">Muovi il binocolo: nelle lenti appare la rotta.</p>
   <div class="htx">
     <span class="depth">0 m · la superficie</span>
     <h1>Il mare è pieno di squali. <em>Tu hai la bussola.</em></h1>
@@ -277,7 +279,7 @@ h1,h2{text-wrap:balance}
   <div class="race" id="race"></div>
   <p class="podio" id="podio" aria-live="polite"></p>
   <p class="feebox" id="feebox" hidden></p>
-  <figure class="chart"><figcaption><span>Come cresce ogni barca, anno per anno</span><span class="seg" role="group" aria-label="Scala del grafico"><button id="sLog" aria-pressed="true">Crescita</button><button id="sEur" aria-pressed="false">Euro</button></span></figcaption><svg id="ch" viewBox="0 0 800 320" role="img" aria-label="Grafico della crescita del capitale, anno per anno, per ciascun modo di investire"></svg><p class="chn" id="chn">Scala logaritmica: la pendenza è il rendimento. Più la linea è ripida, più la barca corre.</p></figure>
+  <figure class="chart"><figcaption><span>Come cresce ogni barca, anno per anno</span><span class="seg" role="group" aria-label="Scala del grafico"><button id="sEur" aria-pressed="true">Euro</button><button id="sLog" aria-pressed="false">Crescita</button></span></figcaption><div class="chips" id="chips" role="group" aria-label="Mostra o nascondi le barche"></div><svg id="ch" viewBox="0 0 800 320" role="img" aria-label="Grafico della crescita del capitale, anno per anno, per ciascun modo di investire"></svg><p class="chn" id="chn"></p></figure>
   <p class="note">Rendimenti annui composti. Buffett: circa 19,8% l’anno 1965–2023 (Berkshire Hathaway, lettera agli azionisti 2023). S&amp;P 500: circa 10% l’anno nel lungo periodo, dividendi inclusi. Gli altri sono ipotesi di esempio, come le commissioni dell’1,8% l’anno: cambiali. I rendimenti passati non garantiscono quelli futuri.</p>
 </div></section>
 
@@ -345,18 +347,18 @@ float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+1.),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
 float wav(vec2 q){return n2(q)*.55+n2(q*2.3+3.1)*.3+n2(q*5.1-1.7)*.15;}
-float beamAt(vec2 p){vec2 lamp=vec2(uLH,HZ+.185);float an=uT*.55;vec2 bd=normalize(vec2(cos(an),.07));vec2 v=p-lamp;float al=dot(v,bd),pe=abs(v.x*bd.y-v.y*bd.x);return al>0.?exp(-pow(pe/(.004+al*.11),2.))*exp(-al*1.1)*(.35+.65*abs(cos(an))):0.;}
+float beamAt(vec2 p){vec2 lamp=vec2(uLH,HZ+.185);float an=uT*.28;vec2 bd=normalize(vec2(cos(an),.07));vec2 v=p-lamp;float al=dot(v,bd),pe=abs(v.x*bd.y-v.y*bd.x);return al>0.?exp(-pow(pe/(.004+al*.11),2.))*exp(-al*1.1)*(.35+.65*abs(cos(an))):0.;}
 vec3 rockDef(int i){if(i==0)return vec3(-.72,1.1,1.1);if(i==1)return vec3(.16,1.6,.8);if(i==2)return vec3(-.2,2.4,1.4);if(i==3)return vec3(.74,.95,.8);return vec3(-.42,3.,1.);}
 vec3 scene(vec2 p,float rv){
  float t=uT;vec3 col;vec2 moon=vec2(-uA*.5,.3);float dm=length(p-moon);
- vec2 lamp=vec2(uLH,HZ+.185);float an=t*.55;float flash=pow(max(0.,sin(an)),24.);
+ vec2 lamp=vec2(uLH,HZ+.185);float an=t*.28;float flash=pow(max(0.,sin(an)),24.);
  if(p.y>HZ){
   float k=clamp((p.y-HZ)/(.5-HZ),0.,1.);
   col=mix(vec3(.06,.19,.23),vec3(.006,.03,.045),pow(k,.55));
   float c=fbm(p*vec2(1.8,6.)+vec2(t*.012,0.));
   col=mix(col,vec3(.11,.23,.26),smoothstep(.45,.8,c)*.55*(1.-k*.6));
   vec2 g=floor(p*150.);float s=h21(g);
-  if(s>.986){vec2 f=fract(p*150.)-.5;col+=vec3(.85,.9,.95)*smoothstep(.15,0.,length(f))*(.55+.45*sin(t*1.7+s*90.))*k;}
+  if(s>.993){vec2 f=fract(p*150.)-.5;col+=vec3(.85,.9,.95)*smoothstep(.15,0.,length(f))*(.55+.45*sin(t*1.7+s*90.))*k;}
   col=mix(col,vec3(.98,.95,.86),smoothstep(.04,.037,dm));
  }else{
   float dz=HZ-p.y,z=.1/dz;vec2 w=vec2(p.x*z,z);
@@ -409,15 +411,14 @@ void main(){
  float rv=1.-smoothstep(uR-2.5,uR,d);
  vec2 lc=(uL-.5*uRes)/uRes.y;
  vec3 col=scene(mix(p,lc+(p-lc)/1.3,rv),rv);
- float f=fbm(p*vec2(1.4,3.6)+vec2(uT*.02,uT*.006)),f2=fbm(p*vec2(3.2,6.)-vec2(uT*.035,0.));
- float dens=clamp(.4+.9*f*f2+.22*exp(-abs(p.y-HZ)*7.),0.,.9);
- vec3 fogc=mix(vec3(.1,.17,.19),vec3(.33,.43,.44),f)+GOLD*beamAt(p)*.7;
+ float f=fbm(p*vec2(.9,2.4)+vec2(uT*.008,0.));
+ float dens=clamp(.52+.3*(f-.5)+.16*exp(-abs(p.y-HZ)*6.),0.,.85);
+ vec3 fogc=mix(vec3(.12,.19,.21),vec3(.25,.34,.36),f)+GOLD*beamAt(p)*.7;
  col=mix(col,fogc,dens*(1.-rv));
  col*=1.-.8*smoothstep(uR+18.,uR,d)*(1.-rv);
  col*=mix(1.,.45,smoothstep(uR*.45,uR,d)*rv);
  col+=GOLD*.4*exp(-pow((d-uR+1.)/1.3,2.));
  vec2 uv=fc/uRes;col*=1.-.45*pow(length(uv-.5)*1.2,2.5);
- col+=(h21(fc+fract(uT)*100.)-.5)*.025;
  gl_FragColor=vec4(col,1.);
 }`;
 const gl = cv.getContext('webgl', { antialias: false, alpha: false });
@@ -447,25 +448,22 @@ else {
     for (let i = -4; i <= 4; i++) if (i) mil += `M${m(i * R * .08)} -3V3`;
     const y0 = R * .36;
     hud.style.width = 2 * hw + 'px'; hud.style.height = 2 * hh + 'px';
-    hud.innerHTML = `<svg viewBox="${m(-hw)} ${m(-hh)} ${m(2 * hw)} ${m(2 * hh)}"><g class="ret"><path d="M${m(-R * .36)} 0H-10M10 0H${m(R * .36)}M0 ${m(-R * .26)}V-10M0 10V${m(R * .26)}${mil}"/><circle r="2"/></g><text id="hr" y="${m(-R * .56)}"></text><clipPath id="hc"><rect x="${m(-R * .5)}" y="${m(y0)}" width="${m(R)}" height="28"/></clipPath><g clip-path="url(#hc)"><g id="tape"><g transform="translate(0 ${m(y0 + 15)})">${tp}</g></g></g><path d="M0 ${m(y0 + 27)}l-4 5h8Z" fill="#F2D28B"/></svg>`;
+    hud.innerHTML = `<svg viewBox="${m(-hw)} ${m(-hh)} ${m(2 * hw)} ${m(2 * hh)}"><g class="ret"><path d="M${m(-R * .22)} 0H-8M8 0H${m(R * .22)}M0 ${m(-R * .16)}V-8M0 8V${m(R * .16)}"/></g></svg>`;
     txt = '';
   }
   function draw(t, x, y) {
     gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uT, t);
-    gl.uniform2f(U.uL, x * SC, (H - y) * SC); gl.uniform1f(U.uR, R * SC); gl.uniform1f(U.uO, O * SC);
+    gl.uniform2f(U.uL, x * SC, (H - y) * SC); const op = still ? 1 : 1 - (1 - Math.min(1, Math.max(0, (t - .3) / 1.6))) ** 3; gl.uniform1f(U.uR, R * SC * op); hud.style.opacity = op; gl.uniform1f(U.uO, O * SC);
     gl.uniform1f(U.uLH, LH); gl.uniform1f(U.uA, A);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     hud.style.transform = `translate3d(${x - hw}px,${y - hh}px,0)`;
-    const b = 25 + x / W * 80, [fx, fy] = faro(), n = (Math.hypot(x - fx, y - fy) / H * 6 + .3).toFixed(1).replace('.', ',');
-    $('tape').setAttribute('transform', `translate(${m(-b * 4)} 0)`);
-    const s = `RLV ${String(Math.round(b)).padStart(3, '0')}° · FARO ${n} MN`; if (s !== txt) { txt = s; $('hr').textContent = s; }
   }
   function frame(now) {
     raf = 0; if (!on) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now; const t = still ? 6 : (now - T0) / 1000;
-    if (!inside && now - lastMove > 2500) { const [fx, fy] = faro(); tgt.x = fx - R * .35 - (.5 + .5 * Math.sin(t * .2)) * W * .2; tgt.y = fy + Math.sin(t * .31) * H * .05; }
+    if (!inside && now - lastMove > 2500) { const [fx, fy] = faro(); tgt.x = fx - R * .35 + Math.sin(t * .12) * R * .3; tgt.y = fy + Math.sin(t * .17) * H * .02; }
     if (still) { pos.x = tgt.x; pos.y = tgt.y; } else { const K = 26, C = 2 * Math.sqrt(K); for (const a of ['x', 'y']) { vel[a] += ((tgt[a] - pos[a]) * K - vel[a] * C) * dt; pos[a] += vel[a] * dt; } }
-    const sw = still ? 0 : 1; draw(t, pos.x + Math.sin(t * .9) * 2.5 * sw, pos.y + Math.cos(t * 1.3) * 2 * sw);
+    const sw = still ? 0 : 1; draw(t, pos.x + Math.sin(t * .7) * 1.2 * sw, pos.y + Math.cos(t * .9) * 1 * sw);
     if (!still) raf = requestAnimationFrame(frame);
   }
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -511,7 +509,7 @@ const ICO = {
 };
 $('race').innerHTML = B.map((b, i) => `<div class="lane${i === 0 ? ' top' : ''}${b[2] < 0 ? ' bad' : ''}" id="ln${i}"><div class="who"><span class="dot" style="background:${b[3]}"></span>${b[0]}<em class="medal" id="md${i}"></em> <input class="rate" id="r${i}" type="number" step="0.5" value="${b[2]}" aria-label="Rendimento annuo di ${b[0]} in percentuale"> %<small>${b[1]}</small></div><div class="w">${i === FI ? `<div class="boat ghost" id="gh" hidden>${ICO.b('#9FB6B0')}<span></span></div>` : ''}<div class="boat" id="b${i}" style="--d:-${(i * .13).toFixed(2)}s">${ICO[b[4]](b[3])}<span></span></div></div></div>`).join('') + '<div id="cd" hidden></div>';
 const st = () => { const a = +$('amt').value, Y = +$('yrs').value, r = B.map((b, i) => (parseFloat($('r' + i).value) || 0) / 100), fee = $('fee').checked; return { a, Y, r, fee, gr: r[FI] + FEE / 100 }; };
-let anim = 0, cdT = 0, curT = 0, logC = true;
+let anim = 0, cdT = 0, curT = 0, logC = false, hy = null; const off = new Set();
 const kf = v => v >= 1e6 ? (v / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln' : v >= 1000 ? Math.round(v / 1000).toLocaleString('it-IT') + 'k' : Math.round(v) + '';
 function show(t) {
   curT = t;
@@ -530,21 +528,33 @@ function show(t) {
   chart(t);
 }
 function chart(t) {
-  const { a, Y, r, fee, gr } = st(), sv = $('ch'), W = Math.max(300, Math.round(sv.getBoundingClientRect().width) || 800), sm = W < 600, H = sm ? 340 : 400;
-  const X = sm ? 40 : 60, RP = sm ? 96 : 140, Wd = W - X - RP, T = 14, Ht = H - T - 34, sx = y => X + y / Y * Wd;
-  const xs = r.map((x, i) => [x, B[i][3], B[i][5], 0]); if (fee) xs.push([gr, '#9FB6B0', 'Senza comm.', 1]);
+  const { a, Y, r, fee, gr } = st(), sv = $('ch'), W = Math.max(300, Math.round(sv.getBoundingClientRect().width) || 800), sm = W < 600, H = sm ? 360 : 420;
+  const X = sm ? 44 : 64, RP = sm ? 96 : 150, Wd = W - X - RP, T = 16, Ht = H - T - 36, bot = T + Ht, sx = y => X + y / Y * Wd;
+  const xs = r.map((x, i) => [x, B[i][3], B[i][5], 0, i]).filter(q => !off.has(q[4])); if (fee && !off.has(FI)) xs.push([gr, '#9FB6B0', 'Senza comm.', 1, -1]);
+  $('chn').textContent = (logC ? 'Scala logaritmica: la pendenza è il rendimento, più la linea è ripida più la barca corre. ' : '') + 'Passa sul grafico per leggere i valori anno per anno; tocca un nome per nasconderlo e ingrandire gli altri.';
+  if (!xs.length) { sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = ''; return; }
   const vals = xs.flatMap(([x]) => [a, a * (1 + x) ** Y]); let lo = Math.min(...vals), hi = Math.max(...vals), sy, tk = [];
   if (logC) { lo *= .85; hi *= 1.1; const l0 = Math.log(lo), l1 = Math.log(hi); sy = v => T + Ht - (Math.log(v) - l0) / (l1 - l0) * Ht; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (v >= lo && v <= hi) tk.push(v); } }
-  else { hi *= 1.05; sy = v => T + Ht - v / hi * Ht; for (let k = 0; k <= 4; k++) tk.push(hi * k / 4); }
-  let g = tk.map(v => { const y = sy(v).toFixed(1); return `<path d="M${X} ${y}H${X + Wd}" stroke="#ffffff14"/><text x="${X - 8}" y="${y}" dy="4" text-anchor="end">${kf(v)}</text>`; }).join('');
+  else { const st0 = 10 ** Math.floor(Math.log10(hi / 4)), stp = [1, 2, 2.5, 5, 10].map(k => k * st0).find(k => hi / k <= 5); hi = Math.ceil(hi * 1.04 / stp) * stp; sy = v => T + Ht - v / hi * Ht; for (let v = 0; v <= hi + 1e-6; v += stp) tk.push(v); }
+  let g = '<defs>' + xs.map((q, k) => `<linearGradient id="ga${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${q[1]}" stop-opacity="${q[3] ? 0 : .22}"/><stop offset="1" stop-color="${q[1]}" stop-opacity="0"/></linearGradient>`).join('') + '</defs>';
+  g += tk.map(v => { const y = sy(v).toFixed(1); return `<path d="M${X} ${y}H${X + Wd}" stroke="#ffffff12"/><text x="${X - 10}" y="${y}" dy="4" text-anchor="end">${kf(v)}</text>`; }).join('');
   [0, Math.round(Y / 2), Y].forEach((y, k) => g += `<text x="${sx(y)}" y="${H - 8}" text-anchor="${['start', 'middle', 'end'][k]}">anno ${y}</text>`);
-  const lab = [];
-  xs.slice().reverse().forEach(([x, c, n, d]) => { const n0 = Math.floor(t); let p = ''; for (let y = 0; y <= n0; y++) p += (y ? 'L' : 'M') + sx(y).toFixed(1) + ' ' + sy(a * (1 + x) ** y).toFixed(1); const ve = a * (1 + x) ** t, ye = sy(ve); if (t > n0) p += 'L' + sx(t).toFixed(1) + ' ' + ye.toFixed(1); g += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${d ? 2 : 3}"${d ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx(t).toFixed(1)}" cy="${ye.toFixed(1)}" r="4.5" fill="${c}"/>`; lab.push({ y: ye, n, c, v: ve }); });
-  lab.sort((p, q) => p.y - q.y); for (let i = 1; i < lab.length; i++) lab[i].y = Math.max(lab[i].y, lab[i - 1].y + 16);
-  const ov = lab.length ? lab[lab.length - 1].y - (T + Ht + 4) : 0; if (ov > 0) lab.forEach(l => l.y -= ov);
-  lab.forEach(l => g += `<text x="${X + Wd + 12}" y="${l.y.toFixed(1)}" dy="4" style="fill:${l.c}${sm ? ';font-size:12px' : ''}">${E(l.n)}${sm ? '' : ' · ' + kf(l.v)}</text>`);
+  const n0 = Math.floor(t), lab = [], ord = xs.map((q, k) => k).sort((p, q) => xs[q][0] - xs[p][0]);
+  ord.forEach(k => { const [x, c, n, d] = xs[k]; const pts = []; for (let y = 0; y <= n0; y++) pts.push([sx(y), sy(a * (1 + x) ** y)]); if (t > n0) pts.push([sx(t), sy(a * (1 + x) ** t)]);
+    const ln = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''), le = pts[pts.length - 1];
+    g += `<path d="${ln}L${le[0].toFixed(1)} ${bot}L${X} ${bot}Z" fill="url(#ga${k})"/>`;
+    if (!d) g += `<path d="${ln}" fill="none" stroke="${c}" stroke-width="9" stroke-opacity=".12" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g += `<path d="${ln}" fill="none" stroke="${c}" stroke-width="${d ? 2 : 2.6}"${d ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round" stroke-linecap="round"/><circle cx="${le[0].toFixed(1)}" cy="${le[1].toFixed(1)}" r="5" fill="${c}" stroke="#06202b" stroke-width="2"/>`;
+    lab.push({ y: le[1], n, c, v: a * (1 + x) ** t }); });
+  lab.sort((p, q) => p.y - q.y); for (let i = 1; i < lab.length; i++) lab[i].y = Math.max(lab[i].y, lab[i - 1].y + 17);
+  for (let i = lab.length - 1, lim = bot + 4; i >= 0; i--) { lab[i].y = Math.min(lab[i].y, lim); lim = lab[i].y - 17; }
+  lab.forEach(l => g += `<text x="${X + Wd + 14}" y="${l.y.toFixed(1)}" dy="4" style="fill:${l.c};font-weight:500${sm ? ';font-size:12px' : ''}">${E(l.n)}${sm ? '' : ' · ' + kf(l.v)}</text>`);
+  if (hy !== null && hy <= t) {
+    const hx = sx(hy), rows = xs.map(([x, c, n]) => [n, c, a * (1 + x) ** hy]).sort((p, q) => q[2] - p[2]), bw = sm ? 150 : 190, bh = 30 + rows.length * 18, bx = hx + bw + 14 > X + Wd ? hx - bw - 12 : hx + 12;
+    g += `<path d="M${hx.toFixed(1)} ${T}V${bot}" stroke="#ffffff55" stroke-dasharray="3 4"/>` + xs.map(([x, c]) => `<circle cx="${hx.toFixed(1)}" cy="${sy(a * (1 + x) ** hy).toFixed(1)}" r="4" fill="${c}"/>`).join('');
+    g += `<g transform="translate(${bx.toFixed(1)} ${T + 4})"><rect width="${bw}" height="${bh}" rx="12" fill="#04161fee" stroke="#ffffff22"/><text x="12" y="20" style="fill:#E8F1EE;font-weight:600">Anno ${hy}</text>` + rows.map(([n, c, v], i) => `<text x="12" y="${40 + i * 18}" style="fill:${c};font-size:12px">${E(n)}</text><text x="${bw - 12}" y="${40 + i * 18}" text-anchor="end" style="fill:#E8F1EE;font-size:12px">${eur(v)}</text>`).join('') + '</g>';
+  }
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = g;
-  $('chn').hidden = !logC;
 }
 function stop() { cancelAnimationFrame(anim); clearTimeout(cdT); anim = cdT = 0; $('race').classList.remove('run'); $('cd').hidden = true; }
 function rest() { stop(); $('amtv').textContent = eur(+$('amt').value); const y = +$('yrs').value; $('yrsv').textContent = y === 1 ? '1 anno' : y + ' anni'; show(y); }
@@ -568,6 +578,10 @@ $('go').addEventListener('click', go);
 const sc = l => { logC = l; $('sLog').setAttribute('aria-pressed', l); $('sEur').setAttribute('aria-pressed', !l); chart(curT); };
 $('sLog').addEventListener('click', () => sc(true)); $('sEur').addEventListener('click', () => sc(false));
 addEventListener('resize', () => chart(curT));
+$('chips').innerHTML = B.map((b, i) => `<button data-i="${i}" aria-pressed="true"><i style="background:${b[3]}"></i>${E(b[5])}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; off.has(i) ? off.delete(i) : off.add(i); b.setAttribute('aria-pressed', !off.has(i)); chart(curT); });
+const hov = e => { const sv = $('ch'), rc = sv.getBoundingClientRect(), W = rc.width, X = W < 600 ? 44 : 64, Wd = W - X - (W < 600 ? 96 : 150), Y = +$('yrs').value; hy = Math.round(Math.min(1, Math.max(0, (e.clientX - rc.left - X) / Wd)) * Y); if (hy > curT) hy = Math.floor(curT); chart(curT); };
+$('ch').addEventListener('pointermove', hov); $('ch').addEventListener('pointerdown', hov); $('ch').addEventListener('pointerleave', () => { hy = null; chart(curT); });
 rest();
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .35 }).observe($('race'));
 
