@@ -1,18 +1,11 @@
 import json,glob,os
+# Costruisce web/index.html: pagina unica con dati, stile e codice dentro (sito Binnacle, versione 2).
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));H=os.path.dirname(os.path.abspath(__file__));W=os.path.join(R,'web')
 recs={os.path.basename(f)[:-5]:json.load(open(f)) for f in glob.glob(W+'/*.json') if not f.endswith('dati.json')}
 idx=json.load(open(W+'/dati.json'))
-data=json.dumps({'aggiornato':idx['aggiornato'],'prezzi_del':idx.get('prezzi_del'),'r':recs},ensure_ascii=False,separators=(',',':'))
+data=json.dumps({'aggiornato':idx['aggiornato'],'prezzi_del':idx.get('prezzi_del'),'r':recs},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 css=open(H+'/app.css').read(); js=open(H+'/app.js').read(); gz=open(H+'/ginzu.js').read().split("if(typeof module")[0]
-html='''<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Binnacle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-<style>'''+css+'''</style></head><body>
-<header><h1 onclick="location.hash='home'" title="Torna alla bussola">Bin<span>nacle</span></h1><p id="agg"></p><div class="tsel" id="tsel"><label for="tk">Titolo</label><select id="tk"></select></div></header>
-<div class="wrap"><nav id="nav" aria-label="Pagine"></nav><main id="main"></main></div>
-<script>const D='''+data+''';
-'''+gz+'''
-'''+js+'''</script></body></html>'''
+TESTA='<!DOCTYPE html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Binnacle</title>\n<meta name="claude:search" content="Binnacle è un prototipo di piattaforma finanziaria che valuta aziende americane con i dati ufficiali dei bilanci 10-K. Si parte da una pagina con una grande sfera-bussola e una mappa che confronta il ROIC a dieci anni con il rapporto prezzo/valore, si filtra la lista delle aziende e si apre la scheda di ciascuna, con un grafico scuro di NOPAT e capitale, le valutazioni automatiche e un modello da regolare. Stile chiaro grigio caldo con inchiostro verde scuro.">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n'
+CORPO='\n<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(\'.stack td:not([data-l])\')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest(\'table\').rows[0].cells[i]?.textContent||\'\'}}).observe(document,{childList:true,subtree:true})</script>\n</head>\n<body>\n<header>\n  <a class="logo" href="#mappa" aria-label="Binnacle, torna all\'inizio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#12302A"/><path d="M16 5 19.5 16 16 27 12.5 16Z" fill="#E9ECE6"/><path d="M16 5 19.5 16H12.5Z" fill="#A6D88A"/></svg>Binnacle</a>\n  <nav id="nav" aria-label="Sezioni">\n    <a href="#mappa" data-p="mappa">Mercato</a>\n    <a href="#metodo" data-p="metodo">Metodo</a>\n    <a href="#diario" data-p="diario">Diario</a>\n    <a href="#spese" data-p="spese">Spese<span class="tag">presto</span></a>\n  </nav>\n  <div class="find"><input id="q" type="search" placeholder="Cerca un\'azienda" aria-label="Cerca un\'azienda per nome o ticker" autocomplete="off"><div id="sug" role="listbox"></div></div>\n</header>\n<main id="main"><p id="load">Carico i dati delle aziende…</p></main>\n<footer class="band deep"><div class="in"><p><b>Binnacle</b> · prototipo privato. Dati dai bilanci 10-K depositati alla SEC; prezzi di mercato giornalieri. Non è consulenza finanziaria.</p><p class="soft" id="agg"></p></div></footer>\n'
+html=TESTA+'<style>\n'+css+'</style>'+CORPO+'<script>const BINNACLE_DATI='+data+';\n'+gz+'\n</script>\n<script>\n'+js+'</script>\n</body>\n</html>\n'
 open(W+'/index.html','w').write(html); print(len(html))
