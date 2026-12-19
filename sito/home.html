@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Binnacle</title>
-<meta name="claude:search" content="Binnacle è la pagina d'ingresso di una piattaforma di educazione e valutazione finanziaria con il tema della navigazione. Si apre su un mare notturno nella nebbia con un cannocchiale che mostra la rotta verso il faro, poi scorrendo si scende negli abissi: squali e pesci pagliaccio della finanza, una regata tra modi di investire i propri soldi, un gioco per stimare quanto vale un'azienda, un'anteprima velata dei dati e il diario di bordo.">
+<meta name="claude:search" content="Binnacle è la pagina d'ingresso di una piattaforma di educazione e valutazione finanziaria con il tema della navigazione. Si apre su un mare notturno nella nebbia con un binocolo che mostra la rotta verso il faro, poi scorrendo si scende negli abissi: squali e pesci pagliaccio della finanza, una regata tra modi di investire i propri soldi, un gioco per stimare quanto vale un'azienda, un'anteprima velata dei dati e il diario di bordo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,14 +42,22 @@ header nav a.on{background:var(--mint);color:#02221a;font-weight:600}
 #meter b{font:600 22px var(--h);color:var(--mint)}
 #meter i{width:2px;height:120px;background:linear-gradient(var(--mint),#ffffff10);border-radius:2px}
 @media(max-width:800px){#meter{top:auto;bottom:14px;transform:none;grid-auto-flow:column;align-items:center;background:#02121899;padding:6px 12px;border-radius:99px}#meter i{display:none}}
-/* 0 m: la superficie nella nebbia */
-#sup{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#06202a}
-#sup svg.sea{position:absolute;inset:0;width:100%;height:100%}
+/* 0 m: il mare dal binocolo (WebGL) */
+#sup{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(120% 80% at 70% 30%,#0d3a45,#02101a);touch-action:pan-y}
+#sea{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrim{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(0deg,#020c12f0 0%,#020c1299 28%,transparent 58%)}
+#hud{position:absolute;left:0;top:0;pointer-events:none;z-index:1;will-change:transform}
+#hud svg{width:100%;height:100%;overflow:visible}
+#hud .ret{stroke:#F2D28B;stroke-width:1;opacity:.8;fill:none}
+#hud text{font:600 11px var(--f);letter-spacing:.14em;fill:#F2D28B;text-anchor:middle}
+#tape{stroke:#F2D28B;stroke-width:1}
+#tape text{font-size:9px;stroke:none;opacity:.85}
+#sup.flat #sea,#sup.flat #hud{display:none}
 .htx{position:absolute;left:max(5vw,16px);bottom:clamp(60px,10vh,120px);right:max(5vw,16px);max-width:780px;z-index:2}
 .htx h1{text-shadow:0 2px 30px #02121899}
 .htx .lead{color:#cfe0db;margin-top:18px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.hint{position:absolute;right:max(5vw,16px);top:110px;z-index:2;font-size:14px;color:#cfe0db;max-width:220px;text-align:right}
+.hint{position:absolute;right:max(5vw,16px);top:110px;z-index:2;font-size:14px;color:#cfe0db;max-width:240px;text-align:right}
 @media(max-width:700px){.hint{display:none}}
 /* i livelli scendono e si scuriscono */
 #l1{background:linear-gradient(#0b3440,#082a35)}
@@ -60,13 +68,40 @@ header nav a.on{background:var(--mint);color:#02221a;font-weight:600}
 .bub{position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 12% 20%,#7cf2c066,transparent),radial-gradient(3px 3px at 82% 34%,#7cf2c044,transparent),radial-gradient(2px 2px at 64% 72%,#ffffff33,transparent),radial-gradient(2px 2px at 28% 86%,#7cf2c055,transparent),radial-gradient(3px 3px at 46% 12%,#ffffff22,transparent),radial-gradient(2px 2px at 92% 80%,#7cf2c033,transparent)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
-/* creature */
-.fauna{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:40px}
-.cr{border:1px solid var(--line);border-radius:22px;padding:22px;background:#ffffff08}
-.cr svg{width:100%;height:110px;display:block;margin-bottom:12px}
-.cr p{color:var(--soft);margin:6px 0 0}
-.cr.us{border-color:#7cf2c088;background:#7cf2c012}
-.cr.us h3{color:var(--mint)}
+/* guida alla fauna */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:44px}
+.sp{border-radius:24px;overflow:hidden;border:1px solid #ffffff1a;background:linear-gradient(180deg,#0c2f39,#071d24);box-shadow:inset 0 1px 0 #ffffff14,0 40px 80px -40px #000a;display:flex;flex-direction:column}
+@media(prefers-reduced-motion:no-preference){.sp{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s}.sp:hover{transform:translateY(-4px);border-color:#ffffff38}}
+.sp figure{margin:0;height:220px;position:relative;background:radial-gradient(90% 75% at 50% -10%,#2f7380 0%,#0e3a45 48%,#08232b 100%);overflow:hidden}
+.sp figure::before{content:"";position:absolute;inset:-20% -10% 0;background:repeating-linear-gradient(100deg,#ffffff0e 0 18px,transparent 18px 70px);-webkit-mask:linear-gradient(#000,transparent 80%);mask:linear-gradient(#000,transparent 80%)}
+.sp figure svg{position:absolute;inset:6% 4%;width:92%;height:88%}
+.bob,.bob2,.float,.tent,.float>path,#card{transform-box:fill-box;transform-origin:center}
+.sp .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:4px;flex:1}
+.lat{font:italic 18px var(--s);color:var(--soft)}
+.sp h3{font-size:26px;font-weight:500}
+.sp q{font:italic 22px/1.3 var(--s);margin:10px 0 16px;quotes:"«" "»"}
+.sp dl{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:14px;border-top:1px solid #ffffff14;padding-top:16px}
+.sp dt{color:var(--soft);text-transform:uppercase;letter-spacing:.12em;font-size:11px;padding-top:3px}
+.sp dd{margin:0}
+.risk{display:inline-flex;gap:4px;margin-right:6px}.risk i{width:9px;height:9px;border-radius:50%;background:#ffffff22}.risk i.on{background:var(--coral)}
+.tag{font:600 11px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+@media(prefers-reduced-motion:no-preference){.bob{animation:bob 6s ease-in-out infinite}.bob2{animation:bob 4.6s ease-in-out infinite reverse}.float{animation:flt 5s ease-in-out infinite}.tent{animation:tent 3.4s ease-in-out infinite;transform-origin:50% 0}.float>path:nth-of-type(1){animation:pulse 3.4s ease-in-out infinite}}
+@keyframes bob{50%{transform:translate(6px,-7px) rotate(-1.5deg)}}
+@keyframes flt{50%{transform:translateY(-9px)}}
+@keyframes tent{50%{transform:skewX(7deg) scaleY(1.05)}}
+@keyframes pulse{50%{transform:scale(1.04,.95)}}
+/* la bussola */
+.compass{margin-top:22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;border-radius:28px;padding:clamp(24px,4vw,56px);background:radial-gradient(80% 120% at 0% 0%,#14413b 0%,#0a2026 55%,#071820 100%);border:1px solid #F2D28B45;box-shadow:inset 0 1px 0 #F2D28B26,0 50px 100px -50px #000}
+@media(max-width:860px){.compass{grid-template-columns:minmax(0,1fr)}}
+.compass svg{width:100%;max-width:380px;margin:auto;display:block;filter:drop-shadow(0 30px 40px #000a)}
+.compass .tag{color:var(--gold)}
+.compass h3{font:500 clamp(30px,3.6vw,46px)/1.06 var(--h);letter-spacing:-.02em;margin:12px 0 16px}
+.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin-top:26px;padding-top:22px;border-top:1px solid #F2D28B33}
+.pil b{display:block;font:500 17px var(--h);color:var(--gold);margin-bottom:4px}
+.pil span{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){#card{animation:card 9s cubic-bezier(.4,0,.2,1) infinite}}
+@keyframes card{0%,100%{transform:rotate(-5deg)}30%{transform:rotate(6deg)}55%{transform:rotate(-2.5deg)}78%{transform:rotate(1.5deg)}}
 /* regata */
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px;margin:30px 0 26px}
 .ctl label{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-bottom:6px}
@@ -127,6 +162,18 @@ input[type=range]{width:100%;accent-color:var(--mint);height:44px}
 #fondo .lead{margin:18px auto 0}
 #fondo .cta{justify-content:center}
 footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;font-size:14px;color:var(--soft)}
+/* rifinitura istituzionale */
+h1,h2{text-wrap:balance}
+.depth{display:flex;align-items:center;gap:12px;font:600 12px var(--f);letter-spacing:.16em;text-transform:uppercase}
+.depth::before{content:"";width:32px;height:1px;background:currentColor;opacity:.7;flex:none}
+.lv h2+.lead{margin-top:18px}
+.co,.post,.vbox{background:linear-gradient(180deg,#ffffff0c,#ffffff03);border-color:#ffffff1a;box-shadow:inset 0 1px 0 #ffffff12,0 40px 80px -40px #0009}
+.vbig,.boat span,.ctl b,.q output,.co .row b,#meter b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .3s,border-color .3s,transform .3s}.btn:hover{transform:translateY(-1px)}}
+.btn:hover{border-color:#ffffffaa}.btn.on:hover{background:#9df7d2}
+.lane .w{border-radius:10px;background:linear-gradient(90deg,#0d3d49,#0a303b);box-shadow:inset 0 0 0 1px #ffffff12}
+.lane .w::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,#ffffff1f 0 6px,transparent 6px 14px)}
+.boat{z-index:1}
 </style>
 </head>
 <body>
@@ -137,51 +184,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;font-si
 <div id="meter" aria-hidden="true"><span>profondità</span><b id="mt">0 m</b><i></i></div>
 
 <section id="sup" data-d="0">
-  <svg class="sea" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mare notturno nella nebbia; un cannocchiale mostra nitida la rotta tra gli scogli fino al faro">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03141b"/><stop offset=".55" stop-color="#0d3a45"/><stop offset="1" stop-color="#16505a"/></linearGradient>
-      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4450"/><stop offset="1" stop-color="#03141b"/></linearGradient>
-      <radialGradient id="moon"><stop offset="0" stop-color="#f4f1e4"/><stop offset=".25" stop-color="#f4f1e455"/><stop offset="1" stop-color="#f4f1e400"/></radialGradient>
-      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F2D28B" stop-opacity=".55"/><stop offset="1" stop-color="#F2D28B" stop-opacity="0"/></linearGradient>
-      <radialGradient id="glass" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-      <filter id="fz" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
-      <mask id="spy"><rect width="1600" height="900" fill="#fff"/><circle id="hole" cx="1060" cy="470" r="210" fill="#000"/></mask>
-      <clipPath id="spyc"><circle id="hole2" cx="1060" cy="470" r="210"/></clipPath>
-      <g id="scene">
-        <rect width="1600" height="900" fill="url(#sky)"/>
-        <circle cx="300" cy="190" r="190" fill="url(#moon)"/><circle cx="300" cy="190" r="34" fill="#f4f1e4"/>
-        <rect y="520" width="1600" height="380" fill="url(#wat)"/>
-        <path d="M0 520h1600" stroke="#7cf2c033"/>
-        <!-- faro -->
-        <path d="M1380 520 1392 360h26l12 160Z" fill="#dfe8e4"/><path d="M1392 400h38v18h-36Zm-4 50h46v18h-47Z" fill="#c0392b"/><rect x="1388" y="340" width="34" height="22" fill="#F2D28B"/><path d="M1384 340h42l-21-18Z" fill="#163a40"/>
-        <path d="M1405 351 600 260 600 450Z" fill="url(#beam)" opacity=".7"/>
-        <path d="M1320 540q60-40 130-30t140 30v20H1320Z" fill="#071e25"/>
-        <!-- scogli -->
-        <path d="M640 600q30-60 70-50t50 50Z M820 650q40-70 90-60t60 60Z M1110 610q30-50 70-40t40 40Z M500 700q50-80 110-70t70 70Z M1180 720q40-60 100-50t60 50Z" fill="#06181e"/>
-        <!-- squali -->
-        <path d="M380 640l26-46 10 46Z M930 760l22-40 8 40Z M1250 640l18-34 8 34Z" fill="#0a2a33"/>
-        <!-- la rotta -->
-        <path d="M120 860C420 760 560 700 760 690S1000 640 1060 600 1280 540 1360 530" fill="none" stroke="#7CF2C0" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
-        <!-- nave -->
-        <g transform="translate(150 805)"><path d="M0 30h120l-16 24H18Z" fill="#e8f1ee"/><path d="M56 30V-34l44 58Z" fill="#e8f1ee" opacity=".9"/><path d="M52 30V-22L18 26Z" fill="#cfe0db" opacity=".85"/></g>
-        <!-- onde -->
-        <path d="M0 560q50-10 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#ffffff1a" stroke-width="2"/>
-        <path d="M0 620q60-12 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#ffffff12" stroke-width="2"/>
-      </g>
-    </defs>
-    <use href="#scene"/>
-    <g mask="url(#spy)">
-      <rect width="1600" height="900" fill="#2a4a52" opacity=".62"/>
-      <g filter="url(#fz)" fill="#a9c0bb" opacity=".5"><ellipse cx="400" cy="560" rx="520" ry="90"/><ellipse cx="1200" cy="420" rx="600" ry="110"/><ellipse cx="800" cy="760" rx="700" ry="120"/><ellipse cx="300" cy="300" rx="400" ry="80"/></g>
-    </g>
-    <g clip-path="url(#spyc)"><use href="#scene"/></g>
-    <g id="tube">
-      <circle id="rim" cx="1060" cy="470" r="210" fill="url(#glass)" stroke="#0b2a32" stroke-width="22"/>
-      <circle id="rim2" cx="1060" cy="470" r="222" fill="none" stroke="#F2D28B" stroke-width="3" opacity=".8"/>
-      <g id="body"><g transform="rotate(38 1060 470)" fill="#0b2a32" stroke="#F2D28B" stroke-width="3"><rect x="1278" y="434" width="130" height="72" rx="6"/><rect x="1408" y="444" width="120" height="52" rx="5"/><rect x="1528" y="452" width="110" height="36" rx="4"/><path d="M1300 434v72M1430 444v52" stroke-width="2"/></g></g>
-    </g>
-  </svg>
-  <p class="hint">Nella nebbia si vedono solo squali e scogli. Il cannocchiale mostra la rotta.</p>
+  <canvas id="sea" role="img" aria-label="Mare notturno nella nebbia visto da un binocolo di bordo: fuori dalle lenti si intuiscono solo pinne di squalo e scogli, dentro le lenti appare nitida la rotta che porta al faro"></canvas>
+  <div class="scrim"></div>
+  <div id="hud" aria-hidden="true"></div>
+  <p class="hint">Muovi il binocolo sul mare. Nella nebbia vedi squali e scogli: nelle lenti, la rotta.</p>
   <div class="htx">
     <span class="depth">0 m · la superficie</span>
     <h1>Il mare è pieno di squali. <em>Tu hai la bussola.</em></h1>
@@ -191,13 +197,26 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;font-si
 </section>
 
 <section class="lv" id="l1" data-d="10"><div class="bub"></div><div class="in">
-  <span class="depth">−10 m · chi nuota intorno ai tuoi soldi</span>
+  <span class="depth">−10 m · guida alla fauna finanziaria</span>
   <h2>Prima di scegliere la rotta, <em>riconosci chi ti nuota intorno.</em></h2>
-  <div class="fauna">
-    <div class="cr"><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M20 62q70-44 160-20l40-24-10 34 10 34-40-22q-90 26-160-2Z" fill="#5d7f88"/><path d="M96 40l18-34 14 36Z" fill="#5d7f88"/><circle cx="52" cy="56" r="4" fill="#02121a"/><path d="M30 70l16-4-8 8 12-2-8 7" fill="none" stroke="#e8f1ee" stroke-width="2"/></svg><h3>Lo squalo</h3><p>Ti vende un prodotto “su misura” e vive delle commissioni che non vedi. Sorride sempre.</p></div>
-    <div class="cr"><svg viewBox="0 0 240 110" aria-hidden="true"><ellipse cx="110" cy="56" rx="62" ry="34" fill="#FF7A45"/><path d="M86 24q-8 32 0 64M126 22q10 34 0 68" stroke="#fff" stroke-width="10" fill="none"/><path d="M168 56l40-28v56Z" fill="#FF7A45"/><circle cx="70" cy="50" r="5" fill="#02121a"/><path d="M58 70q8 6 16 0" stroke="#02121a" stroke-width="2" fill="none"/></svg><h3>Il pesce pagliaccio</h3><p>Fa trading dal divano e sa sempre dove andrà il mercato. Domani. Come ieri, che ha sbagliato.</p></div>
-    <div class="cr"><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M70 60q50-70 100 0Z" fill="#c38cf2" opacity=".8"/><path d="M84 60q-6 30 4 46M104 60q4 30-4 46M124 60q-4 30 6 46M146 60q8 28-2 46M160 60q-2 26 8 44" stroke="#c38cf2" stroke-width="3" fill="none" opacity=".7"/></svg><h3>La medusa</h3><p>Il consiglio virale sui social: bello da vedere, punge chi lo tocca. E non ha cervello.</p></div>
-    <div class="cr us"><svg viewBox="0 0 240 110" aria-hidden="true"><circle cx="120" cy="56" r="44" fill="none" stroke="#7CF2C0" stroke-width="3"/><path d="M120 18 130 56 120 94 110 56Z" fill="#E8F1EE"/><path d="M120 18 130 56H110Z" fill="#7CF2C0"/></svg><h3>La bussola</h3><p>Binnacle non vende nulla e non indovina: legge i bilanci ufficiali e ti mostra come ragionare. La rotta la decidi tu.</p></div>
+  <div class="guide">
+    <article class="sp"><figure><svg viewBox="0 0 320 210" aria-hidden="true"><defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4b56"/><stop offset=".5" stop-color="#6a8a95"/><stop offset=".58" stop-color="#dfe8e6"/><stop offset="1" stop-color="#aebfc1"/></linearGradient><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a434d"/><stop offset="1" stop-color="#4f6f7a"/></linearGradient></defs>
+      <g class="bob"><path d="M246 104 300 52Q290 98 306 150L250 118Z" fill="url(#gF)"/><path d="M150 74Q160 34 186 24 178 52 198 76Z" fill="url(#gF)"/><path d="M22 108Q30 86 66 78 140 62 214 78 246 88 262 106 246 122 210 130 140 144 78 136 38 128 22 108Z" fill="url(#gS)"/><path d="M120 132Q108 166 84 182 128 172 152 136Z" fill="url(#gF)"/><path d="M110 94q-5 12 0 24m8-26q-5 13 0 26m8-26q-5 13 0 26" stroke="#2a434d" stroke-width="2" fill="none" opacity=".7"/><path d="M26 111Q52 128 88 119" stroke="#13252c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 115l3 5 3-3.6 3 5 3-3.4 3 5 3-3.2 3 4.6 3-3 3 4 3-2.6 3 3.6 3-2.4 3 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M54 88q8-6 18-1" stroke="#1d323a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="63" cy="96" r="5.5" fill="#071419"/><circle cx="64.8" cy="94.2" r="1.8" fill="#fff"/><path d="M88 127 100 134 96 124ZM112 127 100 134 104 124Z" fill="#fff"/><path d="M96 133h8l-1.5 6h-5Z" fill="#8f1d17"/><path d="M97.5 139h5l5 28-7.5 8-7.5-8Z" fill="#c62f24"/><path d="M94 152l12-6M93 163l14-7" stroke="#F2D28B" stroke-width="2"/></g></svg></figure>
+      <div class="bd"><span class="tag">Specie n. 01 · predatore</span><span class="lat">Squalus commissionarius</span><h3>Lo squalo</h3><q>Questo prodotto è perfetto per il suo profilo.</q><dl><dt>Habitat</dt><dd>Sportelli e uffici con la moquette</dd><dt>Si nutre di</dt><dd>Commissioni che non vedi, ogni anno</dd><dt>Pericolo</dt><dd><span class="risk"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="vh">5 su 5</span></dd></dl></div></article>
+    <article class="sp"><figure><svg viewBox="0 0 320 210" aria-hidden="true"><defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset=".5" stop-color="#FF7A35"/><stop offset="1" stop-color="#D9481C"/></linearGradient><clipPath id="cC"><ellipse cx="140" cy="108" rx="80" ry="50"/></clipPath><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2e35"/><stop offset="1" stop-color="#0b1418"/></linearGradient></defs>
+      <g class="bob2"><path d="M66 108Q34 70 22 76 34 108 22 140 34 146 66 108Z" fill="url(#gC)" stroke="#1a0d08" stroke-width="3"/><path d="M100 64Q130 34 170 60Z" fill="url(#gC)" stroke="#1a0d08" stroke-width="3"/><ellipse cx="140" cy="108" rx="80" ry="50" fill="url(#gC)"/><g clip-path="url(#cC)" stroke="#1a0d08" stroke-width="3" fill="#fbf7f0"><path d="M168 50Q152 108 170 168H196Q180 108 194 50Z"/><path d="M104 50Q88 108 106 168H126Q110 108 124 50Z"/><path d="M50 50H74Q64 108 74 168H50Z"/></g><ellipse cx="140" cy="108" rx="80" ry="50" fill="none" stroke="#1a0d08" stroke-width="3"/><ellipse cx="222" cy="108" rx="34" ry="44" fill="#ff4d4d" opacity=".14"/><circle cx="196" cy="94" r="13" fill="#fff"/><circle cx="200" cy="95" r="7.5" fill="#0d0a08"/><circle cx="202.5" cy="92" r="2.4" fill="#fff"/><path d="M181 76q8-5 17-2" stroke="#1a0d08" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M176 64q4 8 0 12-4-4 0-12Z" fill="#bfe9ff"/><path d="M213 118q6 4 0 8" stroke="#1a0d08" stroke-width="2.5" fill="none"/>
+        <g transform="rotate(-10 262 114)"><rect x="236" y="70" width="52" height="88" rx="9" fill="url(#gP)" stroke="#3a5058" stroke-width="2"/><rect x="241" y="79" width="42" height="70" rx="3" fill="#0e1c1b"/><path d="M245 96l8-6 6 8 7-10 5 4 8-8" stroke="#2fd08a" stroke-width="2.5" fill="none"/><path d="M245 110l9 4 6-3 6 14 6 6 8 10" stroke="#ff4d4d" stroke-width="3" fill="none"/></g><path d="M196 130Q226 120 242 128 224 142 200 144Z" fill="url(#gC)" stroke="#1a0d08" stroke-width="3"/></g></svg></figure>
+      <div class="bd"><span class="tag">Specie n. 02 · preda</span><span class="lat">Amphiprion intradayensis</span><h3>Il pesce pagliaccio</h3><q>Stavolta è diverso, me lo sento.</q><dl><dt>Habitat</dt><dd>Divano, app di trading, ore 3 di notte</dd><dt>Si nutre di</dt><dd>Grafici a un minuto e leva</dd><dt>Pericolo</dt><dd><span class="risk"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="vh">4 su 5</span> soprattutto per sé</dd></dl></div></article>
+    <article class="sp"><figure><svg viewBox="0 0 320 210" aria-hidden="true"><defs><radialGradient id="gJ" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#ffe0f7"/><stop offset=".45" stop-color="#d98bf0" stop-opacity=".9"/><stop offset="1" stop-color="#7a4bd0" stop-opacity=".4"/></radialGradient><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a8ff" stop-opacity=".9"/><stop offset="1" stop-color="#e6a8ff" stop-opacity="0"/></linearGradient><filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+      <g class="float"><ellipse cx="160" cy="76" rx="70" ry="44" fill="#d98bf0" opacity=".45" filter="url(#glw)"/><g class="tent" fill="none" stroke="url(#gT)" stroke-width="3" stroke-linecap="round"><path d="M112 96q-8 30 4 56t-2 46"/><path d="M132 98q8 30-4 58t6 40"/><path d="M188 98q-8 32 4 58t-2 42"/><path d="M208 96q8 30-4 56t4 44"/></g><g class="tent" fill="none" stroke="#f5c6ff" stroke-width="8" opacity=".5" stroke-linecap="round"><path d="M150 98q-10 26 2 48 10 18-2 36"/><path d="M170 98q10 26-2 48-10 18 2 30"/></g><path d="M98 98Q96 34 160 32 224 34 222 98 206 90 192 98 176 90 160 98 144 90 128 98 112 90 98 98Z" fill="url(#gJ)"/><path d="M118 66Q130 44 156 40" stroke="#fff" stroke-width="4" opacity=".55" fill="none" stroke-linecap="round"/><path d="M138 72q5-6 10 0m24 0q5-6 10 0M148 82q12 9 24 0" stroke="#5a2a80" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <g class="bob"><rect x="224" y="26" width="78" height="30" rx="15" fill="#fff"/><path d="M243 36c-2.5-3-7.5-1-6.5 3 .8 3 6.5 7 6.5 7s5.7-4 6.5-7c1-4-4-6-6.5-3Z" fill="#ff4d6d"/><text x="256" y="46" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#0b1418">48k</text></g><g class="bob2"><rect x="16" y="46" width="92" height="30" rx="15" fill="#7CF2C0"/><text x="62" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#02221a">+300% ↑</text></g></svg></figure>
+      <div class="bd"><span class="tag">Specie n. 03 · urticante</span><span class="lat">Medusa viralis</span><h3>La medusa</h3><q>Questa azione farà +300%. Link in bio.</q><dl><dt>Habitat</dt><dd>Social e video da trenta secondi</dd><dt>Si nutre di</dt><dd>Like e la tua paura di restare fuori</dd><dt>Pericolo</dt><dd><span class="risk"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="vh">3 su 5</span> e non ha cervello</dd></dl></div></article>
+  </div>
+  <div class="compass">
+    <svg id="rose" viewBox="-150 -150 300 300" role="img" aria-label="La bussola di Binnacle"></svg>
+    <div><span class="tag">Il nostro strumento</span><h3>Binnacle è la bussola. <em>Non vende, non indovina.</em></h3>
+      <p class="lead">La binnacle, in italiano chiesuola, è la custodia che protegge la bussola di bordo dal vento e dal mare. Noi facciamo lo stesso con i numeri: li prendiamo dai bilanci ufficiali e ti mostriamo come leggerli. La rotta la decidi tu.</p>
+      <div class="pil"><div><b>Solo dati ufficiali</b><span>Bilanci 10-K depositati alla SEC. Nessuna stima di terzi.</span></div><div><b>Un metodo verificabile</b><span>Ogni numero riporta alla riga del bilancio da cui nasce.</span></div><div><b>Nessun conflitto</b><span>Nessun prodotto da vendere, nessuna commissione, nessun segnale.</span></div></div></div>
   </div>
 </div></section>
 
@@ -268,18 +287,164 @@ const eur = x => x.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €
 const usd = x => '$' + x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* cannocchiale: segue il puntatore sul mare */
-const sv = document.querySelector('#sup svg'), cs = ['hole', 'hole2', 'rim', 'rim2'].map($), body = $('body');
-let cx = innerWidth > 900 ? 1170 : 1060, cy = 470, tx = cx, ty = cy, raf = 0;
-const put = () => { cs.forEach(c => { c.setAttribute('cx', cx); c.setAttribute('cy', cy); }); body.setAttribute('transform', `translate(${cx - 1060} ${cy - 470})`); };
-const glide = () => { cx += (tx - cx) * .12; cy += (ty - cy) * .12; put(); if (Math.abs(tx - cx) + Math.abs(ty - cy) > .5) raf = requestAnimationFrame(glide); else raf = 0; };
-put();
-sv.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse') return;
-  const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
-  tx = Math.min(Math.max(q.x, 260), 1400); ty = Math.min(Math.max(q.y, 260), 700);
-  if (still) { cx = tx; cy = ty; put(); } else if (!raf) raf = requestAnimationFrame(glide);
-});
+/* binocolo: il mare in WebGL, la nebbia si apre solo nelle lenti */
+const sup = $('sup'), cv = $('sea'), hud = $('hud');
+const FS = `precision highp float;
+uniform vec2 uRes,uL;uniform float uT,uR,uO,uLH,uA;
+const float HZ=.06;const vec3 GOLD=vec3(.95,.82,.55),MINT=vec3(.49,.95,.75);
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+float wav(vec2 q){return n2(q)*.55+n2(q*2.3+3.1)*.3+n2(q*5.1-1.7)*.15;}
+float beamAt(vec2 p){vec2 lamp=vec2(uLH,HZ+.185);float an=uT*.55;vec2 bd=normalize(vec2(cos(an),.07));vec2 v=p-lamp;float al=dot(v,bd),pe=abs(v.x*bd.y-v.y*bd.x);return al>0.?exp(-pow(pe/(.004+al*.11),2.))*exp(-al*1.1)*(.35+.65*abs(cos(an))):0.;}
+vec3 rockDef(int i){if(i==0)return vec3(-.72,1.1,1.1);if(i==1)return vec3(.16,1.6,.8);if(i==2)return vec3(-.2,2.4,1.4);if(i==3)return vec3(.74,.95,.8);return vec3(-.42,3.,1.);}
+vec3 scene(vec2 p,float rv){
+ float t=uT;vec3 col;vec2 moon=vec2(-uA*.5,.3);float dm=length(p-moon);
+ vec2 lamp=vec2(uLH,HZ+.185);float an=t*.55;float flash=pow(max(0.,sin(an)),24.);
+ if(p.y>HZ){
+  float k=clamp((p.y-HZ)/(.5-HZ),0.,1.);
+  col=mix(vec3(.06,.19,.23),vec3(.006,.03,.045),pow(k,.55));
+  float c=fbm(p*vec2(1.8,6.)+vec2(t*.012,0.));
+  col=mix(col,vec3(.11,.23,.26),smoothstep(.45,.8,c)*.55*(1.-k*.6));
+  vec2 g=floor(p*150.);float s=h21(g);
+  if(s>.986){vec2 f=fract(p*150.)-.5;col+=vec3(.85,.9,.95)*smoothstep(.15,0.,length(f))*(.55+.45*sin(t*1.7+s*90.))*k;}
+  col=mix(col,vec3(.98,.95,.86),smoothstep(.04,.037,dm));
+ }else{
+  float dz=HZ-p.y,z=.1/dz;vec2 w=vec2(p.x*z,z);
+  vec2 q=w*vec2(2.2,4.5)+vec2(t*.12,-t*.35);
+  float e=.08,h0=wav(q),hx=wav(q+vec2(e,0.));
+  float gx=(h0-hx)/e;
+  float fr=pow(1.-clamp(dz*2.6,0.,1.),4.);
+  col=mix(vec3(.008,.045,.06),vec3(.07,.21,.25),fr)*(.75+.5*h0);
+  float cm=exp(-pow((p.x-moon.x+gx*.03*dz)/(.012+dz*.35),2.));
+  float sp=smoothstep(.55,.85,h0+.35*n2(q*3.7+t));
+  col+=vec3(1.,.95,.82)*cm*(.06+sp*.85);
+  col+=GOLD*exp(-pow((p.x-uLH+gx*.01*dz)/(.006+dz*.1),2.))*(.05+.5*flash)*sp*1.4;
+  float s=(z-.18)/3.07;
+  if(s>0.&&s<1.){
+   float rx=mix(-.34,uLH*3.3,s)+.24*sin(s*7.)*(1.-s),dw=abs(w.x-rx);
+   float dash=step(.42,fract(s*30.-t*.45));
+   col=mix(col,MINT,rv*smoothstep(.016,.006,dw)*dash);
+   col+=MINT*rv*exp(-dw/.05)*.2;
+  }
+ }
+ for(int i=0;i<5;i++){
+  vec3 r=rockDef(i);float s=.1/r.y,bx=r.x*uA,by=HZ-s,u=(p.x-bx)/(r.z*s);
+  if(abs(u)<1.){
+   float top=by+s*(.55+.3*n2(vec2(u*3.+float(i)*7.,1.)))*(1.-u*u)*1.3;
+   if(p.y<top&&p.y>by-.002){float lit=smoothstep(.3,-.7,u)*smoothstep(top-.25*s,top,p.y);col=vec3(.012,.035,.045)+vec3(.14,.17,.18)*lit*.6;}
+   col+=vec3(.55,.72,.72)*exp(-pow((p.y-by)/(.002+s*.012),2.))*(1.-u*u)*n2(vec2(p.x*300.,t*3.))*.7;
+  }
+ }
+ for(int i=0;i<3;i++){
+  float fi=float(i),z=.9+fi*.55,s=.14/z;
+  vec2 b=vec2((mod(t*.02*(1.+fi*.35)+fi*.83,2.8)-1.4)*uA,HZ-.1/z);
+  vec2 u=(p-b)/s;u.x=-u.x;
+  if(u.y>0.&&u.y<.3){float k=u.y/.3,l=-.13+.19*pow(k,.75),rr=.1-.04*k-.03*sin(k*3.14);if(u.x>l&&u.x<rr)col=vec3(.02,.05,.06)+vec3(.08,.1,.1)*smoothstep(l+.03,l,u.x);}
+  col+=vec3(.5,.65,.65)*exp(-pow(u.y/.012,2.))*smoothstep(.9,.0,u.x)*step(-.15,u.x)*.35;
+ }
+ float hx=p.x-uLH;
+ float ht=HZ+.035*(1.-pow(hx/.24,2.))+.006*n2(vec2(p.x*60.,0.));
+ if(abs(hx)<.24&&p.y<ht&&p.y>HZ-.012)col=vec3(.01,.03,.04)+vec3(.05,.07,.07)*smoothstep(ht-.01,ht,p.y);
+ float b0=HZ+.03,tp=HZ+.165,ky=(p.y-b0)/(tp-b0);
+ if(ky>0.&&ky<1.){float hw=mix(.013,.0085,ky);if(abs(hx)<hw){float band=step(.5,fract(ky*4.));col=mix(vec3(.62,.64,.62),vec3(.5,.13,.1),band*.85)*(.25+.75*smoothstep(hw,-hw,hx))*.7;}}
+ if(abs(hx)<.0105&&p.y>tp&&p.y<tp+.022)col=GOLD*(1.1+flash);
+ if(p.y>tp+.022&&p.y<tp+.036&&abs(hx)<.012*(1.-(p.y-tp-.022)/.014))col=vec3(.02,.06,.07);
+ col+=GOLD*(beamAt(p)*.55+exp(-length(p-lamp)*30.)*(.25+1.6*flash));
+ col+=vec3(1.,.95,.85)*(.16*exp(-dm*10.)+.05*exp(-dm*3.));
+ return col;
+}
+void main(){
+ vec2 fc=gl_FragCoord.xy,p=(fc-.5*uRes)/uRes.y;
+ float d=min(length(fc-uL+vec2(uO,0.)),length(fc-uL-vec2(uO,0.)));
+ float rv=1.-smoothstep(uR-2.5,uR,d);
+ vec2 lc=(uL-.5*uRes)/uRes.y;
+ vec3 col=scene(mix(p,lc+(p-lc)/1.3,rv),rv);
+ float f=fbm(p*vec2(1.4,3.6)+vec2(uT*.02,uT*.006)),f2=fbm(p*vec2(3.2,6.)-vec2(uT*.035,0.));
+ float dens=clamp(.4+.9*f*f2+.22*exp(-abs(p.y-HZ)*7.),0.,.9);
+ vec3 fogc=mix(vec3(.1,.17,.19),vec3(.33,.43,.44),f)+GOLD*beamAt(p)*.7;
+ col=mix(col,fogc,dens*(1.-rv));
+ col*=1.-.8*smoothstep(uR+18.,uR,d)*(1.-rv);
+ col*=mix(1.,.45,smoothstep(uR*.45,uR,d)*rv);
+ col+=GOLD*.4*exp(-pow((d-uR+1.)/1.3,2.));
+ vec2 uv=fc/uRes;col*=1.-.45*pow(length(uv-.5)*1.2,2.5);
+ col+=(h21(fc+fract(uT)*100.)-.5)*.025;
+ gl_FragColor=vec4(col,1.);
+}`;
+const gl = cv.getContext('webgl', { antialias: false, alpha: false });
+let prog = null;
+if (gl) {
+  const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(o)); return null; } return o; };
+  const v = sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'), f = sh(gl.FRAGMENT_SHADER, FS);
+  if (v && f) { prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.bindAttribLocation(prog, 0, 'a'); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
+}
+if (!prog) sup.classList.add('flat');
+else {
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['uRes', 'uT', 'uL', 'uR', 'uO', 'uLH', 'uA'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  let W, H, SC, A, LH, R, O, hw, hh, raf = 0, on = true, inside = false, last = performance.now(), lastMove = -1e9, txt = '';
+  const T0 = last, pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, tgt = { x: 0, y: 0 };
+  const faro = () => [W / 2 + LH * H, H * .4];
+  const m = n => n.toFixed(1);
+  function size() {
+    W = cv.clientWidth; H = cv.clientHeight; SC = Math.min(devicePixelRatio || 1, W * H > 1.2e6 ? 1 : 1.5);
+    cv.width = Math.round(W * SC); cv.height = Math.round(H * SC); gl.viewport(0, 0, cv.width, cv.height);
+    A = W / H / 2; LH = Math.min(A * .62, A - .1); R = Math.max(78, Math.min(190, Math.min(W, H) * .2)); O = R * .62; hw = R + O; hh = R;
+    let tp = '', mil = '';
+    for (let d = 0; d <= 360; d += 5) tp += `<path d="M${d * 4} ${d % 10 ? 5 : 0}V10"/>` + (d % 10 ? '' : `<text x="${d * 4}" y="-4">${String(d % 360).padStart(3, '0')}</text>`);
+    for (let i = -4; i <= 4; i++) if (i) mil += `M${m(i * R * .08)} -3V3`;
+    const y0 = R * .36;
+    hud.style.width = 2 * hw + 'px'; hud.style.height = 2 * hh + 'px';
+    hud.innerHTML = `<svg viewBox="${m(-hw)} ${m(-hh)} ${m(2 * hw)} ${m(2 * hh)}"><g class="ret"><path d="M${m(-R * .36)} 0H-10M10 0H${m(R * .36)}M0 ${m(-R * .26)}V-10M0 10V${m(R * .26)}${mil}"/><circle r="2"/></g><text id="hr" y="${m(-R * .56)}"></text><clipPath id="hc"><rect x="${m(-R * .5)}" y="${m(y0)}" width="${m(R)}" height="28"/></clipPath><g clip-path="url(#hc)"><g id="tape"><g transform="translate(0 ${m(y0 + 15)})">${tp}</g></g></g><path d="M0 ${m(y0 + 27)}l-4 5h8Z" fill="#F2D28B"/></svg>`;
+    txt = '';
+  }
+  function draw(t, x, y) {
+    gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uT, t);
+    gl.uniform2f(U.uL, x * SC, (H - y) * SC); gl.uniform1f(U.uR, R * SC); gl.uniform1f(U.uO, O * SC);
+    gl.uniform1f(U.uLH, LH); gl.uniform1f(U.uA, A);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    hud.style.transform = `translate3d(${x - hw}px,${y - hh}px,0)`;
+    const b = 25 + x / W * 80, [fx, fy] = faro(), n = (Math.hypot(x - fx, y - fy) / H * 6 + .3).toFixed(1).replace('.', ',');
+    $('tape').setAttribute('transform', `translate(${m(-b * 4)} 0)`);
+    const s = `RLV ${String(Math.round(b)).padStart(3, '0')}° · FARO ${n} MN`; if (s !== txt) { txt = s; $('hr').textContent = s; }
+  }
+  function frame(now) {
+    raf = 0; if (!on) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const t = still ? 6 : (now - T0) / 1000;
+    if (!inside && now - lastMove > 2500) { const [fx, fy] = faro(); tgt.x = fx - R * .35 - (.5 + .5 * Math.sin(t * .2)) * W * .2; tgt.y = fy + Math.sin(t * .31) * H * .05; }
+    if (still) { pos.x = tgt.x; pos.y = tgt.y; } else { const K = 26, C = 2 * Math.sqrt(K); for (const a of ['x', 'y']) { vel[a] += ((tgt[a] - pos[a]) * K - vel[a] * C) * dt; pos[a] += vel[a] * dt; } }
+    const sw = still ? 0 : 1; draw(t, pos.x + Math.sin(t * .9) * 2.5 * sw, pos.y + Math.cos(t * 1.3) * 2 * sw);
+    if (!still) raf = requestAnimationFrame(frame);
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const aim = e => { const r = sup.getBoundingClientRect(); tgt.x = Math.min(W - 20, Math.max(20, e.clientX - r.left)); tgt.y = Math.min(H - 20, Math.max(60, e.clientY - r.top)); lastMove = performance.now(); if (still) go(); };
+  sup.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') inside = true; aim(e); });
+  sup.addEventListener('pointerdown', aim);
+  sup.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') inside = false; });
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { last = performance.now(); go(); } }).observe(sup);
+  addEventListener('resize', () => { size(); go(); });
+  size(); { const [fx, fy] = faro(); pos.x = tgt.x = fx - R * .35; pos.y = tgt.y = fy; } go();
+}
+
+/* la bussola: rosa dei venti incisa */
+{
+  const P = (a, len, w, l, d) => `<g transform="rotate(${a})"><path d="M0 0L${-w} 0L0 ${-len}Z" fill="${l}"/><path d="M0 0L${w} 0L0 ${-len}Z" fill="${d}"/></g>`;
+  let tk = '', rs = '';
+  for (let d = 0; d < 360; d += 2) { const a = d * Math.PI / 180, x = Math.sin(a), y = -Math.cos(a), r1 = d % 30 ? (d % 10 ? 121 : 117) : 113; tk += `<line x1="${(x * 125).toFixed(1)}" y1="${(y * 125).toFixed(1)}" x2="${(x * r1).toFixed(1)}" y2="${(y * r1).toFixed(1)}" stroke-width="${d % 30 ? .8 : 1.6}"/>`; if (d % 30 === 0 && d % 90) tk += `<text transform="rotate(${d}) translate(0 -101)">${d}</text>`; }
+  for (let a = 11.25; a < 360; a += 22.5) rs += P(a, 48, 6, '#3d6d68', '#1f4a46');
+  for (let a = 45; a < 360; a += 90) rs += P(a, 68, 10, '#E8F1EE', '#8fa8a2');
+  for (let a = 0; a < 360; a += 90) rs += P(a, 86, 13, '#F7DFA0', '#b48a42');
+  $('rose').innerHTML = `<defs><radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbeab8"/><stop offset=".45" stop-color="#cfa75c"/><stop offset="1" stop-color="#6e5020"/></radialGradient><radialGradient id="dial" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#123a3a"/><stop offset="1" stop-color="#06171b"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <circle r="146" fill="url(#brass)"/><circle r="139" fill="none" stroke="#5a4018" stroke-width="1.5"/><circle r="132" fill="url(#dial)"/>
+  <g id="card"><g stroke="#F2D28B" opacity=".85">${tk}</g><circle r="92" fill="none" stroke="#F2D28B" stroke-opacity=".25"/><circle r="64" fill="none" stroke="#F2D28B" stroke-opacity=".18"/>${rs}
+  ${['N', 'E', 'S', 'O'].map((c, i) => `<text transform="rotate(${i * 90}) translate(0 -96)" fill="${i ? '#F7DFA0' : '#FF7A45'}" font-family="Instrument Serif,Georgia,serif" font-size="22" text-anchor="middle" dy="7">${c}</text>`).join('')}</g>
+  <path d="M0 -146l-7 -2h14Z" fill="#FF7A45"/><path d="M0-140l-6 14h12Z" fill="#FF7A45"/>
+  <circle r="11" fill="url(#brass)" stroke="#5a4018"/><circle r="3.5" fill="#1a1206"/><circle r="132" fill="url(#glass)"/>`;
+  $('rose').querySelectorAll('#card > g:first-child text').forEach(t => { t.setAttribute('fill', '#F2D28B'); t.setAttribute('stroke', 'none'); t.setAttribute('font-size', '9'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-family', 'Inter,sans-serif'); });
+}
 
 /* profondimetro */
 const mt = $('mt');
