@@ -217,6 +217,42 @@ h1,h2{text-wrap:balance}
 .lane .w{border-radius:10px;background:linear-gradient(90deg,#0d3d49,#0a303b);box-shadow:inset 0 0 0 1px #ffffff12}
 .lane .w::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,#ffffff1f 0 6px,transparent 6px 14px)}
 .boat{z-index:1}
+/* quanto vale: scenari, bilancia, sensibilità */
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.pre button{min-height:40px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--soft);font:500 14px var(--f);cursor:pointer}
+.pre button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#F2D28B14}
+.scale{width:100%;max-width:360px;display:block;margin:14px auto 0;overflow:visible}
+.scale text{font:600 12px var(--f);fill:var(--soft)}
+#beam{transform-origin:160px 40px}
+@media(prefers-reduced-motion:no-preference){#beam,#plL,#plR{transition:transform .9s cubic-bezier(.3,1.5,.5,1)}}
+.sens{margin-top:56px}
+.sens h3{font:500 clamp(24px,2.6vw,32px)/1.1 var(--h);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:minmax(76px,auto) repeat(5,minmax(0,1fr));gap:6px;margin-top:18px;font-variant-numeric:tabular-nums}
+.grid div{padding:14px 6px;border-radius:12px;text-align:center;font:500 15px var(--h)}
+.grid .sh{color:var(--soft);font:500 12px var(--f);padding:6px 4px;display:flex;align-items:center;justify-content:center}
+.grid .c{background:#ffffff08;border:1px solid #ffffff0d}
+.grid .g2{background:#7CF2C030;color:#c9fbe6}.grid .g1{background:#7CF2C014}.grid .b{background:#FF7A4524;color:#ffc6ad}
+.grid .hd{flex-direction:column;gap:2px;font-size:11px;line-height:1.2}
+.grid .me{outline:2px solid var(--gold);outline-offset:-2px}
+@media(max-width:640px){.grid div{font-size:12px;padding:10px 2px}.grid{gap:4px;grid-template-columns:minmax(52px,auto) repeat(5,minmax(0,1fr))}}
+/* stacchi tra le sezioni */
+#l1{background:#0b3440}#l2{background:#072a35}#l3{background:#05202a}#l4{background:#04161e}#l5{background:#030f15}#fondo{background:#020a0f}
+.lv{overflow:clip}
+.lv>.in{position:relative;z-index:1}
+.sep{position:absolute;left:0;right:0;top:-1px;height:clamp(40px,6vw,90px);pointer-events:none;overflow:hidden}
+.sep svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:no-preference){.sep .wv{animation:sw 14s linear infinite}.sep .wv2{animation:sw 23s linear infinite reverse}}
+@keyframes sw{to{transform:translateX(-360px)}}
+.lv[data-mark]::after{content:attr(data-mark);position:absolute;right:max(3vw,10px);top:clamp(14px,2vw,30px);font:500 clamp(64px,11vw,170px)/1 var(--h);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px #ffffff10;pointer-events:none;white-space:nowrap}
+#l1 .bub{background:repeating-linear-gradient(100deg,#ffffff0b 0 3%,transparent 3% 11%);-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
+#l2 .bub{background:radial-gradient(60% 40% at 18% 0%,#7cf2c016,transparent 70%),radial-gradient(50% 35% at 88% 12%,#7DB8F214,transparent 70%)}
+#l3 .bub{background-image:radial-gradient(2px 2px at 10% 20%,#7cf2c0aa,transparent),radial-gradient(2px 2px at 30% 70%,#7cf2c088,transparent),radial-gradient(3px 3px at 55% 35%,#7cf2c066,transparent),radial-gradient(2px 2px at 75% 80%,#7cf2c0aa,transparent),radial-gradient(2px 2px at 90% 15%,#7cf2c077,transparent),radial-gradient(2px 2px at 45% 92%,#7cf2c088,transparent);background-size:600px 500px}
+#l4 .bub{background-image:radial-gradient(1.5px 1.5px at 20% 30%,#ffffff66,transparent),radial-gradient(1px 1px at 60% 10%,#ffffff55,transparent),radial-gradient(1.5px 1.5px at 80% 60%,#ffffff44,transparent),radial-gradient(1px 1px at 40% 80%,#ffffff66,transparent);background-size:300px 300px}
+#l5 .bub{background:radial-gradient(45% 35% at 72% 100%,#F2D28B16,transparent 70%)}
+@media(prefers-reduced-motion:no-preference){#l1 .bub{animation:rays 18s ease-in-out infinite alternate}#l3 .bub{animation:up 50s linear infinite}#l4 .bub{animation:snow 34s linear infinite}}
+@keyframes rays{to{background-position:140px 0}}
+@keyframes up{to{background-position:0 -500px}}
+@keyframes snow{to{background-position:40px 300px}}
 </style>
 </head>
 <body>
@@ -283,24 +319,31 @@ h1,h2{text-wrap:balance}
   <p class="note">Rendimenti annui composti. Buffett: circa 19,8% l’anno 1965–2023 (Berkshire Hathaway, lettera agli azionisti 2023). S&amp;P 500: circa 10% l’anno nel lungo periodo, dividendi inclusi. Gli altri sono ipotesi di esempio, come le commissioni dell’1,8% l’anno: cambiali. I rendimenti passati non garantiscono quelli futuri.</p>
 </div></section>
 
-<section class="lv" id="l3" data-d="200"><div class="bub"></div><div class="in two">
+<section class="lv" id="l3" data-d="200"><div class="bub"></div><div class="in">
+ <div class="two">
   <div>
     <span class="depth">−200 m · quanto vale davvero?</span>
     <h2>Rispondi a tre domande. <em>Il valore lo calcoli tu.</em></h2>
     <div class="pick" id="pick" role="group" aria-label="Scegli l'azienda"></div>
+    <div class="pre" id="pre" role="group" aria-label="Parti da uno scenario"><button data-k="pru" aria-pressed="false">Prudente</button><button data-k="bil" aria-pressed="true">Dai bilanci</button><button data-k="ott" aria-pressed="false">Ottimista</button></div>
     <div class="q"><label for="q1">Quanto cresceranno le vendite ogni anno, per 5 anni? <output id="o1"></output></label><small>Poi la crescita rallenta fino al ritmo dell’economia.</small><input type="range" id="q1" min="0" max="20" step=".5"></div>
     <div class="q"><label for="q2">Quanto guadagnerà su ogni 100 € venduti? <output id="o2"></output></label><small>Il margine operativo a regime.</small><input type="range" id="q2" min="2" max="60" step=".5"></div>
     <div class="q"><label for="q3">Quanto vuoi guadagnare tu, per correre il rischio? <output id="o3"></output></label><small>Il rendimento che chiedi ogni anno. Più rischio, più chiedi.</small><input type="range" id="q3" min="5" max="15" step=".25"></div>
-    <button class="btn" id="reset">Riparti dai dati del bilancio</button>
   </div>
-  <div class="vbox" aria-live="polite">
+  <div class="vbox">
     <span class="depth" id="vco"></span>
     <div>Per le tue risposte vale</div>
     <div class="vbig" id="vv"></div>
-    <div class="verd" id="vd"></div>
-    <div class="gauge"><i id="gp" data-l="prezzo"></i><i class="v" id="gv" data-l="il tuo valore"></i></div>
-    <p class="note">Modello a flussi di cassa a 10 anni (Damodaran) con le ipotesi di partenza prese dai 10-K. Un esercizio, non un consiglio.</p>
+    <div class="verd" id="vd" aria-live="polite"></div>
+    <svg class="scale" viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeab8"/><stop offset="1" stop-color="#9a7431"/></linearGradient></defs>
+      <path d="M118 194h84l-14-14h-56Z" fill="url(#gB)"/><rect x="157" y="44" width="6" height="138" rx="2" fill="url(#gB)"/>
+      <g id="beam"><rect x="44" y="37" width="232" height="6" rx="3" fill="url(#gB)"/></g><circle cx="160" cy="40" r="8" fill="url(#gB)" stroke="#6e5020"/>
+      <g id="plL"><path d="M60 40 32 116M60 40 88 116" stroke="#F2D28B99"/><path d="M22 116h76q-6 16-38 16t-38-16Z" fill="#9FB6B0"/><text id="lp" x="60" y="152" text-anchor="middle"></text></g>
+      <g id="plR"><path d="M260 40 232 116M260 40 288 116" stroke="#F2D28B99"/><path d="M222 116h76q-6 16-38 16t-38-16Z" fill="#F2D28B"/><text id="lv" x="260" y="152" text-anchor="middle"></text></g></svg>
+    <p class="note">Se il piatto del valore pesa più del prezzo, il mercato te la vende a sconto. Modello a flussi di cassa a 10 anni (Damodaran) con le ipotesi di partenza prese dai 10-K. Un esercizio, non un consiglio.</p>
   </div>
+ </div>
+ <div class="sens"><h3>E se sbagli un po’? <em>Ecco quanto cambia.</em></h3><p class="note">Righe: crescita delle vendite. Colonne: margine. Al centro, con il bordo, le tue risposte. Verde: il valore supera il prezzo di oggi. Arancio: il prezzo è più alto.</p><div class="grid" id="grid"></div></div>
 </div></section>
 
 <section class="lv" id="l4" data-d="500"><div class="bub"></div><div class="in">
@@ -586,25 +629,47 @@ rest();
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .35 }).observe($('race'));
 
 /* gioco del valore */
-let cur = Object.keys(C)[0];
+let cur = Object.keys(C)[0], shown = 0, twn = 0;
 $('pick').innerHTML = Object.keys(C).map(t => `<button data-t="${E(t)}" aria-pressed="${t === cur}">${E(C[t].nome)}</button>`).join('');
-const fill = () => { const g = C[cur].g; $('q1').value = (g.g1 * 100).toFixed(1); $('q2').value = (g.margine_target * 100).toFixed(1); $('q3').value = (g.wacc * 100).toFixed(2); val(); };
-function val() {
-  const c = C[cur], a = Object.assign({}, c.g);
-  a.g1 = a.g2_5 = $('q1').value / 100; a.margine_target = $('q2').value / 100; a.wacc = $('q3').value / 100;
-  $('o1').textContent = (+$('q1').value).toLocaleString('it-IT') + '%'; $('o2').textContent = (+$('q2').value).toLocaleString('it-IT') + ' €'; $('o3').textContent = (+$('q3').value).toLocaleString('it-IT') + '%';
-  let r; try { r = ginzu(a) } catch (e) { r = null }
-  $('vco').textContent = c.nome + ' · prezzo di oggi ' + usd(c.prezzo);
-  if (!r || !isFinite(r.vps) || r.vps <= 0) { $('vv').textContent = 'n.d.'; $('vd').textContent = 'Con queste risposte il modello non dà un valore.'; return; }
-  $('vv').textContent = usd(r.vps);
-  const k = c.prezzo / r.vps;
-  $('vd').textContent = k < 0.8 ? 'Il mercato la vende a sconto: costa il ' + Math.round((1 - k) * 100) + '% meno del tuo valore.' : k > 1.25 ? 'Il mercato è più ottimista di te: costa il ' + Math.round((k - 1) * 100) + '% in più.' : 'Il prezzo è vicino al tuo valore.';
-  const mx = Math.max(c.prezzo, r.vps) * 1.25, pos = x => Math.min(98, x / mx * 100) + '%';
-  $('gp').style.left = pos(c.prezzo); $('gv').style.left = pos(r.vps);
+const base = () => { const g = C[cur].g; return [g.g1 * 100, g.margine_target * 100, g.wacc * 100]; };
+const PRE = { pru: b => [Math.max(0, b[0] - 3), b[1] * .8, b[2] + 1], bil: b => b, ott: b => [b[0] + 3, b[1] * 1.15, Math.max(5, b[2] - .5)] };
+const pres = k => document.querySelectorAll('#pre button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+const setQ = (k) => { const q = PRE[k](base()); $('q1').value = q[0].toFixed(1); $('q2').value = q[1].toFixed(1); $('q3').value = q[2].toFixed(2); pres(k); val(); };
+const vAt = (g, m, w) => { const a = Object.assign({}, C[cur].g, { g1: g / 100, g2_5: g / 100, margine_target: m / 100, wacc: w / 100 }); try { const r = ginzu(a); return r && isFinite(r.vps) && r.vps > 0 ? r.vps : null; } catch (e) { return null; } };
+const pc = x => (+x).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%';
+function tween(v) { cancelAnimationFrame(twn); const s = shown || v, t0 = performance.now(); const f = n => { const p = still ? 1 : Math.min(1, (n - t0) / 450); shown = s + (v - s) * (1 - (1 - p) ** 3); $('vv').textContent = usd(shown); if (p < 1) twn = requestAnimationFrame(f); }; twn = requestAnimationFrame(f); }
+function scale(k) { const a = Math.max(-1, Math.min(1, k)) * 14, dy = Math.sin(a * Math.PI / 180) * 100; $('beam').style.transform = `rotate(${a.toFixed(2)}deg)`; $('plL').style.transform = `translate(0px,${(-dy).toFixed(1)}px)`; $('plR').style.transform = `translate(0px,${dy.toFixed(1)}px)`; }
+function sens(q1, q2, q3) {
+  const p = C[cur].prezzo, G = [4, 2, 0, -2, -4], M = [-10, -5, 0, 5, 10];
+  let h = '<div class="sh hd"><span>margine →</span><span>crescita ↓</span></div>' + M.map(m => `<div class="sh">${pc(Math.max(1, q2 + m))}</div>`).join('');
+  G.forEach(g => { const gg = Math.max(0, q1 + g); h += `<div class="sh">${pc(gg)}</div>` + M.map(m => { const v = vAt(gg, Math.max(1, q2 + m), q3), r = v ? v / p : 0; return `<div class="c ${r >= 1.25 ? 'g2' : r >= 1 ? 'g1' : r >= .8 ? '' : 'b'}${g === 0 && m === 0 ? ' me' : ''}">${v ? '$' + Math.round(v).toLocaleString('it-IT', { useGrouping: 'always' }) : 'n.d.'}</div>`; }).join(''); });
+  $('grid').innerHTML = h;
 }
-$('pick').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; cur = b.dataset.t; document.querySelectorAll('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b)); fill(); });
-['q1', 'q2', 'q3'].forEach(id => $(id).addEventListener('input', val));
-$('reset').addEventListener('click', fill); fill();
+function val() {
+  const c = C[cur], q1 = +$('q1').value, q2 = +$('q2').value, q3 = +$('q3').value;
+  $('o1').textContent = pc(q1); $('o2').textContent = q2.toLocaleString('it-IT') + ' €'; $('o3').textContent = pc(q3);
+  $('vco').textContent = c.nome + ' · prezzo di oggi ' + usd(c.prezzo); $('lp').textContent = 'prezzo ' + usd(c.prezzo);
+  const v = vAt(q1, q2, q3); sens(q1, q2, q3);
+  if (!v) { cancelAnimationFrame(twn); shown = 0; $('vv').textContent = 'n.d.'; $('vd').textContent = 'Con queste risposte il modello non dà un valore.'; $('lv').textContent = ''; scale(-1); return; }
+  tween(v); $('lv').textContent = 'valore ' + usd(v);
+  const k = c.prezzo / v;
+  $('vd').textContent = k < 0.8 ? 'Il mercato la vende a sconto: costa il ' + Math.round((1 - k) * 100) + '% meno del tuo valore.' : k > 1.25 ? 'Il mercato è più ottimista di te: costa il ' + Math.round((k - 1) * 100) + '% in più.' : 'Il prezzo è vicino al tuo valore.';
+  scale((v - c.prezzo) / Math.max(v, c.prezzo));
+}
+$('pick').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; cur = b.dataset.t; document.querySelectorAll('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b)); setQ('bil'); });
+$('pre').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) setQ(b.dataset.k); });
+['q1', 'q2', 'q3'].forEach(id => $(id).addEventListener('input', () => { pres(''); val(); }));
+setQ('bil');
+
+/* stacchi a onda tra le sezioni */
+{
+  const F = { l1: '#020c12', l2: '#0b3440', l3: '#072a35', l4: '#05202a', l5: '#04161e', fondo: '#030f15' };
+  const seg = (a, b) => { let d = ''; for (let x = 1800, k = 0; x > 0; x -= 180, k ^= 1) d += `Q${x - 90} ${k ? a + b : a - b} ${x - 180} ${a}`; return d; };
+  document.querySelectorAll('.lv').forEach(s => {
+    const c = F[s.id]; if (!c) return; if (s.id !== 'fondo') s.dataset.mark = '−' + s.dataset.d + ' m';
+    s.insertAdjacentHTML('afterbegin', `<div class="sep" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><g class="wv2"><path d="M0 0H1800V48${seg(48, 14)}Z" fill="${c}" opacity=".55"/></g><g class="wv"><path d="M0 0H1800V34${seg(34, 12)}Z" fill="${c}"/><path d="M1800 34${seg(34, 12)}" fill="none" stroke="#7CF2C0" stroke-opacity=".28" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></svg></div>`);
+  });
+}
 
 /* velo sui dati */
 $('veil').innerHTML = Object.keys(C).slice(0, 3).map(t => { const c = C[t], mx = Math.max(...c.roic.map(x => Math.min(x, 1)), .01);
