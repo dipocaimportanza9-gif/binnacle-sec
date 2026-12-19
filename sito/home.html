@@ -108,7 +108,7 @@ header nav a.on{background:var(--mint);color:#02221a;font-weight:600}
 .ctl label b{color:var(--ink);font:600 20px var(--h)}
 input[type=range]{width:100%;accent-color:var(--mint);height:44px}
 .race{display:grid;gap:10px}
-.lane{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px;align-items:center}
+.lane{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:14px;align-items:center}
 .lane .who{font-size:15px;line-height:1.3}
 .lane .who small{display:block;color:var(--soft);font-size:13px}
 .lane .w{position:relative;height:46px;border-radius:12px;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 10%),linear-gradient(90deg,#0e4250,#0a3340)}
@@ -118,9 +118,28 @@ input[type=range]{width:100%;accent-color:var(--mint);height:44px}
 .boat.lo{flex-direction:row-reverse;transform:translate(calc(-100% + 20px),-50%)}
 .lane.top .who{color:var(--gold)}
 .lane.bad .boat span{color:var(--coral)}
-.rate{width:76px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font:14px var(--f)}
+.rate{width:62px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font:14px var(--f)}
 @media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 22px}
+.sw{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft);cursor:pointer;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--coral)}
+.yr{margin-left:auto;display:flex;align-items:baseline;gap:8px;color:var(--soft);font-size:14px}
+.yr b{font:500 44px/1 var(--h);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.lane .w::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#ffffff0d 0 2px,transparent 2px 36px)}
+@media(prefers-reduced-motion:no-preference){.race.run .w::before{animation:wv .5s linear infinite}}
+@keyframes wv{to{background-position:-36px 0}}
+.race.run .boat{transition:none}
+.boat svg{width:44px;height:32px;filter:drop-shadow(0 4px 6px #0007)}
+.who .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.lane.fee .w{height:84px}.lane.fee .boat{top:72%}.lane.fee .boat.ghost{top:28%;opacity:.5}
+.boat.ghost span{font-weight:500;font-size:13px}
+.feebox{margin:18px 0 0;padding:16px 20px;border-radius:16px;border:1px solid #FF7A4566;background:#FF7A4512;font-size:16px;max-width:none}
+.feebox b{color:var(--coral)}
+.chart{margin:30px 0 0;padding:22px;border-radius:22px;border:1px solid #ffffff1a;background:linear-gradient(180deg,#ffffff0a,#ffffff03)}
+.chart figcaption{font-size:14px;color:var(--soft);margin-bottom:10px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:13px var(--f);fill:var(--soft)}
 /* gioco del valore */
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .pick button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:500 15px var(--f);cursor:pointer}
@@ -223,13 +242,20 @@ h1,h2{text-wrap:balance}
 <section class="lv" id="l2" data-d="50"><div class="bub"></div><div class="in">
   <span class="depth">−50 m · la regata</span>
   <h2>Stessi soldi, stesso tempo. <em>Chi arriva più lontano?</em></h2>
-  <p class="lead">Scegli quanto investi e per quanti anni: ogni barca segue un modo diverso di investire. Puoi cambiare anche il rendimento di ciascuna.</p>
+  <p class="lead">Scegli quanto investi e per quanti anni, poi dai il via: ogni barca segue un modo diverso di investire. Puoi cambiare anche il rendimento di ciascuna.</p>
   <div class="ctl">
     <div><label for="amt">Investi <b id="amtv"></b></label><input type="range" id="amt" min="1000" max="100000" step="1000" value="10000"></div>
     <div><label for="yrs">Per <b id="yrsv"></b></label><input type="range" id="yrs" min="1" max="40" step="1" value="20"></div>
   </div>
+  <div class="bar">
+    <button class="btn on" id="go">Via!</button>
+    <label class="sw"><input type="checkbox" id="fee"> Mostra quanto costano le commissioni del fondo</label>
+    <div class="yr"><span>anno</span><b id="yr">0</b><span id="yrof"></span></div>
+  </div>
   <div class="race" id="race"></div>
-  <p class="note">Rendimenti annui composti. Buffett: circa 19,8% l’anno 1965–2023 (Berkshire Hathaway, lettera agli azionisti 2023). S&amp;P 500: circa 10% l’anno nel lungo periodo, dividendi inclusi. Gli altri sono ipotesi di esempio: cambiali. I rendimenti passati non garantiscono quelli futuri.</p>
+  <p class="feebox" id="feebox" hidden></p>
+  <figure class="chart"><figcaption>Come cresce ogni barca, anno per anno</figcaption><svg id="ch" viewBox="0 0 800 320" role="img" aria-label="Grafico della crescita del capitale, anno per anno, per ciascun modo di investire"></svg></figure>
+  <p class="note">Rendimenti annui composti. Buffett: circa 19,8% l’anno 1965–2023 (Berkshire Hathaway, lettera agli azionisti 2023). S&amp;P 500: circa 10% l’anno nel lungo periodo, dividendi inclusi. Gli altri sono ipotesi di esempio, come le commissioni dell’1,8% l’anno: cambiali. I rendimenti passati non garantiscono quelli futuri.</p>
 </div></section>
 
 <section class="lv" id="l3" data-d="200"><div class="bub"></div><div class="in two">
@@ -283,7 +309,7 @@ h1,h2{text-wrap:balance}
 const C = /*DATI*/;
 const $ = id => document.getElementById(id);
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const eur = x => x.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
+const eur = x => x.toLocaleString('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' }) + ' €';
 const usd = x => '$' + x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -452,17 +478,49 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('[data-d]').forEach(s => io.observe(s));
 
 /* regata */
-const B = [['Warren Buffett', 'Berkshire Hathaway, 1965–2023', 19.8], ['L’indice S&P 500', 'media di lungo periodo', 10], ['Ray Dalio', 'portafoglio bilanciato, ipotesi', 6], ['Un hedge fund', 'dopo le commissioni, ipotesi', 5], ['Il fondo della tua banca', 'dopo i costi, ipotesi', 3.5], ['Le Poste', 'buoni fruttiferi, ipotesi', 2.5], ['Il conto in banca', 'ipotesi', 0.5], ['Il pesce pagliaccio', 'trader della domenica, ipotesi', -4]];
-const boat = c => `<svg viewBox="0 0 34 28" aria-hidden="true"><path d="M2 20h30l-5 7H7Z" fill="${c}"/><path d="M16 20V1l12 17Z" fill="#E8F1EE"/><path d="M15 20V5L5 18Z" fill="#cfe0db"/></svg>`;
-$('race').innerHTML = B.map((b, i) => `<div class="lane${i === 0 ? ' top' : ''}${b[2] < 0 ? ' bad' : ''}"><div class="who">${b[0]} <input class="rate" id="r${i}" type="number" step="0.5" value="${b[2]}" aria-label="Rendimento annuo di ${b[0]} in percentuale"> %<small>${b[1]}</small></div><div class="w"><div class="boat" id="b${i}">${boat(b[2] < 0 ? '#FF7A45' : i === 0 ? '#F2D28B' : '#7CF2C0')}<span></span></div></div></div>`).join('');
-function race() {
-  const a = +$('amt').value, y = +$('yrs').value;
-  $('amtv').textContent = eur(a); $('yrsv').textContent = y === 1 ? '1 anno' : y + ' anni';
-  const v = B.map((b, i) => a * (1 + (parseFloat($('r' + i).value) || 0) / 100) ** y), mx = Math.max(...v, a);
-  v.forEach((x, i) => { const el = $('b' + i), pc = Math.max(2, x / mx * 96); el.style.left = pc + '%'; el.classList.toggle('lo', pc > 60); el.querySelector('span').textContent = eur(x); });
+const B = [['Warren Buffett', 'Berkshire Hathaway, 1965–2023', 19.8, '#F2D28B', 'y'], ['L’indice S&P 500', 'media di lungo periodo', 10, '#7CF2C0', 'b'], ['Ray Dalio', 'portafoglio bilanciato, ipotesi', 6, '#7DB8F2', 'b'], ['Un hedge fund', 'dopo le commissioni, ipotesi', 5, '#B79CF2', 'b'], ['Il fondo della tua banca', 'dopo i costi, ipotesi', 3.5, '#E8907A', 's'], ['Le Poste', 'buoni fruttiferi, ipotesi', 2.5, '#C9B48A', 'b'], ['Il conto in banca', 'ipotesi', 0.5, '#9FB6B0', 'b'], ['Il pesce pagliaccio', 'trader della domenica, ipotesi', -4, '#FF7A45', 'c']];
+const FEE = 1.8, FI = 4;
+const ICO = {
+  b: c => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3 22h38l-6 8H9Z" fill="${c}"/><path d="M5 23.5h34" stroke="#fff" stroke-opacity=".45"/><path d="M22 22V2l13 18Z" fill="#E8F1EE"/><path d="M20 22V6L8 20Z" fill="#cfe0db"/><path d="M22 2h7l-2 2.5 2 2.5h-7" fill="${c}"/></svg>`,
+  y: c => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 21h42l-7 9H7Z" fill="${c}"/><path d="M3 22.5h38" stroke="#fff" stroke-opacity=".6"/><path d="M24 21V0l15 19Z" fill="#fffaf0"/><path d="M22 21V3L9 19Z" fill="#f3e6c4"/><path d="M14 21V11L5 19Z" fill="#e8d6a8"/><path d="M24 0h8l-2 2.5 2 2.5h-8" fill="#FF7A45"/></svg>`,
+  s: c => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M10 26L24 3q2 13 10 23Z" fill="#5d7f88"/><path d="M24 3q2 13 10 23H28Q25 14 24 3Z" fill="#3f5f6b"/><path d="M2 27q10-3 20 0t20 0" stroke="${c}" stroke-width="2" fill="none"/></svg>`,
+  c: c => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M8 16 1 9v14Z" fill="${c}" stroke="#1a0d08" stroke-width="1.5"/><ellipse cx="22" cy="16" rx="15" ry="10" fill="${c}" stroke="#1a0d08" stroke-width="1.5"/><path d="M17 7q-3 9 0 18M27 7q3 9 0 18" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="32" cy="13" r="2.6" fill="#fff"/><circle cx="32.6" cy="13" r="1.4" fill="#000"/></svg>`
+};
+$('race').innerHTML = B.map((b, i) => `<div class="lane${i === 0 ? ' top' : ''}${b[2] < 0 ? ' bad' : ''}" id="ln${i}"><div class="who"><span class="dot" style="background:${b[3]}"></span>${b[0]} <input class="rate" id="r${i}" type="number" step="0.5" value="${b[2]}" aria-label="Rendimento annuo di ${b[0]} in percentuale"> %<small>${b[1]}</small></div><div class="w">${i === FI ? `<div class="boat ghost" id="gh" hidden>${ICO.b('#9FB6B0')}<span></span></div>` : ''}<div class="boat" id="b${i}">${ICO[b[4]](b[3])}<span></span></div></div></div>`).join('');
+const rates = () => B.map((b, i) => (parseFloat($('r' + i).value) || 0) / 100);
+let anim = 0;
+function show(t) {
+  const a = +$('amt').value, Y = +$('yrs').value, r = rates(), fee = $('fee').checked;
+  const fin = r.map(x => a * (1 + x) ** Y), gr = r[FI] + FEE / 100, gf = a * (1 + gr) ** Y;
+  const mx = Math.max(...fin, fee ? gf : 0, a), pos = v => Math.max(2, v / mx * 94) + '%';
+  r.forEach((x, i) => { const v = a * (1 + x) ** t, el = $('b' + i), p = parseFloat(pos(v)); el.style.left = p + '%'; el.classList.toggle('lo', p > 60); el.querySelector('span').textContent = eur(v); });
+  const gh = $('gh'); gh.hidden = !fee; $('ln' + FI).classList.toggle('fee', fee);
+  if (fee) { const v = a * (1 + gr) ** t, p = parseFloat(pos(v)); gh.style.left = p + '%'; gh.classList.toggle('lo', p > 60); gh.querySelector('span').textContent = 'senza commissioni ' + eur(v); }
+  $('yr').textContent = Math.floor(t + 1e-6); $('yrof').textContent = 'di ' + Y;
+  const fb = $('feebox'); fb.hidden = !fee;
+  if (fee) { const lost = a * (1 + gr) ** t - a * (1 + r[FI]) ** t; fb.innerHTML = `In ${Math.floor(t + 1e-6)} anni le commissioni del fondo (${FEE.toLocaleString('it-IT')}% l’anno) ti costano <b>${eur(lost)}</b>: soldi che vanno allo squalo, non a te.`; }
+  /* grafico */
+  const X = 64, Wd = 716, Ht = 280, sx = y => X + y / Y * Wd, sy = v => 20 + Ht - v / mx * Ht;
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const v = mx * k / 4, y = sy(v).toFixed(1); g += `<path d="M${X} ${y}H${X + Wd}" stroke="#ffffff14"/><text x="${X - 10}" y="${y}" dy="4" text-anchor="end">${v >= 1e6 ? (v / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln' : Math.round(v / 1000).toLocaleString('it-IT') + 'k'}</text>`; }
+  [0, Math.round(Y / 2), Y].forEach((y, k) => g += `<text x="${sx(y)}" y="316" text-anchor="${['start', 'middle', 'end'][k]}">anno ${y}</text>`);
+  const line = (x, c, d) => { let p = ''; const n = Math.floor(t); for (let y = 0; y <= n; y++) p += (y ? 'L' : 'M') + sx(y).toFixed(1) + ' ' + sy(a * (1 + x) ** y).toFixed(1); if (t > n) p += 'L' + sx(t).toFixed(1) + ' ' + sy(a * (1 + x) ** t).toFixed(1); return `<path d="${p}" fill="none" stroke="${c}" stroke-width="${d ? 2 : 2.5}"${d ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round"/><circle cx="${sx(t).toFixed(1)}" cy="${sy(a * (1 + x) ** t).toFixed(1)}" r="4" fill="${c}"/>`; };
+  if (fee) g += line(gr, '#9FB6B0', 1);
+  r.slice().map((x, i) => [x, i]).reverse().forEach(([x, i]) => g += line(x, B[i][3]));
+  $('ch').innerHTML = g;
 }
-['amt', 'yrs'].forEach(id => $(id).addEventListener('input', race));
-$('race').addEventListener('input', race); race();
+function rest() { cancelAnimationFrame(anim); anim = 0; $('race').classList.remove('run'); $('amtv').textContent = eur(+$('amt').value); const y = +$('yrs').value; $('yrsv').textContent = y === 1 ? '1 anno' : y + ' anni'; show(y); }
+function go() {
+  const Y = +$('yrs').value; if (still) return rest();
+  cancelAnimationFrame(anim); $('race').classList.add('run'); const d = 1400 + Y * 110, t0 = performance.now();
+  const step = now => { const p = Math.min(1, (now - t0) / d); show(p * Y); if (p < 1) anim = requestAnimationFrame(step); else { anim = 0; $('race').classList.remove('run'); } };
+  anim = requestAnimationFrame(step);
+}
+['amt', 'yrs'].forEach(id => $(id).addEventListener('input', rest));
+$('race').addEventListener('input', rest); $('fee').addEventListener('change', () => anim ? 0 : rest());
+$('go').addEventListener('click', go);
+rest();
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .35 }).observe($('race'));
 
 /* gioco del valore */
 let cur = Object.keys(C)[0];
