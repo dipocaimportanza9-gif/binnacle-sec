@@ -9,3 +9,17 @@ TESTA='<!DOCTYPE html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n<meta 
 CORPO='\n<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(\'.stack td:not([data-l])\')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest(\'table\').rows[0].cells[i]?.textContent||\'\'}}).observe(document,{childList:true,subtree:true})</script>\n</head>\n<body>\n<header>\n  <a class="logo" href="#mappa" aria-label="Binnacle, torna all\'inizio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#12302A"/><path d="M16 5 19.5 16 16 27 12.5 16Z" fill="#E9ECE6"/><path d="M16 5 19.5 16H12.5Z" fill="#A6D88A"/></svg>Binnacle</a>\n  <nav id="nav" aria-label="Sezioni">\n    <a href="#mappa" data-p="mappa">Mercato</a>\n    <a href="#metodo" data-p="metodo">Metodo</a>\n    <a href="#diario" data-p="diario">Diario</a>\n    <a href="#spese" data-p="spese">Spese<span class="tag">presto</span></a>\n  </nav>\n  <div class="find"><input id="q" type="search" placeholder="Cerca un\'azienda" aria-label="Cerca un\'azienda per nome o ticker" autocomplete="off"><div id="sug" role="listbox"></div></div>\n</header>\n<main id="main"><p id="load">Carico i dati delle aziende…</p></main>\n<footer class="band deep"><div class="in"><p><b>Binnacle</b> · prototipo privato. Dati dai bilanci 10-K depositati alla SEC; prezzi di mercato giornalieri. Non è consulenza finanziaria.</p><p class="soft" id="agg"></p></div></footer>\n'
 html=TESTA+'<style>\n'+css+'</style>'+CORPO+'<script>const BINNACLE_DATI='+data+';\n'+gz+'\n</script>\n<script>\n'+js+'</script>\n</body>\n</html>\n'
 open(W+'/index.html','w').write(html); print(len(html))
+
+# Home d'ingresso (web/index.html) e piattaforma (web/app.html)
+import re
+os.replace(W+'/index.html',W+'/app.html')
+def nm(s): return re.sub(r"(^|[\s\-&(.])(\w)",lambda m:m.group(1)+m.group(2).upper(),re.sub(r'\s*/\w+/?\s*$','',s).lower())
+C={}
+for t in ['ADBE','KO','MSFT','NKE','COST']:
+    r=recs.get(t)
+    if not r or not r.get('ginzu'): continue
+    C[t]={'nome':nm(r['nome']),'prezzo':r['prezzo'],'g':r['ginzu'],'p':r['punteggio'],'roic10':r['roic10'],
+          'roic':[s['roic'] or 0 for s in reversed(r['serie'])],'val':r['valutazione'].get('valore_per_azione'),
+          'an':sum(s['anomalia'] for s in r['serie']),'irr':(r.get('rendimento') or {}).get('irr') or 0}
+home=open(H+'/home.html').read().replace('/*GINZU*/',gz).replace('/*DATI*/',json.dumps(C,ensure_ascii=False).replace('</','<\\/'))
+open(W+'/index.html','w').write(home); print('home',len(home))

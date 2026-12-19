@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binnacle</title>
+<meta name="claude:search" content="Binnacle è la pagina d'ingresso di una piattaforma di educazione e valutazione finanziaria con il tema della navigazione. Si apre su un mare notturno nella nebbia con un cannocchiale che mostra la rotta verso il faro, poi scorrendo si scende negli abissi: squali e pesci pagliaccio della finanza, una regata tra modi di investire i propri soldi, un gioco per stimare quanto vale un'azienda, un'anteprima velata dei dati e il diario di bordo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#E8F1EE;--soft:#9FB6B0;--mint:#7CF2C0;--coral:#FF7A45;--gold:#F2D28B;--line:#ffffff1f;
+--h:'Albert Sans',system-ui,sans-serif;--s:'Instrument Serif',Georgia,serif;--f:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;background:#020a0d}
+h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.04;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(44px,7.4vw,104px)}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:20px;font-weight:600}
+em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:0}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.lv{position:relative;padding:clamp(70px,10vw,140px) max(5vw,16px)}
+.depth{font:500 14px var(--f);color:var(--mint);margin-bottom:16px;display:block}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:99px;border:1px solid #ffffff55;text-decoration:none;font-weight:500;background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.btn.on{background:var(--mint);border-color:var(--mint);color:#02221a}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+/* barra */
+header{position:fixed;inset:12px max(3vw,10px) auto;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:#02121866;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px var(--h);text-decoration:none}
+.logo svg{width:28px}
+header nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+header nav a{text-decoration:none;padding:9px 14px;border-radius:99px;color:var(--soft);font-size:15px;min-height:44px;display:flex;align-items:center}
+header nav a:hover{color:var(--ink)}
+header nav a.on{background:var(--mint);color:#02221a;font-weight:600}
+@media(max-width:700px){header nav a:not(.on){display:none}}
+/* profondimetro */
+#meter{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:8;display:grid;justify-items:end;gap:6px;font:500 13px var(--f);color:var(--soft);pointer-events:none}
+#meter b{font:600 22px var(--h);color:var(--mint)}
+#meter i{width:2px;height:120px;background:linear-gradient(var(--mint),#ffffff10);border-radius:2px}
+@media(max-width:800px){#meter{top:auto;bottom:14px;transform:none;grid-auto-flow:column;align-items:center;background:#02121899;padding:6px 12px;border-radius:99px}#meter i{display:none}}
+/* 0 m: la superficie nella nebbia */
+#sup{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#06202a}
+#sup svg.sea{position:absolute;inset:0;width:100%;height:100%}
+.htx{position:absolute;left:max(5vw,16px);bottom:clamp(60px,10vh,120px);right:max(5vw,16px);max-width:780px;z-index:2}
+.htx h1{text-shadow:0 2px 30px #02121899}
+.htx .lead{color:#cfe0db;margin-top:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hint{position:absolute;right:max(5vw,16px);top:110px;z-index:2;font-size:14px;color:#cfe0db;max-width:220px;text-align:right}
+@media(max-width:700px){.hint{display:none}}
+/* i livelli scendono e si scuriscono */
+#l1{background:linear-gradient(#0b3440,#082a35)}
+#l2{background:linear-gradient(#082a35,#06202b)}
+#l3{background:linear-gradient(#06202b,#04161f)}
+#l4{background:linear-gradient(#04161f,#030f15)}
+#l5{background:linear-gradient(#030f15,#020a0d)}
+.bub{position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 12% 20%,#7cf2c066,transparent),radial-gradient(3px 3px at 82% 34%,#7cf2c044,transparent),radial-gradient(2px 2px at 64% 72%,#ffffff33,transparent),radial-gradient(2px 2px at 28% 86%,#7cf2c055,transparent),radial-gradient(3px 3px at 46% 12%,#ffffff22,transparent),radial-gradient(2px 2px at 92% 80%,#7cf2c033,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+/* creature */
+.fauna{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:40px}
+.cr{border:1px solid var(--line);border-radius:22px;padding:22px;background:#ffffff08}
+.cr svg{width:100%;height:110px;display:block;margin-bottom:12px}
+.cr p{color:var(--soft);margin:6px 0 0}
+.cr.us{border-color:#7cf2c088;background:#7cf2c012}
+.cr.us h3{color:var(--mint)}
+/* regata */
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px;margin:30px 0 26px}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-bottom:6px}
+.ctl label b{color:var(--ink);font:600 20px var(--h)}
+input[type=range]{width:100%;accent-color:var(--mint);height:44px}
+.race{display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px;align-items:center}
+.lane .who{font-size:15px;line-height:1.3}
+.lane .who small{display:block;color:var(--soft);font-size:13px}
+.lane .w{position:relative;height:46px;border-radius:12px;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 10%),linear-gradient(90deg,#0e4250,#0a3340)}
+.boat{position:absolute;top:50%;left:0;display:flex;align-items:center;gap:8px;transform:translate(-14px,-50%);white-space:nowrap;font:600 15px var(--h)}
+@media(prefers-reduced-motion:no-preference){.boat{transition:left .9s cubic-bezier(.2,.7,.2,1)}}
+.boat svg{width:34px;height:28px;flex:none}
+.boat.lo{flex-direction:row-reverse;transform:translate(calc(-100% + 20px),-50%)}
+.lane.top .who{color:var(--gold)}
+.lane.bad .boat span{color:var(--coral)}
+.rate{width:76px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font:14px var(--f)}
+@media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+/* gioco del valore */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.pick button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:500 15px var(--f);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1d05}
+.q{margin-bottom:20px}
+.q label{display:block;font-size:17px;margin-bottom:2px}
+.q small{color:var(--soft);font-size:14px}
+.q output{float:right;font:600 20px var(--h);color:var(--gold)}
+.vbox{border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,34px);background:#ffffff06;position:sticky;top:90px}
+.vbig{font:500 clamp(54px,8vw,96px)/1 var(--h);letter-spacing:-.03em;margin:10px 0}
+.verd{font:italic 26px/1.2 var(--s);color:var(--gold)}
+.gauge{position:relative;height:14px;border-radius:9px;background:linear-gradient(90deg,#7cf2c0,#2b5a63 50%,#ff7a45);margin:34px 0 30px}
+.gauge i{position:absolute;top:-8px;width:3px;height:30px;background:#fff;border-radius:2px}
+.gauge i::after{content:attr(data-l);position:absolute;top:34px;left:50%;transform:translateX(-50%);font:500 13px var(--f);white-space:nowrap;color:var(--soft)}
+.gauge i.v{background:var(--gold);height:30px}
+.gauge i.v::after{top:-24px;color:var(--gold)}
+/* velo sui dati */
+.veil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.co{border:1px solid var(--line);border-radius:22px;padding:22px;background:#ffffff07;position:relative;overflow:hidden}
+.co .tk{font:600 14px var(--f);color:var(--mint)}
+.co h3{margin:4px 0 16px}
+.co .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.co .row span{color:var(--soft)}
+.blur{filter:blur(6px);user-select:none}
+.spark{display:flex;align-items:flex-end;gap:4px;height:60px;margin:14px 0 4px}
+.spark i{flex:1;background:var(--mint);border-radius:3px 3px 0 0;opacity:.8}
+.lock{position:absolute;inset:auto 0 0;padding:40px 22px 20px;background:linear-gradient(transparent,#030f15 60%);text-align:center}
+/* diario */
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:36px}
+.post{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#ffffff06;display:flex;flex-direction:column}
+.post svg{display:block;width:100%;height:150px}
+.post div{padding:18px 20px 22px}
+.post small{color:var(--mint);font-size:13px}
+.post h3{margin:6px 0 8px;font-size:22px}
+.post p{color:var(--soft);margin:0}
+/* fondale */
+#fondo{text-align:center;padding-bottom:60px}
+#fondo h2{max-width:16ch;margin:0 auto}
+#fondo .lead{margin:18px auto 0}
+#fondo .cta{justify-content:center}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#sup"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#7CF2C0" stroke-width="1.5"/><path d="M16 4 19.5 16 16 28 12.5 16Z" fill="#E8F1EE"/><path d="M16 4 19.5 16H12.5Z" fill="#7CF2C0"/></svg>Binnacle</a>
+  <nav><a href="#l2">Regata</a><a href="#l3">Quanto vale?</a><a href="#l5">Diario</a><a class="on" href="app.html#mappa">Entra</a></nav>
+</header>
+<div id="meter" aria-hidden="true"><span>profondità</span><b id="mt">0 m</b><i></i></div>
+
+<section id="sup" data-d="0">
+  <svg class="sea" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mare notturno nella nebbia; un cannocchiale mostra nitida la rotta tra gli scogli fino al faro">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03141b"/><stop offset=".55" stop-color="#0d3a45"/><stop offset="1" stop-color="#16505a"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4450"/><stop offset="1" stop-color="#03141b"/></linearGradient>
+      <radialGradient id="moon"><stop offset="0" stop-color="#f4f1e4"/><stop offset=".25" stop-color="#f4f1e455"/><stop offset="1" stop-color="#f4f1e400"/></radialGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F2D28B" stop-opacity=".55"/><stop offset="1" stop-color="#F2D28B" stop-opacity="0"/></linearGradient>
+      <radialGradient id="glass" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+      <filter id="fz" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+      <mask id="spy"><rect width="1600" height="900" fill="#fff"/><circle id="hole" cx="1060" cy="470" r="210" fill="#000"/></mask>
+      <clipPath id="spyc"><circle id="hole2" cx="1060" cy="470" r="210"/></clipPath>
+      <g id="scene">
+        <rect width="1600" height="900" fill="url(#sky)"/>
+        <circle cx="300" cy="190" r="190" fill="url(#moon)"/><circle cx="300" cy="190" r="34" fill="#f4f1e4"/>
+        <rect y="520" width="1600" height="380" fill="url(#wat)"/>
+        <path d="M0 520h1600" stroke="#7cf2c033"/>
+        <!-- faro -->
+        <path d="M1380 520 1392 360h26l12 160Z" fill="#dfe8e4"/><path d="M1392 400h38v18h-36Zm-4 50h46v18h-47Z" fill="#c0392b"/><rect x="1388" y="340" width="34" height="22" fill="#F2D28B"/><path d="M1384 340h42l-21-18Z" fill="#163a40"/>
+        <path d="M1405 351 600 260 600 450Z" fill="url(#beam)" opacity=".7"/>
+        <path d="M1320 540q60-40 130-30t140 30v20H1320Z" fill="#071e25"/>
+        <!-- scogli -->
+        <path d="M640 600q30-60 70-50t50 50Z M820 650q40-70 90-60t60 60Z M1110 610q30-50 70-40t40 40Z M500 700q50-80 110-70t70 70Z M1180 720q40-60 100-50t60 50Z" fill="#06181e"/>
+        <!-- squali -->
+        <path d="M380 640l26-46 10 46Z M930 760l22-40 8 40Z M1250 640l18-34 8 34Z" fill="#0a2a33"/>
+        <!-- la rotta -->
+        <path d="M120 860C420 760 560 700 760 690S1000 640 1060 600 1280 540 1360 530" fill="none" stroke="#7CF2C0" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+        <!-- nave -->
+        <g transform="translate(150 805)"><path d="M0 30h120l-16 24H18Z" fill="#e8f1ee"/><path d="M56 30V-34l44 58Z" fill="#e8f1ee" opacity=".9"/><path d="M52 30V-22L18 26Z" fill="#cfe0db" opacity=".85"/></g>
+        <!-- onde -->
+        <path d="M0 560q50-10 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#ffffff1a" stroke-width="2"/>
+        <path d="M0 620q60-12 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#ffffff12" stroke-width="2"/>
+      </g>
+    </defs>
+    <use href="#scene"/>
+    <g mask="url(#spy)">
+      <rect width="1600" height="900" fill="#2a4a52" opacity=".62"/>
+      <g filter="url(#fz)" fill="#a9c0bb" opacity=".5"><ellipse cx="400" cy="560" rx="520" ry="90"/><ellipse cx="1200" cy="420" rx="600" ry="110"/><ellipse cx="800" cy="760" rx="700" ry="120"/><ellipse cx="300" cy="300" rx="400" ry="80"/></g>
+    </g>
+    <g clip-path="url(#spyc)"><use href="#scene"/></g>
+    <g id="tube">
+      <circle id="rim" cx="1060" cy="470" r="210" fill="url(#glass)" stroke="#0b2a32" stroke-width="22"/>
+      <circle id="rim2" cx="1060" cy="470" r="222" fill="none" stroke="#F2D28B" stroke-width="3" opacity=".8"/>
+      <g id="body"><g transform="rotate(38 1060 470)" fill="#0b2a32" stroke="#F2D28B" stroke-width="3"><rect x="1278" y="434" width="130" height="72" rx="6"/><rect x="1408" y="444" width="120" height="52" rx="5"/><rect x="1528" y="452" width="110" height="36" rx="4"/><path d="M1300 434v72M1430 444v52" stroke-width="2"/></g></g>
+    </g>
+  </svg>
+  <p class="hint">Nella nebbia si vedono solo squali e scogli. Il cannocchiale mostra la rotta.</p>
+  <div class="htx">
+    <span class="depth">0 m · la superficie</span>
+    <h1>Il mare è pieno di squali. <em>Tu hai la bussola.</em></h1>
+    <p class="lead">Binnacle ti insegna a leggere i bilanci e a tracciare la tua rotta, con i dati ufficiali e senza rumore. Finché sai navigare da solo.</p>
+    <div class="cta"><a class="btn on" href="#l1">Scendi sotto la superficie ↓</a><a class="btn" href="app.html#mappa">Entra nella piattaforma</a></div>
+  </div>
+</section>
+
+<section class="lv" id="l1" data-d="10"><div class="bub"></div><div class="in">
+  <span class="depth">−10 m · chi nuota intorno ai tuoi soldi</span>
+  <h2>Prima di scegliere la rotta, <em>riconosci chi ti nuota intorno.</em></h2>
+  <div class="fauna">
+    <div class="cr"><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M20 62q70-44 160-20l40-24-10 34 10 34-40-22q-90 26-160-2Z" fill="#5d7f88"/><path d="M96 40l18-34 14 36Z" fill="#5d7f88"/><circle cx="52" cy="56" r="4" fill="#02121a"/><path d="M30 70l16-4-8 8 12-2-8 7" fill="none" stroke="#e8f1ee" stroke-width="2"/></svg><h3>Lo squalo</h3><p>Ti vende un prodotto “su misura” e vive delle commissioni che non vedi. Sorride sempre.</p></div>
+    <div class="cr"><svg viewBox="0 0 240 110" aria-hidden="true"><ellipse cx="110" cy="56" rx="62" ry="34" fill="#FF7A45"/><path d="M86 24q-8 32 0 64M126 22q10 34 0 68" stroke="#fff" stroke-width="10" fill="none"/><path d="M168 56l40-28v56Z" fill="#FF7A45"/><circle cx="70" cy="50" r="5" fill="#02121a"/><path d="M58 70q8 6 16 0" stroke="#02121a" stroke-width="2" fill="none"/></svg><h3>Il pesce pagliaccio</h3><p>Fa trading dal divano e sa sempre dove andrà il mercato. Domani. Come ieri, che ha sbagliato.</p></div>
+    <div class="cr"><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M70 60q50-70 100 0Z" fill="#c38cf2" opacity=".8"/><path d="M84 60q-6 30 4 46M104 60q4 30-4 46M124 60q-4 30 6 46M146 60q8 28-2 46M160 60q-2 26 8 44" stroke="#c38cf2" stroke-width="3" fill="none" opacity=".7"/></svg><h3>La medusa</h3><p>Il consiglio virale sui social: bello da vedere, punge chi lo tocca. E non ha cervello.</p></div>
+    <div class="cr us"><svg viewBox="0 0 240 110" aria-hidden="true"><circle cx="120" cy="56" r="44" fill="none" stroke="#7CF2C0" stroke-width="3"/><path d="M120 18 130 56 120 94 110 56Z" fill="#E8F1EE"/><path d="M120 18 130 56H110Z" fill="#7CF2C0"/></svg><h3>La bussola</h3><p>Binnacle non vende nulla e non indovina: legge i bilanci ufficiali e ti mostra come ragionare. La rotta la decidi tu.</p></div>
+  </div>
+</div></section>
+
+<section class="lv" id="l2" data-d="50"><div class="bub"></div><div class="in">
+  <span class="depth">−50 m · la regata</span>
+  <h2>Stessi soldi, stesso tempo. <em>Chi arriva più lontano?</em></h2>
+  <p class="lead">Scegli quanto investi e per quanti anni: ogni barca segue un modo diverso di investire. Puoi cambiare anche il rendimento di ciascuna.</p>
+  <div class="ctl">
+    <div><label for="amt">Investi <b id="amtv"></b></label><input type="range" id="amt" min="1000" max="100000" step="1000" value="10000"></div>
+    <div><label for="yrs">Per <b id="yrsv"></b></label><input type="range" id="yrs" min="1" max="40" step="1" value="20"></div>
+  </div>
+  <div class="race" id="race"></div>
+  <p class="note">Rendimenti annui composti. Buffett: circa 19,8% l’anno 1965–2023 (Berkshire Hathaway, lettera agli azionisti 2023). S&amp;P 500: circa 10% l’anno nel lungo periodo, dividendi inclusi. Gli altri sono ipotesi di esempio: cambiali. I rendimenti passati non garantiscono quelli futuri.</p>
+</div></section>
+
+<section class="lv" id="l3" data-d="200"><div class="bub"></div><div class="in two">
+  <div>
+    <span class="depth">−200 m · quanto vale davvero?</span>
+    <h2>Rispondi a tre domande. <em>Il valore lo calcoli tu.</em></h2>
+    <div class="pick" id="pick" role="group" aria-label="Scegli l'azienda"></div>
+    <div class="q"><label for="q1">Quanto cresceranno le vendite ogni anno, per 5 anni? <output id="o1"></output></label><small>Poi la crescita rallenta fino al ritmo dell’economia.</small><input type="range" id="q1" min="0" max="20" step=".5"></div>
+    <div class="q"><label for="q2">Quanto guadagnerà su ogni 100 € venduti? <output id="o2"></output></label><small>Il margine operativo a regime.</small><input type="range" id="q2" min="2" max="60" step=".5"></div>
+    <div class="q"><label for="q3">Quanto vuoi guadagnare tu, per correre il rischio? <output id="o3"></output></label><small>Il rendimento che chiedi ogni anno. Più rischio, più chiedi.</small><input type="range" id="q3" min="5" max="15" step=".25"></div>
+    <button class="btn" id="reset">Riparti dai dati del bilancio</button>
+  </div>
+  <div class="vbox" aria-live="polite">
+    <span class="depth" id="vco"></span>
+    <div>Per le tue risposte vale</div>
+    <div class="vbig" id="vv"></div>
+    <div class="verd" id="vd"></div>
+    <div class="gauge"><i id="gp" data-l="prezzo"></i><i class="v" id="gv" data-l="il tuo valore"></i></div>
+    <p class="note">Modello a flussi di cassa a 10 anni (Damodaran) con le ipotesi di partenza prese dai 10-K. Un esercizio, non un consiglio.</p>
+  </div>
+</div></section>
+
+<section class="lv" id="l4" data-d="500"><div class="bub"></div><div class="in">
+  <span class="depth">−500 m · quello che non si vede in superficie</span>
+  <h2>Dieci anni di bilanci, <em>letti uno per uno.</em></h2>
+  <p class="lead">Per ogni azienda: quanto rende il capitale, quanto reinveste, cosa non torna nei conti, quanto vale. Ecco un assaggio: il resto è sotto il velo.</p>
+  <div class="veil" id="veil"></div>
+</div></section>
+
+<section class="lv" id="l5" data-d="1000"><div class="bub"></div><div class="in">
+  <span class="depth">−1000 m · il diario di bordo</span>
+  <h2>Imparare a navigare, <em>una lettura alla volta.</em></h2>
+  <div class="posts">
+    <article class="post"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#0b3440"/><path d="M30 120h240" stroke="#ffffff22"/><path d="M50 120v-30M90 120v-46M130 120v-38M170 120v-70M210 120v-58M250 120v-90" stroke="#7CF2C0" stroke-width="16"/></svg><div><small>Prossimamente · metodo</small><h3>Perché il ROIC conta più degli utili</h3><p>Un’azienda che guadagna tanto ma divora capitale non ti renderà ricco.</p></div></article>
+    <article class="post"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#2a1a14"/><path d="M60 90q70-40 150-14l30-18-6 26 6 26-30-16q-80 22-150-4Z" fill="#FF7A45" opacity=".85"/><path d="M130 62l14-28 10 30Z" fill="#FF7A45" opacity=".85"/></svg><div><small>Prossimamente · squali</small><h3>Le commissioni che non vedi</h3><p>Quanto ti costa davvero un fondo all’1,8% in trent’anni. Con i conti alla mano.</p></div></article>
+    <article class="post"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#1d2a1a"/><rect x="90" y="24" width="120" height="104" rx="6" fill="#E8F1EE"/><path d="M106 48h88M106 64h88M106 80h60M106 96h80" stroke="#1d2a1a" stroke-width="5"/><circle cx="196" cy="110" r="22" fill="none" stroke="#F2D28B" stroke-width="5"/><path d="M212 126l18 18" stroke="#F2D28B" stroke-width="6"/></svg><div><small>Prossimamente · rotta</small><h3>Leggere un 10-K in venti minuti</h3><p>Dove guardare, cosa saltare e le tre righe che dicono quasi tutto.</p></div></article>
+  </div>
+</div></section>
+
+<section class="lv" id="fondo" data-d="1000"><div class="in">
+  <span class="depth">il fondale · da qui si risale con una rotta</span>
+  <h2>Smetti di seguire gli squali. <em>Traccia la tua rotta.</em></h2>
+  <p class="lead">Mappa delle aziende, schede con dieci anni di bilanci, valutazioni che puoi regolare. Tutto con i dati ufficiali.</p>
+  <div class="cta"><a class="btn on" href="app.html#mappa">Entra nella piattaforma</a><a class="btn" href="app.html#metodo">Come leggiamo i bilanci</a></div>
+  <footer>Binnacle · prototipo privato. Dati dai bilanci 10-K depositati alla SEC. Non è consulenza finanziaria.</footer>
+</div></section>
+
+<script>/*GINZU*/</script>
+<script>
+{
+const C = /*DATI*/;
+const $ = id => document.getElementById(id);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = x => x.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
+const usd = x => '$' + x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* cannocchiale: segue il puntatore sul mare */
+const sv = document.querySelector('#sup svg'), cs = ['hole', 'hole2', 'rim', 'rim2'].map($), body = $('body');
+let cx = innerWidth > 900 ? 1170 : 1060, cy = 470, tx = cx, ty = cy, raf = 0;
+const put = () => { cs.forEach(c => { c.setAttribute('cx', cx); c.setAttribute('cy', cy); }); body.setAttribute('transform', `translate(${cx - 1060} ${cy - 470})`); };
+const glide = () => { cx += (tx - cx) * .12; cy += (ty - cy) * .12; put(); if (Math.abs(tx - cx) + Math.abs(ty - cy) > .5) raf = requestAnimationFrame(glide); else raf = 0; };
+put();
+sv.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
+  tx = Math.min(Math.max(q.x, 260), 1400); ty = Math.min(Math.max(q.y, 260), 700);
+  if (still) { cx = tx; cy = ty; put(); } else if (!raf) raf = requestAnimationFrame(glide);
+});
+
+/* profondimetro */
+const mt = $('mt');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mt.textContent = (e.target.dataset.d === '0' ? '' : '−') + e.target.dataset.d + ' m'; }), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('[data-d]').forEach(s => io.observe(s));
+
+/* regata */
+const B = [['Warren Buffett', 'Berkshire Hathaway, 1965–2023', 19.8], ['L’indice S&P 500', 'media di lungo periodo', 10], ['Ray Dalio', 'portafoglio bilanciato, ipotesi', 6], ['Un hedge fund', 'dopo le commissioni, ipotesi', 5], ['Il fondo della tua banca', 'dopo i costi, ipotesi', 3.5], ['Le Poste', 'buoni fruttiferi, ipotesi', 2.5], ['Il conto in banca', 'ipotesi', 0.5], ['Il pesce pagliaccio', 'trader della domenica, ipotesi', -4]];
+const boat = c => `<svg viewBox="0 0 34 28" aria-hidden="true"><path d="M2 20h30l-5 7H7Z" fill="${c}"/><path d="M16 20V1l12 17Z" fill="#E8F1EE"/><path d="M15 20V5L5 18Z" fill="#cfe0db"/></svg>`;
+$('race').innerHTML = B.map((b, i) => `<div class="lane${i === 0 ? ' top' : ''}${b[2] < 0 ? ' bad' : ''}"><div class="who">${b[0]} <input class="rate" id="r${i}" type="number" step="0.5" value="${b[2]}" aria-label="Rendimento annuo di ${b[0]} in percentuale"> %<small>${b[1]}</small></div><div class="w"><div class="boat" id="b${i}">${boat(b[2] < 0 ? '#FF7A45' : i === 0 ? '#F2D28B' : '#7CF2C0')}<span></span></div></div></div>`).join('');
+function race() {
+  const a = +$('amt').value, y = +$('yrs').value;
+  $('amtv').textContent = eur(a); $('yrsv').textContent = y === 1 ? '1 anno' : y + ' anni';
+  const v = B.map((b, i) => a * (1 + (parseFloat($('r' + i).value) || 0) / 100) ** y), mx = Math.max(...v, a);
+  v.forEach((x, i) => { const el = $('b' + i), pc = Math.max(2, x / mx * 96); el.style.left = pc + '%'; el.classList.toggle('lo', pc > 60); el.querySelector('span').textContent = eur(x); });
+}
+['amt', 'yrs'].forEach(id => $(id).addEventListener('input', race));
+$('race').addEventListener('input', race); race();
+
+/* gioco del valore */
+let cur = Object.keys(C)[0];
+$('pick').innerHTML = Object.keys(C).map(t => `<button data-t="${E(t)}" aria-pressed="${t === cur}">${E(C[t].nome)}</button>`).join('');
+const fill = () => { const g = C[cur].g; $('q1').value = (g.g1 * 100).toFixed(1); $('q2').value = (g.margine_target * 100).toFixed(1); $('q3').value = (g.wacc * 100).toFixed(2); val(); };
+function val() {
+  const c = C[cur], a = Object.assign({}, c.g);
+  a.g1 = a.g2_5 = $('q1').value / 100; a.margine_target = $('q2').value / 100; a.wacc = $('q3').value / 100;
+  $('o1').textContent = (+$('q1').value).toLocaleString('it-IT') + '%'; $('o2').textContent = (+$('q2').value).toLocaleString('it-IT') + ' €'; $('o3').textContent = (+$('q3').value).toLocaleString('it-IT') + '%';
+  let r; try { r = ginzu(a) } catch (e) { r = null }
+  $('vco').textContent = c.nome + ' · prezzo di oggi ' + usd(c.prezzo);
+  if (!r || !isFinite(r.vps) || r.vps <= 0) { $('vv').textContent = 'n.d.'; $('vd').textContent = 'Con queste risposte il modello non dà un valore.'; return; }
+  $('vv').textContent = usd(r.vps);
+  const k = c.prezzo / r.vps;
+  $('vd').textContent = k < 0.8 ? 'Il mercato la vende a sconto: costa il ' + Math.round((1 - k) * 100) + '% meno del tuo valore.' : k > 1.25 ? 'Il mercato è più ottimista di te: costa il ' + Math.round((k - 1) * 100) + '% in più.' : 'Il prezzo è vicino al tuo valore.';
+  const mx = Math.max(c.prezzo, r.vps) * 1.25, pos = x => Math.min(98, x / mx * 100) + '%';
+  $('gp').style.left = pos(c.prezzo); $('gv').style.left = pos(r.vps);
+}
+$('pick').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; cur = b.dataset.t; document.querySelectorAll('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b)); fill(); });
+['q1', 'q2', 'q3'].forEach(id => $(id).addEventListener('input', val));
+$('reset').addEventListener('click', fill); fill();
+
+/* velo sui dati */
+$('veil').innerHTML = Object.keys(C).slice(0, 3).map(t => { const c = C[t], mx = Math.max(...c.roic.map(x => Math.min(x, 1)), .01);
+  return `<div class="co"><div class="tk">${E(t)} · affidabilità ${c.p}/10</div><h3>${E(c.nome)}</h3><div class="row"><span>ROIC medio 10 anni</span><b>${Math.round(c.roic10 * 100)}%</b></div><div class="spark">${c.roic.map(x => `<i style="height:${Math.max(4, Math.min(x, 1) / mx * 100)}%"></i>`).join('')}</div><div class="row"><span>Valore Autopilota</span><b class="blur">${usd(c.val)}</b></div><div class="row"><span>Anomalie nei conti</span><b class="blur">${c.an} anni su 10</b></div><div class="row"><span>Rendimento atteso</span><b class="blur">${(c.irr * 100).toFixed(1)}%</b></div><div class="lock"><a class="btn on" href="app.html#${E(t.toLowerCase())}">Togli il velo</a></div></div>`; }).join('');
+}
+</script>
+</body>
+</html>
