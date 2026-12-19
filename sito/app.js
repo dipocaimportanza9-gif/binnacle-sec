@@ -56,44 +56,6 @@ function render() {
 }
 
 /* ---------- MAPPA ---------- */
-function mappa() {
-  const val = ROWS.filter(r => ok(r.pv) && r.usab), sotto = val.filter(r => r.pv < 1);
-  const aff = ROWS.filter(r => r.p >= 7 && !r.fuori).length;
-  return `<section class="band"><div class="in hero">
-  <div>
-    <p class="kick">Dati ufficiali SEC · ${ROWS.length} aziende americane</p>
-    <h1>${sotto.length} aziende su ${val.length} quotano <em>sotto il valore</em> dei loro bilanci</h1>
-    <p class="lead">Binnacle legge i 10-K, ricostruisce quanto rende il capitale investito e ne stima il valore. Dove un dato manca, lo dice: nessuna stima inventata.</p>
-    <div class="cta"><button class="btn dark" data-go="lista">Vedi le aziende</button><a class="btn" href="#metodo">Come funziona</a></div>
-  </div>
-  <div class="orbw" aria-hidden="true"><div class="cord"></div><div class="orb"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#12302a" stroke-opacity=".18"/><path d="M50 22 56 50 50 78 44 50Z" fill="#12302a" fill-opacity=".55"/><path d="M50 22 56 50H44Z" fill="#7fc25e"/></svg></div><div class="orbsh"></div></div>
-</div>
-<div class="in figs">
-  <div class="fig"><b>${ROWS.length}</b><span>aziende lette dai bilanci SEC</span></div>
-  <div class="fig"><b>${aff}</b><span>con affidabilità 7 o più</span></div>
-  <div class="fig"><b>${val.length}</b><span>valutate in automatico</span></div>
-  <div class="fig hot"><b>${sotto.length}</b><span>con il prezzo sotto il valore</span></div>
-</div></section>
-<section class="band sea"><div class="in">
-  <h2>La mappa</h2>
-  <p class="soft">Ogni punto è un'azienda: più in alto rende di più sul capitale investito, più a sinistra il prezzo è più basso del valore. Tocca un punto per aprire la scheda.</p>
-  <div class="mapw"><svg id="map" role="img" aria-label="Mappa: ROIC a 10 anni contro rapporto prezzo su valore"></svg><div id="tip"></div></div>
-</div></section>
-<section class="band" id="s-lista"><div class="in">
-  <h2>Le aziende</h2>
-  <div class="tools">
-    <input id="lq" type="search" placeholder="Filtra per nome, ticker o settore" aria-label="Filtra la lista" value="${E(st.q)}">
-    <select id="lf" aria-label="Quali aziende">
-      ${[['valutabili', 'Valutabili (affidabilità 4+)'], ['sotto', 'Prezzo sotto il valore'], ['wl', 'La mia lista'], ['tutte', 'Tutte'], ['fuori', 'Fuori perimetro']].map(o => `<option value="${o[0]}"${st.f === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}
-    </select>
-  </div>
-  <table class="stack" id="tab"><thead><tr>
-    <th class="l" data-s="wl" aria-label="Nella mia lista"></th><th class="l" data-s="tk">Ticker</th><th class="l" data-s="nm">Azienda</th><th data-s="p">Affidabilità</th><th data-s="roic">ROIC 10 anni</th><th data-s="prezzo">Prezzo</th><th data-s="val">Valore</th><th data-s="pv">Prezzo/valore</th><th data-s="irr">Rendimento atteso</th>
-  </tr></thead><tbody id="tb"></tbody></table>
-  <p class="sm soft" id="cnt" style="margin-top:10px"></p>
-</div></section>`;
-}
-
 function lista() {
   const q = st.q.trim().toLowerCase();
   let rs = ROWS.filter(r =>
@@ -118,48 +80,109 @@ function lista() {
   store.set('binnacle-lista', st);
 }
 
+/* ---------- HOME: la nebbia e la lente ---------- */
+const NB = { x0: Math.log(0.25), x1: Math.log(6), ym: 0.8 };
+const nbPts = () => ROWS.filter(r => r.usab && ok(r.pv) && ok(r.roic) && r.val > 0);
+const nbX = pv => (Math.log(Math.min(Math.max(pv, 0.25), 6)) - NB.x0) / (NB.x1 - NB.x0) * 100;
+const nbY = ro => (1 - Math.min(Math.max(ro, 0), NB.ym) / NB.ym) * 100;
+function mappa() {
+  const pts = nbPts(), sotto = pts.filter(r => r.pv < 1);
+  const aff = ROWS.filter(r => r.p >= 7 && !r.fuori).length;
+  const dot = (r, lab) => `<i class="d${r.pv < 1 ? ' u' : ''}" style="--px:${nbX(r.pv).toFixed(2)};--py:${nbY(r.roic).toFixed(2)};--s:${12 + Math.min(r.p, 10) * 1.6}px">${lab ? `<b>${E(r.tk)}</b>` : ''}</i>`;
+  const grid = [0.2, 0.4, 0.6].map(v => `<span class="gy" style="--py:${nbY(v)}">${v * 100}%</span>`).join('') +
+    `<span class="gx" style="--px:${nbX(1)}"></span><span class="gl l">← costa meno del suo valore</span><span class="gl r">costa più del suo valore →</span><span class="gl t">↑ rende di più sul capitale</span>`;
+  return `<section id="nebbia"><div class="nb-in">
+  <div class="nb-txt">
+    <p class="kick">${pts.length} aziende valutate dai loro 10-K</p>
+    <h1>Nella nebbia del mercato, <em>${sotto.length} aziende</em> valgono più del loro prezzo</h1>
+    <p class="lead">Ogni luce è un’azienda. Muovi la lente per vedere chi è: più in alto rende di più sul capitale investito, più a sinistra costa meno di quanto vale.</p>
+    <p class="nb-st" id="nbst" aria-live="polite">La bussola cerca la prima luce…</p>
+    <div class="cta"><button class="btn dark" data-go="lista">Tutte le aziende</button><a class="btn" href="#metodo">Come leggiamo i bilanci</a></div>
+  </div>
+  <div class="nb-plot" id="plot" role="img" aria-label="Mappa nascosta nella nebbia: ROIC a 10 anni contro prezzo diviso valore. Muovi la lente per scoprire le aziende.">
+    <div class="nb-l nb-blur">${pts.map(r => dot(r, false)).join('')}</div>
+    <div class="nb-fog"></div>
+    <div class="nb-l nb-sharp" id="sharp">${grid}${pts.map(r => dot(r, true)).join('')}</div>
+    <div class="nb-lens" id="lens"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="97" fill="none" stroke="#12302a" stroke-width="2.5"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#12302a" stroke-opacity=".25"/>
+      ${Array.from({ length: 72 }, (_, i) => { const a = i * 5 * Math.PI / 180, l = i % 18 === 0 ? 12 : i % 2 ? 4 : 7; return `<line x1="${100 + 97 * Math.sin(a)}" y1="${100 - 97 * Math.cos(a)}" x2="${100 + (97 - l) * Math.sin(a)}" y2="${100 - (97 - l) * Math.cos(a)}" stroke="#12302a" stroke-width="${i % 18 === 0 ? 2 : 1}"/>`; }).join('')}
+      <text x="100" y="28" text-anchor="middle" style="font:600 13px var(--h);fill:#12302a">N</text>
+      <g id="ndl"><path d="M100 30 107 100 100 170 93 100Z" fill="#12302a" fill-opacity=".14"/><path d="M100 30 107 100H93Z" fill="#1f7a47" fill-opacity=".85"/><circle cx="100" cy="100" r="5" fill="#12302a"/></g>
+    </svg></div>
+    <a class="nb-card" id="nbc" href="#mappa"></a>
+  </div>
+</div>
+<div class="nb-figs">
+  <div class="fig"><b>${ROWS.length}</b><span>aziende lette dai bilanci SEC</span></div>
+  <div class="fig"><b>${aff}</b><span>con affidabilità 7 o più</span></div>
+  <div class="fig"><b>${pts.length}</b><span>valutate in automatico</span></div>
+  <div class="fig hot"><b>${sotto.length}</b><span>con il prezzo sotto il valore</span></div>
+</div></section>
+<section class="band" id="s-lista"><div class="in">
+  <h2>Le aziende</h2>
+  <div class="tools">
+    <input id="lq" type="search" placeholder="Filtra per nome, ticker o settore" aria-label="Filtra la lista" value="${E(st.q)}">
+    <select id="lf" aria-label="Quali aziende">
+      ${[['valutabili', 'Valutabili (affidabilità 4+)'], ['sotto', 'Prezzo sotto il valore'], ['wl', 'La mia lista'], ['tutte', 'Tutte'], ['fuori', 'Fuori perimetro']].map(o => `<option value="${o[0]}"${st.f === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}
+    </select>
+  </div>
+  <table class="stack" id="tab"><thead><tr>
+    <th class="l" data-s="wl" aria-label="Nella mia lista"></th><th class="l" data-s="tk">Ticker</th><th class="l" data-s="nm">Azienda</th><th data-s="p">Affidabilità</th><th data-s="roic">ROIC 10 anni</th><th data-s="prezzo">Prezzo</th><th data-s="val">Valore</th><th data-s="pv">Prezzo/valore</th><th data-s="irr">Rendimento atteso</th>
+  </tr></thead><tbody id="tb"></tbody></table>
+  <p class="sm soft" id="cnt" style="margin-top:10px"></p>
+</div></section>`;
+}
+
+let nbRaf = 0;
 function drawMap() {
-  const svg = $('map'); if (!svg) return;
-  const pts = ROWS.filter(r => ok(r.pv) && ok(r.roic) && r.val > 0 && !r.fuori);
-  const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-    const L = 46, Rm = 14, Tm = 14, B = 40;
-    const x0 = Math.log(0.25), x1 = Math.log(6), ymax = 0.8;
-    const X = v => L + (Math.log(Math.min(Math.max(v, 0.25), 6)) - x0) / (x1 - x0) * (W - L - Rm);
-    const Y = v => Tm + (1 - Math.min(Math.max(v, 0), ymax) / ymax) * (H - Tm - B);
-    let s = `<rect x="${L}" y="${Tm}" width="${X(1) - L}" height="${H - Tm - B}" fill="var(--sea)"/>`;
-    [0, .2, .4, .6, .8].forEach(v => s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v * 100}%</text>`);
-    [0.25, 0.5, 1, 2, 4].forEach(v => s += `<text x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${nf(v, v < 1 ? 2 : 0)}</text>`);
-    s += `<line x1="${X(1)}" x2="${X(1)}" y1="${Tm}" y2="${H - B}" stroke="var(--mag)" stroke-width="2" stroke-dasharray="5 4"/>`;
-    s += `<text x="${L + 8}" y="${Tm + 18}" style="fill:var(--ink);font-weight:600">Sotto il valore</text>`;
-    s += `<text x="${W - Rm - 4}" y="${Tm + 18}" text-anchor="end" style="fill:var(--ink);font-weight:600">Sopra il valore</text>`;
-    s += `<text x="${(L + W) / 2}" y="${H - 6}" text-anchor="middle">prezzo ÷ valore (scala logaritmica)</text>`;
-    s += `<text transform="translate(12 ${(H - B) / 2}) rotate(-90)" text-anchor="middle">ROIC medio 10 anni</text>`;
-    const col = p => p >= 7 ? 'var(--ok)' : p >= 4 ? 'var(--warn)' : 'var(--bad)';
-    const placed = [];
-    const sorted = [...pts].sort((a, b) => a.pv - b.pv);
-    let dots = '', labs = '';
-    sorted.forEach(r => {
-      const cx = X(r.pv), cy = Y(r.roic), top = r.roic > ymax;
-      dots += `<g data-t="${E(r.tk)}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="${r.pv < 1 ? 8 : 6}" fill="${col(r.p)}" stroke="var(--bg)" stroke-width="2"/>${top ? `<path d="M${cx - 5} ${cy - 10}l5-7 5 7z" fill="var(--soft)"/>` : ''}</g>`;
-      const w = r.tk.length * 8 + 4, lx = cx + 10, ly = cy + 4;
-      if (lx + w < W - Rm && !placed.some(b => lx < b[0] + b[2] && lx + w > b[0] && Math.abs(ly - b[1]) < 15) && !pts.some(o => o !== r && Math.hypot(X(o.pv) - lx - w / 2, Y(o.roic) - cy) < w / 2)) {
-        placed.push([lx, ly, w]); labs += `<text x="${lx}" y="${ly}" style="fill:var(--ink)">${E(r.tk)}</text>`;
+  const plot = $('plot'); if (!plot) return;
+  cancelAnimationFrame(nbRaf);
+  const lens = $('lens'), card = $('nbc'), ndl = $('ndl'), stx = $('nbst');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pts = nbPts(), tour = pts.filter(r => r.pv < 1).sort((a, b) => a.pv - b.pv);
+  const seen = new Set();
+  let W = 0, H = 0, R = 100, cur = null, tgt = null, rr = still ? 1 : 0, last = -1e9, ti = 0, tt = 0, shown = '', vis = true;
+  const at = r => [44 + nbX(r.pv) / 100 * (W - 68), 18 + nbY(r.roic) / 100 * (H - 48)];
+  const size = () => { W = plot.clientWidth; H = plot.clientHeight; R = Math.max(64, Math.min(150, Math.min(W, H) * 0.2)); if (!cur && tour[0]) { cur = at(tour[0]); tgt = cur.slice(); } };
+  const ro3 = new ResizeObserver(size); ro3.observe(plot); size();
+  const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) nbRaf = requestAnimationFrame(step); }); io.observe(plot);
+  const aim = (x, y) => { const b = plot.getBoundingClientRect(); tgt = [Math.min(Math.max(x - b.left, 0), W), Math.min(Math.max(y - b.top, 0), H)]; last = performance.now(); };
+  plot.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) aim(e.clientX, e.clientY); });
+  plot.addEventListener('pointerdown', e => aim(e.clientX, e.clientY));
+  plot.addEventListener('pointerleave', () => { last = performance.now() - 2500; });
+  function step(t) {
+    if (!document.body.contains(plot)) { io.disconnect(); ro3.disconnect(); return; }
+    if (!vis) return;
+    // pilota automatico: quando nessuno muove la lente, visita le aziende sotto il valore
+    if (t - last > 3500 && tour.length) {
+      if (t - tt > 3400) { tgt = at(tour[ti % tour.length]); ti++; tt = t; }
+    }
+    if (tgt) { const k = still ? 1 : 0.09; cur = [cur[0] + (tgt[0] - cur[0]) * k, cur[1] + (tgt[1] - cur[1]) * k]; }
+    rr = Math.min(1, rr + (still ? 1 : 0.03));
+    const r = R * (1 - (1 - rr) ** 3);
+    plot.style.setProperty('--x', cur[0].toFixed(1) + 'px'); plot.style.setProperty('--y', cur[1].toFixed(1) + 'px'); plot.style.setProperty('--r', r.toFixed(1) + 'px');
+    lens.style.transform = `translate(${(cur[0] - r).toFixed(1)}px,${(cur[1] - r).toFixed(1)}px)`; lens.style.width = lens.style.height = (2 * r).toFixed(1) + 'px';
+    // l'azienda sotto la lente e l'ago verso la prossima luce
+    let best = null, bd = 1e9, nx = null, nd = 1e9;
+    pts.forEach(p => { const [px, py] = at(p), d = Math.hypot(px - cur[0], py - cur[1]); if (d < bd) { bd = d; best = p; } if (p.pv < 1 && d > r * 0.7 && d < nd) { nd = d; nx = [px, py]; } });
+    if (nx) ndl.style.transform = `rotate(${Math.atan2(nx[0] - cur[0], cur[1] - nx[1]) * 180 / Math.PI}deg)`;
+    const hit = best && bd < r * 0.45 && rr > 0.9 ? best : null;
+    if ((hit?.tk || '') !== shown) {
+      shown = hit?.tk || '';
+      if (hit) {
+        seen.add(hit.tk);
+        card.href = '#' + hit.tk.toLowerCase();
+        card.innerHTML = `<small>${E(hit.tk)} · affidabilità ${hit.p}/10</small><b>${E(hit.nm)}</b><span>ROIC 10 anni <strong>${pc(hit.roic, 0)}</strong></span><span>Prezzo ${usd(hit.prezzo)} · valore ${usd(hit.val)}</span><em class="${hit.pv < 1 ? 'su' : ''}">${hit.pv < 1 ? `Costa il ${pc(1 - hit.pv, 0)} meno del suo valore` : `Costa il ${pc(hit.pv - 1, 0)} più del suo valore`}</em><u>Apri la scheda →</u>`;
+        const n = [...seen].filter(t => pts.find(p => p.tk === t)?.pv < 1).length;
+        stx.textContent = `Hai scoperto ${seen.size === 1 ? '1 azienda' : seen.size + ' aziende'} su ${pts.length}: ${n} di ${tour.length} sotto il valore. L’ago indica la prossima.`;
       }
-    });
-    svg.innerHTML = s + labs + dots;
-  };
-  const ro = new ResizeObserver(draw); ro.observe(svg);
-  const tip = $('tip');
-  svg.addEventListener('pointermove', e => {
-    const g = e.target.closest('g[data-t]'); if (!g) { tip.style.display = 'none'; return; }
-    const r = ROWS.find(o => o.tk === g.dataset.t), b = svg.parentNode.getBoundingClientRect();
-    tip.innerHTML = `<b>${E(r.tk)}</b> · ${E(r.nm)}<br>ROIC 10 anni ${pc(r.roic)} · prezzo/valore ${nf(r.pv, 2)}<br>Affidabilità ${r.p}/10`;
-    tip.style.display = 'block';
-    tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 250) + 'px'; tip.style.top = (e.clientY - b.top + 12) + 'px';
-  });
-  svg.addEventListener('pointerleave', () => tip.style.display = 'none');
-  svg.addEventListener('click', e => { const g = e.target.closest('g[data-t]'); if (g) location.hash = g.dataset.t.toLowerCase(); });
+      card.classList.toggle('on', !!hit);
+    }
+    if (hit) { const cw = card.offsetWidth, ch = card.offsetHeight, rx = cur[0] + r + 14 + cw < W ? cur[0] + r + 14 : cur[0] - r - 14 - cw; card.style.transform = `translate(${Math.max(0, rx).toFixed(0)}px,${Math.min(Math.max(cur[1] - ch / 2, 0), Math.max(0, H - ch)).toFixed(0)}px)`; }
+    nbRaf = requestAnimationFrame(step);
+  }
+  nbRaf = requestAnimationFrame(step);
 }
 
 /* ---------- SCHEDA ---------- */
