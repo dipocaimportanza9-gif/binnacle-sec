@@ -193,7 +193,7 @@ function render() {
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
   else if (p === 'metodo') { m.innerHTML = foc ? metodo() : metodoHub(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'notizie') { m.innerHTML = foc ? blog(p, foc) : p === 'diario' ? diarioHub() : notizieHub(); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
-  else if (p === 'spese') { m.innerHTML = presto(p); document.title = 'Binnacle'; }
+  else if (p === 'spese') { m.innerHTML = SPESE_HTML; speseInit(); document.title = 'Finanze · Binnacle'; }
   else if (p === 'occasioni') { m.innerHTML = occasioni(); document.title = 'Occasioni · Binnacle'; }
   else if (p === 'elenco') { m.innerHTML = elenco(); lista(); document.title = 'Elenco · Binnacle'; }
   else { m.innerHTML = mappa(); document.title = 'Binnacle'; }

@@ -41,3 +41,8 @@ Lavoro sul branch `claude/youthful-edison-diifcg` (non ancora unito a main: il s
   - Notizie: `#notizie` riassunto (`notizieHub`), `#notizie/tutte` archivio; `#notizie/tutte-<categoria>` archivio già filtrato; `#notizie/<id>` apre l'archivio sull'articolo.
   - Diario: `#diario` è il portolano (scaffale dei tomi + riquadri dei pilastri, `diarioHub`), `#diario/tutto` il portolano completo; `#diario/p-<pilastro>` e `#diario/<id>` aprono il punto giusto.
 - Diario = pagine che non scadono (metodo, modelli, tesi): stile "portolano", non stile rapporto. Le notizie restano in stile rapporto.
+
+## Aggiornamento 20/12/2026: Finanze (#spese)
+- La scheda "Spese · presto" diventa **Finanze**: foglio di finanza personale. Sorgenti `sito/spese.js` (markup `SPESE_HTML` + `speseInit()`) e `sito/spese.css` (tutto sotto `.fp`); `build.py` li accoda ad app.js e app.css.
+- Si scrive che spesa è, importo e data (modificabile, il mese si sceglie dalla data). La categoria la propone `indovina()`: prima una descrizione già usata, poi le parole chiave `KW` (ordine = priorità), poi le parole delle spese passate. Toccare una categoria la impone.
+- I dati restano nel browser (`localStorage`, chiave `binnacle-foglio-v1`); all'inizio ci sono dati di esempio inventati, dichiarati in pagina.
