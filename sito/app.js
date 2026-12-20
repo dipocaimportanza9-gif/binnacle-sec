@@ -608,13 +608,45 @@ ${metodoPiu()}
 }
 
 /* ---------- NOTIZIE e DIARIO ---------- */
-const artCard = (a, mini) => `<article class="ar${a.stato === 'pubblicato' ? ' pub' : ''}${mini ? ' mini' : ''}" id="a-${E(a.id)}">${IL.svg(ART_IL[a.id] || (a.sez === 'notizie' ? 'rete' : 'libro'))}<span class="ar-v">${a.sez === 'notizie' ? 'Notizia' : 'Diario'}</span>
+const artCard = (a, mini) => mini && a.sez === 'diario' ? tomoMini(a) : `<article class="ar${a.stato === 'pubblicato' ? ' pub' : ''}${mini ? ' mini' : ''}" id="a-${E(a.id)}">${IL.svg(ART_IL[a.id] || (a.sez === 'notizie' ? 'rete' : 'libro'))}<span class="ar-v">${a.sez === 'notizie' ? 'Notizia' : 'Diario'}</span>
   <div class="ar-m"><span class="ar-c">${E(a.cat)}</span><span class="ar-s">${a.stato === 'pubblicato' ? E(a.data) : 'In preparazione'}</span></div>
   <h3>${mini ? `<a href="${artHref(a)}">${E(a.t)}</a>` : E(a.t)}</h3><p>${E(a.b)}</p>
   ${!mini && a.testo ? `<details class="ar-x" open><summary>Leggi la voce</summary><p>${E(a.testo)}</p></details>` : ''}
   ${!mini && (a.az.length || a.c.length) ? `<div class="ar-l">${a.az.map(t => R[t] ? `<a class="ar-az" href="#${t.toLowerCase()}">${E(t)}</a>` : '').join('')}${a.c.map(c => `<a class="ar-co" href="#metodo/${c}">${E(CONCETTI[c].t)}</a>`).join('')}</div>` : ''}
 </article>`;
+// Diario come "portolano di bordo": tomi su uno scaffale con la ringhiera, poi l'indice per pilastri. Pagine che non scadono.
+const ROM = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][n - 1] || String(n);
+const PILASTRI = { Metodo: ['Il metodo', 'Come leggiamo i bilanci e perché ci fidiamo dei numeri.', 'po-m'], Modelli: ['I modelli', 'Le macchine che trasformano dieci anni di conti in un valore.', 'po-o'], Tesi: ['Le tesi', 'Le idee di fondo: rendimento del capitale, vantaggi durevoli, costi nascosti.', 'po-t'] };
+const rosa = s => `<svg class="po-rosa" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 3L23 17L37 20L23 23L20 37L17 23L3 20L17 17Z" fill="currentColor" opacity="${s}"/><path d="M20 3L23 17L20 20L17 17Z" fill="currentColor"/></svg>`;
+function portolano() {
+  const L = ARTICOLI.filter(a => a.sez === 'diario'), cats = Object.keys(PILASTRI).filter(c => L.some(a => a.cat === c));
+  const vol = {}; L.forEach((a, i) => vol[a.id] = i + 1);
+  const H = [300, 270, 320, 285, 305, 260, 315, 290];
+  const tomo = (a, i) => { const p = a.stato === 'pubblicato'; return `<a class="po-tomo ${PILASTRI[a.cat]?.[2] || 'po-m'}${p ? ' pub' : ''}" href="#diario/${E(a.id)}" style="--h:${H[i % H.length]}px" title="${E(a.t)}${p ? '' : ' · in preparazione'}">
+    <span class="po-b"></span><span class="po-n">${ROM(vol[a.id])}</span><span class="po-tt">${E(a.t)}</span>${rosa(p ? .35 : .15)}<span class="po-b"></span><span class="po-c">${E(a.cat)}</span></a>`; };
+  return `<section class="band po-hero"><div class="in">
+  <p class="kick">Diario di bordo</p>
+  <h1>Il <em>portolano</em></h1>
+  <p class="lead">I prezzi cambiano ogni minuto, le notizie ogni giorno. Queste pagine no. Il portolano era il libro che i naviganti tenevano a bordo per anni: rotte, fondali, punti fissi. Qui scriviamo i nostri: il metodo, i modelli, le tesi su cui poggia ogni numero di Binnacle.</p>
+  <p class="sm po-sm">Un tomo chiaro è ancora in rilegatura: ne trovi l’anteprima nell’indice. Per quello che cambia ogni giorno ci sono le <a href="#notizie">Notizie</a>.</p>
+  <div class="po-scaffale" role="list" aria-label="I volumi del portolano">${L.map((a, i) => `<div role="listitem">${tomo(a, i)}</div>`).join('')}<div class="po-fermo" aria-hidden="true"></div></div>
+  <div class="po-mensola" aria-hidden="true"><i></i></div>
+</div></section>
+<section class="band po-ind"><div class="in">
+  <h2>Indice per <em>pilastri</em></h2>
+  <div class="po-g">${cats.map(c => `<div class="po-p ${PILASTRI[c][2]}"><h3><span>${E(PILASTRI[c][0])}</span></h3><p class="po-pd">${E(PILASTRI[c][1])}</p>
+    <ol>${L.filter(a => a.cat === c).map(a => { const p = a.stato === 'pubblicato'; return `<li id="a-${E(a.id)}" class="${p ? 'pub' : ''}"><a href="#diario/${E(a.id)}"><span class="po-v">Vol. ${ROM(vol[a.id])}</span><b>${E(a.t)}</b><i></i><span class="po-s">${p ? E(a.data) : 'in rilegatura'}</span></a>
+      <p>${E(a.b)}</p>
+      ${a.testo ? `<div class="po-pag"><p>${E(a.testo)}</p></div>` : ''}
+      ${(a.az.length || a.c.length) ? `<div class="po-l">${a.c.map(k => `<a href="#metodo/${k}">${E(CONCETTI[k].t)}</a>`).join('')}${a.az.map(t => R[t] ? `<a href="#${t.toLowerCase()}">${E(t)}</a>` : '').join('')}</div>` : ''}</li>`; }).join('')}</ol></div>`).join('')}</div>
+</div></section>`;
+}
+const tomoMini = a => `<article class="ar mini po-mini ${PILASTRI[a.cat]?.[2] || 'po-m'}${a.stato === 'pubblicato' ? ' pub' : ''}" id="a-${E(a.id)}"><span class="po-ms"></span>
+  <div class="ar-m"><span class="po-mc">Portolano · ${E(a.cat)}</span><span class="po-mst">${a.stato === 'pubblicato' ? E(a.data) : 'In rilegatura'}</span></div>
+  <h3><a href="${artHref(a)}">${E(a.t)}</a></h3><p>${E(a.b)}</p></article>`;
+
 function blog(sez, focus) {
+  if (sez === 'diario') return portolano();
   const N = sez === 'notizie', L = ARTICOLI.filter(a => a.sez === sez), cats = [...new Set(L.map(a => a.cat))];
   const altro = sez === 'notizie' ? 'diario' : 'notizie';
   return `<section class="band bl-hero"><div class="in">
