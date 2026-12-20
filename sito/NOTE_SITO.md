@@ -46,3 +46,8 @@ Lavoro sul branch `claude/youthful-edison-diifcg` (non ancora unito a main: il s
 - La scheda "Spese · presto" diventa **Finanze**: foglio di finanza personale. Sorgenti `sito/spese.js` (markup `SPESE_HTML` + `speseInit()`) e `sito/spese.css` (tutto sotto `.fp`); `build.py` li accoda ad app.js e app.css.
 - Si scrive che spesa è, importo e data (modificabile, il mese si sceglie dalla data). La categoria la propone `indovina()`: prima una descrizione già usata, poi le parole chiave `KW` (ordine = priorità), poi le parole delle spese passate. Toccare una categoria la impone.
 - I dati restano nel browser (`localStorage`, chiave `binnacle-foglio-v1`); all'inizio ci sono dati di esempio inventati, dichiarati in pagina.
+
+## Aggiornamento 20/12/2026: Mercato diventa Ponte
+- La prima pagina della piattaforma si chiama **Ponte** (menu e briciole). Route invariate: `#mercato` (e il nuovo alias `#ponte`) portano a `mappa()`.
+- In testa: data del giorno e quattro numeri (aziende, valutate, sotto il valore, bilanci affidabili).
+- `inEvidenza()`: l'occasione in evidenza, scelta in automatico come la più scontata tra le aziende con punteggio 7 o più. Mostra prezzo contro valore Autopilota e Ancora con la zona sotto 2/3 del valore, affidabilità, rendimento atteso, costo del capitale e il ROIC anno per anno dalla `serie`.

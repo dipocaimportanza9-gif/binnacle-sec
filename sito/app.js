@@ -177,7 +177,7 @@ function boot() {
 
 function route() {
   const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
-  if (!h || h === 'mappa' || h === 'mercato') return ['mappa'];
+  if (!h || h === 'mappa' || h === 'mercato' || h === 'ponte') return ['mappa'];
   if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco'].includes(h)) return [h];
   const sl = h.match(/^(metodo|diario|notizie)\/(.+)$/); if (sl) return [sl[1], null, sl[2]];
   const t = h.toUpperCase();
@@ -248,11 +248,14 @@ function mappa() {
   const bands = [['10/10', ROWS.filter(r => !r.fuori && r.p === 10).length, 'var(--ok)'], ['7–9', ROWS.filter(r => !r.fuori && r.p >= 7 && r.p < 10).length, '#86AE96'], ['4–6', ROWS.filter(r => !r.fuori && r.p >= 4 && r.p < 7).length, 'var(--warn)'], ['sotto 4 o fuori perimetro', ROWS.filter(r => r.fuori || !(r.p >= 4)).length, '#B9B7AE']];
   const li = (r, v, c) => { const a = artDi(r.tk)[0]; return `<li><a href="#${E(r.tk.toLowerCase())}"><b>${E(r.tk)}</b><span>${E(r.nm)}</span><em class="${c}">${v}</em></a>${a ? `<a class="mk-nota" href="${artHref(a)}" title="${E(a.t)}">Nota</a>` : ''}</li>`; };
   const it = s => s ? s.split('-').reverse().join('/') : '';
+  const giorno = D.aggiornato ? new Date(D.aggiornato + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
   return `<section class="band mk-hero"><div class="in">
-  <p class="kick">Mercato</p>
-  <h1>Il mercato, <em>in breve</em></h1>
-  <p class="lead">${ROWS.length} aziende lette dai bilanci 10-K, ${pts.length} valutate in automatico. Bilanci al ${it(D.aggiornato)}${D.prezzi_del ? ', prezzi del ' + it(D.prezzi_del) : ''}.</p>
+  <p class="kick">Il ponte${giorno ? ' · ' + E(giorno) : ''}</p>
+  <h1>Dal ponte, <em>la rotta di oggi</em></h1>
+  <p class="lead">Ogni notte il motore rilegge i bilanci 10-K e rifà i conti. Bilanci al ${it(D.aggiornato)}${D.prezzi_del ? ', prezzi del ' + it(D.prezzi_del) : ''}.</p>
+  <ul class="pt-num"><li><b>${ROWS.length}</b><span>aziende a bordo</span></li><li><b>${pts.length}</b><span>valutate</span></li><li class="g"><b>${sotto.length}</b><span>sotto il loro valore</span></li><li><b>${ROWS.filter(r => !r.fuori && r.p >= 7).length}</b><span>con bilanci affidabili</span></li></ul>
 </div></section>
+${inEvidenza(pts)}
 <section class="band mk-sec"><div class="in mk-grid">
   <article class="mk-t mk-occ"><p class="mk-k">Occasioni</p><h2><strong>${sotto.length}</strong> aziende costano meno del loro valore</h2>
     <ul class="mk-l">${sotto.slice(0, 6).map(r => li(r, '−' + pc(1 - r.pv, 0), 'g')).join('')}</ul>
@@ -279,11 +282,39 @@ function mappa() {
     <button class="btn mk-b" data-el="tutte|pv|1">Apri l’elenco →</button></article>
 </div></section>`;
 }
+// Occasione in evidenza: la più scontata tra le aziende con bilanci affidabili (punteggio 7 o più)
+function inEvidenza(pts) {
+  const r = pts.filter(x => x.pv < 1 && x.p >= 7).sort((a, b) => a.pv - b.pv)[0];
+  if (!r) return '';
+  const d = R[r.tk], ser = (d.serie || []).filter(x => ok(x.roic)).sort((a, b) => a.anno - b.anno).slice(-10);
+  const mx = Math.max(r.prezzo, r.val, ok(r.anc) ? r.anc : 0) * 1.12, X = v => 14 + v / mx * 452, m23 = r.val * 2 / 3;
+  const segni = [[r.prezzo, 'Prezzo', 'p'], [r.val, 'Valore Autopilota', 'v'], ...(ok(r.anc) && r.anc > 0 ? [[r.anc, 'Valore Ancora', 'a']] : [])].sort((a, b) => a[0] - b[0]);
+  let ly = [];
+  const scala = `<svg class="fx-sc" viewBox="0 0 480 150" role="img" aria-label="${E(r.tk)}: prezzo ${nf(r.prezzo, 2)} dollari, valore Autopilota ${nf(r.val, 2)}${ok(r.anc) ? ', valore Ancora ' + nf(r.anc, 2) : ''}">
+    <rect x="${X(0)}" y="64" width="${X(m23) - X(0)}" height="22" class="z"/><text x="${X(0) + 6}" y="104" class="s">sotto 2/3 del valore: margine di sicurezza</text>
+    <line x1="${X(0)}" x2="${X(mx)}" y1="75" y2="75" class="ax"/>
+    ${segni.map(([v, l, c], i) => { const up = i % 2 === 0; return `<line x1="${X(v)}" x2="${X(v)}" y1="${up ? 34 : 75}" y2="${up ? 75 : 128}" class="t ${c}"/><circle cx="${X(v)}" cy="75" r="${c === 'p' ? 8 : 6}" class="${c}"/><text x="${X(v)}" y="${up ? 20 : 142}" text-anchor="${X(v) > 400 ? 'end' : X(v) < 60 ? 'start' : 'middle'}" class="l"><tspan class="lb">${l}</tspan> ${nf(v, 0)} $</text>`; }).join('')}
+  </svg>`;
+  const rm = Math.max(...ser.map(x => x.roic), .01), med = r.roic, bw = 300 / Math.max(ser.length, 1);
+  const barre = ser.length ? `<svg class="fx-ro" viewBox="0 0 300 96" role="img" aria-label="ROIC degli ultimi ${ser.length} anni, media ${pc(med, 0)}">${ser.map((x, i) => { const h = Math.max(x.roic, 0) / rm * 66; return `<rect x="${i * bw + 3}" y="${76 - h}" width="${bw - 6}" height="${h}" class="b"><title>${x.anno}: ${pc(x.roic, 1)}</title></rect>`; }).join('')}
+    <line x1="0" x2="300" y1="${76 - med / rm * 66}" y2="${76 - med / rm * 66}" class="m"/><text x="300" y="${70 - med / rm * 66}" text-anchor="end" class="l">media ${pc(med, 0)}</text>
+    <text x="0" y="92" class="s">${ser[0].anno}</text><text x="300" y="92" text-anchor="end" class="s">${ser[ser.length - 1].anno}</text></svg>` : '';
+  return `<section class="band mk-fx-b"><div class="in"><article class="mk-fx">
+    <div class="fx-a"><p class="mk-k">Occasione in evidenza</p>
+      <h2><a href="#${E(r.tk.toLowerCase())}">${E(r.tk)}</a></h2><p class="fx-nm">${E(r.nm)}<small>${E(r.set || '')}</small></p>
+      <p class="fx-sc-n"><b>−${pc(1 - r.pv, 0)}</b><span>il prezzo sotto il valore stimato dal motore</span></p>
+      <p class="fx-tx">Il prezzo di ${nf(r.prezzo, 2)} $ ${r.pv < .5 ? 'è meno della metà' : r.pv < 2 / 3 ? 'è sotto i due terzi' : 'è sotto'} del valore Autopilota di ${nf(r.val, 2)} $.</p>
+      <div class="fx-bt"><a class="btn" href="#${E(r.tk.toLowerCase())}">Apri la scheda →</a><a class="mk-m" href="#occasioni">Tutte le occasioni →</a></div></div>
+    <div class="fx-b"><p class="fx-h">Prezzo e valore, in dollari per azione</p>${scala}
+      <div class="fx-st"><div><b>${r.p}/10</b><span>affidabilità dei bilanci</span></div><div><b>${pc(r.irr, 1)}</b><span>rendimento atteso al prezzo di oggi</span></div><div><b>${pc(r.wacc, 1)}</b><span>costo del capitale</span></div></div></div>
+    <div class="fx-c"><p class="fx-h">ROIC, anno per anno</p>${barre}<p class="fx-no">Scelta automatica: la più scontata tra le aziende con bilanci affidabili (punteggio 7 o più). Non è un consiglio d’acquisto: <a href="#metodo/margine">perché lo sconto conta</a>.</p></div>
+  </article></div></section>`;
+}
 function occasioni() {
-  return `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#mercato">Mercato</a> › Occasioni</div></div></section>${vetrina(nbPts())}`;
+  return `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#mercato">Ponte</a> › Occasioni</div></div></section>${vetrina(nbPts())}`;
 }
 function elenco() {
-  return `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#mercato">Mercato</a> › Elenco</div><h1 style="margin-top:14px">Tutte le <em>aziende</em></h1></div></section>
+  return `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#mercato">Ponte</a> › Elenco</div><h1 style="margin-top:14px">Tutte le <em>aziende</em></h1></div></section>
 <section class="band" id="s-lista" style="padding-top:8px"><div class="in">
   <div class="mp-tools">
     <input id="lq" type="search" placeholder="Cerca per nome, ticker o settore" aria-label="Filtra la lista" value="${E(st.q)}">
@@ -400,7 +431,7 @@ function scheda(r) {
   const sub = fuori ? `${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico. <a class="mlink" href="#metodo/perimetro">Perché →</a>` : !okv ? `${E(v.motivo || 'Dati insufficienti')}.` : `Prezzo di oggi ${usd(o.prezzo)}, valore Autopilota ${usd(o.val)}: calcolato solo dai bilanci 10-K.`;
   const secs = [r.ce && ['soldi', 'Soldi'], ['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
   return `<section class="band sk-hero"><div class="in">
-  <div class="crumbs"><a href="#mercato">Mercato</a> › ${E(r.ticker)}</div>
+  <div class="crumbs"><a href="#mercato">Ponte</a> › ${E(r.ticker)}</div>
   <div class="sk-top"><div>
     <p class="kick">${E(r.ticker)} · ${E(r.settore)}</p>
     <div class="sk-name"><h1>${E(o.nm)}</h1><button class="star" data-w="${E(r.ticker)}" aria-pressed="${WL.includes(r.ticker)}" aria-label="Metti nella mia lista">★</button></div>
