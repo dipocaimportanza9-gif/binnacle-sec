@@ -60,6 +60,99 @@ const ARTICOLI = [
   { id: 'inflazione', sez: 'notizie', cat: 'Macro', stato: 'in preparazione', t: 'Inflazione: chi riesce a scaricare i prezzi', b: 'La lezione di Buffett del 1977 riletta con i nostri numeri: con l’inflazione conta il rendimento sul capitale, non l’utile riportato.', c: ['fossato', 'owner'], az: [] },
   { id: 'dazi-10k', sez: 'notizie', cat: 'Geopolitica', stato: 'in preparazione', t: 'Dazi e catene di fornitura: cosa dichiarano i 10-K', b: 'Leggiamo la sezione dei rischi (Item 1A) delle aziende del campione per vedere chi dichiara più esposizione a dazi e forniture estere.', c: ['storico'], az: [] }
 ];
+/* ---------- DISEGNI A SOLE LINEE (rapporti e articoli) ---------- */
+const IL = (() => {
+  const P = d => `<path d="${d}"/>`, T = d => `<path class="t" d="${d}"/>`, C = (x, y, r, t) => `<circle${t ? ' class="t"' : ''} cx="${x}" cy="${y}" r="${r}"/>`;
+  const Rr = (x, y, w, h, r = 0, t) => `<rect${t ? ' class="t"' : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const quota = (x1, x2, y, lab) => `<g class="q"><path d="M${x1} ${y}H${x2}M${x1} ${y - 6}v12M${x2} ${y - 6}v12M${x1} ${y}l8 -3v6zM${x2} ${y}l-8 -3v6z"/><text x="${(x1 + x2) / 2}" y="${y - 6}">${lab}</text></g>`;
+  const quotaV = (x, y1, y2, lab) => `<g class="q"><path d="M${x} ${y1}V${y2}M${x - 6} ${y1}h12M${x - 6} ${y2}h12"/><text x="${x - 8}" y="${(y1 + y2) / 2}" transform="rotate(-90 ${x - 8} ${(y1 + y2) / 2})">${lab}</text></g>`;
+  const croce = (x, y) => `<path class="q" d="M${x - 10} ${y}h20M${x} ${y - 10}v20"/>`;
+  const D = {
+    chip: () => Rr(110, 110, 180, 180, 10) + Rr(122, 122, 156, 156, 6, 1) + Rr(160, 160, 80, 80, 3) + rep(5, i => T(`M${168 + i * 16} 160v80M160 ${168 + i * 16}h80`)) + C(136, 136, 6, 1)
+      + rep(10, i => Rr(120 + i * 16, 88, 8, 22, 1) + Rr(120 + i * 16, 290, 8, 22, 1) + Rr(88, 120 + i * 16, 22, 8, 1) + Rr(290, 120 + i * 16, 22, 8, 1))
+      + rep(5, i => T(`M${172 + i * 16} 160V${140 - i * 4}H${124 + i * 32}M${172 + i * 16} 240V${262 + i * 4}H${124 + i * 32}`)) + quota(110, 290, 345, '18 mm') + quotaV(62, 110, 290, '18 mm') + croce(200, 200),
+    laptop: () => Rr(90, 70, 220, 152, 10) + Rr(102, 82, 196, 128, 3, 1) + P('M70 232H330L352 266H48Z') + T('M84 244H316M78 252H322M72 260H328') + Rr(170, 254, 60, 8, 2, 1)
+      + rep(8, i => T(`M${114 + (i % 3) * 12} ${98 + i * 13}h${[70, 110, 50, 90, 130, 60, 100, 40][i]}`)) + C(200, 76, 2, 1) + quota(48, 352, 300, '35,6 cm') + croce(200, 146),
+    telefono: () => Rr(140, 40, 120, 300, 26) + Rr(150, 62, 100, 252, 10, 1) + Rr(180, 48, 40, 8, 4, 1) + C(200, 326, 7, 1) + P('M260 110v34M140 100v20M140 130v20')
+      + rep(4, i => Rr(162 + (i % 2) * 42, 84 + Math.floor(i / 2) * 42, 32, 32, 8, 1)) + rep(5, i => T(`M162 ${190 + i * 18}h${[76, 50, 64, 40, 70][i]}`)) + quota(140, 260, 372, '71,5') + quotaV(112, 40, 340, '147,6'),
+    furgone: () => P('M60 140H250V270H60Z') + P('M250 180H300L332 222V270H250') + T('M258 188H296L320 222H258Z') + C(112, 272, 28) + C(112, 272, 12, 1) + C(288, 272, 28) + C(288, 272, 12, 1)
+      + T('M155 140V270M60 160H250M226 150v110') + Rr(84, 176, 48, 36, 2, 1) + Rr(176, 176, 40, 30, 2, 1) + P('M40 300H360') + quota(60, 332, 330, '6,2 m') + croce(112, 272),
+    scarpa: () => P('M46 268Q44 300 80 304H332Q362 302 360 274L356 262Z') + T('M50 282H356M60 294H344') + rep(14, i => T(`M${70 + i * 20} 294v10`)) + P('M52 262C50 226 62 206 86 200L150 186Q168 150 196 132L214 128Q222 156 246 176Q290 206 330 222Q356 232 356 262') + P('M86 200Q70 230 80 262') + T('M196 132Q210 118 224 116L232 124Q226 140 214 128') + rep(5, i => C(204 + i * 16, 152 + i * 12, 3, 1)) + rep(4, i => T(`M${204 + i * 16} ${152 + i * 12}L${228 + i * 16} ${150 + i * 12}`)) + P('M276 206Q300 228 330 222') + `<path class="t" stroke-dasharray="4 5" d="M60 250Q160 226 352 250"/>` + T('M120 196Q150 236 230 230') + quota(46, 360, 340, '28 cm'),
+    casa: () => P('M70 196L200 92L330 196') + P('M92 180V332H308V180') + rep(9, i => T(`M${112 + i * 22} ${i < 4 ? 166 - i * 17 : 98 + (i - 4) * 17}V332`)) + T('M92 260H308') + Rr(214, 214, 60, 46, 2) + T('M244 214v46M214 237h60') + Rr(124, 268, 46, 64, 2)
+      + P('M248 300L338 210M256 308L346 218') + P('M324 196L352 224L364 212L336 184Z') + quota(92, 308, 362, '9,40 m') + croce(200, 150),
+    farmaco: () => P('M170 70H230V82H222V154L292 294Q302 318 276 318H124Q98 318 108 294L178 154V82H170Z') + T('M132 254H268') + rep(5, i => T(`M222 ${168 + i * 18}h12`)) + C(176, 282, 8, 1) + C(206, 270, 5, 1) + C(232, 290, 10, 1) + C(160, 300, 4, 1)
+      + `<g transform="rotate(-30 320 120)">${Rr(290, 104, 64, 30, 15)}<path class="t" d="M322 104v30"/></g>` + `<g transform="rotate(20 86 130)">${Rr(56, 116, 60, 28, 14)}<path class="t" d="M86 116v28"/></g>` + quotaV(70, 70, 318, '250 ml'),
+    bottiglia: () => P('M182 44H218V74Q218 96 228 116Q252 166 252 214Q252 246 240 274Q254 304 254 342Q254 360 234 360H166Q146 360 146 342Q146 304 160 274Q148 246 148 214Q148 166 172 116Q182 96 182 74Z')
+      + rep(4, i => T(`M182 ${48 + i * 6}h36`)) + T('M150 196H250M149 238H251') + T('M168 140Q160 180 162 222', 1) + `<path class="t" stroke-dasharray="3 5" d="M160 274H240"/>` + quotaV(110, 44, 360, '24 cm') + quota(146, 254, 384, '7 cm'),
+    auto: () => P('M48 262L58 222Q68 206 100 202L150 196L192 160Q204 150 228 150L276 152Q296 154 312 170L338 198Q362 204 362 228V262Z') + T('M200 164L170 198H252V158Z M262 158V198H322L304 174Q294 160 262 158Z')
+      + C(115, 264, 32) + C(115, 264, 14, 1) + C(297, 264, 32) + C(297, 264, 14, 1) + T('M252 198V256M170 198V250M60 232H84M340 214H356') + P('M30 296H380') + quota(48, 362, 330, '4,7 m') + croce(115, 264),
+    antenna: () => P('M200 40L140 360M200 40L260 360') + rep(7, i => { const y1 = 80 + i * 40, y2 = y1 + 40, a = (y => 200 - (y - 40) * 60 / 320), b = (y => 200 + (y - 40) * 60 / 320); return T(`M${a(y1)} ${y1}L${b(y2)} ${y2}M${b(y1)} ${y1}L${a(y2)} ${y2}M${a(y2)} ${y2}H${b(y2)}`); })
+      + Rr(160, 70, 14, 50, 2) + Rr(226, 70, 14, 50, 2) + Rr(193, 52, 14, 40, 2) + T('M120 60Q100 90 120 120M100 44Q70 90 100 136M280 60Q300 90 280 120M300 44Q330 90 300 136') + P('M110 360H290') + quotaV(330, 40, 360, '42 m'),
+    turbina: () => P('M190 360L195 132H205L210 360Z') + Rr(186, 112, 50, 22, 8) + C(190, 123, 10) + rep(3, i => `<path transform="translate(190 123) rotate(${i * 120 + 15})" d="M0 -10L8 -8L5 -112L-1 -114L-4 -10Z"/>`) + T('M196 200h8M196 260h8M195 320h10') + `<g transform="translate(250 180) scale(.5)">${P('M190 360L195 132H205L210 360Z')}${C(190, 123, 10)}${rep(3, i => `<path transform="translate(190 123) rotate(${i * 120 + 70})" d="M0 -10L8 -8L5 -112L-1 -114L-4 -10Z"/>`)}</g>` + P('M60 360H350') + quotaV(52, 123, 360, '90 m') + croce(190, 123),
+    pozzo: () => P('M70 330H330') + P('M110 330L170 150L230 330') + T('M130 270H210M148 214H192') + P('M90 140L300 112L304 128L94 156Z') + P('M300 112Q340 116 330 170L318 168Q324 132 304 128') + T('M324 170V300')
+      + C(110, 250, 30) + C(110, 250, 6, 1) + P('M110 250L96 150') + Rr(60, 250, 60, 26, 4, 1) + Rr(240, 270, 70, 60, 4) + T('M240 290h70M240 310h70') + quota(70, 330, 360, '12 m'),
+    aereo: () => P('M200 30Q214 30 216 70V170L352 236V256L216 220V300L254 326V340L200 328L146 340V326L184 300V220L48 256V236L184 170V70Q186 30 200 30Z') + Rr(118, 206, 18, 36, 8, 1) + Rr(264, 206, 18, 36, 8, 1)
+      + T('M200 40V320') + rep(8, i => C(200, 64 + i * 14, 2, 1)) + quota(48, 352, 376, '35,8 m') + croce(200, 190),
+    carrello: () => P('M40 90H86L132 260H310') + P('M98 124H352L326 220H120') + rep(6, i => T(`M${134 + i * 36} 124L${140 + i * 32} 220`)) + T('M106 156H342M114 188H334') + C(150, 290, 18) + C(290, 290, 18) + C(150, 290, 5, 1) + C(290, 290, 5, 1) + P('M132 260L150 272M310 260L290 272') + quota(98, 352, 80, '60 cm'),
+    pacco: () => P('M200 90L330 150L200 210L70 150Z') + P('M70 150V280L200 340V210') + P('M330 150V280L200 340') + T('M135 120L265 180V214M265 180L265 300') + T('M104 230L150 252M104 246L134 260') + `<path class="t" d="M226 266q30 20 60 0l-8 -10m8 10l-12 4"/>` + quota(70, 200, 372, '40 cm') + quota(200, 330, 372, '30 cm'),
+    tazza: () => P('M136 120H264L248 340Q246 352 232 352H168Q154 352 152 340Z') + P('M126 96H274L268 120H132Z') + Rr(150, 78, 100, 18, 6) + P('M144 196H256L252 262H148Z') + T('M150 220h100M150 238h100')
+      + T('M180 64Q170 48 182 32M204 62Q194 44 206 26M228 64Q218 48 230 32') + quotaV(106, 78, 352, '16 cm') + croce(200, 230),
+    ruspa: () => Rr(60, 286, 200, 46, 23) + rep(5, i => C(86 + i * 37, 309, 14, 1)) + P('M90 286V226H200V286') + P('M200 286V196H252L268 236V286') + T('M210 206H246L258 236H210Z') + P('M228 196L282 96L298 104L246 204') + P('M282 96L346 150L334 164L288 120')
+      + P('M346 150L372 206L322 214L318 176Z') + rep(4, i => T(`M${326 + i * 12} 212l-2 12`)) + C(290, 100, 6, 1) + P('M40 340H380') + quota(60, 372, 370, '9,9 m'),
+    banca: () => P('M60 140L200 70L340 140Z') + T('M90 132L200 82L310 132') + P('M70 140H330V156H70Z') + rep(6, i => Rr(88 + i * 42, 166, 22, 140, 0) + T(`M${94 + i * 42} 170v132M${104 + i * 42} 170v132`)) + P('M70 306H330V320H70ZM54 320H346V336H54Z') + C(200, 112, 10, 1) + quota(54, 346, 366, '32 m'),
+    film: () => C(170, 170, 110) + C(170, 170, 20, 1) + rep(6, i => { const a = i * Math.PI / 3; return C(170 + Math.cos(a) * 62, 170 + Math.sin(a) * 62, 26, 1); }) + P('M270 220Q320 260 330 340H372') + P('M286 196Q340 236 352 340') + rep(6, i => Rr(300 + i * 3, 264 + i * 13, 10, 7, 1, 1)) + croce(170, 170) + quota(60, 280, 312, 'Ø 35 cm'),
+    rete: () => C(200, 200, 130) + `<ellipse class="t" cx="200" cy="200" rx="60" ry="130"/><ellipse class="t" cx="200" cy="200" rx="110" ry="130"/>` + T('M70 200H330M86 136H314M86 264H314M200 70V330') + rep(7, i => { const p = [[120, 110], [270, 120], [300, 230], [180, 300], [110, 240], [210, 170], [250, 280]][i]; return C(p[0], p[1], 7); })
+      + P('M120 110L210 170L270 120M210 170L300 230L250 280L180 300L110 240L210 170L250 280') + croce(200, 200) + quota(70, 330, 360, 'Ø 12.742 km'),
+    tassi: () => P('M60 330H340M60 330V70') + rep(5, i => Rr(84 + i * 52, 330 - [70, 110, 90, 160, 200][i], 32, [70, 110, 90, 160, 200][i], 0, 1)) + P('M80 250Q150 230 190 190T330 90') + C(330, 90, 6) + `<g transform="translate(240 150)">${C(0, 0, 14)}${C(50, 50, 14)}${P('M48 -10L2 60')}</g>` + rep(5, i => T(`M54 ${290 - i * 50}h12`)),
+    inflazione: () => `<g transform="rotate(-12 200 200)">${P('M120 120H260L300 180L260 240H120Z')}${C(274, 180, 10, 1)}${T('M150 160h80M150 184h60M150 208h70')}</g>` + `<g transform="rotate(8 220 270) translate(20 80)">${P('M120 120H260L300 180L260 240H120Z')}${C(274, 180, 10, 1)}${T('M150 170h90M150 196h50')}</g>` + P('M70 330L140 280L190 300L320 170') + P('M320 170h-30M320 170v30') + T('M300 150Q330 130 340 100'),
+    nave: () => P('M40 250H360L330 318H76Z') + T('M52 268H350') + rep(7, i => Rr(70 + i * 32, 210, 30, 40, 0) + T(`M${78 + i * 32} 214v32M${86 + i * 32} 214v32`)) + rep(5, i => Rr(102 + i * 32, 170, 30, 40, 0, 1)) + Rr(300, 150, 34, 100, 0) + T('M300 176h34M300 200h34') + P('M316 150V118M306 118h20')
+      + T('M20 340Q50 330 80 340T140 340T200 340T260 340T320 340T380 340M20 360Q50 350 80 360T140 360T200 360T260 360T320 360T380 360') + quota(40, 360, 110, '366 m'),
+    libro: () => P('M200 120Q140 96 60 108V304Q140 292 200 316Q260 292 340 304V108Q260 96 200 120Z') + T('M200 120V316') + rep(8, i => T(`M80 ${136 + i * 18}Q140 ${128 + i * 18} 186 ${142 + i * 18}M214 ${142 + i * 18}Q260 ${128 + i * 18} 320 ${136 + i * 18}`))
+      + P('M256 40L224 200M256 40L300 196') + C(256, 40, 10) + T('M236 140L290 140') + P('M224 200l-4 16M300 196l2 14') + quota(60, 340, 350, 'A4'),
+    lettera: () => `<g transform="rotate(-8 200 200)">${Rr(70, 110, 230, 150, 4)}${P('M70 110L185 200L300 110')}${T('M70 260L160 186M300 260L210 186')}</g>` + `<g transform="rotate(6 220 220)">${Rr(130, 160, 210, 180, 3)}${rep(8, i => T(`M150 ${190 + i * 16}h${[160, 140, 170, 120, 165, 150, 100, 60][i]}`))}${T('M150 322h40')}</g>` + C(320, 96, 24) + C(320, 96, 17, 1),
+    fossato: () => P('M140 300V140H120V110H140V96H160V110H180V96H200V110H220V96H240V110H260V96H280V110H260V140H260V300') + Rr(176, 236, 48, 64, 24) + T('M200 236v64') + Rr(160, 160, 16, 28, 8, 1) + Rr(224, 160, 16, 28, 8, 1) + P('M60 300H340')
+      + T('M40 320Q70 312 100 320T160 320T220 320T280 320T340 320T370 320M40 336Q70 328 100 336T160 336T220 336T280 336T340 336T370 336') + P('M176 300L150 344M224 300L250 344') + quotaV(100, 96, 300, '24 m'),
+    lente: () => Rr(90, 60, 190, 260, 4) + P('M240 60V100H280') + rep(10, i => T(`M112 ${120 + i * 18}h${[130, 110, 140, 90, 150, 120, 100, 135, 80, 115][i]}`)) + C(250, 250, 62) + C(250, 250, 54, 1) + P('M294 294L344 344L356 332L306 282') + T('M212 230Q220 210 240 204'),
+    monete: () => rep(6, i => `<ellipse cx="150" cy="${300 - i * 24}" rx="70" ry="20"/>`) + P('M80 300V180M220 300V180') + rep(4, i => `<ellipse cx="280" cy="${310 - i * 24}" rx="56" ry="16"/>`) + P('M224 310V238M336 310V238') + rep(8, i => T(`M${96 + i * 14} 176v8`)) + C(300, 120, 34) + C(300, 120, 26, 1) + T('M292 108h16M292 132h16M300 100v40') + quota(80, 336, 350, '€'),
+    bilancia: () => P('M200 60V320M150 320H250M200 80L80 110M200 80L320 110') + C(200, 72, 10) + P('M80 110L50 210M80 110L110 210M320 110L290 210M320 110L350 210') + P('M40 210H120Q114 240 80 240T40 210ZM280 210H360Q354 240 320 240T280 210Z') + croce(200, 80) + quota(40, 360, 360, '1:1')
+  };
+  const SET = [[/software|programming|data proc/i, 'laptop'], [/semiconductor/i, 'chip'], [/electronic computers/i, 'telefono'], [/trucking|courier/i, 'furgone'], [/footwear/i, 'scarpa'], [/lumber|building/i, 'casa'], [/pharma|medical/i, 'farmaco'], [/beverage|soap|perfume/i, 'bottiglia'], [/motor vehicle/i, 'auto'], [/telephone/i, 'antenna'], [/electric/i, 'turbina'], [/petroleum/i, 'pozzo'], [/air|aircraft/i, 'aereo'], [/variety stores/i, 'carrello'], [/catalog|mail-order/i, 'pacco'], [/eating/i, 'tazza'], [/construction machinery/i, 'ruspa'], [/bank|insurance|real estate/i, 'banca'], [/video|amusement/i, 'film'], [/business services/i, 'rete']];
+  const svg = k => `<svg class="ill" viewBox="0 0 400 400" fill="none" aria-hidden="true">${(D[k] || D.banca)()}</svg>`;
+  return { svg, perSettore: s => svg((SET.find(x => x[0].test(s || '')) || [0, 'banca'])[1]) };
+})();
+const ART_IL = { 'tre-regole': 'libro', 'rd-investimento': 'lente', 'roic-utili': 'monete', 'tre-valori': 'bilancia', 'fossato-numeri': 'fossato', 'lettere-buffett': 'lettera', 'leggere-10k': 'lente', 'commissioni': 'monete', 'adobe-sconto': 'laptop', 'amd-caro': 'chip', 'consumi-logistica': 'furgone', 'tassi-valore': 'tassi', 'inflazione': 'inflazione', 'dazi-10k': 'nave' };
+
+
+function rapporto(r, o, okv) {
+  const short = s => nome(s).replace(/^Services-/, '').replace(/\s*\(.*\)$/, '').replace(/,? Etc\.?$/, '');
+  const it = s => s ? s.split('-').reverse().join('/') : '';
+  let bar = '';
+  if (okv && r.ginzu) {
+    const vs = [];
+    [-.04, -.02, 0, .02, .04].forEach(g => [-.1, -.05, 0, .05, .1].forEach(m => { const x = gzRun(Object.assign({}, r.ginzu, { g1: r.ginzu.g1 + g, g2_5: r.ginzu.g2_5 + g, margine_target: r.ginzu.margine_target + m })); if (x && x.vps > 0) vs.push(x.vps); }));
+    if (vs.length > 2) {
+      const lo = Math.min(...vs), hi = Math.max(...vs), a = Math.min(lo, o.prezzo) * .9, b = Math.max(hi, o.prezzo, o.val) * 1.06, X = v => ((v - a) / (b - a) * 100).toFixed(2);
+      bar = `<div class="rp-bar"><i class="in" style="left:${X(lo)}%;width:${(X(hi) - X(lo)).toFixed(2)}%"></i>${rep10()}<s class="pz" style="left:${X(o.prezzo)}%"><em>prezzo</em></s><s class="vl" style="left:${X(o.val)}%"></s></div>
+      <div class="rp-ax"><span style="left:${X(o.val)}%">${usd(o.val).replace(/,\d+$/, '')}/azione</span></div>
+      <p class="rp-n">Intervallo del modello: ${usd(lo).replace(/,\d+$/, '')}–${usd(hi).replace(/,\d+$/, '')}, se crescita e margine si spostano un po’.</p>`;
+    }
+  }
+  const se = [...(r.serie || [])].slice(0, 6).reverse().filter(q => ok(q.roic)), mx = Math.max(...se.map(q => Math.abs(q.roic)), .01);
+  return `<div class="rp">${IL.perSettore(r.settore)}
+  <span class="rp-r">Rapporto</span><span class="rp-u">documento di bordo · Binnacle</span>
+  <div class="rp-c">
+  <p class="rp-k">Valutazione · ${okv ? 'risultati' : 'nessun valore automatico'}</p>
+  <p class="rp-m"><span>dai bilanci 10-K</span><span>${it(D.prezzi_del || D.aggiornato)}</span></p>
+  <h3>${E(o.nm)}</h3>
+  <p class="rp-t"><b>${E(r.ticker)}</b><span>${E(short(r.settore))}</span></p>
+  <p class="rp-h">Distribuzione del valore</p>
+  ${okv ? `<p class="rp-v"><span>Valore Autopilota: <b>${usd(o.val).replace(/,\d+$/, '')}/azione</b></span><span>Prezzo: <b>${usd(o.prezzo).replace(/,\d+$/, '')}/azione</b></span></p>${bar}` : `<p class="rp-v"><span>${o.fuori ? 'Fuori dal perimetro del metodo' : 'Dati insufficienti per il valore'}</span><span>Prezzo: <b>${usd(o.prezzo).replace(/,\d+$/, '')}/azione</b></span></p>`}
+  ${se.length ? `<p class="rp-h">ROIC, ultimi ${se.length} anni</p><div class="rp-b">${se.map(q => `<i style="height:${Math.max(4, Math.abs(q.roic) / mx * 100).toFixed(0)}%"${q.roic < 0 ? ' class="neg"' : ''} title="${q.anno}: ${pc(q.roic)}"></i>`).join('')}</div><div class="rp-y">${se.map(q => `<span>${String(q.anno).slice(2)}</span>`).join('')}</div>` : ''}
+  </div></div>`;
+}
+const rep10 = () => Array.from({ length: 11 }, (_, i) => `<b style="left:${i * 10}%"></b>`).join('');
+
 const artDi = tk => ARTICOLI.filter(a => a.az.includes(tk));
 const artHref = a => `#${a.sez}/${a.id}`;
 
@@ -248,7 +341,7 @@ function scheda(r) {
     <div class="sk-name"><h1>${E(o.nm)}</h1><button class="star" data-w="${E(r.ticker)}" aria-pressed="${WL.includes(r.ticker)}" aria-label="Metti nella mia lista">★</button></div>
     <p class="soft" style="margin-top:8px">${r.anni} anni di bilanci 10-K${r.storia_10_anni ? '' : ' (storia sotto i 10 anni)'}</p>
     <p class="sk-head">${head}</p><p class="sk-sub">${sub}</p>
-  </div>${okv ? `<div class="sk-balw">${skBal(o.prezzo, o.val)}</div>` : ''}</div>
+  </div><div class="sk-balw">${rapporto(r, o, okv)}</div></div>
   <div class="sk-dials">
     <div class="sk-d">${skRing(r.punteggio)}<div><b>${r.punteggio ?? '–'}/10</b><span>affidabilità · ${liv(r.punteggio)}</span></div></div>
     <div class="sk-d">${skSpark(r)}<div><b>${pc(r.roic10, 0)}</b><span>ROIC medio 10 anni</span></div></div>
@@ -450,7 +543,7 @@ ${metodoPiu()}
 }
 
 /* ---------- NOTIZIE e DIARIO ---------- */
-const artCard = (a, mini) => `<article class="ar${a.stato === 'pubblicato' ? ' pub' : ''}${mini ? ' mini' : ''}" id="a-${E(a.id)}">
+const artCard = (a, mini) => `<article class="ar${a.stato === 'pubblicato' ? ' pub' : ''}${mini ? ' mini' : ''}" id="a-${E(a.id)}">${IL.svg(ART_IL[a.id] || (a.sez === 'notizie' ? 'rete' : 'libro'))}<span class="ar-v">${a.sez === 'notizie' ? 'Notizia' : 'Diario'}</span>
   <div class="ar-m"><span class="ar-c">${E(a.cat)}</span><span class="ar-s">${a.stato === 'pubblicato' ? E(a.data) : 'In preparazione'}</span></div>
   <h3>${mini ? `<a href="${artHref(a)}">${E(a.t)}</a>` : E(a.t)}</h3><p>${E(a.b)}</p>
   ${!mini && a.testo ? `<details class="ar-x" open><summary>Leggi la voce</summary><p>${E(a.testo)}</p></details>` : ''}

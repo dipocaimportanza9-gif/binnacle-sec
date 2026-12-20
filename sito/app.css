@@ -474,3 +474,51 @@ html:has(.sk-nav){scroll-padding-top:150px}
 @media(prefers-reduced-motion:reduce){.focus{animation:none}}
 #s-note blockquote{overflow-wrap:anywhere}.vt-f .mk-nota{max-width:100%}
 .mk-nota{line-height:1.4;text-align:center}
+/* ---------- stile rapporto: carta, linee, accento mattone ---------- */
+:root{--paper:#EAE4D6;--brick:#B4533F;--cond:'Barlow Condensed','Albert Sans',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+.ill{stroke:#1d2220;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.ill .t{stroke-width:.85}.ill .q{stroke:var(--brick);stroke-width:.7}
+.ill .q text{fill:var(--brick);stroke:none;font:10px var(--mono);text-anchor:middle}
+.sk-balw{background:none;border:0;padding:0}
+.rp{position:relative;background:var(--paper);color:#1d2220;border-radius:6px;padding:26px 28px 28px;min-height:440px;overflow:hidden;box-shadow:0 24px 50px -30px #12302a99,inset 0 0 0 1px #00000010;background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px}
+.rp .ill{position:absolute;right:-30px;bottom:-34px;width:60%;height:auto;opacity:.92;pointer-events:none}
+.rp-r{position:absolute;right:16px;top:20px;writing-mode:vertical-rl;font:600 66px/1 var(--cond);color:var(--brick);letter-spacing:.01em}
+.rp-u{position:absolute;right:84px;top:24px;writing-mode:vertical-rl;font:12px var(--mono);color:var(--brick)}
+.rp-c{position:relative;max-width:64%}
+.rp-k{margin:0;font:500 18px var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.rp-m{display:flex;gap:24px;margin:6px 0 14px;font:12.5px var(--mono)}
+.rp-m span:first-child{border-bottom:1.5px dotted #1d2220}
+.rp h3{font:500 clamp(34px,3.6vw,48px)/1 var(--cond);letter-spacing:-.01em;margin:0}
+.rp-t{display:flex;gap:26px;margin:12px 0 22px;font:500 16px var(--cond)}
+.rp-t b{font-weight:600;border-left:16px solid var(--brick);padding-left:8px}
+.rp-h{margin:0 0 6px;font:500 20px var(--cond)}
+.rp-v{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0 0 18px;font:400 17px var(--cond)}.rp-v b{font-weight:600}
+.rp-bar{position:relative;height:30px;background:#7a4b45;margin-top:10px}
+.rp-bar .in{position:absolute;top:0;bottom:0;background:#d27d72}
+.rp-bar b{position:absolute;bottom:-9px;width:1px;height:8px;background:#1d2220}
+.rp-bar s{position:absolute;top:-8px;bottom:-14px;width:2px;background:#1d2220;text-decoration:none}
+.rp-bar s.pz{background:var(--brick);top:-22px;bottom:0}
+.rp-bar s.pz em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:12px var(--mono);font-style:normal;color:var(--brick);white-space:nowrap}
+.rp-ax{position:relative;height:30px;font:500 17px var(--cond)}
+.rp-ax span{position:absolute;top:12px;transform:translateX(-50%);white-space:nowrap}
+.rp-n{margin:8px 0 18px;font:12px var(--mono);color:#4a4f4c}
+.rp-b{display:flex;align-items:flex-end;gap:8px;height:90px;max-width:260px}
+.rp-b i{flex:1;background:#d27d72}.rp-b i.neg{background:#7a4b45}
+.rp-y{display:flex;gap:8px;max-width:260px;font:11px var(--mono);color:#4a4f4c}.rp-y span{flex:1;text-align:center}
+/* articoli */
+.ar{position:relative;overflow:hidden;background:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px;border-color:#0000001a;border-radius:6px;min-height:300px;padding:20px 22px}
+.ar .ill{position:absolute;right:-26px;bottom:-30px;width:52%;opacity:.8;pointer-events:none}
+.ar>*:not(.ill):not(.ar-v){position:relative;max-width:76%}
+.ar .ar-l{max-width:100%}
+.ar-v{position:absolute;right:10px;top:14px;writing-mode:vertical-rl;font:600 30px/1 var(--cond);color:var(--brick)}
+.ar h3{font:500 25px/1.08 var(--cond);letter-spacing:0}
+.ar.mini{min-height:240px;background-color:var(--paper)}.ar.mini h3{font-size:20px}.ar.mini .ar-v{font-size:22px}
+.ar-m{font:12px var(--mono);justify-content:flex-start;gap:14px}
+.ar-c{color:var(--brick);letter-spacing:.06em}
+.ar-s{border:0;border-bottom:1.5px dotted #1d2220;border-radius:0;padding:0;color:#1d2220}
+.ar.pub{box-shadow:inset 4px 0 0 var(--brick);border-color:#0000001a}
+.ar p{color:#3d4441}
+.ar-co{background:#ffffff8c}
+@media(max-width:900px){.rp-c{max-width:78%}.rp .ill{width:70%;opacity:.35}}
+@media(max-width:560px){.rp{padding:20px 18px;min-height:0}.rp-c{max-width:82%}.rp-r{font-size:46px}.rp-u{right:62px}.rp .ill{width:90%;right:-60px;opacity:.25}.ar>*:not(.ill):not(.ar-v){max-width:86%}.ar .ill{width:62%;opacity:.45}}
+.rp-v{margin-bottom:34px}
