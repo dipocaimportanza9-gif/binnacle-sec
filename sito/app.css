@@ -522,3 +522,19 @@ html:has(.sk-nav){scroll-padding-top:150px}
 @media(max-width:900px){.rp-c{max-width:78%}.rp .ill{width:70%;opacity:.35}}
 @media(max-width:560px){.rp{padding:20px 18px;min-height:0}.rp-c{max-width:82%}.rp-r{font-size:46px}.rp-u{right:62px}.rp .ill{width:90%;right:-60px;opacity:.25}.ar>*:not(.ill):not(.ar-v){max-width:86%}.ar .ill{width:62%;opacity:.45}}
 .rp-v{margin-bottom:34px}
+/* flussi del conto economico */
+#s-soldi .rp.fl{min-height:0}
+.fl h3 em{font-style:normal;color:var(--brick)}
+.fl .rp-n{position:relative;max-width:70ch}
+.fl .ill{opacity:.18;width:46%}
+.fl-w{position:relative;overflow-x:auto;margin:6px 0 4px}
+.fl-w svg{display:block;width:100%;min-width:720px;height:auto}
+.fl-l{opacity:.32;transition:opacity .15s}.fl-l:hover{opacity:.6}
+.fl-ric{fill:#5f5a50}.fl-cost{fill:var(--brick)}.fl-prof{fill:#2E7D5B}
+.fl-n{font:500 17px var(--cond);fill:#1d2220;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.fl-n.b{font-weight:600;font-size:19px}
+.fl-v{font:12px var(--mono);fill:#4a4f4c;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.fl-x{font-size:11px!important;opacity:.8}
+.fl .ill{opacity:.12}#s-soldi .rp.fl{padding-bottom:30px}
+.fl-h{display:none;font:12px var(--mono);color:var(--brick);margin:0}
+@media(max-width:700px){.fl .rp-r,.fl .rp-u{display:none}.fl .rp-c,.fl .rp-n{max-width:100%}.fl-h{display:block}}

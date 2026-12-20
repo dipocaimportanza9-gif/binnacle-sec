@@ -329,11 +329,64 @@ const skBal = (p, v) => `<svg class="sk-bal" viewBox="0 0 320 200" role="img" ar
 function skTilt(p, v) { const b = $('skBeam'); if (!b) return; const k = Math.max(-1, Math.min(1, (v - p) / Math.max(v, p))), a = k * 14, dy = Math.sin(a * Math.PI / 180) * 100; setTimeout(() => { b.style.transform = `rotate(${a.toFixed(2)}deg)`; $('skL').style.transform = `translate(0px,${(-dy).toFixed(1)}px)`; $('skR').style.transform = `translate(0px,${dy.toFixed(1)}px)`; }, 60); }
 const skBar = x => ok(x) ? Math.max(0, Math.min(100, x / .2 * 100)).toFixed(1) : 0;
 
+// Flussi del conto economico (stile rapporto): dai ricavi all'utile, dati dell'ultimo 10-K.
+function flussi(r) {
+  const c = r.ce; if (!c || !(c.ric > 0)) return '';
+  const fm = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1000 ? '$' + (a / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mld' : '$' + Math.round(a).toLocaleString('it-IT') + ' mln'); };
+  const pr = v => Math.round(Math.abs(v) / c.ric * 100) + '%';
+  const N = (n, v, t) => ({ n, v, t }); // t: ric | cost | prof | loss
+  const cols = [], links = [], perdita = c.op <= 0;
+  if (!perdita) {
+    const ric = N('Ricavi', c.ric, 'ric'); cols.push([ric]);
+    let src = ric;
+    if (c.cv) { const gm = N('Margine lordo', c.ric - c.cv, 'ric'), cv = N('Costo del venduto', c.cv, 'cost'); cols.push([gm, cv]); links.push([ric, gm], [ric, cv]); src = gm; }
+    const op = N('Utile operativo', c.op, 'prof'), vs = c.voci.map(([n, v]) => N(n, v, 'cost'));
+    cols.push([op, ...vs]); [op, ...vs].forEach(x => links.push([src, x]));
+    const altro = c.op - (c.tax || 0) - (c.un || 0);
+    if (c.un > 0 && (c.tax || 0) >= 0 && altro >= -.03 * c.op) {
+      const un = N('Utile netto', c.un, 'prof'); if (altro < 0) un.vis = c.op - (c.tax || 0); const tx = c.tax > 0 && N('Imposte', c.tax, 'cost'), al = altro > c.ric * .002 && N('Interessi e altro', altro, 'cost');
+      const l = [un, tx, al].filter(Boolean); cols.push(l); l.forEach(x => links.push([op, x]));
+    }
+  } else {
+    const ric = N('Ricavi', c.ric, 'ric'), lo = N('Perdita operativa', -c.op, 'loss');
+    const cs = [c.cv && N('Costo del venduto', c.cv, 'cost'), ...c.voci.map(([n, v]) => N(n, v, 'cost'))].filter(Boolean);
+    cols.push([ric, lo], cs);
+  }
+  const W = 900, top = 30, gap = 22, nw = 12, H = 420;
+  const tot = perdita ? c.ric - c.op : c.ric, maxn = Math.max(...cols.map(l => l.length));
+  const k = (H - top - 20 - gap * (maxn - 1)) / tot;
+  const xs = cols.map((_, i) => 8 + i * (cols.length > 1 ? (W - 190) / (cols.length - 1) : 0));
+  cols.forEach((l, i) => { let y = top; l.forEach((n, j) => { n.x = xs[i]; n.h = Math.max(1.5, (n.vis ?? n.v) * k); n.y = y; n.o = 0; n.oi = 0; y += n.h + ((perdita && i === 0) ? 0 : gap); }); });
+  const col = t => t === 'prof' ? '#2E7D5B' : t === 'cost' ? 'var(--brick)' : t === 'loss' ? '#7a2b20' : '#5f5a50';
+  let ps = '';
+  const band = (x0, y0, x1, y1, h, t, tip) => { const m = (x0 + x1) / 2; ps += `<path class="fl-l fl-${t}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z"><title>${E(tip)}</title></path>`; };
+  if (perdita) {
+    const [ric, lo] = cols[0]; let y0 = ric.y;
+    cols[1].forEach(n => { band(ric.x + nw, y0, n.x, n.y, n.h, 'cost', `${n.n}: ${fm(n.v)}`); y0 += n.h; });
+  } else links.forEach(([s, d]) => { const h = d.h; band(s.x + nw, s.y + s.o, d.x, d.y, h, d.t, `${s.n} → ${d.n}: ${fm(d.v)} (${pr(d.v)} dei ricavi)`); s.o += h; });
+  // etichette: a destra del nodo, spinte in basso se si sovrappongono
+  let lab = '';
+  cols.forEach((l, i) => { let last = -99; l.forEach(n => { let y = Math.max(n.y + Math.min(n.h, 60) / 2 + 4, last + 40); last = y; const x = n.x + nw + 8, big = n.t === 'ric' || n.t === 'prof';
+    lab += `<text class="fl-n${big ? ' b' : ''}" x="${x}" y="${y}">${E(n.n)}</text><text class="fl-v" x="${x}" y="${y + 15}">${fm(n.t === 'loss' ? -n.v : n.v)} · ${pr(n.v)}</text>`; }); });
+  const nodes = cols.flat().map(n => `<rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" fill="${col(n.t)}"><title>${E(n.n)}: ${fm(n.v)}</title></rect>`).join('');
+  const hmax = Math.max(...cols.flat().map(n => n.y + n.h), ...[...lab.matchAll(/y="([\d.]+)"/g)].map(m => +m[1])) + 24;
+  const nota = perdita ? `Costi oltre i ricavi: la differenza è la perdita operativa. Utile netto ${fm(c.un ?? 0)}.` : (cols.length < 4 && c.un != null ? `Dopo l'utile operativo: imposte ${fm(c.tax ?? 0)}, utile netto ${fm(c.un)} (interessi, proventi e voci straordinarie spiegano la differenza).` : 'Ogni banda è proporzionale ai dollari: passa sopra per leggere l\'importo.');
+  return `<section class="band" id="s-soldi"><div class="in"><div class="rp fl">${IL.perSettore(r.settore)}<span class="rp-r">Flussi</span>
+  <p class="rp-k">Conto economico · anno fiscale ${c.a}</p>
+  <h3>Dove vanno i <em>soldi</em> di ${E(r.ticker)}</h3>
+  <p class="rp-n">Su ${fm(c.ric)} di ricavi${perdita ? '' : `, ${fm(c.op)} restano come utile operativo (${pr(c.op)})`}. Dati del 10-K, senza stime.</p>
+  <p class="fl-h">Scorri il grafico di lato →</p>
+  <div class="fl-w"><svg viewBox="0 0 ${W} ${hmax}" role="img" aria-label="Flussi dai ricavi all'utile di ${E(r.ticker)}">${ps}${nodes}${lab}</svg></div>
+  <p class="rp-n">${nota}</p>
+  <p class="rp-n fl-x">I ricavi per linea di prodotto non sono ancora nei nostri dati: il grafico parte dal totale del 10-K.${c.voci.some(v => v[0] === 'Altri costi operativi') ? ' «Altri costi operativi» raccoglie le voci che il bilancio non separa in modo uniforme.' : ''}</p>
+</div></div></section>`;
+}
+
 function scheda(r) {
   const o = row(r), v = r.valutazione || {}, fuori = o.fuori, has = !!r.autopilota, okv = !fuori && ok(o.val) && o.val > 0;
   const head = fuori ? 'Fuori dal <em>perimetro</em> del metodo.' : !okv ? 'Nessuna valutazione <em>automatica</em>.' : o.pv < 1 ? `Quota il ${pc(1 - o.pv, 0)} <em>sotto</em> il suo valore.` : `Quota il ${pc(o.pv - 1, 0)} <em>sopra</em> il suo valore.`;
   const sub = fuori ? `${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico. <a class="mlink" href="#metodo/perimetro">Perché →</a>` : !okv ? `${E(v.motivo || 'Dati insufficienti')}.` : `Prezzo di oggi ${usd(o.prezzo)}, valore Autopilota ${usd(o.val)}: calcolato solo dai bilanci 10-K.`;
-  const secs = [['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
+  const secs = [r.ce && ['soldi', 'Soldi'], ['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
   return `<section class="band sk-hero"><div class="in">
   <div class="crumbs"><a href="#mercato">Mercato</a> › ${E(r.ticker)}</div>
   <div class="sk-top"><div>
@@ -353,6 +406,7 @@ function scheda(r) {
   ${artDi(r.ticker).length ? `<div class="sk-read"><small>Da leggere su ${E(r.ticker)}</small>${artDi(r.ticker).map(a => `<a href="${artHref(a)}"><span>${E(a.cat)}${a.stato === 'pubblicato' ? '' : ' · in preparazione'}</span>${E(a.t)}</a>`).join('')}</div>` : ''}
 </div></section>
 <nav class="sk-nav" aria-label="Sezioni della scheda"><div class="in scroll"><div class="sec">${secs.map(s => `<a href="#${E(r.ticker.toLowerCase())}" data-go="${s[0]}">${s[1]}</a>`).join('')}</div></div></nav>
+${flussi(r)}
 <section class="band" id="s-rend"><div class="in">
   <h2>Quanto rende il capitale <em>investito</em></h2><p class="soft">Milioni di dollari, con R&amp;S e marketing trattati come investimento. Passa sul grafico per leggere ogni anno; i punti segnano le anomalie non spiegate. <a class="mlink" href="#metodo/rd">Perché la R&amp;S è un investimento →</a> <a class="mlink" href="#metodo/fossato">ROIC alto e vantaggio durevole →</a></p>
   <div class="lw"><div class="lwh"><div class="leg"><span><i class="l1"></i>NOPAT</span><span><i class="l2"></i>Capitale investito</span></div>
