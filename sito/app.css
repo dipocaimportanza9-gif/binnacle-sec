@@ -538,3 +538,61 @@ html:has(.sk-nav){scroll-padding-top:150px}
 .fl .ill{opacity:.12}#s-soldi .rp.fl{padding-bottom:30px}
 .fl-h{display:none;font:12px var(--mono);color:var(--brick);margin:0}
 @media(max-width:700px){.fl .rp-r,.fl .rp-u{display:none}.fl .rp-c,.fl .rp-n{max-width:100%}.fl-h{display:block}}
+/* ---------- scheda in stile rapporto (tavolozza unica: carta, inchiostro, mattone, salvia) ---------- */
+body.skd{--bg:#EFEAE0;--panel:#F6F2EA;--sea:#E6DFD1;--line:#D3CAB8;--ink:#1d2220;--soft:#5d5a52;
+--ok:#3B6448;--mint:#3B6448;--mag:#A8442F;--key:#E4CDB0;--keyink:#1d2220;--deep:#22211F;--hdink:#EAE4D6;
+--gold:#B98A45;--warn:#A9772F;--bad:#B4533F;--sage:#3B6448;--sage2:#9DB09A;--brick2:#C9765F;--brickd:#7a4b45}
+body.skd main{background-image:radial-gradient(#00000007 1px,transparent 1px);background-size:6px 6px}
+body.skd .band.sea,body.skd .sea{background:#E8E1D3}
+body.skd .sk-hero{background:none}
+/* tipografia: titoli condensati, cifre in mono, accento mattone */
+body.skd h1,body.skd h2{font-family:var(--cond);font-weight:500;letter-spacing:-.005em}
+body.skd h1{font-size:clamp(46px,6.4vw,84px)}
+body.skd h2{font-size:clamp(30px,3.8vw,46px)}
+body.skd h2 em,body.skd h1 em{font:inherit;font-style:normal;color:var(--brick)}
+body.skd h3{font-family:var(--cond);font-weight:600;font-size:21px;letter-spacing:0}
+body.skd .kick,body.skd .sk-v small,body.skd .crumbs,body.skd .sk-read small{font:500 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--brick)}
+body.skd .crumbs a{color:var(--ink)}
+body.skd .sk-head{font:500 clamp(34px,4.2vw,56px)/1.02 var(--cond)}
+body.skd .sk-head em{font-style:normal;color:var(--brick)}
+body.skd .soft,body.skd .sk-sub{color:var(--soft)}
+body.skd .mlink,body.skd .sk-read a span{color:var(--brick);font-family:var(--mono);font-weight:500;font-size:12.5px}
+/* pannelli: carta, filo sottile, angoli quasi vivi */
+body.skd .sk-d,body.skd .sk-v,body.skd .sk-more,body.skd .sk-sl,body.skd .sk-check li,body.skd .sk-read a,body.skd .sk-grid .c,body.skd input,body.skd select{border-radius:4px;border-color:#00000020}
+body.skd .sk-d,body.skd .sk-v,body.skd .sk-sl,body.skd .sk-more{background:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px}
+body.skd .sk-d b{font:600 27px/1.05 var(--cond)}
+body.skd .sk-d span,body.skd .sk-v p{font-family:var(--f)}
+body.skd .sk-d.hot,body.skd .sk-v.hot,body.skd .sk-res{background:var(--deep);border-color:var(--deep);color:var(--hdink);background-image:none}
+body.skd .sk-d.hot span,body.skd .sk-v.hot small,body.skd .sk-res small,body.skd .sk-res p{color:#cfc6b5}
+body.skd .sk-v.hot small{color:var(--brick2)}
+body.skd .sk-v b,body.skd .sk-res b{font:500 clamp(44px,5vw,64px)/1 var(--cond)}
+body.skd .sk-res{border-radius:4px}
+body.skd .sk-irr u{background:var(--sage)}
+body.skd .sk-nav{background:color-mix(in srgb,#EFEAE0 92%,transparent)}
+body.skd .sec a{border-radius:3px;font:500 15px var(--cond);letter-spacing:.03em;text-transform:uppercase}
+body.skd .sk-nav .sec a[aria-current]{background:var(--ink);color:var(--paper)}
+/* grafico rendimenti: carta al posto del fondo scuro */
+body.skd .lw{background:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px;color:var(--ink);border-radius:6px;box-shadow:inset 0 0 0 1px #00000014}
+body.skd .leg{font:12px var(--mono)}
+body.skd .leg i.l1{border-top-color:var(--sage)}body.skd .leg i.l2{border-top:2px dashed var(--brick)}
+body.skd .calls div{border:0;border-left:10px solid var(--sage);border-radius:0;padding:2px 10px;text-align:left}
+body.skd .calls div.c2{border-left-color:var(--brick)}
+body.skd .calls small{color:var(--soft);font:11px var(--mono)}
+body.skd .calls b,body.skd .calls .c1 b{font:600 24px var(--cond);color:var(--ink)}
+body.skd .sk-rb{border-top-color:#00000018}body.skd .sk-rb small{color:var(--soft);font:11px var(--mono)}
+/* valutazione, modello, segnali */
+body.skd .sk-fall .p{background:var(--sage)}body.skd .sk-fall .n{background:var(--brick2)}body.skd .sk-fall .k{background:var(--ink)}
+body.skd .sk-fall .t{background:#00000010;border-radius:1px}body.skd .sk-fall .t i{border-radius:1px}
+body.skd .sk-sl input[type=range]{accent-color:var(--brick)}
+body.skd .sk-grid .c{background:var(--panel);font-family:var(--mono);font-size:12.5px}
+body.skd .sk-grid .g1{background:#D3DDCF}body.skd .sk-grid .g2{background:var(--sage2)}body.skd .sk-grid .b{background:#E9C7BC}
+body.skd .heat .c.on{background:var(--brick2)}
+body.skd .bars .r.hl .t i{background:var(--brick)}
+body.skd .sk-check .si::before{background:var(--sage)}
+body.skd .rp-b i{background:var(--brick2)}
+body.skd .fl-prof{fill:var(--sage)}
+body.skd header nav a[aria-current]{background:var(--ink);color:var(--paper)}
+body.skd header nav a .tag{color:var(--brick)}
+body.skd .bars .t{border-radius:1px;background:#00000010}body.skd .bars .t i{border-radius:1px}body.skd .bars .v{font-family:var(--mono);font-weight:500;font-size:13px}body.skd .heat .c{border-radius:1px}
+body.skd .rp h3{font:500 clamp(34px,3.6vw,48px)/1 var(--cond)}
+body.skd .mlink{white-space:normal}

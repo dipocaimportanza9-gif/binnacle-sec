@@ -549,6 +549,64 @@ html:has(.sk-nav){scroll-padding-top:150px}
 .fl .ill{opacity:.12}#s-soldi .rp.fl{padding-bottom:30px}
 .fl-h{display:none;font:12px var(--mono);color:var(--brick);margin:0}
 @media(max-width:700px){.fl .rp-r,.fl .rp-u{display:none}.fl .rp-c,.fl .rp-n{max-width:100%}.fl-h{display:block}}
+/* ---------- scheda in stile rapporto (tavolozza unica: carta, inchiostro, mattone, salvia) ---------- */
+body.skd{--bg:#EFEAE0;--panel:#F6F2EA;--sea:#E6DFD1;--line:#D3CAB8;--ink:#1d2220;--soft:#5d5a52;
+--ok:#3B6448;--mint:#3B6448;--mag:#A8442F;--key:#E4CDB0;--keyink:#1d2220;--deep:#22211F;--hdink:#EAE4D6;
+--gold:#B98A45;--warn:#A9772F;--bad:#B4533F;--sage:#3B6448;--sage2:#9DB09A;--brick2:#C9765F;--brickd:#7a4b45}
+body.skd main{background-image:radial-gradient(#00000007 1px,transparent 1px);background-size:6px 6px}
+body.skd .band.sea,body.skd .sea{background:#E8E1D3}
+body.skd .sk-hero{background:none}
+/* tipografia: titoli condensati, cifre in mono, accento mattone */
+body.skd h1,body.skd h2{font-family:var(--cond);font-weight:500;letter-spacing:-.005em}
+body.skd h1{font-size:clamp(46px,6.4vw,84px)}
+body.skd h2{font-size:clamp(30px,3.8vw,46px)}
+body.skd h2 em,body.skd h1 em{font:inherit;font-style:normal;color:var(--brick)}
+body.skd h3{font-family:var(--cond);font-weight:600;font-size:21px;letter-spacing:0}
+body.skd .kick,body.skd .sk-v small,body.skd .crumbs,body.skd .sk-read small{font:500 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--brick)}
+body.skd .crumbs a{color:var(--ink)}
+body.skd .sk-head{font:500 clamp(34px,4.2vw,56px)/1.02 var(--cond)}
+body.skd .sk-head em{font-style:normal;color:var(--brick)}
+body.skd .soft,body.skd .sk-sub{color:var(--soft)}
+body.skd .mlink,body.skd .sk-read a span{color:var(--brick);font-family:var(--mono);font-weight:500;font-size:12.5px}
+/* pannelli: carta, filo sottile, angoli quasi vivi */
+body.skd .sk-d,body.skd .sk-v,body.skd .sk-more,body.skd .sk-sl,body.skd .sk-check li,body.skd .sk-read a,body.skd .sk-grid .c,body.skd input,body.skd select{border-radius:4px;border-color:#00000020}
+body.skd .sk-d,body.skd .sk-v,body.skd .sk-sl,body.skd .sk-more{background:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px}
+body.skd .sk-d b{font:600 27px/1.05 var(--cond)}
+body.skd .sk-d span,body.skd .sk-v p{font-family:var(--f)}
+body.skd .sk-d.hot,body.skd .sk-v.hot,body.skd .sk-res{background:var(--deep);border-color:var(--deep);color:var(--hdink);background-image:none}
+body.skd .sk-d.hot span,body.skd .sk-v.hot small,body.skd .sk-res small,body.skd .sk-res p{color:#cfc6b5}
+body.skd .sk-v.hot small{color:var(--brick2)}
+body.skd .sk-v b,body.skd .sk-res b{font:500 clamp(44px,5vw,64px)/1 var(--cond)}
+body.skd .sk-res{border-radius:4px}
+body.skd .sk-irr u{background:var(--sage)}
+body.skd .sk-nav{background:color-mix(in srgb,#EFEAE0 92%,transparent)}
+body.skd .sec a{border-radius:3px;font:500 15px var(--cond);letter-spacing:.03em;text-transform:uppercase}
+body.skd .sk-nav .sec a[aria-current]{background:var(--ink);color:var(--paper)}
+/* grafico rendimenti: carta al posto del fondo scuro */
+body.skd .lw{background:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px;color:var(--ink);border-radius:6px;box-shadow:inset 0 0 0 1px #00000014}
+body.skd .leg{font:12px var(--mono)}
+body.skd .leg i.l1{border-top-color:var(--sage)}body.skd .leg i.l2{border-top:2px dashed var(--brick)}
+body.skd .calls div{border:0;border-left:10px solid var(--sage);border-radius:0;padding:2px 10px;text-align:left}
+body.skd .calls div.c2{border-left-color:var(--brick)}
+body.skd .calls small{color:var(--soft);font:11px var(--mono)}
+body.skd .calls b,body.skd .calls .c1 b{font:600 24px var(--cond);color:var(--ink)}
+body.skd .sk-rb{border-top-color:#00000018}body.skd .sk-rb small{color:var(--soft);font:11px var(--mono)}
+/* valutazione, modello, segnali */
+body.skd .sk-fall .p{background:var(--sage)}body.skd .sk-fall .n{background:var(--brick2)}body.skd .sk-fall .k{background:var(--ink)}
+body.skd .sk-fall .t{background:#00000010;border-radius:1px}body.skd .sk-fall .t i{border-radius:1px}
+body.skd .sk-sl input[type=range]{accent-color:var(--brick)}
+body.skd .sk-grid .c{background:var(--panel);font-family:var(--mono);font-size:12.5px}
+body.skd .sk-grid .g1{background:#D3DDCF}body.skd .sk-grid .g2{background:var(--sage2)}body.skd .sk-grid .b{background:#E9C7BC}
+body.skd .heat .c.on{background:var(--brick2)}
+body.skd .bars .r.hl .t i{background:var(--brick)}
+body.skd .sk-check .si::before{background:var(--sage)}
+body.skd .rp-b i{background:var(--brick2)}
+body.skd .fl-prof{fill:var(--sage)}
+body.skd header nav a[aria-current]{background:var(--ink);color:var(--paper)}
+body.skd header nav a .tag{color:var(--brick)}
+body.skd .bars .t{border-radius:1px;background:#00000010}body.skd .bars .t i{border-radius:1px}body.skd .bars .v{font-family:var(--mono);font-weight:500;font-size:13px}body.skd .heat .c{border-radius:1px}
+body.skd .rp h3{font:500 clamp(34px,3.6vw,48px)/1 var(--cond)}
+body.skd .mlink{white-space:normal}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -791,6 +849,7 @@ function render() {
   const [p, t, foc] = route();
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === (['occasioni', 'elenco'].includes(p) ? 'mappa' : p)));
   const m = $('main');
+  document.body.classList.toggle('skd', p === 'scheda');
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
   else if (p === 'metodo') { m.innerHTML = metodo(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'notizie') { m.innerHTML = blog(p); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
@@ -959,7 +1018,7 @@ function flussi(r) {
   const k = (H - top - 20 - gap * (maxn - 1)) / tot;
   const xs = cols.map((_, i) => 8 + i * (cols.length > 1 ? (W - 190) / (cols.length - 1) : 0));
   cols.forEach((l, i) => { let y = top; l.forEach((n, j) => { n.x = xs[i]; n.h = Math.max(1.5, (n.vis ?? n.v) * k); n.y = y; n.o = 0; n.oi = 0; y += n.h + ((perdita && i === 0) ? 0 : gap); }); });
-  const col = t => t === 'prof' ? '#2E7D5B' : t === 'cost' ? 'var(--brick)' : t === 'loss' ? '#7a2b20' : '#5f5a50';
+  const col = t => t === 'prof' ? '#3B6448' : t === 'cost' ? 'var(--brick)' : t === 'loss' ? '#7a2b20' : '#5f5a50';
   let ps = '';
   const band = (x0, y0, x1, y1, h, t, tip) => { const m = (x0 + x1) / 2; ps += `<path class="fl-l fl-${t}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z"><title>${E(tip)}</title></path>`; };
   if (perdita) {
@@ -1129,27 +1188,27 @@ function drawRoic(r) {
     const all = s.flatMap(x => [x.nopat, x.capitale]).filter(ok), mx = Math.max(...all, 1), mn = Math.min(0, ...all), Tm = 16, B = 26;
     const Y = v => Tm + (mx - v) / (mx - mn) * (H - Tm - B);
     const path = k => s.map((x, i) => ok(x[k]) ? `${i && ok(s[i - 1][k]) ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x[k]).toFixed(1)}` : '').join('');
-    let o = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc48f" stop-opacity=".28"/><stop offset="1" stop-color="#3cc48f" stop-opacity="0"/></linearGradient><clipPath id="rcl"><rect width="${(W * prog).toFixed(1)}" height="${H}"/></clipPath></defs>`;
+    let o = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B6448" stop-opacity=".28"/><stop offset="1" stop-color="#3B6448" stop-opacity="0"/></linearGradient><clipPath id="rcl"><rect width="${(W * prog).toFixed(1)}" height="${H}"/></clipPath></defs>`;
     if (mn < 0) o += `<line x1="${L}" x2="${W - Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff40"/>`;
-    s.forEach((x, i) => { o += `<line x1="${X(i)}" x2="${X(i)}" y1="${Tm}" y2="${H - B}" stroke="#ffffff10"/>`; if (W > 520 || i % 2 === (n - 1) % 2) o += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="fill:#9aa7a2">${x.anno}</text>`; });
+    s.forEach((x, i) => { o += `<line x1="${X(i)}" x2="${X(i)}" y1="${Tm}" y2="${H - B}" stroke="#0000000f"/>`; if (W > 520 || i % 2 === (n - 1) % 2) o += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="fill:#6b675e">${x.anno}</text>`; });
     const pn = path('nopat'), base = Y(Math.max(mn, 0));
     o += '<g clip-path="url(#rcl)">';
     if (pn) o += `<path d="${pn}L${X(n - 1)} ${base}L${X(0)} ${base}Z" fill="url(#ga)"/>`;
-    o += `<path d="${path('capitale')}" fill="none" stroke="#c9a45c" stroke-width="2" stroke-dasharray="7 5"/><path d="${pn}" fill="none" stroke="#3cc48f" stroke-width="3" stroke-linejoin="round"/>`;
-    s.forEach((x, i) => { if (x.anomalia && ok(x.nopat)) o += `<circle cx="${X(i)}" cy="${Y(x.nopat)}" r="5.5" fill="#1d2220" stroke="#3cc48f" stroke-width="2.5"><title>${x.anno}: anomalia non spiegata</title></circle>`; });
+    o += `<path d="${path('capitale')}" fill="none" stroke="#B4533F" stroke-width="2" stroke-dasharray="7 5"/><path d="${pn}" fill="none" stroke="#3B6448" stroke-width="3" stroke-linejoin="round"/>`;
+    s.forEach((x, i) => { if (x.anomalia && ok(x.nopat)) o += `<circle cx="${X(i)}" cy="${Y(x.nopat)}" r="5.5" fill="#EFEAE0" stroke="#B4533F" stroke-width="2.5"><title>${x.anno}: anomalia non spiegata</title></circle>`; });
     o += '</g>';
     if (hov >= 0) {
-      const x = s[hov], hx = X(hov), bw = 170, bx = hx + bw + 16 > W ? hx - bw - 12 : hx + 12, rows = [['NOPAT', nf(x.nopat), '#3cc48f'], ['Capitale', nf(x.capitale), '#c9a45c'], ['ROIC', pc(x.roic), '#E9ECE6']];
+      const x = s[hov], hx = X(hov), bw = 170, bx = hx + bw + 16 > W ? hx - bw - 12 : hx + 12, rows = [['NOPAT', nf(x.nopat), '#3B6448'], ['Capitale', nf(x.capitale), '#B4533F'], ['ROIC', pc(x.roic), '#E9ECE6']];
       o += `<line x1="${hx}" x2="${hx}" y1="${Tm}" y2="${H - B}" stroke="#ffffff66" stroke-dasharray="3 4"/>`;
-      if (ok(x.nopat)) o += `<circle cx="${hx}" cy="${Y(x.nopat)}" r="5" fill="#3cc48f"/>`; if (ok(x.capitale)) o += `<circle cx="${hx}" cy="${Y(x.capitale)}" r="5" fill="#c9a45c"/>`;
-      o += `<g transform="translate(${bx.toFixed(1)} ${Tm})"><rect width="${bw}" height="${x.anomalia ? 104 : 86}" rx="10" fill="#0f1513" stroke="#ffffff22"/><text x="12" y="20" style="fill:#E9ECE6;font-weight:600;font-size:13px">${x.anno}</text>${rows.map((q, k) => `<text x="12" y="${40 + k * 18}" style="fill:${q[2]};font-size:12px">${q[0]}</text><text x="${bw - 12}" y="${40 + k * 18}" text-anchor="end" style="fill:#E9ECE6;font-size:12px">${q[1]}</text>`).join('')}${x.anomalia ? `<text x="12" y="94" style="fill:#e9b36a;font-size:12px">anomalia non spiegata</text>` : ''}</g>`;
+      if (ok(x.nopat)) o += `<circle cx="${hx}" cy="${Y(x.nopat)}" r="5" fill="#3B6448"/>`; if (ok(x.capitale)) o += `<circle cx="${hx}" cy="${Y(x.capitale)}" r="5" fill="#B4533F"/>`;
+      o += `<g transform="translate(${bx.toFixed(1)} ${Tm})"><rect width="${bw}" height="${x.anomalia ? 104 : 86}" rx="10" fill="#1d2220" stroke="#ffffff22"/><text x="12" y="20" style="fill:#E9ECE6;font-weight:600;font-size:13px">${x.anno}</text>${rows.map((q, k) => `<text x="12" y="${40 + k * 18}" style="fill:${q[2]};font-size:12px">${q[0]}</text><text x="${bw - 12}" y="${40 + k * 18}" text-anchor="end" style="fill:#E9ECE6;font-size:12px">${q[1]}</text>`).join('')}${x.anomalia ? `<text x="12" y="94" style="fill:#e9b36a;font-size:12px">anomalia non spiegata</text>` : ''}</g>`;
     }
     svg.innerHTML = o;
     if (sb) {
       const g2 = geo(sb), rs = s.map(x => ok(x.roic) ? Math.min(x.roic, 3) : null), vv = rs.filter(ok), mxb = Math.max(...vv, .01), mnb = Math.min(0, ...vv), Hb = g2.H, T2 = 18, B2 = 4;
       const Yb = v => T2 + (mxb - v) / (mxb - mnb) * (Hb - T2 - B2), bw2 = Math.max(6, (g2.W - L - Rm) / Math.max(1, n - 1) * .42);
-      let b = `<line x1="${L - bw2 / 2}" x2="${g2.W - Rm + bw2 / 2}" y1="${Yb(0)}" y2="${Yb(0)}" stroke="#ffffff26"/>`;
-      rs.forEach((v, i) => { if (!ok(v)) return; const y0 = Yb(0), y1 = Yb(v * prog), top = Math.min(y0, y1); b += `<rect x="${(g2.X(i) - bw2 / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw2.toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" rx="3" fill="${v < 0 ? '#e07a5f' : '#3cc48f'}" fill-opacity="${hov < 0 || hov === i ? .9 : .35}"/>`; if (g2.W > 520 || hov === i) b += `<text x="${g2.X(i)}" y="${(Math.min(top, y0) - 5).toFixed(1)}" text-anchor="middle" style="fill:#c9d2ce;font-size:11px">${pc(s[i].roic, 0)}</text>`; });
+      let b = `<line x1="${L - bw2 / 2}" x2="${g2.W - Rm + bw2 / 2}" y1="${Yb(0)}" y2="${Yb(0)}" stroke="#00000030"/>`;
+      rs.forEach((v, i) => { if (!ok(v)) return; const y0 = Yb(0), y1 = Yb(v * prog), top = Math.min(y0, y1); b += `<rect x="${(g2.X(i) - bw2 / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw2.toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" rx="3" fill="${v < 0 ? '#7a4b45' : '#C9765F'}" fill-opacity="${hov < 0 || hov === i ? .9 : .35}"/>`; if (g2.W > 520 || hov === i) b += `<text x="${g2.X(i)}" y="${(Math.min(top, y0) - 5).toFixed(1)}" text-anchor="middle" style="fill:#4a4f4c;font-size:11px">${pc(s[i].roic, 0)}</text>`; });
       sb.innerHTML = b;
     }
   };
