@@ -771,11 +771,6 @@ ${giornale()}
   <article class="mk-t mk-occ"><p class="mk-k">Come lavora il motore</p><h2><strong>3</strong> passaggi, dai bilanci al valore</h2>
     <ol class="hb-passi">${passi.map((p, i) => `<li><span>${i + 1}</span><div><b>${p[0]}</b><small>${E(p[1])}</small></div></li>`).join('')}</ol>
     <a class="mk-m" href="#metodo/storico">Perché partiamo dalla storia →</a><a class="btn mk-b" href="#metodo/tutto">Tutto il metodo →</a></article>
-  <article class="mk-t"><p class="mk-k">Affidabilità</p><h3>Un voto da 0 a 10 ai bilanci</h3><p class="mk-n">Un quadratino per azienda nel perimetro</p>
-    <p class="af-n"><b>${bands[2][1]}</b><span>su ${val.length} hanno bilanci affidabili</span></p>
-    <div class="af-g" role="img" aria-label="${bands.map(b => `${b[1]} ${b[3]}`).join(', ')}">${[...val].sort((x, y) => (y.p ?? -1) - (x.p ?? -1)).map(r => `<i class="${r.p >= 7 ? 'a3' : r.p >= 4 ? 'a2' : 'a1'}" title="${E(r.tk)}: ${r.p ?? '–'}/10"></i>`).join('')}</div>
-    <ul class="af-l">${[...bands].reverse().map(b => `<li><i class="${b[2] === 's-ok' ? 'a3' : b[2] === 's-warn' ? 'a2' : 'a1'}"></i>${b[0]} ${b[3]}<b>${b[1]}</b></li>`).join('')}</ul>
-    <a class="btn mk-b" href="#metodo/punteggio">Come si calcola →</a></article>
   <article class="mk-t"><p class="mk-k">I concetti</p><h3>Le idee dietro ogni numero</h3>
     <div class="hb-chips">${Object.entries(CONCETTI).slice(0, 7).map(([k, c]) => `<a href="#metodo/${k}">${E(c.t)}</a>`).join('')}</div>
     <a class="btn mk-b" href="#metodo/concetti">Tutti i ${Object.keys(CONCETTI).length} concetti →</a></article>
@@ -789,7 +784,7 @@ ${giornale()}
   <article class="mk-t"><p class="mk-k">Domande</p><h3>Le risposte brevi</h3>
     <ul class="mk-s">${dom.map(d => `<li><a class="hb-q" href="#metodo/domande">${E(d)}</a></li>`).join('')}</ul>
     <a class="btn mk-b" href="#metodo/domande">Tutte le domande →</a></article>
-  <article class="mk-t mk-read hb-r2"><div class="mk-rh"><div><p class="mk-k">Da leggere nel portolano</p><h3>Il metodo spiegato per esteso</h3></div><div class="mk-rb"><a class="btn" href="#diario">Il portolano →</a></div></div>
+  <article class="mk-t mk-read hb-r2" style="grid-column:1/-1"><div class="mk-rh"><div><p class="mk-k">Da leggere nel portolano</p><h3>Il metodo spiegato per esteso</h3></div><div class="mk-rb"><a class="btn" href="#diario">Il portolano →</a></div></div>
     <div class="mk-rg hb-rg2">${met.map(a => artCard(a, 1)).join('')}</div></article>
 </div></section>`;
 }
