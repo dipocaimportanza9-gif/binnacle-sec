@@ -30,6 +30,8 @@ Versione 1 — 20/12/2026. Programma di lavoro per la parte dati e calcoli: deve
 **Fase 2. Gerarchia delle fonti e profondità**
 - Lettura dal 10-K originale anno per anno, per le decisioni 1 e 3.
 - Trimestri dai 10-Q. TTM e ultimi 4 trimestri si calcolano con le stesse regole degli anni.
+  - Fatto il 20/12/2026. L'estrattore salva gli ultimi 8 trimestri, con i numeri come depositati la prima volta. `binnacle/periodi.py` li legge con le stesse regole degli anni. Ultimi 12 mesi = somma degli ultimi 4 trimestri. Nella scheda c'è la sezione "Gli ultimi trimestri", con un menu per scegliere tra 4 trimestri, 8 trimestri e 5 esercizi. La valutazione resta sugli esercizi dei 10-K.
+  - Prova su tutte le aziende: la somma degli ultimi 4 trimestri dà esattamente gli ultimi 12 mesi; i valori del motore non cambiano. DUK, NEE e PLD si fermano a marzo 2026, perché la SEC non ha ancora caricato nei dati strutturati i loro 10-Q di giugno e settembre.
 
 **Fase 3. Controlli automatici**
 - Identità contabili: attivo = passivo + patrimonio netto; utile netto uguale in conto economico e rendiconto; la variazione di cassa quadra; la somma dei segmenti è uguale al totale.

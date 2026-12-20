@@ -416,11 +416,38 @@ function flussi(r) {
 </div></div></section>`;
 }
 
+// Trimestri e ultimi 12 mesi (r.per: dai 10-Q, valori come depositati la prima volta; stesse regole di lettura degli anni)
+const PER_R = [['rev', 'Ricavi'], ['oi', 'Utile operativo'], ['mo', 'Margine operativo', 1], ['ocf', 'Flusso di cassa operativo'], ['capex', 'Investimenti in impianti'], ['fcf', 'Flusso di cassa libero'], ['liq', 'Cassa e titoli'], ['deb', 'Debito finanziario'], ['eq', 'Patrimonio netto']];
+const perCol = x => ({ ...x, mo: ok(x.rev) && ok(x.oi) && x.rev ? x.oi / x.rev : null, fcf: ok(x.ocf) && ok(x.capex) ? x.ocf - Math.abs(x.capex) : null, liq: ok(x.cash) ? x.cash + (x.sti || 0) : null, deb: ok(x.dcur) || ok(x.dlt) ? (x.dcur || 0) + (x.dlt || 0) : null });
+const perMese = s => { const d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('it-IT', { month: 'short', year: 'numeric' }); };
+const perN = x => ok(x) ? Number(x).toLocaleString('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' }) : 'n.d.';
+const perIt = s => s ? s.split('-').reverse().join('/') : '';
+function perTab(r, vista) {
+  const p = r.per;
+  let cols = vista === 'a' ? p.anni.slice(-5).map(x => [String(x.anno), 'Esercizio chiuso il ' + perIt(x.fine), x]) : p.trimestri.map((x, i) => { const g = i ? Math.round((new Date(x.fine) - new Date(p.trimestri[i - 1].fine)) / 864e5) : 91; return [perMese(x.fine) + (g > 100 ? '*' : ''), 'Trimestre chiuso il ' + perIt(x.fine) + (g > 100 ? ', di ' + Math.round(g / 7) + ' settimane' : ''), x]; }).slice(vista === 'q8' ? -8 : -4);
+  const ult = cols.length ? cols[cols.length - 1][2].fine : '';
+  if (p.ttm && (vista !== 'a' || p.ttm.fine > ult)) cols.push(['Ultimi 12 mesi', 'Somma degli ultimi 4 trimestri, al ' + perIt(p.ttm.fine), p.ttm, 1]);
+  if (!cols.length) return '<p class="soft">Nessun trimestre disponibile.</p>';
+  cols = cols.map(c => [c[0], c[1], perCol(c[2]), c[3]]);
+  const righe = PER_R.filter(([k]) => cols.some(c => ok(c[2][k])));
+  if (righe.length < 2) return '<p class="soft">I 10-Q di questa azienda non hanno le voci che leggiamo.</p>';
+  return `<table class="per-t"><thead><tr><th class="l">Milioni di dollari</th>${cols.map(c => `<th${c[3] ? ' class="per-ttm"' : ''} title="${E(c[1])}">${E(c[0])}</th>`).join('')}</tr></thead>
+  <tbody>${righe.map(([k, n, pct]) => `<tr><td class="l">${n}</td>${cols.map(c => `<td${c[3] ? ' class="per-ttm"' : ''}>${pct ? pc(c[2][k], 1) : perN(c[2][k])}</td>`).join('')}</tr>`).join('')}</tbody></table>${cols.some(c => c[0].endsWith('*')) ? '<p class="soft sm">* Trimestre più lungo degli altri, come da calendario fiscale dell’azienda (passa sulla data per le settimane).</p>' : ''}`;
+}
+function perSez(r) {
+  const p = r.per; if (!p || !(p.trimestri.length || p.ttm)) return '';
+  const t = p.trimestri, ult = t.length ? t[t.length - 1].fine : p.ttm.fine;
+  return `<section class="band" id="s-per"><div class="in">
+  <h2>Gli ultimi <em>trimestri</em></h2><p class="soft">Dai 10-Q, con i numeri come depositati la prima volta. Ultimi 12 mesi: somma degli ultimi quattro trimestri (ultimo chiuso il ${perIt(ult)}); cassa, debito e patrimonio sono all’ultimo trimestre. Un trimestre che la SEC non ha ancora pubblicato resta vuoto.</p>
+  <label class="per-sel">Mostra <select id="per-v" data-tk="${E(r.ticker)}"><option value="q4">Ultimi 4 trimestri</option><option value="q8">Ultimi 8 trimestri</option><option value="a">Ultimi 5 esercizi (10-K)</option></select></label>
+  <div class="scroll" id="per-t">${perTab(r, 'q4')}</div></div></section>`;
+}
+
 function scheda(r) {
   const o = row(r), v = r.valutazione || {}, fuori = o.fuori, has = !!r.autopilota, okv = !fuori && ok(o.val) && o.val > 0;
   const head = fuori ? 'Fuori dal <em>perimetro</em> del metodo.' : !okv ? 'Nessuna valutazione <em>automatica</em>.' : o.pv < 1 ? `Quota il ${pc(1 - o.pv, 0)} <em>sotto</em> il suo valore.` : `Quota il ${pc(o.pv - 1, 0)} <em>sopra</em> il suo valore.`;
   const sub = fuori ? `${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico. <a class="mlink" href="#metodo/perimetro">Perché →</a>` : !okv ? `${E(v.motivo || 'Dati insufficienti')}.` : `Prezzo di oggi ${usd(o.prezzo)}, valore Autopilota ${usd(o.val)}: calcolato solo dai bilanci 10-K.`;
-  const secs = [r.ce && ['soldi', 'Soldi'], ['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
+  const secs = [r.ce && ['soldi', 'Soldi'], r.per && (r.per.trimestri.length || r.per.ttm) && ['per', 'Trimestri'], ['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
   return `<section class="band sk-hero"><div class="in">
   <div class="crumbs"><a href="#mercato">Ponte</a> › ${E(r.ticker)}</div>
   <div class="sk-top"><div>
@@ -441,6 +468,7 @@ function scheda(r) {
 </div></section>
 <nav class="sk-nav" aria-label="Sezioni della scheda"><div class="in scroll"><div class="sec">${secs.map(s => `<a href="#${E(r.ticker.toLowerCase())}" data-go="${s[0]}">${s[1]}</a>`).join('')}</div></div></nav>
 ${flussi(r)}
+${perSez(r)}
 <section class="band" id="s-rend"><div class="in">
   <h2>Quanto rende il capitale <em>investito</em></h2><p class="soft">Milioni di dollari, con R&amp;S e marketing trattati come investimento. Passa sul grafico per leggere ogni anno; i punti segnano le anomalie non spiegate. <a class="mlink" href="#metodo/rd">Perché la R&amp;S è un investimento →</a> <a class="mlink" href="#metodo/fossato">ROIC alto e vantaggio durevole →</a></p>
   <div class="lw"><div class="lwh"><div class="leg"><span><i class="l1"></i>NOPAT</span><span><i class="l2"></i>Capitale investito</span></div>
@@ -891,6 +919,7 @@ document.addEventListener('submit', e => { if (e.target.id === 'mkq') { e.preven
 document.addEventListener('change', e => {
   if (e.target.id === 'ls') { const [k, d] = e.target.value.split(':'); st.s = k; st.d = +d; lista(); }
   if (e.target.id === 'mpsx') { st.set = e.target.value; lista(); }
+  if (e.target.id === 'per-v') $('per-t').innerHTML = perTab(R[e.target.dataset.tk], e.target.value);
 });
 function suggest() {
   const q = $('q').value.trim().toLowerCase(), b = $('sug');

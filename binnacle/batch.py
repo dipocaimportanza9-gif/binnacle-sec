@@ -1,7 +1,7 @@
 """Binnacle - lancio su tutte le aziende: scrive web/dati.json (indice) e web/<TK>.json (dettaglio). uso: python3 batch.py quotes.json"""
 import sys, os, glob, json, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento
+import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento, periodi
 OUT = os.environ.get('BINNACLE_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
 ESTERE = {'BABA', 'TSM'}
 ANAG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json')) else {}   # anno di quotazione (FMP)
@@ -13,6 +13,8 @@ def main(qf):
         tk = os.path.basename(f)[4:-5]; S = json.load(open(f))
         if tk in ESTERE: continue   # emittenti esteri (20-F): niente 10-K, fuori dal perimetro
         rec = {'ticker': tk, 'nome': S.get('nome'), 'settore': S.get('sic_descrizione')}
+        try: rec['per'] = periodi.periodi(S, tk)   # trimestri e ultimi 12 mesi (solo lettura, non entrano nella valutazione)
+        except Exception as e: rec['per'] = None; print(tk, 'trimestri non letti:', repr(e)[:80])
         try:
             inp, av = rt.carica(tk, f'{rt.DATA}/dgs10.csv')
             o = motore.calcola(inp)

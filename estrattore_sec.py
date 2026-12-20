@@ -514,6 +514,55 @@ def ttm_da_fatti(gaap, storico, fy_end):
     return out
 
 
+def trimestri_da_fatti(gaap, storico, n=8):
+    """Ultimi n trimestri dai 10-Q (stessi companyfacts, nessun download in piu'), con le voci (tag) degli ultimi due 10-K.
+    Valori come depositati la prima volta (10-Q/10-K originali). Conto economico e rendiconto: fatto di 3 mesi se c'e',
+    altrimenti progressivo da inizio esercizio meno il progressivo precedente (il 4o trimestre = esercizio meno 9 mesi).
+    Bilancio: valore a fine trimestre. Un trimestre con un buco prima (75-125 giorni tra due fine trimestre) non si stima.
+    Le date di fine trimestre vengono solo dai periodi di conto economico e rendiconto (le date del bilancio possono essere
+    altre, es. un test di impairment al 1 luglio). Valori in dollari, stessi nomi-tag di storico."""
+    if not storico: return []
+    D = datetime.date.fromisoformat
+    GLo = {k.lower(): k for k in gaap}
+    last = {"i": {}, "c": {}, "b": {}}
+    for y in sorted(storico)[-2:]:
+        for blk in last: last[blk].update(storico[y].get(blk) or {})
+    def fatti(tg):
+        o = gaap.get(GLo.get(tg)); return o["units"].get("USD", []) if o else []
+    fini = set()
+    for blk in ("i", "c"):
+        for tg in last[blk]:
+            for x in fatti(tg):
+                if x.get("form") not in ("10-Q", "10-K") or "start" not in x: continue
+                d = (D(x["end"]) - D(x["start"])).days
+                if 75 <= d <= 125 or 340 <= d <= 380: fini.add(x["end"])
+    ord_ = sorted(fini, reverse=True); catena = ord_[:1]
+    while ord_ and len(catena) < n + 1:
+        cand = [d for d in ord_ if 75 <= (D(catena[-1]) - D(d)).days <= 125]
+        if not cand: break
+        catena.append(min(cand, key=lambda d: abs((D(catena[-1]) - D(d)).days - 91)))
+    fini = sorted(catena)
+    def orig(c): return min(c, key=lambda x: x["filed"]) if c else None
+    out = []
+    for k in range(1, len(fini)):
+        e, e0 = fini[k], fini[k - 1]
+        if not 75 <= (D(e) - D(e0)).days <= 125: continue
+        q = {"fine": e, "i": {}, "c": {}, "b": {}}
+        for blk in ("i", "c"):
+            for tg in last[blk]:
+                fl = [x for x in fatti(tg) if "start" in x and x.get("form") in ("10-Q", "10-K")]
+                v3 = orig([x for x in fl if x["end"] == e and 75 <= (D(e) - D(x["start"])).days <= 125])
+                if v3: q[blk][tg] = v3["val"]; continue
+                for x in sorted([x for x in fl if x["end"] == e and (D(e) - D(x["start"])).days > 125], key=lambda x: x["filed"]):
+                    p = orig([y for y in fl if y["start"] == x["start"] and y["end"] == e0])
+                    if p: q[blk][tg] = x["val"] - p["val"]; break
+        for tg in last["b"]:
+            v = orig([x for x in fatti(tg) if "start" not in x and x["end"] == e and x.get("form") in ("10-Q", "10-K")])
+            if v: q["b"][tg] = v["val"]
+        if q["i"] or q["c"]: out.append(q)
+    return out[-n:]
+
+
 # ---------- PROSPETTI DAI FILE XBRL (10-K senza iXBRL, depositati prima del 2019 circa) ----------
 # Stesso risultato di prospetti_da_ixbrl. Quali voci stanno in quale prospetto lo dice il file di presentazione (_pre.xml) dello stesso 10-K:
 # nessuna regola per azienda. Provato sulle 16 aziende campione: sui 10-K che hanno anche l'iXBRL i valori coincidono (piano/PROVA_10K_ORIGINALI.md).
@@ -797,6 +846,10 @@ def main(TK):
         if _t: res["ttm"] = _t
         else: res["avvisi"].append("TTM: nessun 10-Q piu' recente del 10-K")
     except Exception as e: print("  TTM dai 10-Q: non calcolato (%s)" % e)
+    try:
+        _q = trimestri_da_fatti(gaap, storico)
+        if _q: res["trimestri"] = _q
+    except Exception as e: print("  trimestri dai 10-Q: non calcolati (%s)" % e)
     res["avvisi"].append("Prospetti 10-K letti per gli anni: %s" % ", ".join(str(y) for y in sorted(storico))) if storico else None
     # contenuti capitalizzati (film, serie): aggiunte, ammortamento, passivita'. Il motore usa aggiunte - ammortamento come reinvestimento.
     try:

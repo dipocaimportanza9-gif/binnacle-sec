@@ -979,3 +979,11 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 /* Ponte senza "più care", "qualità" e "settori": occasioni larga accanto all'affidabilità */
 .mk-grid .mk-occ{grid-row:auto;grid-column:span 2}
 @media(max-width:1000px){.mk-grid .mk-occ{grid-column:1/-1}}
+
+/* Trimestri e ultimi 12 mesi */
+.per-sel{display:inline-flex;align-items:center;gap:10px;margin:6px 0 14px;font-size:15px;color:var(--soft)}
+.per-sel select{font:inherit;color:var(--ink);padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.per-t th,.per-t td{text-align:end;white-space:nowrap;padding:9px 10px}
+.per-t .l{text-align:start}
+.per-t .per-ttm{background:color-mix(in srgb,var(--sea) 10%,transparent);font-weight:600}
+.per-t tbody tr:nth-child(3) td,.per-t tbody tr:nth-child(6) td{border-bottom:1px solid var(--line)}
