@@ -182,3 +182,5 @@ footer b{font-family:var(--h)}
 @media(max-width:900px){.nb-in{grid-template-columns:minmax(0,1fr);min-height:0}.nb-plot{height:64svh;min-height:380px;cursor:auto}.nb-card{width:min(230px,60vw)}#nebbia{padding-top:130px}}
 .logo{gap:12px}.logo svg{width:34px;height:34px;flex:none}.wm{font:600 19px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#F4ECD6;padding-top:2px}
 .wm{color:var(--ink)}.logo svg circle,.logo svg path[stroke]{stroke:#A8813A}.logo svg circle:last-child{fill:var(--ink)}
+.logo svg{width:36px;height:36px}.logo svg text{fill:var(--ink)}.logo svg path{fill:#A8813A}.wm{font:400 27px/1 'Instrument Serif',Georgia,serif;letter-spacing:0;text-transform:none;padding-top:0}
+.logo svg text{font:600 58px 'Cormorant Garamond',Georgia,serif}
