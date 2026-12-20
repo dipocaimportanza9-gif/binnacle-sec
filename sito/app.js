@@ -179,7 +179,7 @@ function boot() {
 function route() {
   const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
   if (!h || h === 'mappa' || h === 'mercato' || h === 'ponte') return ['mappa'];
-  if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco'].includes(h)) return [h];
+  if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco', 'vedetta'].includes(h)) return [h];
   const sl = h.match(/^(metodo|diario|notizie)\/(.+)$/); if (sl) return [sl[1], null, sl[2]];
   const t = h.toUpperCase();
   if (R[t]) return ['scheda', t];
@@ -194,6 +194,7 @@ function render() {
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
   else if (p === 'metodo') { m.innerHTML = foc ? metodo() : metodoHub(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'notizie') { m.innerHTML = foc ? blog(p, foc) : p === 'diario' ? diarioHub() : notizieHub(); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
+  else if (p === 'vedetta') { m.innerHTML = vedetta(); vedettaInit(); document.title = 'Vedetta · Binnacle'; }
   else if (p === 'spese') { m.innerHTML = SPESE_HTML; speseInit(); document.title = 'Finanze · Binnacle'; }
   else if (p === 'occasioni') { m.innerHTML = occasioni(); document.title = 'Occasioni · Binnacle'; }
   else if (p === 'elenco') { m.innerHTML = elenco(); lista(); document.title = 'Elenco · Binnacle'; }
@@ -698,6 +699,78 @@ function after(r) {
     setTimeout(() => mcDraw(r, sd), 30);
     $('mc-again').addEventListener('click', () => { sd = (sd * 1103515245 + 12345) | 0; $('mc-out').style.opacity = .5; setTimeout(() => { mcDraw(r, sd); $('mc-out').style.opacity = 1; }, 20); });
   }
+}
+
+/* ---------- VEDETTA: portafogli dei grandi (13F), conti del trimestre (10-Q), comunicati (8-K) ----------
+   Dati da data/vedetta.json (binnacle/vedetta.py, ogni notte) e dalle schede (r.per). Solo documenti depositati alla SEC. */
+const VE_CAMBIO = { nuova: ['Nuova', 've-n'], aumentata: ['Aumentata', 've-up'], ridotta: ['Ridotta', 've-dn'], invariata: ['', ''] };
+const VE_GRUPPI = [['tutti', 'Tutti'], ['ris', 'Risultati', ['2.02']], ['dir', 'Dirigenti e consiglio', ['5.02', '5.07']], ['acc', 'Accordi e acquisizioni', ['1.01', '1.02', '2.01', '2.03']], ['com', 'Comunicazioni al mercato', ['7.01', '8.01']]];
+const veNome = s => s && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s(\-&/.])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/\b(Inc|Corp|Co|Llc|Plc)\b\.?/g, m => m) : (s || '');
+const veIt = s => s ? s.split('-').reverse().join('/') : '';
+const veMld = x => ok(x) ? (x >= 1000 ? '$' + nf(x / 1000, x >= 10000 ? 0 : 1) + ' mld' : '$' + perN(x) + ' mln') : 'n.d.';
+let veSel = 0, veFil = 'tutti';
+
+function veTrim() {
+  // ultimo trimestre di ogni azienda del sito: ricavi, crescita sullo stesso trimestre dell'anno prima, margine operativo
+  const dep = (D.ve && D.ve.depositi) || {};
+  return Object.values(R).filter(r => r.per && r.per.trimestri && r.per.trimestri.length).map(r => {
+    const t = r.per.trimestri, q = t[t.length - 1], gg = s => new Date(s + 'T00:00:00');
+    const p = t.find(x => Math.abs((gg(q.fine) - gg(x.fine)) / 864e5 - 364) <= 20);
+    return { tk: r.ticker, nome: r.nome, fine: q.fine, rev: q.rev, g: ok(q.rev) && p && ok(p.rev) && p.rev > 0 ? q.rev / p.rev - 1 : null, mo: ok(q.rev) && ok(q.oi) && q.rev ? q.oi / q.rev : null, dep: dep[r.ticker] };
+  }).filter(x => ok(x.rev)).sort((a, b) => ((b.dep && b.dep.data) || b.fine).localeCompare((a.dep && a.dep.data) || a.fine));
+}
+
+function vePort() {
+  const pf = (D.ve && D.ve.portafogli) || []; if (!pf.length) return '<p class="soft">I portafogli non sono ancora stati scaricati.</p>';
+  const p = pf[Math.min(veSel, pf.length - 1)], top = p.posizioni.filter(x => !x.opz).slice(0, 12), mx = Math.max(...top.map(x => x.peso), .01);
+  return `<div class="ve-pc"><div class="ve-ph"><div><small>${E(p.fondo)}</small><h3>${E(p.investitore)}</h3></div>
+    <dl><div><dt>Portafoglio dichiarato</dt><dd>${veMld(p.totale)}</dd></div><div><dt>Posizioni</dt><dd>${p.n_posizioni}</dd></div><div><dt>Trimestre</dt><dd>${veIt(p.trimestre)}</dd></div></dl></div>
+    <div class="ve-bars">${top.map(x => { const c = VE_CAMBIO[x.cambio] || ['', '']; const nm = x.tk ? `<a href="#${E(x.tk.toLowerCase())}">${E(x.nome)}</a>` : E(x.nome);
+      return `<div class="ve-r"><span class="ve-nm">${nm}${c[0] ? ` <em class="ve-b ${c[1]}">${c[0]}${x.cambio !== 'nuova' && ok(x.var_azioni) ? ' ' + (x.var_azioni > 0 ? '+' : '') + pc(x.var_azioni, 0) : ''}</em>` : ''}</span><div class="t"><i style="width:${(x.peso / mx * 100).toFixed(1)}%"></i></div><span class="ve-pv">${pc(x.peso, 1)}</span></div>`; }).join('')}</div>
+    ${p.uscite.length ? `<p class="ve-usc"><b>Vendute del tutto:</b> ${p.uscite.map(x => E(x.nome)).join(' · ')}</p>` : ''}
+    <p class="soft sm">Dal modulo 13F depositato alla SEC il ${veIt(p.depositato)}: posizioni in azioni USA al ${veIt(p.trimestre)}, cioè fino a 45 giorni prima. Variazioni sul trimestre precedente, in numero di azioni. Il nome sottolineato porta alla nostra scheda. <a class="mlink" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${E(p.cik)}&type=13F-HR" target="_blank" rel="noopener">Il modulo sulla SEC →</a></p></div>`;
+}
+
+function veNews() {
+  const g = VE_GRUPPI.find(x => x[0] === veFil), n = ((D.ve && D.ve.notizie) || []).filter(x => !g[2] || x.voci.some(v => g[2].includes(v)));
+  if (!n.length) return '<p class="soft">Nessun comunicato di questo tipo negli ultimi 45 giorni.</p>';
+  return `<ol class="ve-nl">${n.slice(0, 40).map(x => `<li><time>${veIt(x.data)}</time><a class="ve-tk" href="#${E(x.tk.toLowerCase())}">${E(x.tk)}</a><span class="ve-tt">${x.titoli.length ? x.titoli.map(t => `<em>${E(t)}</em>`).join('') : '<em>Comunicato</em>'}</span><a class="ve-go" href="${E(x.url)}" target="_blank" rel="noopener">Leggi sulla SEC →</a></li>`).join('')}</ol>`;
+}
+
+function vedetta() {
+  const ve = D.ve || {}, pf = ve.portafogli || [], tr = veTrim(), nostre = {};
+  pf.forEach(p => p.posizioni.forEach(x => { if (x.tk && !x.opz) (nostre[x.tk] ||= []).push(p.investitore); }));
+  const pref = Object.entries(nostre).sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+  return `<section class="band ve-hero"><div class="in">
+  <div class="crumbs"><a href="#mercato">Ponte</a> › Vedetta</div>
+  <h1>La <em>vedetta</em></h1>
+  <p class="lead">Dalla coffa si vede prima. Da qui guardiamo tre cose, solo dai documenti depositati alla SEC: cosa comprano i grandi investitori, i conti dell’ultimo trimestre, i comunicati delle aziende.</p>
+  <nav class="ve-jump"><a href="#ve-port" data-ve="ve-port">Portafogli dei grandi</a><a href="#ve-trim" data-ve="ve-trim">Conti del trimestre</a><a href="#ve-news" data-ve="ve-news">Comunicati</a></nav>
+  <p class="soft sm">Aggiornata il ${veIt(ve.aggiornato)}.</p></div></section>
+<section class="band" id="ve-port"><div class="in">
+  <h2>Cosa comprano i <em>grandi</em></h2><p class="soft">Gestori che investono sul valore, con il loro ultimo modulo 13F. Scegli un nome.</p>
+  <div class="ve-chips" role="tablist">${pf.map((p, i) => `<button type="button" role="tab" data-vi="${i}" aria-selected="${i === veSel}">${E(p.investitore)}</button>`).join('')}</div>
+  <div id="ve-pc">${vePort()}</div>
+  ${pref.length ? `<h3 class="ve-h3">Le nostre aziende nei loro portafogli</h3><div class="ve-in">${pref.map(([tk, chi]) => `<a href="#${E(tk.toLowerCase())}"><b>${E(tk)}</b><span>${chi.length} su ${pf.length}</span><small>${E(chi.join(', '))}</small></a>`).join('')}</div>` : ''}
+</div></section>
+<section class="band sea" id="ve-trim"><div class="in">
+  <h2>I conti del <em>trimestre</em></h2><p class="soft">L’ultimo trimestre di ogni azienda, dai 10-Q come depositati. Crescita: sullo stesso trimestre dell’anno prima. In alto chi ha depositato da poco.</p>
+  ${tr.length ? '' : '<p class="soft">I trimestri arrivano con il prossimo aggiornamento notturno dei dati.</p>'}
+  <div class="scroll"${tr.length ? '' : ' hidden'}><table class="ve-tt-t"><thead><tr><th class="l">Azienda</th><th>Trimestre chiuso</th><th>Ricavi</th><th>Crescita</th><th>Margine operativo</th><th class="l">Documento</th></tr></thead>
+  <tbody>${tr.slice(0, 30).map(x => `<tr><td class="l"><a href="#${E(x.tk.toLowerCase())}"><b>${E(x.tk)}</b></a> <span class="soft">${E(veNome(x.nome))}</span></td><td>${veIt(x.fine)}${x.dep && x.dep.periodo > x.fine ? '*' : ''}</td><td>${veMld(x.rev)}</td><td class="${ok(x.g) ? (x.g >= 0 ? 've-pos' : 've-neg') : ''}">${ok(x.g) ? (x.g > 0 ? '+' : '') + pc(x.g, 1) : 'n.d.'}</td><td>${ok(x.mo) ? pc(x.mo, 1) : 'n.d.'}</td><td class="l">${x.dep ? `<a href="${E(x.dep.url)}" target="_blank" rel="noopener">${E(x.dep.form)} del ${veIt(x.dep.data)}</a>` : ''}</td></tr>`).join('')}</tbody></table></div>
+  ${tr.slice(0, 30).some(x => x.dep && x.dep.periodo > x.fine) ? '<p class="soft sm">* L’azienda ha già depositato un trimestre più recente, ma la SEC non lo ha ancora caricato nei suoi dati strutturati: lo mostriamo appena arriva.</p>' : ''}
+</div></section>
+<section class="band" id="ve-news"><div class="in">
+  <h2>Comunicati alla <em>SEC</em></h2><p class="soft">I moduli 8-K delle nostre aziende negli ultimi 45 giorni: quello che l’azienda deve dire subito al mercato. Il tipo viene dalle voci del modulo.</p>
+  <div class="ve-chips ve-f">${VE_GRUPPI.map(g => `<button type="button" data-vf="${g[0]}" aria-pressed="${g[0] === veFil}">${g[1]}</button>`).join('')}</div>
+  <div id="ve-nl">${veNews()}</div>
+</div></section>`;
+}
+
+function vedettaInit() {
+  document.querySelectorAll('[data-vi]').forEach(b => b.addEventListener('click', () => { veSel = +b.dataset.vi; document.querySelectorAll('[data-vi]').forEach(x => x.setAttribute('aria-selected', x === b)); $('ve-pc').innerHTML = vePort(); }));
+  document.querySelectorAll('[data-vf]').forEach(b => b.addEventListener('click', () => { veFil = b.dataset.vf; document.querySelectorAll('[data-vf]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('ve-nl').innerHTML = veNews(); }));
+  document.querySelectorAll('[data-ve]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.dataset.ve).scrollIntoView({ behavior: 'smooth' }); }));
 }
 
 /* ---------- METODO / PRESTO ---------- */
