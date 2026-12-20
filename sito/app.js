@@ -267,8 +267,9 @@ function mappa() {
     <ul class="mk-s">${sets.map(x => `<li><span>${E(short(x.s))} <small>${x.n}</small></span><b class="${x.m < 1 ? 'under' : ''}">${nf(x.m, 2)}</b></li>`).join('')}</ul>
     <a class="mk-m" href="#metodo/perimetro">Settori che lasciamo fuori →</a><button class="btn mk-b" data-el="valutabili|pv|1">Filtra per settore →</button></article>
   <article class="mk-t"><p class="mk-k">Affidabilità dei bilanci</p><h3>Quanto ci si può fidare dei numeri</h3>
-    <div class="mk-bar">${bands.map(b => `<i style="flex:${b[1]};background:${b[2]}" title="${b[0]}: ${b[1]}"></i>`).join('')}</div>
-    <ul class="mk-s">${bands.map(b => `<li><span><i style="background:${b[2]}"></i>${b[0]}</span><b>${b[1]}</b></li>`).join('')}</ul>
+    <p class="af-n"><b>${bands[0][1] + bands[1][1]}</b><span>su ${ROWS.length} hanno bilanci affidabili</span></p>
+    <div class="af-g" role="img" aria-label="${bands.map(b => `${b[0]}: ${b[1]}`).join(', ')}">${bands.map((b, k) => `<i class="m${k}"></i>`.repeat(b[1])).join('')}</div>
+    <ul class="af-l">${bands.map((b, k) => `<li><i class="m${k}"></i>${b[0]}<b>${b[1]}</b></li>`).join('')}</ul>
     <a class="mk-m" href="#metodo/punteggio">Come si calcola →</a><button class="btn mk-b" data-el="tutte|p|-1">Vedi l’elenco →</button></article>
   <article class="mk-t mk-read"><div class="mk-rh"><div><p class="mk-k">Da leggere</p><h3>Notizie e diario di bordo</h3></div><div class="mk-rb"><a class="btn" href="#notizie">Tutte le notizie →</a><a class="btn" href="#diario">Il diario →</a><a class="btn" href="#metodo/fonti">Le fonti del metodo →</a></div></div>
     <div class="mk-rg">${[...ARTICOLI.filter(a => a.sez === 'notizie').slice(0, 2), ...ARTICOLI.filter(a => a.sez === 'diario').slice(0, 2)].map(a => artCard(a, 1)).join('')}</div></article>
@@ -648,37 +649,51 @@ const tomoMini = a => `<article class="ar mini po-mini ${PILASTRI[a.cat]?.[2] ||
 /* ---------- pagine riassuntive (stessa logica di Mercato): riquadri brevi, pulsanti verso la pagina completa ---------- */
 const crumbs = (sec, lab, tit) => `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#${sec}">${lab}</a> › ${tit}</div></div></section>`;
 // Metodo: "prima pagina" con i maestri. Fatti presi dalle schede dell'archivio delle fonti (lettere di Buffett, biografia di Damodaran, Greenwald, Klarman).
-const giornale = () => `<section class="band gz-w"><div class="in"><div class="gz gz-p">
-  <div class="gz-h"><span>Edizione del metodo</span><h2>Il Giornale di Bordo</h2><span>Appunti dai nostri libri</span></div>
-  <p class="gz-sh">I maestri da cui impariamo · cosa prendiamo da ognuno, e dove lo trovi in Binnacle</p>
-  <div class="gz-g">
-    <article class="gz-a gz-main">${IL.svg('lettera')}<p class="gz-k">Omaha · Berkshire Hathaway</p>
-      <h3>Warren Buffett: 48 lettere per imparare a possedere un’azienda</h3>
+const giornale = () => {
+  const testa = (n, sez) => `<div class="gz-h"><span>${sez}</span><h2>Il Giornale di Bordo</h2><span>Pagina ${n} di 5</span></div>`;
+  const pg = (n, sez, corpo, cls = '') => `<article class="gz-pg ${cls}" data-n="${n}" aria-roledescription="pagina" aria-label="Pagina ${n} di 5: ${sez}"${n > 1 ? ' hidden' : ''}>${testa(n, sez)}${corpo}<span class="gz-num">${n}</span></article>`;
+  const pagine = [
+    pg(1, 'Prima pagina', `${IL.svg('lettera')}<p class="gz-k">Omaha · Berkshire Hathaway</p>
+      <h3 class="gz-t1">Warren Buffett: 48 lettere per imparare a possedere un’azienda</h3>
       <div class="gz-col"><p>Prese il controllo di Berkshire Hathaway nell’aprile del 1965, quando un’azione valeva circa 18 dollari. Allievo di Benjamin Graham, ogni anno ha spiegato ai soci come ragiona, in lettere che abbiamo letto e riassunto una per una, dal 1965 al 2012.</p>
       <p>In quei 48 anni il valore contabile per azione di Berkshire è cresciuto del 19,7% l’anno, contro il 9,4% dell’indice S&amp;P 500 con i dividendi.</p></div>
       <p class="gz-imp"><b>Cosa impariamo.</b> Contano gli utili del proprietario, non quelli di bilancio (lettera del 1986). Il mercato è un socio lunatico da sfruttare, non da seguire (1987). Le aziende migliori hanno un franchise che i concorrenti non possono copiare (1991).</p>
-      <p class="gz-ln"><a href="#metodo/owner">Utili del proprietario →</a><a href="#metodo/margine">Margine di sicurezza →</a><a href="#metodo/f-buffett">La fonte →</a></p></article>
-    <article class="gz-a gz-side">${IL.svg('bilancia')}<p class="gz-k">New York · NYU Stern</p>
-      <h3>Aswath Damodaran, «il decano della valutazione»</h3>
-      <p>Professore di finanza alla Stern School della New York University, dove insegna finanza aziendale e valutazione: lo chiamano «the Dean of Valuation». Pubblica ogni anno, gratis, i dati di settore che usiamo anche noi.</p>
-      <p class="gz-imp"><b>Cosa impariamo.</b> Il modello a 10 anni del nostro Modello regolabile; ricerca e sviluppo da trattare come investimento, non come costo; costo del capitale dalle tabelle di settore.</p>
-      <p class="gz-ln"><a href="#metodo/ginzu">Il modello a 10 anni →</a><a href="#metodo/rd">R&amp;S →</a></p></article>
-    <article class="gz-a">${IL.svg('fossato')}<p class="gz-k">Columbia Business School</p>
-      <h3>Bruce Greenwald: il valore che non dipende dalla crescita</h3>
-      <p>Tre valori, dal più sicuro al più incerto: quello degli attivi, quello degli utili sostenibili di oggi, quello della crescita. E la crescita crea valore solo dentro un vantaggio competitivo protetto da barriere.</p>
-      <p class="gz-ln"><a href="#metodo/epv">Ancora →</a><a href="#metodo/fossato">Il fossato →</a></p></article>
-    <article class="gz-a">${IL.svg('lente')}<p class="gz-k">Margin of Safety, 1991</p>
-      <h3>Seth Klarman: comprare con uno sconto, sempre</h3>
-      <p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
-      <p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a></p></article>
-  </div>
-  <div class="gz-sep"><span>Gli altri maestri</span></div>
-  <div class="gz-m2">${[['Michael Porter', 'Competitive Strategy · Competitive Advantage', 'Harvard Business School'], ['Robert Hagstrom', 'The Warren Buffett Way · The Warren Buffett Portfolio', ''], ['Terry Smith', 'Investing for Growth', ''],
-    ['Philip Fisher', 'Common Stocks and Uncommon Profits', ''], ['Charlie Munger', 'Poor Charlie’s Almanack', ''], ['Joel Greenblatt', 'The Little Book That Still Beats the Market', '']].map(m => `<div><b>${m[0]}</b><i>${m[1]}</i>${m[2] ? `<small>${m[2]}</small>` : ''}</div>`).join('')}</div>
-  <div class="gz-sep gz-sep2"><span>Sullo scaffale, anche</span></div>
-  <p class="gz-m3"><span><b>Damodaran</b> Investment Valuation · The Corporate Life Cycle · The Dark Side of Valuation · Narrative and Numbers · Applied Corporate Finance · Working capital in valuation</span><span><b>Greenwald</b> Competition Demystified (con Kahn) · The Curse of the Mogul (con Knee e Seave) · interviste del 2014, 2020 e 2022</span><span><b>Buffett su Fortune</b> How Inflation Swindles the Equity Investor (1977) · Mr. Buffett on the Stock Market (1999) · Why stocks beat gold and bonds</span><span><b>Contabilità e circolante</b> Accounting All-in-One e Financial Accounting For Dummies · tre studi sul capitale circolante (2018–2019)</span></p>
-  <p class="gz-f">Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>.</p>
-</div></div></section>`;
+      <p class="gz-ln"><a href="#metodo/owner">Utili del proprietario →</a><a href="#metodo/margine">Margine di sicurezza →</a><a href="#metodo/f-buffett">La fonte →</a></p>`, 'gz-p1'),
+    pg(2, 'Valutazione', `${IL.svg('bilancia')}<p class="gz-k">New York · NYU Stern</p>
+      <h3 class="gz-t1">Aswath Damodaran, «il decano della valutazione»</h3>
+      <div class="gz-col"><p>Professore di finanza alla Stern School della New York University, dove insegna finanza aziendale e valutazione: lo chiamano «the Dean of Valuation».</p><p>Pubblica ogni anno, gratis, i dati di settore che usiamo anche noi per il costo del capitale.</p></div>
+      <p class="gz-imp"><b>Cosa impariamo.</b> Il modello a 10 anni del nostro Modello regolabile; ricerca e sviluppo da trattare come investimento, non come costo; il costo del capitale dalle tabelle di settore.</p>
+      <p class="gz-ln"><a href="#metodo/ginzu">Il modello a 10 anni →</a><a href="#metodo/rd">R&amp;S →</a><a href="#metodo/costo">Costo del capitale →</a></p>`),
+    pg(3, 'Prudenza', `<div class="gz-2">
+      <div>${IL.svg('fossato')}<p class="gz-k">Columbia Business School</p><h3>Bruce Greenwald: il valore che non dipende dalla crescita</h3>
+        <p>Tre valori, dal più sicuro al più incerto: quello degli attivi, quello degli utili sostenibili di oggi, quello della crescita. E la crescita crea valore solo dentro un vantaggio competitivo protetto da barriere.</p>
+        <p class="gz-ln"><a href="#metodo/epv">Ancora →</a><a href="#metodo/fossato">Il fossato →</a></p></div>
+      <div>${IL.svg('lente')}<p class="gz-k">Margin of Safety, 1991</p><h3>Seth Klarman: comprare con uno sconto, sempre</h3>
+        <p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
+        <p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a></p></div></div>`),
+    pg(4, 'Gli altri maestri', `<p class="gz-sh">Sei autori che leggiamo e citiamo, con il loro libro di riferimento</p>
+      <div class="gz-m2">${[['Michael Porter', 'Competitive Strategy · Competitive Advantage', 'Harvard Business School'], ['Robert Hagstrom', 'The Warren Buffett Way · The Warren Buffett Portfolio', ''], ['Terry Smith', 'Investing for Growth', ''],
+        ['Philip Fisher', 'Common Stocks and Uncommon Profits', ''], ['Charlie Munger', 'Poor Charlie’s Almanack', ''], ['Joel Greenblatt', 'The Little Book That Still Beats the Market', '']].map(m => `<div><b>${m[0]}</b><i>${m[1]}</i>${m[2] ? `<small>${m[2]}</small>` : ''}</div>`).join('')}</div>`),
+    pg(5, 'Sullo scaffale', `<p class="gz-sh">Le altre letture, raggruppate</p>
+      <p class="gz-m3"><span><b>Damodaran</b> Investment Valuation · The Corporate Life Cycle · The Dark Side of Valuation · Narrative and Numbers · Applied Corporate Finance · Working capital in valuation</span><span><b>Greenwald</b> Competition Demystified (con Kahn) · The Curse of the Mogul (con Knee e Seave) · interviste del 2014, 2020 e 2022</span><span><b>Buffett su Fortune</b> How Inflation Swindles the Equity Investor (1977) · Mr. Buffett on the Stock Market (1999) · Why stocks beat gold and bonds</span><span><b>Contabilità e circolante</b> Accounting All-in-One e Financial Accounting For Dummies · tre studi sul capitale circolante (2018–2019)</span></p>
+      <p class="gz-f">Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>.</p>`)];
+  const sez = ['Buffett', 'Damodaran', 'Greenwald e Klarman', 'Gli altri maestri', 'Lo scaffale'];
+  return `<section class="band gz-w"><div class="in">
+  <div class="gz-book" id="gzb" data-p="1" tabindex="0" aria-label="Il Giornale di Bordo, da sfogliare">${pagine.join('')}</div>
+  <div class="gz-nav"><button class="gz-b" data-gz="-1" aria-label="Pagina precedente" disabled>‹</button>
+    <div class="gz-dots">${sez.map((x, i) => `<button data-gzp="${i + 1}" aria-current="${i === 0}"><i></i><span>${x}</span></button>`).join('')}</div>
+    <button class="gz-b" data-gz="1" aria-label="Pagina successiva">›</button></div>
+</div></section>`;
+};
+function gzVai(n) {
+  const b = $('gzb'); if (!b) return; const ps = [...b.querySelectorAll('.gz-pg')], cur = +b.dataset.p; n = Math.max(1, Math.min(ps.length, n)); if (n === cur) return;
+  const da = ps[cur - 1], a = ps[n - 1], av = n > cur, rid = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.dataset.p = n; a.hidden = false; a.classList.remove('esce', 'esce-r'); a.classList.add(av ? 'entra' : 'entra-r');
+  da.classList.add(av ? 'esce' : 'esce-r');
+  setTimeout(() => { da.hidden = true; da.classList.remove('esce', 'esce-r'); a.classList.remove('entra', 'entra-r'); }, rid ? 0 : 620);
+  document.querySelectorAll('.gz-dots button').forEach(d => d.setAttribute('aria-current', +d.dataset.gzp === n));
+  document.querySelector('[data-gz="-1"]').disabled = n === 1; document.querySelector('[data-gz="1"]').disabled = n === ps.length;
+}
 // Notizie: identità per categoria (colore e disegno) e prima pagina in evidenza
 const CAT_ST = { Aziende: ['#B4533F', 'rete', 'ca-a'], Macro: ['#A9772F', 'tassi', 'ca-m'], Geopolitica: ['#2F4A5E', 'nave', 'ca-g'] };
 const DORSI = { 'tre-regole': 'Tre regole', 'rd-investimento': 'R&S', 'roic-utili': 'Il ROIC', 'tre-valori': 'Tre valori', 'fossato-numeri': 'Il fossato', 'lettere-buffett': 'Buffett', 'leggere-10k': 'Il 10-K', 'commissioni': 'Commissioni' };
@@ -699,9 +714,10 @@ ${giornale()}
   <article class="mk-t mk-occ"><p class="mk-k">Come lavora il motore</p><h2><strong>3</strong> passaggi, dai bilanci al valore</h2>
     <ol class="hb-passi">${passi.map((p, i) => `<li><span>${i + 1}</span><div><b>${p[0]}</b><small>${E(p[1])}</small></div></li>`).join('')}</ol>
     <a class="mk-m" href="#metodo/storico">Perché partiamo dalla storia →</a><a class="btn mk-b" href="#metodo/tutto">Tutto il metodo →</a></article>
-  <article class="mk-t"><p class="mk-k">Affidabilità</p><h3>Un voto da 0 a 10 ai bilanci</h3><p class="mk-n">Aziende nel perimetro, per fascia</p>
-    <div class="scale hb-scale">${bands.map(b => `<div class="${b[2]}" style="flex:${Math.max(b[1], 1)}">${b[0]}</div>`).join('')}</div>
-    <ul class="mk-s">${bands.map(b => `<li><span>${b[0]} · ${b[3]}</span><b>${b[1]}</b></li>`).join('')}</ul>
+  <article class="mk-t"><p class="mk-k">Affidabilità</p><h3>Un voto da 0 a 10 ai bilanci</h3><p class="mk-n">Un quadratino per azienda nel perimetro</p>
+    <p class="af-n"><b>${bands[2][1]}</b><span>su ${val.length} hanno bilanci affidabili</span></p>
+    <div class="af-g" role="img" aria-label="${bands.map(b => `${b[1]} ${b[3]}`).join(', ')}">${[...val].sort((x, y) => (y.p ?? -1) - (x.p ?? -1)).map(r => `<i class="${r.p >= 7 ? 'a3' : r.p >= 4 ? 'a2' : 'a1'}" title="${E(r.tk)}: ${r.p ?? '–'}/10"></i>`).join('')}</div>
+    <ul class="af-l">${[...bands].reverse().map(b => `<li><i class="${b[2] === 's-ok' ? 'a3' : b[2] === 's-warn' ? 'a2' : 'a1'}"></i>${b[0]} ${b[3]}<b>${b[1]}</b></li>`).join('')}</ul>
     <a class="btn mk-b" href="#metodo/punteggio">Come si calcola →</a></article>
   <article class="mk-t"><p class="mk-k">I concetti</p><h3>Le idee dietro ogni numero</h3>
     <div class="hb-chips">${Object.entries(CONCETTI).slice(0, 7).map(([k, c]) => `<a href="#metodo/${k}">${E(c.t)}</a>`).join('')}</div>
@@ -807,6 +823,8 @@ document.addEventListener('click', e => {
   if (sb) { st.set = sb.dataset.set; lista(); return; }
   const th = e.target.closest('#tab th[data-s]');
   if (th) { const k = th.dataset.s; st.d = st.s === k ? -st.d : (['tk', 'nm', 'pv'].includes(k) ? 1 : -1); st.s = k; lista(); return; }
+  const gzb = e.target.closest('[data-gz],[data-gzp]');
+  if (gzb) { const b = $('gzb'); gzVai(gzb.dataset.gzp ? +gzb.dataset.gzp : +b.dataset.p + +gzb.dataset.gz); return; }
   const bc = e.target.closest('#blf [data-cat]');
   if (bc) { const c = bc.dataset.cat; document.querySelectorAll('#blf button').forEach(b => b.setAttribute('aria-pressed', b === bc)); document.querySelectorAll('#blg .ar').forEach(x => x.hidden = !!c && x.querySelector('.ar-c').textContent !== c); return; }
   if (e.target.closest('#tb a')) return;
@@ -836,3 +854,9 @@ addEventListener('claude:export', e => ROWS && e.detail.setRows('#tab', ROWS.map
 window.claude?.hot?.snapshot?.(() => ({ gz: GZ }));
 boot();
 }
+
+// giornale: frecce della tastiera e scorrimento col dito
+document.addEventListener('keydown', e => { if (e.target.id === 'gzb' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); gzVai(+e.target.dataset.p + (e.key === 'ArrowRight' ? 1 : -1)); } });
+let gzX = null;
+document.addEventListener('pointerdown', e => { gzX = e.target.closest('#gzb') ? e.clientX : null; });
+document.addEventListener('pointerup', e => { if (gzX === null) return; const d = e.clientX - gzX; gzX = null; if (Math.abs(d) > 50) gzVai(+$('gzb').dataset.p + (d < 0 ? 1 : -1)); });
