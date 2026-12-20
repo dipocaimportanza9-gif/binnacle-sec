@@ -668,3 +668,41 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 .po-p li>a{grid-template-columns:minmax(0,1fr) auto}
 .po-p li>a b{min-width:0}
 .ar.po-mini .po-ms{position:absolute}.ar.po-mini.pub{box-shadow:none}
+/* ---------- pagine riassuntive: metodo, notizie, diario ---------- */
+.hb-passi{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+.hb-passi li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid #ffffff1f}
+.hb-passi li>span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 22px var(--s);color:var(--mint);border:1px solid #ffffff33}
+.hb-passi b{display:block;font:600 17px var(--h)}.hb-passi small{display:block;color:#b9c8c2;font-size:13.5px;margin-top:2px}
+.hb-scale{height:30px;margin-top:4px}.hb-scale div{font-size:12px}
+.hb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hb-chips a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 11px;color:var(--ink)}
+.hb-chips a:hover{border-color:var(--ink)}
+.hb-autori{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0}
+.hb-autori span{font:400 22px/1.2 var(--s)}
+.hb-big{display:block;font:400 64px/.9 var(--s);color:var(--ink);margin-bottom:6px}
+.hb-q{text-decoration:none;font-weight:500}.hb-q:hover{text-decoration:underline}
+.hb-rg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hb-lead{grid-row:span 2;display:flex;flex-direction:column;gap:10px}
+.hb-lead .ar{flex:1;min-height:420px;border-radius:20px}
+.hb-lead .ar h3{font-size:34px}
+.hb-lead .ar-x{display:none}
+.hb-lb{align-self:flex-start}
+.hb-tit{list-style:none;margin:0;padding:0}
+.hb-tit li{border-top:1px solid var(--line);padding:9px 0}
+.hb-tit a{text-decoration:none;font-weight:500;line-height:1.3;display:block}.hb-tit a:hover{text-decoration:underline}
+.hb-tit a span{font:600 11px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--soft));margin-right:4px}
+.hb-tit small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.hb-arch{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"k w b" "h w b"}
+.hb-arch .mk-n{justify-self:start}
+/* diario: riquadri dei pilastri */
+.po-pt{--c:#2F4A3F;border-top:6px solid var(--c)}.po-pt.po-o{--c:#263A4E}.po-pt.po-t{--c:#5B3030}
+.po-pth{font:400 30px/1.05 var(--s)}
+.po-pt .po-pth{color:var(--c)}
+.po-ult{background:#FBF8F0;border-color:#e2dccd}
+.po-cit{font:400 19px/1.45 var(--s);color:#263331;margin:0}
+.po-cit::first-letter{font-size:40px;float:left;line-height:.85;padding:4px 6px 0 0;color:#2F4A3F}
+@media(max-width:900px){.hb-lead{grid-row:auto;grid-column:1/-1}.hb-rg2{grid-template-columns:1fr}}
+.hb-r2{grid-column:span 2}
+.mk-t .po-pth{font-size:30px;font-weight:400}
+.hb-arch1{background:linear-gradient(160deg,var(--panel),var(--sea))}
+@media(max-width:1000px){.hb-r2{grid-column:1/-1}}

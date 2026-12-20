@@ -191,8 +191,8 @@ function render() {
   const m = $('main');
   document.body.classList.toggle('skd', p === 'scheda');
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
-  else if (p === 'metodo') { m.innerHTML = metodo(); document.title = 'Metodo · Binnacle'; }
-  else if (p === 'diario' || p === 'notizie') { m.innerHTML = blog(p); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
+  else if (p === 'metodo') { m.innerHTML = foc ? metodo() : metodoHub(); document.title = 'Metodo · Binnacle'; }
+  else if (p === 'diario' || p === 'notizie') { m.innerHTML = foc ? blog(p, foc) : p === 'diario' ? diarioHub() : notizieHub(); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
   else if (p === 'spese') { m.innerHTML = presto(p); document.title = 'Binnacle'; }
   else if (p === 'occasioni') { m.innerHTML = occasioni(); document.title = 'Occasioni · Binnacle'; }
   else if (p === 'elenco') { m.innerHTML = elenco(); lista(); document.title = 'Elenco · Binnacle'; }
@@ -596,14 +596,14 @@ function metodo() {
     ['Perché alcune aziende non hanno un valore?', 'Perché sono fuori perimetro (banche, assicurazioni, REIT, materie prime, cicliche, in perdita, emittenti esteri, meno di 5 bilanci) o perché la crescita storica non è calcolabile. In quel caso il campo resta vuoto.'],
     ['Posso cambiare le ipotesi?', 'Sì: nella scheda di ogni azienda valutata c’è il modello regolabile, che parte dalla storia dell’azienda e si aggiorna mentre cambi i numeri.'],
     ['È un consiglio d’investimento?', 'No. Binnacle è un prototipo di analisi su dati pubblici e non è consulenza finanziaria.']];
-  return `<section class="band"><div class="in hero">
+  return crumbs('metodo', 'Metodo', 'Tutto il metodo') + `<section class="band"><div class="in hero">
   <div><p class="kick">Il metodo</p><h1>Solo dati ufficiali, <em>nessuna stima</em></h1><p class="lead">Binnacle ricostruisce quanto capitale usa un’azienda e quanto rende, anno per anno. Dove un dato non si può decidere, il campo resta vuoto e viene segnalato.</p></div>
   <div><h3>Affidabilità da 0 a 10</h3><div class="scale"><div class="s-bad" style="flex:4">0–3 non considerabile</div><div class="s-warn" style="flex:3">4–6 da verificare</div><div class="s-ok" style="flex:4">7–10 affidabile</div></div><p class="sm soft">Ogni azienda parte da 10 e perde punti per ciò che non torna: anomalie non spiegate, capitale quasi nullo, storia sotto i 10 anni, settori fuori perimetro.</p></div>
 </div></section>
 <section class="band deep"><div class="in"><h2>Tre passaggi</h2><div class="cards">${C.map((c, i) => `<div class="card"><div class="ch"><span class="ic">${i + 1}</span><div><b>${c[0]}</b><small>${c[1]}</small></div></div><p>${c[2]}</p><div class="prog"><i style="width:${c[3]}%"></i></div></div>`).join('')}</div>
 <h3 style="margin-top:36px">Fuori perimetro</h3><div class="chips">${['Banche, assicurazioni e finanziarie', 'REIT e SPAC', 'Materie prime, petrolio e miniere', 'Aziende cicliche', 'Aziende in perdita', 'Meno di 5 bilanci', 'Emittenti esteri'].map(x => `<span>${x}</span>`).join('')}</div></div></section>
 ${metodoPiu()}
-<section class="band"><div class="in faq"><div><h2 class="big">Domande</h2><p class="soft">Come leggere i numeri di Binnacle.</p></div>
+<section class="band" id="m-domande"><div class="in faq"><div><h2 class="big">Domande</h2><p class="soft">Come leggere i numeri di Binnacle.</p></div>
 <div>${Q.map((q, i) => `<details${i ? '' : ' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></section>`;
 }
 
@@ -634,7 +634,7 @@ function portolano() {
 </div></section>
 <section class="band po-ind"><div class="in">
   <h2>Indice per <em>pilastri</em></h2>
-  <div class="po-g">${cats.map(c => `<div class="po-p ${PILASTRI[c][2]}"><h3><span>${E(PILASTRI[c][0])}</span></h3><p class="po-pd">${E(PILASTRI[c][1])}</p>
+  <div class="po-g">${cats.map(c => `<div class="po-p ${PILASTRI[c][2]}" id="a-p-${c.toLowerCase()}"><h3><span>${E(PILASTRI[c][0])}</span></h3><p class="po-pd">${E(PILASTRI[c][1])}</p>
     <ol>${L.filter(a => a.cat === c).map(a => { const p = a.stato === 'pubblicato'; return `<li id="a-${E(a.id)}" class="${p ? 'pub' : ''}"><a href="#diario/${E(a.id)}"><span class="po-v">Vol. ${ROM(vol[a.id])}</span><b>${E(a.t)}</b><i></i><span class="po-s">${p ? E(a.data) : 'in rilegatura'}</span></a>
       <p>${E(a.b)}</p>
       ${a.testo ? `<div class="po-pag"><p>${E(a.testo)}</p></div>` : ''}
@@ -645,19 +645,91 @@ const tomoMini = a => `<article class="ar mini po-mini ${PILASTRI[a.cat]?.[2] ||
   <div class="ar-m"><span class="po-mc">Portolano · ${E(a.cat)}</span><span class="po-mst">${a.stato === 'pubblicato' ? E(a.data) : 'In rilegatura'}</span></div>
   <h3><a href="${artHref(a)}">${E(a.t)}</a></h3><p>${E(a.b)}</p></article>`;
 
+/* ---------- pagine riassuntive (stessa logica di Mercato): riquadri brevi, pulsanti verso la pagina completa ---------- */
+const crumbs = (sec, lab, tit) => `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#${sec}">${lab}</a> › ${tit}</div></div></section>`;
+function metodoHub() {
+  const fuori = ROWS.filter(r => r.fuori).length, val = ROWS.filter(r => !r.fuori);
+  const bands = [['0–3', val.filter(r => r.p < 4).length, 's-bad', 'non considerabile'], ['4–6', val.filter(r => r.p >= 4 && r.p < 7).length, 's-warn', 'da verificare'], ['7–10', val.filter(r => r.p >= 7).length, 's-ok', 'affidabile']];
+  const autori = [...new Set(Object.values(FONTI).map(f => f.s || f.a.split(' ').pop()))];
+  const passi = [['Leggere', 'i bilanci 10-K, circa 12 anni, con regole uguali per tutti'], ['Ricostruire', 'capitale investito e ROIC, con R&S e marketing come investimento'], ['Valutare', 'quattro modi di dare un prezzo: Autopilota, Ancora, Rendimento, il tuo modello']];
+  const dom = ['Da dove vengono i dati?', 'Perché alcune aziende non hanno un valore?', 'È un consiglio d’investimento?'];
+  const met = ARTICOLI.filter(a => a.sez === 'diario' && a.c.length).slice(0, 2);
+  return `<section class="band mk-hero"><div class="in">
+  <p class="kick">Metodo</p><h1>Il metodo, <em>in breve</em></h1>
+  <p class="lead">Solo dati ufficiali, nessuna stima. Qui i punti principali; il metodo scritto per intero, con concetti, fonti e domande, è nella pagina completa.</p>
+</div></section>
+<section class="band mk-sec"><div class="in mk-grid">
+  <article class="mk-t mk-occ"><p class="mk-k">Come lavora il motore</p><h2><strong>3</strong> passaggi, dai bilanci al valore</h2>
+    <ol class="hb-passi">${passi.map((p, i) => `<li><span>${i + 1}</span><div><b>${p[0]}</b><small>${E(p[1])}</small></div></li>`).join('')}</ol>
+    <a class="mk-m" href="#metodo/storico">Perché partiamo dalla storia →</a><a class="btn mk-b" href="#metodo/tutto">Tutto il metodo →</a></article>
+  <article class="mk-t"><p class="mk-k">Affidabilità</p><h3>Un voto da 0 a 10 ai bilanci</h3><p class="mk-n">Aziende nel perimetro, per fascia</p>
+    <div class="scale hb-scale">${bands.map(b => `<div class="${b[2]}" style="flex:${Math.max(b[1], 1)}">${b[0]}</div>`).join('')}</div>
+    <ul class="mk-s">${bands.map(b => `<li><span>${b[0]} · ${b[3]}</span><b>${b[1]}</b></li>`).join('')}</ul>
+    <a class="btn mk-b" href="#metodo/punteggio">Come si calcola →</a></article>
+  <article class="mk-t"><p class="mk-k">I concetti</p><h3>Le idee dietro ogni numero</h3>
+    <div class="hb-chips">${Object.entries(CONCETTI).slice(0, 7).map(([k, c]) => `<a href="#metodo/${k}">${E(c.t)}</a>`).join('')}</div>
+    <a class="btn mk-b" href="#metodo/concetti">Tutti i ${Object.keys(CONCETTI).length} concetti →</a></article>
+  <article class="mk-t"><p class="mk-k">Le fonti</p><h3>Sulle spalle di chi è venuto prima</h3>
+    <p class="hb-autori">${autori.map(a => `<span>${E(a)}</span>`).join('')}</p>
+    <p class="mk-n">Libri, lettere agli azionisti e dati di mercato: ogni concetto dice da dove viene.</p>
+    <a class="btn mk-b" href="#metodo/fonti">Tutte le fonti →</a></article>
+  <article class="mk-t"><p class="mk-k">Fuori perimetro</p><h3><b class="hb-big">${fuori}</b> aziende che non valutiamo in automatico</h3>
+    <p class="mk-n">Banche e assicurazioni, REIT, materie prime, cicliche, in perdita, meno di 5 bilanci, emittenti esteri.</p>
+    <a class="btn mk-b" href="#metodo/perimetro">Perché le lasciamo fuori →</a></article>
+  <article class="mk-t"><p class="mk-k">Domande</p><h3>Le risposte brevi</h3>
+    <ul class="mk-s">${dom.map(d => `<li><a class="hb-q" href="#metodo/domande">${E(d)}</a></li>`).join('')}</ul>
+    <a class="btn mk-b" href="#metodo/domande">Tutte le domande →</a></article>
+  <article class="mk-t mk-read hb-r2"><div class="mk-rh"><div><p class="mk-k">Da leggere nel portolano</p><h3>Il metodo spiegato per esteso</h3></div><div class="mk-rb"><a class="btn" href="#diario">Il portolano →</a></div></div>
+    <div class="mk-rg hb-rg2">${met.map(a => artCard(a, 1)).join('')}</div></article>
+</div></section>`;
+}
+function notizieHub() {
+  const L = ARTICOLI.filter(a => a.sez === 'notizie'), cats = [...new Set(L.map(a => a.cat))], lead = L.find(a => a.stato === 'pubblicato') || L[0];
+  const tks = [...new Set(L.flatMap(a => a.az))].filter(t => R[t]);
+  const desc = { Aziende: 'Le società del campione lette con i loro 10-K.', Macro: 'Tassi, inflazione, cicli: cosa cambiano nei valori.', Geopolitica: 'Dazi, catene di fornitura, tensioni tra paesi.' };
+  return `<section class="band mk-hero"><div class="in">
+  <p class="kick">Notizie</p><h1>Le notizie, <em>in breve</em></h1>
+  <p class="lead">Quello che succede fuori, letto con i numeri della piattaforma. Qui i titoli principali; tutti gli articoli, dal primo all’ultimo, sono nell’archivio.</p>
+</div></section>
+<section class="band mk-sec"><div class="in mk-grid">
+  <div class="hb-lead">${artCard(lead)}<a class="btn mk-b hb-lb" href="#notizie/${E(lead.id)}">Leggi nell’archivio →</a></div>
+  ${cats.map(c => { const l = L.filter(a => a.cat === c); return `<article class="mk-t"><p class="mk-k">${E(c)} · ${l.length}</p><h3>${E(desc[c] || '')}</h3>
+    <ul class="hb-tit">${l.slice(0, 3).map(a => `<li><a href="#notizie/${E(a.id)}">${E(a.t)}</a><small>${a.stato === 'pubblicato' ? E(a.data) : 'in preparazione'}</small></li>`).join('')}</ul>
+    <a class="btn mk-b" href="#notizie/tutte-${E(c.toLowerCase())}">Tutte su ${E(c.toLowerCase())} →</a></article>`; }).join('')}
+  <article class="mk-t"><p class="mk-k">Aziende citate</p><h3>Le notizie toccano ${tks.length} aziende</h3>
+    <div class="hb-chips">${tks.map(t => `<a href="#${t.toLowerCase()}">${E(t)}</a>`).join('')}</div>
+    <p class="mk-n">Ogni scheda azienda mostra le notizie che la riguardano.</p></article>
+  <article class="mk-t mk-all hb-arch"><p class="mk-k">Archivio</p><h2><strong>${L.length}</strong> articoli</h2><p class="mk-n">Dal primo all’ultimo, con filtri per argomento.</p><a class="btn mk-b" href="#notizie/tutte">Apri l’archivio →</a></article>
+</div></section>`;
+}
+function diarioHub() {
+  const L = ARTICOLI.filter(a => a.sez === 'diario'), pub = L.filter(a => a.stato === 'pubblicato'), ult = pub[pub.length - 1];
+  const vol = {}; L.forEach((a, i) => vol[a.id] = i + 1);
+  const hero = portolano().split('<section class="band po-ind">')[0];
+  return hero + `<section class="band mk-sec po-hub"><div class="in mk-grid">
+  ${Object.entries(PILASTRI).filter(([c]) => L.some(a => a.cat === c)).map(([c, p]) => { const l = L.filter(a => a.cat === c); return `<article class="mk-t po-pt ${p[2]}"><p class="mk-k">Pilastro · ${l.length} ${l.length === 1 ? 'volume' : 'volumi'}</p><h3 class="po-pth">${E(p[0])}</h3><p class="mk-n">${E(p[1])}</p>
+    <ul class="hb-tit">${l.slice(0, 3).map(a => `<li><a href="#diario/${E(a.id)}"><span>Vol. ${ROM(vol[a.id])}</span> ${E(a.t)}</a></li>`).join('')}</ul>
+    <a class="btn mk-b" href="#diario/p-${E(c.toLowerCase())}">Apri il pilastro →</a></article>`; }).join('')}
+  ${ult ? `<article class="mk-t po-ult hb-r2"><p class="mk-k">Ultima pagina scritta · ${E(ult.data)}</p><h3 class="po-pth">${E(ult.t)}</h3>
+    <p class="po-cit">${E((ult.testo || ult.b).slice(0, 210))}…</p><a class="btn mk-b" href="#diario/${E(ult.id)}">Continua a leggere →</a></article>` : ''}
+  <article class="mk-t hb-arch1"><p class="mk-k">Il portolano completo</p><h2><strong>${L.length}</strong> volumi</h2><p class="mk-n">${pub.length} scritti, ${L.length - pub.length} in rilegatura. Tutte le pagine, per pilastri.</p><a class="btn mk-b" href="#diario/tutto">Apri il portolano →</a></article>
+</div></section>`;
+}
+
 function blog(sez, focus) {
-  if (sez === 'diario') return portolano();
+  if (sez === 'diario') return crumbs('diario', 'Diario', 'Il portolano completo') + '<section class="band po-ind">' + portolano().split('<section class="band po-ind">')[1];
   const N = sez === 'notizie', L = ARTICOLI.filter(a => a.sez === sez), cats = [...new Set(L.map(a => a.cat))];
+  const pre = cats.find(c => focus === 'tutte-' + c.toLowerCase()) || '';
   const altro = sez === 'notizie' ? 'diario' : 'notizie';
-  return `<section class="band bl-hero"><div class="in">
+  return crumbs(sez, N ? 'Notizie' : 'Diario', N ? 'Archivio' : 'Tutto') + `<section class="band bl-hero"><div class="in">
   <p class="kick">${N ? 'Notizie' : 'Diario di bordo'}</p>
   <h1>${N ? 'Aziende, macro, <em>geopolitica</em>' : 'Note di metodo, modelli e <em>tesi</em>'}</h1>
   <p class="lead">${N ? 'Quello che succede fuori, letto con i numeri della piattaforma: le aziende del campione, i tassi, l’inflazione, le tensioni tra paesi. Scriviamo partendo dai 10-K, non dai titoli dei giornali.' : 'Come funziona il motore, perché lo abbiamo costruito così, e le tesi sulle aziende che abbiamo davvero studiato. Le parti tecniche, con le fonti accanto.'}</p>
   <p class="sm soft">Le voci segnate <b>In preparazione</b> sono anteprime: dicono di cosa parlerà l’articolo. ${N ? 'Per le note tecniche vai al' : 'Per le notizie su aziende e mercati vai alle'} <a href="#${altro}">${N ? 'Diario' : 'Notizie'}</a>.</p>
 </div></section>
 <section class="band sea"><div class="in">
-  <div class="mp-chips" id="blf" role="group" aria-label="Categorie"><button data-cat="" aria-pressed="true">Tutte <small>${L.length}</small></button>${cats.map(c => `<button data-cat="${E(c)}">${E(c)} <small>${L.filter(a => a.cat === c).length}</small></button>`).join('')}</div>
-  <div class="ar-g" id="blg">${L.map(a => artCard(a)).join('')}</div>
+  <div class="mp-chips" id="blf" role="group" aria-label="Categorie"><button data-cat="" aria-pressed="${!pre}">Tutte <small>${L.length}</small></button>${cats.map(c => `<button data-cat="${E(c)}" aria-pressed="${c === pre}">${E(c)} <small>${L.filter(a => a.cat === c).length}</small></button>`).join('')}</div>
+  <div class="ar-g" id="blg">${L.map(a => artCard(a).replace('<article ', `<article ${pre && a.cat !== pre ? 'hidden ' : ''}`)).join('')}</div>
 </div></section>`;
 }
 

@@ -34,3 +34,10 @@ Lavoro sul branch `claude/youthful-edison-diifcg` (non ancora unito a main: il s
 - Metodo: sezioni "I concetti" (`CONCETTI`, link #metodo/<id>) e "Le fonti" (`FONTI`, link #metodo/f-<id>), prese dall'archivio binnacle-sapere.
 - Collegamenti: scheda (riquadro "Da leggere" e link "→" ai concetti), Mercato e Elenco (pulsanti "Nota"), Occasioni, home (diario).
 - Per pubblicare un articolo: in ARTICOLI metti stato 'pubblicato', data e `testo`.
+
+## Aggiornamento 20/12/2026 (sera): pagine riassuntive
+- Mercato, Metodo, Notizie e Diario sono pagine **riassuntive**: riquadri brevi con pulsanti verso le pagine complete.
+  - Metodo: `#metodo` riassunto (`metodoHub`), `#metodo/tutto` pagina completa; `#metodo/<concetto>`, `#metodo/fonti`, `#metodo/concetti`, `#metodo/domande` aprono la pagina completa al punto giusto.
+  - Notizie: `#notizie` riassunto (`notizieHub`), `#notizie/tutte` archivio; `#notizie/tutte-<categoria>` archivio già filtrato; `#notizie/<id>` apre l'archivio sull'articolo.
+  - Diario: `#diario` è il portolano (scaffale dei tomi + riquadri dei pilastri, `diarioHub`), `#diario/tutto` il portolano completo; `#diario/p-<pilastro>` e `#diario/<id>` aprono il punto giusto.
+- Diario = pagine che non scadono (metodo, modelli, tesi): stile "portolano", non stile rapporto. Le notizie restano in stile rapporto.
