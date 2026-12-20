@@ -58,9 +58,10 @@ function render() {
 /* ---------- MAPPA ---------- */
 function lista() {
   const q = st.q.trim().toLowerCase();
-  let rs = ROWS.filter(r =>
+  const base = ROWS.filter(r =>
     st.f === 'tutte' ? true : st.f === 'fuori' ? r.fuori : st.f === 'wl' ? WL.includes(r.tk) :
       st.f === 'sotto' ? r.usab && ok(r.pv) && r.pv < 1 : r.usab);
+  let rs = st.set ? base.filter(r => r.set === st.set) : base;
   if (q) rs = rs.filter(r => (r.tk + ' ' + r.nm + ' ' + r.set).toLowerCase().includes(q));
   const k = st.s, d = st.d;
   rs.sort((a, b) => {
@@ -68,14 +69,21 @@ function lista() {
     if (!ok(x) && typeof x !== 'string') return 1; if (!ok(y) && typeof y !== 'string') return -1;
     return (typeof x === 'string' ? x.localeCompare(y) : x - y) * d;
   });
+  const pvBar = pv => { if (!ok(pv)) return '<span class="soft">n.d.</span>'; const l = Math.log(Math.min(Math.max(pv, .4), 2.5)) / Math.log(2.5), w = Math.abs(l) * 50; return `<span class="mp-pv"><i class="${pv < 1 ? 'u' : 'o'}" style="${pv < 1 ? 'right' : 'left'}:50%;width:${w.toFixed(1)}%"></i></span><b class="${pv < 1 ? 'under' : ''}">${nf(pv, 2)}</b>`; };
   $('tb').innerHTML = rs.map(r => `<tr data-t="${E(r.tk)}">
-    <td><button class="star" data-w="${E(r.tk)}" aria-pressed="${WL.includes(r.tk)}" aria-label="Metti ${E(r.tk)} nella mia lista">★</button></td>
-    <td><b>${E(r.tk)}</b></td><td class="nm">${E(r.nm)}${r.fuori ? ' <span class="sm soft">· fuori perimetro</span>' : ''}</td>
-    <td>${pill(r.p)}</td><td>${pc(r.roic)}</td><td>${usd(r.prezzo)}</td><td>${usd(r.val)}</td>
-    <td class="${ok(r.pv) && r.pv < 1 ? 'under' : ''}">${ok(r.pv) ? nf(r.pv, 2) : 'n.d.'}</td>
-    <td>${ok(r.irr) ? `<span class="${r.irr >= r.wacc ? 'dark-ok' : 'dark-bad'}">${pc(r.irr)}</span>` : 'n.d.'}</td></tr>`).join('') ||
-    `<tr><td colspan="9" class="l soft">${st.f === 'wl' ? 'La tua lista è vuota: tocca la stella accanto a un\'azienda per aggiungerla.' : 'Nessuna azienda con questi filtri.'}</td></tr>`;
-  $('cnt').textContent = `${rs.length} aziende mostrate. Valore = Autopilota (flussi di cassa a 10 anni). Rendimento atteso = rendimento annuo implicito comprando al prezzo di oggi, in verde se supera il costo del capitale.`;
+    <td class="st"><button class="star" data-w="${E(r.tk)}" aria-pressed="${WL.includes(r.tk)}" aria-label="Metti ${E(r.tk)} nella mia lista">★</button></td>
+    <td class="l az"><b>${E(r.tk)}</b><span>${E(r.nm)}${r.fuori ? ' · fuori perimetro' : ''}</span></td>
+    <td class="af">${pill(r.p)}</td><td class="ro"><span class="rw">${skSpark(R[r.tk])}<span>${pc(r.roic)}</span></span></td><td class="pz" data-k="Prezzo">${usd(r.prezzo)}</td><td class="va" data-k="Valore">${usd(r.val)}</td>
+    <td class="pv" data-k="Prezzo/valore">${pvBar(r.pv)}</td>
+    <td class="ir" data-k="Rendimento">${ok(r.irr) ? `<span class="${r.irr >= r.wacc ? 'dark-ok' : 'dark-bad'}">${pc(r.irr)}</span>` : 'n.d.'}</td></tr>`).join('') ||
+    `<tr class="vuoto"><td colspan="8" class="l soft">${st.f === 'wl' ? 'La tua lista è vuota: tocca la stella accanto a un\'azienda per aggiungerla.' : 'Nessuna azienda con questi filtri.'}</td></tr>`;
+  const cnt = f => ROWS.filter(r => f === 'tutte' ? true : f === 'fuori' ? r.fuori : f === 'wl' ? WL.includes(r.tk) : f === 'sotto' ? r.usab && ok(r.pv) && r.pv < 1 : r.usab).length;
+  $('mpf').innerHTML = [['valutabili', 'Valutabili'], ['sotto', 'Sotto il valore'], ['wl', 'La mia lista'], ['tutte', 'Tutte'], ['fuori', 'Fuori perimetro']].map(o => `<button data-f="${o[0]}" aria-pressed="${st.f === o[0]}">${o[1]} <small>${cnt(o[0])}</small></button>`).join('');
+  const sets = Object.entries(base.reduce((a, r) => (a[r.set] = (a[r.set] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (st.set && !sets.some(s => s[0] === st.set)) sets.unshift([st.set, 0]);
+  $('mps').innerHTML = `<button data-set="" aria-pressed="${!st.set}">Tutti i settori</button>` + sets.slice(0, 5).map(s => `<button data-set="${E(s[0])}" aria-pressed="${st.set === s[0]}">${E(nome(s[0]))} <small>${s[1]}</small></button>`).join('') + (sets.length > 5 ? `<select id="mpsx" aria-label="Altri settori"><option value="">Altri settori…</option>${sets.slice(5).map(s => `<option value="${E(s[0])}"${st.set === s[0] ? ' selected' : ''}>${E(nome(s[0]))} (${s[1]})</option>`).join('')}</select>` : '');
+  $('ls').value = k + ':' + d;
+  $('cnt').textContent = `${rs.length} aziende mostrate. Valore = Autopilota (flussi di cassa a 10 anni). Barra verde: il prezzo è sotto il valore. Rendimento atteso in verde se supera il costo del capitale.`;
   document.querySelectorAll('#tab th').forEach(th => th.dataset.s === k ? th.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'));
   store.set('binnacle-lista', st);
 }
@@ -91,13 +99,25 @@ function mappa() {
   const dot = (r, lab) => `<i class="d${r.pv < 1 ? ' u' : ''}" style="--px:${nbX(r.pv).toFixed(2)};--py:${nbY(r.roic).toFixed(2)};--s:${12 + Math.min(r.p, 10) * 1.6}px">${lab ? `<b>${E(r.tk)}</b>` : ''}</i>`;
   const grid = [0.2, 0.4, 0.6].map(v => `<span class="gy" style="--py:${nbY(v)}">${v * 100}%</span>`).join('') +
     `<span class="gx" style="--px:${nbX(1)}"></span><span class="gl l">← costa meno del suo valore</span><span class="gl r">costa più del suo valore →</span><span class="gl t">↑ rende di più sul capitale</span>`;
-  return `<section id="nebbia"><div class="nb-in">
+  const fig = (n, t, ic, hot) => `<div class="sk-d${hot ? ' hot' : ''}"><i class="mp-ic" aria-hidden="true">${ic}</i><div><b>${n}</b><span>${t}</span></div></div>`;
+  return `<section class="band sk-hero mp-hero"><div class="in">
+  <p class="kick">Il mercato, letto dai bilanci SEC</p>
+  <h1>Su ${pts.length} aziende valutate, <em>${sotto.length}</em> costano meno di quanto valgono</h1>
+  <p class="lead" style="max-width:60ch">Ogni valore viene dai 10-K ufficiali, senza stime né correzioni a mano. Filtra la lista, scegli un settore, apri una scheda.</p>
+  <div class="cta"><button class="btn dark" data-go="lista">Vai alla lista</button><a class="btn" href="#metodo">Come leggiamo i bilanci</a></div>
+  <div class="sk-dials mp-figs">
+    ${fig(ROWS.length, 'aziende lette dai bilanci SEC', '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z M15 3v4h4 M9 12h7M9 16h7"/></svg>')}
+    ${fig(aff, 'con affidabilità 7 o più', '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6Z M9 12l2 2 4-4"/></svg>')}
+    ${fig(pts.length, 'valutate in automatico', '<svg viewBox="0 0 24 24"><path d="M12 4v16 M5 8h14 M5 8l-3 6h6Z M19 8l-3 6h6Z M8 20h8"/></svg>')}
+    ${fig(sotto.length, 'con il prezzo sotto il valore', '<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6 M20 9v5h-5"/></svg>', 1)}
+  </div>
+</div></section>
+<section id="nebbia" class="mp-neb"><div class="nb-in">
   <div class="nb-txt">
-    <p class="kick">${pts.length} aziende valutate dai loro 10-K</p>
-    <h1>Nella nebbia del mercato, <em>${sotto.length} aziende</em> valgono più del loro prezzo</h1>
+    <p class="kick">Esplora</p>
+    <h2>Nella nebbia del <em>mercato</em></h2>
     <p class="lead">Ogni luce è un’azienda. Muovi la lente per vedere chi è: più in alto rende di più sul capitale investito, più a sinistra costa meno di quanto vale.</p>
     <p class="nb-st" id="nbst" aria-live="polite">La bussola cerca la prima luce…</p>
-    <div class="cta"><button class="btn dark" data-go="lista">Tutte le aziende</button><a class="btn" href="#metodo">Come leggiamo i bilanci</a></div>
   </div>
   <div class="nb-plot" id="plot" role="img" aria-label="Mappa nascosta nella nebbia: ROIC a 10 anni contro prezzo diviso valore. Muovi la lente per scoprire le aziende.">
     <div class="nb-l nb-blur">${pts.map(r => dot(r, false)).join('')}</div>
@@ -112,23 +132,19 @@ function mappa() {
     </svg></div>
     <a class="nb-card" id="nbc" href="#mappa"></a>
   </div>
-</div>
-<div class="nb-figs">
-  <div class="fig"><b>${ROWS.length}</b><span>aziende lette dai bilanci SEC</span></div>
-  <div class="fig"><b>${aff}</b><span>con affidabilità 7 o più</span></div>
-  <div class="fig"><b>${pts.length}</b><span>valutate in automatico</span></div>
-  <div class="fig hot"><b>${sotto.length}</b><span>con il prezzo sotto il valore</span></div>
 </div></section>
 <section class="band" id="s-lista"><div class="in">
-  <h2>Le aziende</h2>
-  <div class="tools">
-    <input id="lq" type="search" placeholder="Filtra per nome, ticker o settore" aria-label="Filtra la lista" value="${E(st.q)}">
-    <select id="lf" aria-label="Quali aziende">
-      ${[['valutabili', 'Valutabili (affidabilità 4+)'], ['sotto', 'Prezzo sotto il valore'], ['wl', 'La mia lista'], ['tutte', 'Tutte'], ['fuori', 'Fuori perimetro']].map(o => `<option value="${o[0]}"${st.f === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}
+  <h2>Le <em>aziende</em></h2>
+  <div class="mp-tools">
+    <input id="lq" type="search" placeholder="Cerca per nome, ticker o settore" aria-label="Filtra la lista" value="${E(st.q)}">
+    <select id="ls" aria-label="Ordina per">
+      ${[['pv:1', 'Prezzo/valore: più conveniente'], ['irr:-1', 'Rendimento atteso: più alto'], ['roic:-1', 'ROIC: più alto'], ['p:-1', 'Affidabilità: più alta'], ['tk:1', 'Ticker A-Z'], ['nm:1', 'Nome A-Z']].map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}
     </select>
   </div>
-  <table class="stack" id="tab"><thead><tr>
-    <th class="l" data-s="wl" aria-label="Nella mia lista"></th><th class="l" data-s="tk">Ticker</th><th class="l" data-s="nm">Azienda</th><th data-s="p">Affidabilità</th><th data-s="roic">ROIC 10 anni</th><th data-s="prezzo">Prezzo</th><th data-s="val">Valore</th><th data-s="pv">Prezzo/valore</th><th data-s="irr">Rendimento atteso</th>
+  <div class="mp-chips" id="mpf" role="group" aria-label="Quali aziende"></div>
+  <div class="mp-chips mp-set" id="mps" role="group" aria-label="Settore"></div>
+  <table class="mp-tab" id="tab"><thead><tr>
+    <th class="l" data-s="wl" aria-label="Nella mia lista"></th><th class="l" data-s="tk">Azienda</th><th data-s="p">Affidabilità</th><th data-s="roic">ROIC 10 anni</th><th data-s="prezzo">Prezzo</th><th data-s="val">Valore</th><th data-s="pv">Prezzo/valore</th><th data-s="irr">Rendimento atteso</th>
   </tr></thead><tbody id="tb"></tbody></table>
   <p class="sm soft" id="cnt" style="margin-top:10px"></p>
 </div></section>`;
@@ -188,7 +204,7 @@ function drawMap() {
 /* ---------- SCHEDA ---------- */
 const SK_STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const skRing = (p, sz = 64) => { const c = 2 * Math.PI * 26, f = ok(p) ? Math.max(0, Math.min(10, p)) / 10 : 0; return `<svg class="sk-ring" viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="30" cy="30" r="26" fill="none" stroke="${p >= 7 ? 'var(--ok)' : p >= 4 ? 'var(--warn)' : 'var(--bad)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(f * c).toFixed(1)} 400" transform="rotate(-90 30 30)"/><text x="30" y="36" text-anchor="middle">${ok(p) ? p : '–'}</text></svg>`; };
-const skSpark = r => { const s = [...r.serie].reverse().map(x => x.roic).filter(ok); if (s.length < 2) return ''; const mx = Math.max(...s), mn = Math.min(0, ...s), W = 96, H = 34; const pts = s.map((v, i) => [(i / (s.length - 1) * W), (H - 3 - (v - mn) / (mx - mn || 1) * (H - 6))]); return `<svg class="sk-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="3" fill="var(--mint)"/></svg>`; };
+const skSpark = r => { const s = [...(r?.serie || [])].reverse().map(x => x.roic).filter(ok); if (s.length < 2) return ''; const mx = Math.max(...s), mn = Math.min(0, ...s), W = 96, H = 34; const pts = s.map((v, i) => [(i / (s.length - 1) * W), (H - 3 - (v - mn) / (mx - mn || 1) * (H - 6))]); return `<svg class="sk-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="3" fill="var(--mint)"/></svg>`; };
 const skBal = (p, v) => `<svg class="sk-bal" viewBox="0 0 320 200" role="img" aria-label="Bilancia tra prezzo ${usd(p)} e valore ${usd(v)}"><defs><linearGradient id="skB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7cf96"/><stop offset="1" stop-color="#9a7431"/></linearGradient></defs><path d="M118 194h84l-14-14h-56Z" fill="url(#skB)"/><rect x="157" y="44" width="6" height="138" rx="2" fill="url(#skB)"/><g id="skBeam"><rect x="44" y="37" width="232" height="6" rx="3" fill="url(#skB)"/></g><circle cx="160" cy="40" r="8" fill="url(#skB)"/><g id="skL"><path d="M60 40 32 116M60 40 88 116" stroke="#9a7431"/><path d="M22 116h76q-6 16-38 16t-38-16Z" fill="#9aa7a2"/><text x="60" y="152" text-anchor="middle">prezzo ${usd(p)}</text></g><g id="skR"><path d="M260 40 232 116M260 40 288 116" stroke="#9a7431"/><path d="M222 116h76q-6 16-38 16t-38-16Z" fill="#C9A45C"/><text x="260" y="152" text-anchor="middle">valore ${usd(v)}</text></g></svg>`;
 function skTilt(p, v) { const b = $('skBeam'); if (!b) return; const k = Math.max(-1, Math.min(1, (v - p) / Math.max(v, p))), a = k * 14, dy = Math.sin(a * Math.PI / 180) * 100; setTimeout(() => { b.style.transform = `rotate(${a.toFixed(2)}deg)`; $('skL').style.transform = `translate(0px,${(-dy).toFixed(1)}px)`; $('skR').style.transform = `translate(0px,${dy.toFixed(1)}px)`; }, 60); }
 const skBar = x => ok(x) ? Math.max(0, Math.min(100, x / .2 * 100)).toFixed(1) : 0;
@@ -419,6 +435,10 @@ document.addEventListener('click', e => {
   if (g) { e.preventDefault(); $('s-' + g.dataset.go)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
   const w = e.target.closest('[data-w]');
   if (w) { e.stopPropagation(); const t = w.dataset.w; WL = WL.includes(t) ? WL.filter(x => x !== t) : [...WL, t]; store.set('binnacle-wl', WL); w.setAttribute('aria-pressed', WL.includes(t)); if ($('tb') && st.f === 'wl') lista(); return; }
+  const fb = e.target.closest('#mpf [data-f]');
+  if (fb) { st.f = fb.dataset.f; lista(); return; }
+  const sb = e.target.closest('#mps [data-set]');
+  if (sb) { st.set = sb.dataset.set; lista(); return; }
   const th = e.target.closest('#tab th[data-s]');
   if (th) { const k = th.dataset.s; st.d = st.s === k ? -st.d : (['tk', 'nm', 'pv'].includes(k) ? 1 : -1); st.s = k; lista(); return; }
   const tr = e.target.closest('#tb tr[data-t]');
@@ -428,7 +448,10 @@ document.addEventListener('input', e => {
   if (e.target.id === 'lq') { st.q = e.target.value; lista(); }
   if (e.target.id === 'q') suggest();
 });
-document.addEventListener('change', e => { if (e.target.id === 'lf') { st.f = e.target.value; lista(); } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'ls') { const [k, d] = e.target.value.split(':'); st.s = k; st.d = +d; lista(); }
+  if (e.target.id === 'mpsx') { st.set = e.target.value; lista(); }
+});
 function suggest() {
   const q = $('q').value.trim().toLowerCase(), b = $('sug');
   if (!q || !ROWS) { b.style.display = 'none'; return; }
