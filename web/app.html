@@ -320,6 +320,36 @@ html:has(.sk-nav){scroll-padding-top:150px}
 }
 @media(max-width:560px){.mp-figs .sk-d{flex-direction:row;align-items:center}.mp-ic{width:36px;height:36px}.mp-figs .sk-d b{font-size:24px}}
 .mp-chips select{width:auto!important;max-width:230px;flex:0 0 auto}
+/* ---------- il porto ---------- */
+.pt-sec{background:linear-gradient(180deg,var(--bg),#e4e6e1)}
+.pt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:20px}
+.pt-head .lead{max-width:62ch;margin:0}
+.pt-leg{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--soft)}
+.pt-leg span{display:flex;align-items:center;gap:8px}
+.pt-leg i{display:inline-block;width:18px;height:7px;border-radius:0 0 6px 6px}
+.pt-leg i.u{background:var(--ink)}.pt-leg i.o{background:#8b9793}
+.pt-leg i.s{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid #9aa7a2;background:none}
+.pt-leg i.s.b{border-left-width:8px;border-right-width:8px;border-bottom-width:16px;margin-left:-4px}
+.pt-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#d3e3de;min-height:360px;box-shadow:0 18px 40px -28px #12302a66}
+.pt-bg{position:absolute;inset:0;display:block}
+.pt-bg text{font-family:var(--f)}
+.pt-bg .dk{font:600 12px var(--f);fill:#fff7e6;letter-spacing:.08em;text-transform:uppercase}
+.pt-bg .zn{font:italic 400 17px var(--s);fill:#12302acc}
+.pt-bg .sc{font-size:11.5px;fill:#5c6964}
+.pt-b{position:absolute;transform:translate(-50%,-62%);background:none;border:0;padding:0;min-height:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--ink);transition:opacity .3s,filter .3s}
+.pt-b svg{width:48px;height:44px;transform:scale(var(--k));transform-origin:50% 90%;filter:drop-shadow(0 3px 2px #12302a26)}
+.pt-b b{font:600 11.5px/1 var(--f);margin-top:1px;padding:2px 5px;border-radius:6px;background:#ffffffb8}
+.pt-b.u b{background:#fff}
+.pt-b:hover b,.pt-b[aria-pressed] b,.pt-b:focus-visible b{background:var(--ink);color:#fff}
+.pt-b:focus-visible{outline:none}
+.pt-b.dim{opacity:.22;filter:grayscale(1)}
+.pt-card{position:absolute;left:0;top:0;width:240px;background:#1d2220;color:#e9ece6;border-radius:14px;padding:14px 16px;display:grid;gap:3px;font-size:13.5px;box-shadow:0 14px 30px -12px #0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.pt-card.on{opacity:1;pointer-events:auto}
+.pt-card small{color:#9aa7a2}.pt-card b{font:600 16px var(--h)}.pt-card strong{color:var(--mint)}
+.pt-card em{font:italic 16px var(--s);color:#f0b09f}.pt-card em.su{color:var(--mint)}
+.pt-card a{color:var(--mint);font-weight:600;text-decoration:none;margin-top:4px;min-height:32px;display:flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){.pt-b svg{animation:ptbob 4s ease-in-out infinite;animation-delay:var(--d)}@keyframes ptbob{50%{transform:scale(var(--k)) translateY(-2.5px) rotate(-2deg)}}}
+@media(max-width:700px){.pt-head{align-items:flex-start}.pt-bg .zn{font-size:15px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -458,6 +488,7 @@ function lista() {
   $('cnt').textContent = `${rs.length} aziende mostrate. Valore = Autopilota (flussi di cassa a 10 anni). Barra verde: il prezzo è sotto il valore. Rendimento atteso in verde se supera il costo del capitale.`;
   document.querySelectorAll('#tab th').forEach(th => th.dataset.s === k ? th.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'));
   store.set('binnacle-lista', st);
+  ptDim();
 }
 
 /* ---------- HOME: la nebbia e la lente ---------- */
@@ -484,26 +515,13 @@ function mappa() {
     ${fig(sotto.length, 'con il prezzo sotto il valore', '<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6 M20 9v5h-5"/></svg>', 1)}
   </div>
 </div></section>
-<section id="nebbia" class="mp-neb"><div class="nb-in">
-  <div class="nb-txt">
-    <p class="kick">Esplora</p>
-    <h2>Nella nebbia del <em>mercato</em></h2>
-    <p class="lead">Ogni luce è un’azienda. Muovi la lente per vedere chi è: più in alto rende di più sul capitale investito, più a sinistra costa meno di quanto vale.</p>
-    <p class="nb-st" id="nbst" aria-live="polite">La bussola cerca la prima luce…</p>
-  </div>
-  <div class="nb-plot" id="plot" role="img" aria-label="Mappa nascosta nella nebbia: ROIC a 10 anni contro prezzo diviso valore. Muovi la lente per scoprire le aziende.">
-    <div class="nb-l nb-blur">${pts.map(r => dot(r, false)).join('')}</div>
-    <div class="nb-fog"></div>
-    <div class="nb-l nb-sharp" id="sharp">${grid}${pts.map(r => dot(r, true)).join('')}</div>
-    <div class="nb-lens" id="lens"><svg viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="100" cy="100" r="97" fill="none" stroke="#12302a" stroke-width="2.5"/>
-      <circle cx="100" cy="100" r="88" fill="none" stroke="#12302a" stroke-opacity=".25"/>
-      ${Array.from({ length: 72 }, (_, i) => { const a = i * 5 * Math.PI / 180, l = i % 18 === 0 ? 12 : i % 2 ? 4 : 7; return `<line x1="${100 + 97 * Math.sin(a)}" y1="${100 - 97 * Math.cos(a)}" x2="${100 + (97 - l) * Math.sin(a)}" y2="${100 - (97 - l) * Math.cos(a)}" stroke="#12302a" stroke-width="${i % 18 === 0 ? 2 : 1}"/>`; }).join('')}
-      <text x="100" y="28" text-anchor="middle" style="font:600 13px var(--h);fill:#12302a">N</text>
-      <g id="ndl"><path d="M100 30 107 100 100 170 93 100Z" fill="#12302a" fill-opacity=".14"/><path d="M100 30 107 100H93Z" fill="#1f7a47" fill-opacity=".85"/><circle cx="100" cy="100" r="5" fill="#12302a"/></g>
-    </svg></div>
-    <a class="nb-card" id="nbc" href="#mappa"></a>
-  </div>
+<section class="band pt-sec" id="nebbia"><div class="in">
+  <div class="pt-head"><div>
+    <p class="kick">Il porto</p>
+    <h2>Chi è al riparo, chi è al <em>largo</em></h2>
+    <p class="lead">Ogni barca è un’azienda valutata. Più è vicina alla banchina, meno costa rispetto al suo valore. Vela più grande, bilancio più affidabile. Tocca una barca per vederla.</p>
+  </div><div class="pt-leg"><span><i class="u"></i>in porto: prezzo sotto il valore</span><span><i class="o"></i>al largo: prezzo sopra il valore</span><span><i class="s"></i><i class="s b"></i>affidabilità bassa → alta</span></div></div>
+  <div class="pt-box" id="porto"><svg class="pt-bg" id="ptbg" aria-hidden="true"></svg><div id="ptsea" role="list" aria-label="Aziende nel porto, ordinate da chi costa meno rispetto al valore"></div><div class="pt-card" id="ptc" role="status" aria-live="polite"></div></div>
 </div></section>
 <section class="band" id="s-lista"><div class="in">
   <h2>Le <em>aziende</em></h2>
@@ -522,56 +540,70 @@ function mappa() {
 </div></section>`;
 }
 
-let nbRaf = 0;
+const PT = { lo: Math.log(.35), hi: Math.log(3) };
+const ptF = pv => (Math.log(Math.min(Math.max(pv, .35), 3)) - PT.lo) / (PT.hi - PT.lo);
+const ptBoat = (u, c) => `<svg viewBox="0 0 48 44" aria-hidden="true"><path d="M23 4v28" stroke="#3a4a46" stroke-width="1.6"/><path d="M24.5 5 40 30H24.5Z" fill="${u ? '#fff' : '#eef1ef'}" stroke="#12302a22"/><path d="M21.5 9 9 30h12.5Z" fill="${u ? '#e3f1ea' : '#e2e6e4'}" stroke="#12302a22"/><path d="M23 4h8l-2 2 2 2h-8" fill="${c}"/><path d="M4 32h40l-6 8H10Z" fill="${u ? '#12302a' : '#8b9793'}"/><path d="M6 33.5h36" stroke="#fff" stroke-opacity=".35"/></svg>`;
 function drawMap() {
-  const plot = $('plot'); if (!plot) return;
-  cancelAnimationFrame(nbRaf);
-  const lens = $('lens'), card = $('nbc'), ndl = $('ndl'), stx = $('nbst');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pts = nbPts(), tour = pts.filter(r => r.pv < 1).sort((a, b) => a.pv - b.pv);
-  const seen = new Set();
-  let W = 0, H = 0, R = 100, cur = null, tgt = null, rr = still ? 1 : 0, last = -1e9, ti = 0, tt = 0, shown = '', vis = true;
-  const at = r => [44 + nbX(r.pv) / 100 * (W - 68), 18 + nbY(r.roic) / 100 * (H - 48)];
-  const size = () => { W = plot.clientWidth; H = plot.clientHeight; R = Math.max(64, Math.min(150, Math.min(W, H) * 0.2)); if (!cur && tour[0]) { cur = at(tour[0]); tgt = cur.slice(); } };
-  const ro3 = new ResizeObserver(size); ro3.observe(plot); size();
-  const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) nbRaf = requestAnimationFrame(step); }); io.observe(plot);
-  const aim = (x, y) => { const b = plot.getBoundingClientRect(); tgt = [Math.min(Math.max(x - b.left, 0), W), Math.min(Math.max(y - b.top, 0), H)]; last = performance.now(); };
-  plot.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) aim(e.clientX, e.clientY); });
-  plot.addEventListener('pointerdown', e => aim(e.clientX, e.clientY));
-  plot.addEventListener('pointerleave', () => { last = performance.now() - 2500; });
-  function step(t) {
-    if (!document.body.contains(plot)) { io.disconnect(); ro3.disconnect(); return; }
-    if (!vis) return;
-    // pilota automatico: quando nessuno muove la lente, visita le aziende sotto il valore
-    if (t - last > 3500 && tour.length) {
-      if (t - tt > 3400) { tgt = at(tour[ti % tour.length]); ti++; tt = t; }
+  const box = $('porto'); if (!box) return;
+  const pts = nbPts().sort((a, b) => a.pv - b.pv), sea = $('ptsea'), bg = $('ptbg'), card = $('ptc');
+  const hs = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) / 997 - .5;
+  let sel = null, lastW = 0, geo = [];
+  sea.innerHTML = pts.map((r, i) => `<button class="pt-b${r.pv < 1 ? ' u' : ''}" role="listitem" data-t="${E(r.tk)}" data-set="${E(r.set)}" style="--k:${(.62 + Math.min(r.p, 10) / 10 * .55).toFixed(2)};--d:-${(i * .37 % 4).toFixed(2)}s" aria-label="${E(r.tk)}, ${E(r.nm)}: prezzo/valore ${nf(r.pv, 2)}, affidabilità ${r.p}/10">${ptBoat(r.pv < 1, r.pv < 1 ? '#2E7D5B' : '#B23A2A')}<b>${E(r.tk)}</b></button>`).join('');
+  const btns = [...sea.children];
+  const show = (i, keep) => {
+    if (i == null) { card.classList.remove('on'); btns.forEach(b => b.removeAttribute('aria-pressed')); sel = null; return; }
+    const r = pts[i], g = geo[i]; if (keep) sel = i;
+    btns.forEach((b, k) => b.toggleAttribute('aria-pressed', k === i));
+    card.innerHTML = `<small>${E(r.tk)} · affidabilità ${r.p}/10</small><b>${E(r.nm)}</b><span>ROIC 10 anni <strong>${pc(r.roic, 0)}</strong></span><span>Prezzo ${usd(r.prezzo)} · valore ${usd(r.val)}</span><em class="${r.pv < 1 ? 'su' : ''}">${r.pv < 1 ? `Costa il ${pc(1 - r.pv, 0)} meno del suo valore` : `Costa il ${pc(r.pv - 1, 0)} più del suo valore`}</em><a href="#${E(r.tk.toLowerCase())}">Apri la scheda →</a>`;
+    card.classList.add('on');
+    const W = box.clientWidth, H = box.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    const x = Math.min(Math.max(g.x - cw / 2, 8), W - cw - 8), y = g.y + 36 + ch < H ? g.y + 34 : g.y - 40 - ch;
+    card.style.transform = `translate(${x.toFixed(0)}px,${Math.max(8, y).toFixed(0)}px)`;
+  };
+  const draw = () => {
+    const W = box.clientWidth; if (!W || W === lastW) return; lastW = W;
+    const V = W < 700, D = V ? 58 : 84, lane = V ? 60 : 64, gap = V ? 50 : 66;
+    let len = V ? 560 : W, lanes, rows, pos;
+    for (; ;) {
+      const a0 = D + (V ? 52 : 60), a1 = len - (V ? 40 : 70);
+      pos = pts.map(r => a0 + ptF(r.pv) * (a1 - a0)); rows = []; const ends = [];
+      pos.forEach((p, i) => { let k = ends.findIndex(e => e <= p - gap); if (k < 0) { k = ends.length; ends.push(0); } ends[k] = p; rows[i] = k; });
+      lanes = ends.length;
+      if (!V || lanes * lane <= W - 40 || len > 2400) break; len += 60;
     }
-    if (tgt) { const k = still ? 1 : 0.09; cur = [cur[0] + (tgt[0] - cur[0]) * k, cur[1] + (tgt[1] - cur[1]) * k]; }
-    rr = Math.min(1, rr + (still ? 1 : 0.03));
-    const r = R * (1 - (1 - rr) ** 3);
-    plot.style.setProperty('--x', cur[0].toFixed(1) + 'px'); plot.style.setProperty('--y', cur[1].toFixed(1) + 'px'); plot.style.setProperty('--r', r.toFixed(1) + 'px');
-    lens.style.transform = `translate(${(cur[0] - r).toFixed(1)}px,${(cur[1] - r).toFixed(1)}px)`; lens.style.width = lens.style.height = (2 * r).toFixed(1) + 'px';
-    // l'azienda sotto la lente e l'ago verso la prossima luce
-    let best = null, bd = 1e9, nx = null, nd = 1e9;
-    pts.forEach(p => { const [px, py] = at(p), d = Math.hypot(px - cur[0], py - cur[1]); if (d < bd) { bd = d; best = p; } if (p.pv < 1 && d > r * 0.7 && d < nd) { nd = d; nx = [px, py]; } });
-    if (nx) ndl.style.transform = `rotate(${Math.atan2(nx[0] - cur[0], cur[1] - nx[1]) * 180 / Math.PI}deg)`;
-    const hit = best && bd < r * 0.45 && rr > 0.9 ? best : null;
-    if ((hit?.tk || '') !== shown) {
-      shown = hit?.tk || '';
-      if (hit) {
-        seen.add(hit.tk);
-        card.href = '#' + hit.tk.toLowerCase();
-        card.innerHTML = `<small>${E(hit.tk)} · affidabilità ${hit.p}/10</small><b>${E(hit.nm)}</b><span>ROIC 10 anni <strong>${pc(hit.roic, 0)}</strong></span><span>Prezzo ${usd(hit.prezzo)} · valore ${usd(hit.val)}</span><em class="${hit.pv < 1 ? 'su' : ''}">${hit.pv < 1 ? `Costa il ${pc(1 - hit.pv, 0)} meno del suo valore` : `Costa il ${pc(hit.pv - 1, 0)} più del suo valore`}</em><u>Apri la scheda →</u>`;
-        const n = [...seen].filter(t => pts.find(p => p.tk === t)?.pv < 1).length;
-        stx.textContent = `Hai scoperto ${seen.size === 1 ? '1 azienda' : seen.size + ' aziende'} su ${pts.length}: ${n} di ${tour.length} sotto il valore. L’ago indica la prossima.`;
-      }
-      card.classList.toggle('on', !!hit);
-    }
-    if (hit) { const cw = card.offsetWidth, ch = card.offsetHeight, rx = cur[0] + r + 14 + cw < W ? cur[0] + r + 14 : cur[0] - r - 14 - cw; card.style.transform = `translate(${Math.max(0, rx).toFixed(0)}px,${Math.min(Math.max(cur[1] - ch / 2, 0), Math.max(0, H - ch)).toFixed(0)}px)`; }
-    nbRaf = requestAnimationFrame(step);
-  }
-  nbRaf = requestAnimationFrame(step);
+    const cross = V ? W : Math.max(380, lanes * lane + 110), H = V ? len : cross;
+    box.style.height = H + 'px';
+    const c0 = V ? (W - 34 - lanes * lane) / 2 : (cross - 26 - lanes * lane) / 2 + 10;
+    geo = pts.map((r, i) => { const k = rows[i], vk = (lanes - 1) / 2 + (k % 2 ? (k + 1) / 2 : -k / 2) * (lanes % 2 ? 1 : 1), c = c0 + (Math.min(Math.max(Math.round(vk - .01), 0), lanes - 1) + .5) * lane + hs(r.tk) * 14, a = pos[i]; return V ? { x: c, y: a } : { x: a, y: c }; });
+    btns.forEach((b, i) => { b.style.left = geo[i].x + 'px'; b.style.top = geo[i].y + 'px'; });
+    // fondale
+    const A = f => (V ? D + 52 : D + 60) + f * ((V ? len - 40 : len - 70) - (V ? D + 52 : D + 60)), m1 = A(ptF(1));
+    const P = (a, c) => V ? `${c.toFixed(1)} ${a.toFixed(1)}` : `${a.toFixed(1)} ${c.toFixed(1)}`;
+    let s = `<defs><linearGradient id="ptw" x1="0" y1="0" x2="${V ? 0 : 1}" y2="${V ? 1 : 0}"><stop offset="0" stop-color="#dfeae6"/><stop offset="${(m1 / (V ? H : W)).toFixed(3)}" stop-color="#d3e3de"/><stop offset="1" stop-color="#b9d0cb"/></linearGradient><pattern id="ptp" width="${V ? 10 : 14}" height="${V ? 14 : 10}" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b89a6a"/><path d="${V ? 'M0 13.5h10' : 'M13.5 0v10'}" stroke="#8f7348" stroke-width="1"/></pattern></defs>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#ptw)"/>`;
+    for (let k = 0; k < 14; k++) { const c = (k + .5) / 14 * (V ? W : H), a = 30 + ((k * 137) % 200); let d = ''; for (let t = a + D; t < (V ? H : W) - 20; t += 46 + (k % 3) * 9) d += `M${P(t, c)}q${V ? '3 5 0 10' : '5 -3 10 0'}`; s += `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`; }
+    s += `<rect x="0" y="0" width="${V ? W : D}" height="${V ? D : H}" fill="url(#ptp)"/><rect x="${V ? 0 : D - 5}" y="${V ? D - 5 : 0}" width="${V ? W : 5}" height="${V ? 5 : H}" fill="#7a5f38"/>`;
+    for (let k = 0; k < lanes + 1; k++) { const c = c0 + k * lane; if (c > 6 && c < (V ? W : H) - 6) s += `<circle cx="${V ? c : D - 14}" cy="${V ? D - 14 : c}" r="5" fill="#3a3530"/><circle cx="${V ? c : D - 14}" cy="${V ? D - 14 : c}" r="2.4" fill="#6b625a"/>`; }
+    s += `<text class="dk" x="${V ? 14 : D / 2}" y="${V ? D / 2 + 5 : 30}" ${V ? '' : 'text-anchor="middle"'}>Banchina</text>`;
+    const mouth = V ? [W * .38, W * .62] : [H * .4, H * .6], cl = V ? W : H;
+    s += `<path d="M${P(m1, 0)}L${P(m1, mouth[0])}M${P(m1, mouth[1])}L${P(m1, cl)}" stroke="#8d9a96" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 13"/>`;
+    s += `<path d="M${P(m1, 0)}L${P(m1, mouth[0])}M${P(m1, mouth[1])}L${P(m1, cl)}" stroke="#aab4b0" stroke-width="4" stroke-opacity=".7"/>`;
+    const lx = V ? mouth[0] : m1, ly = V ? m1 : mouth[0];
+    s += `<g transform="translate(${(V ? 14 : m1).toFixed(1)} ${(V ? m1 - 4 : H - 34).toFixed(1)})"><path d="M-5 0 -3.5 -22h7L5 0Z" fill="#f4f1ea" stroke="#12302a55"/><path d="M-4.2 -8h8.4M-3.8 -15h7.6" stroke="#B23A2A" stroke-width="3"/><rect x="-4" y="-27" width="8" height="5" fill="#E9C46A"/><path d="M-5 -27h10l-5 -5Z" fill="#12302a"/></g>`;
+    [.5, .75, 1, 1.5, 2, 3].forEach(v => { const a = A(ptF(v)); s += V ? `<text class="sc" x="${W - 6}" y="${a + 4}" text-anchor="end">${nf(v, v % 1 ? 2 : 0).replace(/,?0+$/, '')}×</text>` : `<text class="sc" x="${a}" y="${H - 10}" text-anchor="middle">${String(v).replace('.', ',')}×</text><path d="M${a} ${H - 26}v6" stroke="#5c6964"/>`; });
+    s += V ? `<text class="zn" x="10" y="${D + 24}">In porto</text><text class="zn" x="10" y="${m1 + 34}">Al largo</text>` : `<text class="zn" x="${D + 16}" y="26">In porto · costa meno del suo valore</text><text class="zn" x="${m1 + 16}" y="26">Al largo · costa più del suo valore</text><text class="sc" x="${W - 12}" y="${H - 30}" text-anchor="end">prezzo/valore</text>`;
+    bg.setAttribute('viewBox', `0 0 ${W} ${H}`); bg.setAttribute('width', W); bg.setAttribute('height', H); bg.innerHTML = s;
+    if (sel != null) show(sel, 1);
+  };
+  sea.addEventListener('click', e => { const b = e.target.closest('.pt-b'); if (!b) return; const i = btns.indexOf(b); sel === i ? show(null) : show(i, 1); e.stopPropagation(); });
+  sea.addEventListener('pointerover', e => { const b = e.target.closest('.pt-b'); if (b && e.pointerType === 'mouse') show(btns.indexOf(b)); });
+  sea.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.('.pt-b,.pt-card')) sel != null ? show(sel, 1) : show(null); });
+  sea.addEventListener('focusin', e => { const b = e.target.closest('.pt-b'); if (b) show(btns.indexOf(b)); });
+  box.addEventListener('click', e => { if (!e.target.closest('.pt-card,.pt-b')) show(null); });
+  new ResizeObserver(draw).observe(box); draw();
+  ptDim();
 }
+const ptDim = () => document.querySelectorAll('.pt-b').forEach(b => b.classList.toggle('dim', !!st.set && b.dataset.set !== st.set));
 
 /* ---------- SCHEDA ---------- */
 const SK_STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
