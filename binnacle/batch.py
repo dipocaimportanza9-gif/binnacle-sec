@@ -1,13 +1,14 @@
 """Binnacle - lancio su tutte le aziende: scrive web/dati.json (indice) e web/<TK>.json (dettaglio). uso: python3 batch.py quotes.json"""
 import sys, os, glob, json, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento, periodi
+import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento, periodi, montecarlo
 OUT = os.environ.get('BINNACLE_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
 ESTERE = {'BABA', 'TSM'}
 ANAG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json')) else {}   # anno di quotazione (FMP)
 def r2(x, n=4): return None if x is None else round(float(x), n)
 def main(qf):
     Q = json.load(open(qf)); rf = conv.carica_dgs10(f'{rt.DATA}/dgs10.csv')[-1][1]
+    sd_rf = montecarlo.sd_riskfree(conv.carica_dgs10(f'{rt.DATA}/dgs10.csv'))   # Monte Carlo: incertezza sul tasso privo di rischio
     os.makedirs(OUT, exist_ok=True); idx = []
     for f in sorted(glob.glob(f'{rt.DATA}/sec_*.json')):
         tk = os.path.basename(f)[4:-5]; S = json.load(open(f))
@@ -57,6 +58,8 @@ def main(qf):
                     if rec['ancora'] and rec['ancora'].get('valore_per_azione') is not None and rec['ancora']['valore_per_azione'] <= 0:
                         rec['ancora'] = {'valore_per_azione': None, 'motivo': 'valore per azione negativo: il modello non è affidabile per questa azienda'}
                     rec['ginzu'] = {k: r2(x, 5) for k, x in modelli_extra.ginzu_default(o, dd, ys, pr, mc / pr, v['wacc']['wacc'], rf, v['debito'], v['cassa'], v['non_operativi'], 0.0).items()}
+                    try: rec['mc'] = montecarlo.parametri(rec['ginzu'], o, dd, ys, sd_rf)   # Monte Carlo: incertezza delle ipotesi dalla storia dei 10-K
+                    except Exception as e: print(tk, 'Monte Carlo non preparato:', repr(e)[:80])
                 else: rec['valutazione'] = {'motivo': v.get('motivo')}
         except Exception as e:
             rec['errore'] = repr(e)[:120]; rec['punteggio'] = None

@@ -998,6 +998,28 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 .per-t .l{text-align:start}
 .per-t .per-ttm{background:color-mix(in srgb,var(--sea) 10%,transparent);font-weight:600}
 .per-t tbody tr:nth-child(3) td,.per-t tbody tr:nth-child(6) td{border-bottom:1px solid var(--line)}
+
+/* Monte Carlo (diecimila rotte) */
+.mc-out{transition:opacity .2s}
+.mc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:center;margin:8px 0 6px}
+.mc-big b{display:block;font-size:clamp(44px,7vw,68px);line-height:1;color:var(--ok);font-family:var(--cond,inherit)}
+.mc-big span{color:var(--soft)}
+.mc-big em{font-style:normal;color:var(--ink);font-weight:600}
+.mc-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.mc-dl div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px}
+.mc-dl dt{font-size:13px;color:var(--soft)}.mc-dl dd{margin:2px 0;font-size:22px;font-weight:600}.mc-dl small{font-size:12px;color:var(--soft)}
+.mc-svg{width:100%;height:auto;display:block;margin-top:6px}
+.mc-svg .mc-su{fill:var(--ok);opacity:.75}.mc-svg .mc-giu{fill:var(--line)}
+.mc-svg .mc-med{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}.mc-svg .mc-pr{stroke:var(--bad);stroke-width:2}
+.mc-svg .mc-med-t,.mc-svg .mc-pr-t,.mc-svg .mc-ax{font-size:13px;fill:var(--soft)}.mc-svg .mc-pr-t{fill:var(--bad);font-weight:600}
+.mc-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 6px 0 12px;vertical-align:-1px}.mc-leg i:first-child{margin-left:0}
+.mc-leg .mc-su{background:var(--ok);opacity:.75}.mc-leg .mc-giu{background:var(--line)}
+.mc-h{margin:18px 0 8px;font-size:17px}
+.mc-sens>div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,12em);gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.mc-sens .t{height:10px;background:var(--sea);border-radius:6px;overflow:hidden}.mc-sens .t i{display:block;height:100%;background:var(--ok)}.mc-sens .t i.neg{background:var(--bad)}
+.mc-sens small{color:var(--soft)}
+.mc-ip td,.mc-ip th{padding:8px 10px;text-align:end}.mc-ip .l{text-align:start}
+@media(max-width:700px){.mc-top{grid-template-columns:minmax(0,1fr)}.mc-dl dd{font-size:18px}.mc-sens>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mc-sens small{grid-column:1/-1;margin-top:-4px}}
 /* ---------- Foglio di finanza personale (#spese) ---------- */
 .fp{--bg:#E2E0D9;--panel:#F4F2ED;--sea:#D7D4CB;--line:#C8C5BB;--ink:#173029;--soft:#56625D;--ok:#3A7356;--bad:#A63E2F;--gold:#A8894E;--brick:#B4533F;
  --ess:#3E7558;--dis:#B4593F;--ris:#A8894E;--inv:#2D5F78;--fon:#7C6A9A;--deep:#1F2422;
@@ -1218,6 +1240,7 @@ const CONCETTI = {
   storico: { t: 'Partire dallo storico', b: 'Il valore parte da quello che l’azienda ha fatto davvero in dieci anni di 10-K: quanto ha reinvestito e quanto le ha reso. La crescita futura è il tasso di reinvestimento per il ROIC, con un tetto al 10%.', f: ['dam-iv', 'dam-lb'], d: 'Scheda › Valutazione, valore Autopilota' },
   rd: { t: 'R&S e marketing come investimento', b: 'La contabilità li mette tra i costi dell’anno, ma producono benefici per anni. Li trattiamo come capitale: si sommano al capitale investito e si ammortizzano. Il margine sale, il ROIC di solito scende. Nella scheda trovi cinque varianti contabili a confronto.', f: ['dam-lb', 'dam-iv'], d: 'Scheda › Rendimenti e Scenari' },
   ginzu: { t: 'Il modello a 10 anni', b: 'Crescita dei ricavi, margine obiettivo, ricavi per dollaro investito, costo del capitale che scende verso un valore maturo, e un ROIC dopo l’anno 10. È il modello Ginzu di Damodaran, con le ipotesi di partenza prese dalla storia dell’azienda.', f: ['dam-dati', 'dam-iv'], d: 'Scheda › Modello regolabile' },
+  montecarlo: { t: 'Diecimila rotte: il Monte Carlo', b: 'Un valore solo finge una certezza che non c’è. Rifacciamo il modello a 10 anni diecimila volte, ogni volta con ipotesi estratte a caso: crescita, margine, ricavi per dollaro investito, costo del capitale, tasso privo di rischio e ROIC dopo l’anno 10. Il centro è il modello della scheda; quanto ogni ipotesi può variare lo misuriamo sulla storia dei 10-K, con misure robuste. Crescita e margine si muovono insieme come nella storia. Il ROIC dopo l’anno 10 supera il costo del capitale solo quanto la qualità storica lo giustifica, fino a 4 punti. Il risultato è la quota di prove che vale più del prezzo, con un caso prudente e uno favorevole.', f: ['dam-iv', 'dam-dati'], d: 'Scheda › Monte Carlo' },
   epv: { t: 'Ancora: quanto vale senza crescita', b: 'Greenwald chiama earnings power value gli utili sostenibili di oggi divisi per il costo del capitale. Il nostro valore Ancora segue la stessa idea (è un nostro adattamento): utili sostenibili che crescono solo al tasso privo di rischio. Se il prezzo è sotto l’Ancora, il mercato non paga nulla per la crescita.', f: ['gw-vi'], d: 'Scheda › Valutazione, valore Ancora' },
   fossato: { t: 'Vantaggio competitivo durevole', b: 'Un ROIC alto non dura se chiunque può copiarlo. Servono barriere: vantaggi di offerta, clienti legati, economie di scala unite a clienti legati. Buffett distingue il franchise dal semplice business. Nei numeri si vede come un ROIC alto e stabile per dieci anni.', f: ['gw-cd', 'gw-vi', 'buffett', 'porter'], d: 'Mercato › Qualità; Scheda › Rendimenti' },
   owner: { t: 'Utili del proprietario e reinvestimento', b: 'Per Buffett contano gli utili più gli ammortamenti, meno il capex che serve a restare dove si è. E il reinvestimento crea valore solo se il ROIC supera il costo del capitale: un dollaro trattenuto deve valere almeno un dollaro.', f: ['buffett', 'dam-iv', 'hagstrom'], d: 'Scheda › Valutazione, rendimento atteso' },
@@ -1629,7 +1652,7 @@ function scheda(r) {
   const o = row(r), v = r.valutazione || {}, fuori = o.fuori, has = !!r.autopilota, okv = !fuori && ok(o.val) && o.val > 0;
   const head = fuori ? 'Fuori dal <em>perimetro</em> del metodo.' : !okv ? 'Nessuna valutazione <em>automatica</em>.' : o.pv < 1 ? `Quota il ${pc(1 - o.pv, 0)} <em>sotto</em> il suo valore.` : `Quota il ${pc(o.pv - 1, 0)} <em>sopra</em> il suo valore.`;
   const sub = fuori ? `${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico. <a class="mlink" href="#metodo/perimetro">Perché →</a>` : !okv ? `${E(v.motivo || 'Dati insufficienti')}.` : `Prezzo di oggi ${usd(o.prezzo)}, valore Autopilota ${usd(o.val)}: calcolato solo dai bilanci 10-K.`;
-  const secs = [r.ce && ['soldi', 'Soldi'], r.per && (r.per.trimestri.length || r.per.ttm) && ['per', 'Trimestri'], ['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
+  const secs = [r.ce && ['soldi', 'Soldi'], r.per && (r.per.trimestri.length || r.per.ttm) && ['per', 'Trimestri'], ['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], has && r.mc && ['mc', 'Monte Carlo'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
   return `<section class="band sk-hero"><div class="in">
   <div class="crumbs"><a href="#mercato">Ponte</a> › ${E(r.ticker)}</div>
   <div class="sk-top"><div>
@@ -1669,7 +1692,7 @@ ${perSez(r)}
   <h2>Cinque modi di leggere lo stesso <em>bilancio</em></h2><p class="soft">ROIC medio a 10 anni secondo la variante contabile. Evidenziata quella usata nella scheda. <a class="mlink" href="#metodo/rd">Le varianti contabili →</a></p>
   ${scenari(r)}
 </div></section>
-${has ? valut(r) + modello(r) : ''}
+${has ? valut(r) + modello(r) : ''}${has && r.mc ? mcSez(r) : ''}
 <section class="band sea" id="s-segn"><div class="in"><h2>Segnali del <em>motore</em></h2><p class="soft">Gli anni in cui il motore ha acceso un segnale.</p>${heat(r)}</div></section>
 <section class="band" id="s-mot"><div class="in"><h2>Il motore, riga per <em>riga</em></h2><p class="soft">Valori in milioni di dollari; aliquote in percentuale.</p><details class="sk-more"><summary>Mostra tutte le voci del motore</summary>${motore(r)}</details></div></section>
 <section class="band sea" id="s-note"><div class="in">${note(r)}</div></section>`;
@@ -1708,6 +1731,63 @@ function valut(r) {
 
 const GZF = [['g1', 'Crescita ricavi anno 1', 1, -20, 50, .5], ['g2_5', 'Crescita anni 2-5', 1, -20, 50, .5], ['margine1', 'Margine operativo anno 1', 1, -30, 70, .5], ['margine_target', 'Margine obiettivo', 1, -30, 70, .5], ['anno_conv', 'Anno in cui lo raggiunge', 0, 1, 10, 1], ['s2c_1_5', 'Ricavi per $ investito, anni 1-5', 0, .1, 8, .05], ['s2c_6_10', 'Ricavi per $ investito, anni 6-10', 0, .1, 8, .05], ['wacc', 'Costo del capitale', 1, 3, 16, .1], ['roic_term', 'ROIC dopo l\'anno 10', 1, 0, 80, .5]];
 let gzShown = 0, gzTw = 0;
+/* ---------- MONTE CARLO (diecimila rotte) ----------
+   Stessa logica del Monte Carlo del foglio Master Console, senza stime degli analisti: il centro di ogni ipotesi e' il modello a 10 anni
+   della scheda (r.ginzu), l'incertezza viene dalla storia dei 10-K (r.mc, binnacle/montecarlo.py). Ogni prova estrae le ipotesi e rifa' il modello. */
+const MC_N = 10000;
+const mcRng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function mcSim(r, seed) {
+  const a0 = r.ginzu, p = r.mc, R = mcRng(seed), z = () => { let u = 0; while (!u) u = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * R()); };
+  const tr = (m, s, lo, hi, zz) => { let x = m + s * zz; for (let k = 0; k < 8 && (x < lo || x > hi); k++) x = m + s * z(); return Math.min(hi, Math.max(lo, x)); };
+  const gC = a0.g2_5, mC = a0.margine_target, sC = a0.s2c_1_5, cC = a0.wacc, rfC = a0.riskfree, clC = a0.wacc_term, rho = p.rho || 0;
+  const out = [], X = { g: [], m: [], stc: [], c: [], rf: [], rt: [] };
+  for (let i = 0; i < MC_N; i++) {
+    const z1 = z(), z2 = rho * z1 + Math.sqrt(1 - rho * rho) * z();
+    const g = tr(gC, p.g.s, -0.1, 0.5, z1), m = tr(mC, p.m.s, -0.1, 0.7, z2), s2c = tr(sC, p.stc.s, 0.1, Math.max(6, sC * 3), z());
+    const rf = tr(rfC, p.rf.s, 0.005, 0.08, z()), c = tr(cC, p.c.s, 0.04, 0.2, z()) + (rf - rfC), cl = tr(clC, p.cl.s, 0.04, 0.15, z()) + (rf - rfC), v = tr(p.rt.m, p.rt.s, 0, 0.04, z());
+    if (cl - rf < 0.005) continue;
+    const a = { ...a0, g1: a0.g1 + (g - gC), g2_5: g, margine1: a0.margine1 + (m - mC), margine_target: m, s2c_1_5: s2c, s2c_6_10: s2c, riskfree: rf, wacc: c, wacc_term: cl, roic_term: cl + v };
+    const o = gzRun(a); if (!o) continue;
+    out.push(o.vps); X.g.push(g); X.m.push(m); X.stc.push(s2c); X.c.push(c); X.rf.push(rf); X.rt.push(v);
+  }
+  return { v: out, X };
+}
+const mcPct = (s, q) => s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))];
+const mcCorr = (a, b) => { const n = a.length; let ma = 0, mb = 0; for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; let c = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; c += x * y; sa += x * x; sb += y * y; } return sa && sb ? c / Math.sqrt(sa * sb) : 0; };
+function mcDraw(r, seed) {
+  const S = mcSim(r, seed), v = S.v, s = [...v].sort((x, y) => x - y), pr = r.prezzo, box = $('mc-out'); if (!box) return;
+  if (s.length < 500) { box.innerHTML = '<p class="soft">Troppe prove senza un valore: il modello non regge le ipotesi di questa azienda.</p>'; return; }
+  const p5 = mcPct(s, .05), p10 = mcPct(s, .1), p50 = mcPct(s, .5), p90 = mcPct(s, .9), p95 = mcPct(s, .95);
+  const lo = Math.min(p5 * (p5 < 0 ? 1.05 : .9), ok(pr) ? pr * .9 : p5), hi = Math.max(p95 * 1.05, ok(pr) ? pr * 1.08 : p95), stretto = box.clientWidth < 560, NB = stretto ? 28 : 44, bw = (hi - lo) / NB, h = new Array(NB).fill(0);
+  s.forEach(x => { if (x >= lo && x < hi) h[Math.floor((x - lo) / bw)]++; });
+  const sopra = ok(pr) ? s.filter(x => x > pr).length / s.length : null, mx = Math.max(...h), W = stretto ? 400 : 820, H = stretto ? 250 : 230, X0 = 8, Y0 = stretto ? 214 : 196, cw = (W - 16) / NB, xs = x => X0 + (x - lo) / (hi - lo) * (W - 16);
+  const bars = h.map((c, i) => { const x0 = lo + i * bw, bh = c / mx * (Y0 - 40); return `<rect x="${(X0 + i * cw + .6).toFixed(1)}" y="${(Y0 - bh).toFixed(1)}" width="${(cw - 1.2).toFixed(1)}" height="${bh.toFixed(1)}" class="${ok(pr) && x0 + bw / 2 > pr ? 'mc-su' : 'mc-giu'}"/>`; }).join('');
+  const lin = (x, cl, t, dy) => `<line x1="${xs(x).toFixed(1)}" x2="${xs(x).toFixed(1)}" y1="14" y2="${Y0}" class="${cl}"/><text x="${Math.min(W - 6, Math.max(6, xs(x))).toFixed(1)}" y="${dy}" text-anchor="${xs(x) > W - 90 ? 'end' : xs(x) < 90 ? 'start' : 'middle'}" class="${cl}-t">${t}</text>`;
+  const ax = [lo, (lo + hi) / 2, hi].map(x => `<text x="${xs(x).toFixed(1)}" y="${Y0 + 18}" text-anchor="${x === lo ? 'start' : x === hi ? 'end' : 'middle'}" class="mc-ax">${usd(x)}</text>`).join('');
+  const nomi = { g: 'Crescita dei ricavi', m: 'Margine operativo', stc: 'Ricavi per dollaro investito', c: 'Costo del capitale', rf: 'Tasso privo di rischio', rt: 'Vantaggio del ROIC dopo l\u2019anno 10' };
+  const sens = Object.keys(nomi).map(k => [k, mcCorr(S.X[k], v)]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])), smx = Math.max(...sens.map(x => Math.abs(x[1])), .01);
+  box.innerHTML = `<div class="mc-top"><div class="mc-big"><b>${ok(sopra) ? pc(sopra, 0) : 'n.d.'}</b><span>delle ${perN(s.length)} prove dà un valore <em>sopra</em> il prezzo di oggi (${usd(pr)})</span></div>
+  <dl class="mc-dl"><div><dt>Caso prudente</dt><dd>${usd(p10)}</dd><small>9 prove su 10 sopra</small></div><div><dt>Valore centrale</dt><dd>${usd(p50)}</dd><small>metà sopra, metà sotto</small></div><div><dt>Caso favorevole</dt><dd>${usd(p90)}</dd><small>1 prova su 10 sopra</small></div></dl></div>
+  <svg class="mc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribuzione del valore per azione in ${s.length} prove: centrale ${usd(p50)}, prezzo ${usd(pr)}">${bars}${lin(p50, 'mc-med', 'centrale ' + usd(p50), 11)}${ok(pr) ? lin(pr, 'mc-pr', 'prezzo ' + usd(pr), Math.abs(xs(pr) - xs(p50)) < (stretto ? 150 : 120) ? 27 : 11) : ''}${ax}</svg>
+  <p class="soft sm mc-leg"><i class="mc-su"></i>valore sopra il prezzo <i class="mc-giu"></i>sotto il prezzo</p>
+  <h3 class="mc-h">Cosa sposta di più il valore</h3><div class="mc-sens">${sens.map(([k, c]) => `<div><span>${nomi[k]}</span><div class="t"><i class="${c < 0 ? 'neg' : ''}" style="width:${(Math.abs(c) / smx * 100).toFixed(0)}%"></i></div><small>${c < 0 ? 'più alto, valore più basso' : 'più alto, valore più alto'}</small></div>`).join('')}</div>`;
+}
+function mcSez(r) {
+  const a = r.ginzu, p = r.mc, P = (x, d = 1) => pc(x, d);
+  const ip = [['Crescita dei ricavi, anni 1-5', P(a.g2_5), '± ' + P(p.g.s), `dai tassi a 5 anni mobili dei ricavi (${p.g.n} finestre)`],
+    ['Margine operativo obiettivo', P(a.margine_target), '± ' + P(p.m.s), 'dalle medie a 5 anni mobili, con R&S e marketing come investimento'],
+    ['Ricavi per dollaro investito', nf(a.s2c_1_5, 2), '± ' + nf(p.stc.s, 2), 'dalla storia annuale di ricavi e capitale investito'],
+    ['Costo del capitale', P(a.wacc), '± ' + P(p.c.s), 'errore su beta e premio per il rischio (Damodaran)'],
+    ['Tasso privo di rischio', P(a.riskfree), '± ' + P(p.rf.s), 'variazioni a 5 anni del Treasury a 10 anni; sposta anche il costo del capitale'],
+    ['ROIC dopo l\u2019anno 10', P(a.wacc_term + p.rt.m), '± ' + P(p.rt.s), `costo del capitale di lungo periodo + ${P(p.rt.m)}: qualità storica del ROIC ${nf(p.rt.qualita * 100)} su 100`]];
+  return `<section class="band" id="s-mc"><div class="in">
+  <h2>Diecimila <em>rotte</em></h2><p class="soft">Il Monte Carlo: lo stesso modello a 10 anni, rifatto ${perN(MC_N)} volte con ipotesi estratte a caso. Il centro di ogni ipotesi è quello del modello; quanto può variare lo dice la storia dei 10-K dell’azienda. Niente stime degli analisti. Crescita e margine si muovono insieme come hanno fatto nella storia (correlazione ${nf(p.rho, 2)}). <a class="mlink" href="#metodo/montecarlo">Come funziona →</a></p>
+  <div id="mc-out" class="mc-out"><p class="soft">Calcolo in corso…</p></div>
+  <p><button type="button" class="btn ghost" id="mc-again">Altre ${perN(MC_N)} prove</button></p>
+  <details class="sk-more"><summary>Le ipotesi e da dove viene l’incertezza</summary><div class="scroll"><table class="mc-ip"><thead><tr><th class="l">Ipotesi</th><th>Centro</th><th>Variazione tipica</th><th class="l">Da dove viene</th></tr></thead><tbody>${ip.map(x => `<tr><td class="l">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="l soft">${E(x[3])}</td></tr>`).join('')}</tbody></table></div><p class="soft sm">Variazione tipica: una deviazione standard. Circa 2 prove su 3 cadono entro questo intervallo. Le misure sulla storia sono robuste: un anno letto male non le sposta.</p></details>
+</div></section>`;
+}
+
 function modello(r) {
   return `<section class="band" id="s-mod"><div class="in sk-mod">
   <div><h2>Decidi tu la <em>rotta</em></h2><p>Il modello a 10 anni di Damodaran (Ginzu), con le ipotesi che partono dalla storia di ${E(r.ticker)}. Sposta un cursore e il valore si aggiorna. <a class="mlink" href="#metodo/ginzu">Come funziona il modello →</a></p>
@@ -1816,6 +1896,11 @@ function after(r) {
       gzCalc(r);
     }));
     $('gzr').addEventListener('click', () => { delete GZ[r.ticker]; gzFill(r); });
+  }
+  if (r.autopilota && r.mc && $('mc-out')) {
+    let sd = [...r.ticker].reduce((x, c) => x * 31 + c.charCodeAt(0), 7) | 0;
+    setTimeout(() => mcDraw(r, sd), 30);
+    $('mc-again').addEventListener('click', () => { sd = (sd * 1103515245 + 12345) | 0; $('mc-out').style.opacity = .5; setTimeout(() => { mcDraw(r, sd); $('mc-out').style.opacity = 1; }, 20); });
   }
 }
 

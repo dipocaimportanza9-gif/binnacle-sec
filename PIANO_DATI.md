@@ -53,5 +53,10 @@ Versione 1 — 20/12/2026. Programma di lavoro per la parte dati e calcoli: deve
 - Una sola catena notturna, in ordine: SEC → laboratorio → controlli → motore → sito. Dentro anche `segmenti.py`.
 - Ogni giorno un rapporto con le anomalie nuove. Il campione si allarga solo quando le aziende campione tengono.
 
+## Monte Carlo (20/12/2026)
+- Nella scheda c'è la sezione "Diecimila rotte". Il browser rifà 10.000 volte il modello a 10 anni con ipotesi estratte a caso. Parametri in `binnacle/montecarlo.py`, calcolati di notte da `batch.py`.
+- Usa la stessa logica di `mcAuto` del foglio Master Console, ma senza le stime degli analisti. Il centro di ogni ipotesi è il modello della scheda; l'incertezza viene dalla storia dei 10-K, con misure robuste.
+- Errore nei dati trovato strada facendo: per COST il 2015 ha i ricavi di un trimestre (26 miliardi invece di circa 116). Va aggiunto ai controlli automatici (Fase 3: salti anomali da un anno all'altro).
+
 ## Aziende campione (approvate il 20/12/2026)
 AAPL (esercizio a settembre), MSFT (esercizio a giugno), KO (partecipazioni), COST (52/53 settimane, leasing), HD (leasing), NKE (esercizio a maggio), MCD (affiliati, leasing), ADBE (esercizio a novembre, acquisizioni), GOOGL (R&S), META (R&S), ORCL (debito, acquisizioni, voto basso), PEP (partecipazioni), JNJ (scissione di Kenvue), LOW e SBUX (patrimonio netto negativo), AMD (acquisizione di Xilinx).
