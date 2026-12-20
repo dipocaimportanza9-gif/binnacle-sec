@@ -180,3 +180,5 @@ footer b{font-family:var(--h)}
 .nb-card u{text-decoration:none;color:var(--key);font-weight:600;margin-top:4px}
 .nb-figs{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;padding:22px 0 34px;border-top:1px solid #12302a22}
 @media(max-width:900px){.nb-in{grid-template-columns:minmax(0,1fr);min-height:0}.nb-plot{height:64svh;min-height:380px;cursor:auto}.nb-card{width:min(230px,60vw)}#nebbia{padding-top:130px}}
+.logo{gap:12px}.logo svg{width:34px;height:34px;flex:none}.wm{font:600 19px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#F4ECD6;padding-top:2px}
+.wm{color:var(--ink)}.logo svg circle,.logo svg path[stroke]{stroke:#A8813A}.logo svg circle:last-child{fill:var(--ink)}

@@ -6,7 +6,7 @@
 <title>Binnacle</title>
 <meta name="claude:search" content="Binnacle è un prototipo di piattaforma finanziaria che valuta aziende americane con i dati ufficiali dei bilanci 10-K. Si parte da una pagina con una grande sfera-bussola e una mappa che confronta il ROIC a dieci anni con il rapporto prezzo/valore, si filtra la lista delle aziende e si apre la scheda di ciascuna, con un grafico scuro di NOPAT e capitale, le valutazioni automatiche e un modello da regolare. Stile chiaro grigio caldo con inchiostro verde scuro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#ECEBE7;--panel:#F7F6F3;--sea:#E2E1DB;--line:#D2D1CA;--ink:#12302A;--soft:#5C6964;
@@ -190,12 +190,14 @@ footer b{font-family:var(--h)}
 .nb-card u{text-decoration:none;color:var(--key);font-weight:600;margin-top:4px}
 .nb-figs{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;padding:22px 0 34px;border-top:1px solid #12302a22}
 @media(max-width:900px){.nb-in{grid-template-columns:minmax(0,1fr);min-height:0}.nb-plot{height:64svh;min-height:380px;cursor:auto}.nb-card{width:min(230px,60vw)}#nebbia{padding-top:130px}}
+.logo{gap:12px}.logo svg{width:34px;height:34px;flex:none}.wm{font:600 19px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#F4ECD6;padding-top:2px}
+.wm{color:var(--ink)}.logo svg circle,.logo svg path[stroke]{stroke:#A8813A}.logo svg circle:last-child{fill:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
-  <a class="logo" href="#mappa" aria-label="Binnacle, torna all'inizio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#12302A"/><path d="M16 5 19.5 16 16 27 12.5 16Z" fill="#E9ECE6"/><path d="M16 5 19.5 16H12.5Z" fill="#A6D88A"/></svg>Binnacle</a>
+  <a class="logo" href="#mappa" aria-label="Binnacle, torna all'inizio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.6" fill="none" stroke="#F2D28B" stroke-width="1.1"/><circle cx="20" cy="20" r="15.4" fill="none" stroke="#F2D28B" stroke-width=".6" stroke-opacity=".5"/><path d="M20 1.4v3.4M38.6 20h-3.4M20 38.6v-3.4M1.4 20h3.4" stroke="#F2D28B" stroke-width="1.1"/><g transform="rotate(45 20 20)"><path d="M20 10 18.6 20H20Z" fill="#E8F1EE" fill-opacity=".7"/><path d="M20 10 21.4 20H20Z" fill="#9FB6B0" fill-opacity=".7"/></g><g transform="rotate(135 20 20)"><path d="M20 10 18.6 20H20Z" fill="#E8F1EE" fill-opacity=".7"/><path d="M20 10 21.4 20H20Z" fill="#9FB6B0" fill-opacity=".7"/></g><g transform="rotate(225 20 20)"><path d="M20 10 18.6 20H20Z" fill="#E8F1EE" fill-opacity=".7"/><path d="M20 10 21.4 20H20Z" fill="#9FB6B0" fill-opacity=".7"/></g><g transform="rotate(315 20 20)"><path d="M20 10 18.6 20H20Z" fill="#E8F1EE" fill-opacity=".7"/><path d="M20 10 21.4 20H20Z" fill="#9FB6B0" fill-opacity=".7"/></g><g transform="rotate(0 20 20)"><path d="M20 4.5 17.2 20H20Z" fill="#F7DFA0"/><path d="M20 4.5 22.8 20H20Z" fill="#B48A42"/></g><g transform="rotate(90 20 20)"><path d="M20 4.5 17.2 20H20Z" fill="#F7DFA0"/><path d="M20 4.5 22.8 20H20Z" fill="#B48A42"/></g><g transform="rotate(180 20 20)"><path d="M20 4.5 17.2 20H20Z" fill="#F7DFA0"/><path d="M20 4.5 22.8 20H20Z" fill="#B48A42"/></g><g transform="rotate(270 20 20)"><path d="M20 4.5 17.2 20H20Z" fill="#F7DFA0"/><path d="M20 4.5 22.8 20H20Z" fill="#B48A42"/></g><circle cx="20" cy="20" r="1.8" fill="#06202b" stroke="#F2D28B" stroke-width=".8"/></svg><span class="wm">Binnacle</span></a>
   <nav id="nav" aria-label="Sezioni">
     <a href="#mappa" data-p="mappa">Mercato</a>
     <a href="#metodo" data-p="metodo">Metodo</a>
