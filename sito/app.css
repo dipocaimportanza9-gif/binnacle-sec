@@ -596,3 +596,4 @@ body.skd header nav a .tag{color:var(--brick)}
 body.skd .bars .t{border-radius:1px;background:#00000010}body.skd .bars .t i{border-radius:1px}body.skd .bars .v{font-family:var(--mono);font-weight:500;font-size:13px}body.skd .heat .c{border-radius:1px}
 body.skd .rp h3{font:500 clamp(34px,3.6vw,48px)/1 var(--cond)}
 body.skd .mlink{white-space:normal}
+body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}

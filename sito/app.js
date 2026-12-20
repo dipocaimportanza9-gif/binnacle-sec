@@ -337,6 +337,13 @@ function flussi(r) {
   const pr = v => Math.round(Math.abs(v) / c.ric * 100) + '%';
   const N = (n, v, t) => ({ n, v, t }); // t: ric | cost | prof | loss
   const cols = [], links = [], perdita = c.op <= 0;
+  let seg = [];
+  if (c.seg) {
+    const tot = c.seg.voci.reduce((a, v) => a + v[1], 0), f = c.ric / tot, big = [], small = [];
+    c.seg.voci.forEach(v => (big.length < 6 && v[1] >= tot * .015 ? big : small).push(v));
+    if (small.length) big.push(['Altro', small.reduce((a, v) => a + v[1], 0)]);
+    seg = big.map(([n, v]) => Object.assign(N(n, v, 'seg'), { vis: v * f }));
+  }
   if (!perdita) {
     const ric = N('Ricavi', c.ric, 'ric'); cols.push([ric]);
     let src = ric;
@@ -353,33 +360,36 @@ function flussi(r) {
     const cs = [c.cv && N('Costo del venduto', c.cv, 'cost'), ...c.voci.map(([n, v]) => N(n, v, 'cost'))].filter(Boolean);
     cols.push([ric, lo], cs);
   }
-  const W = 900, top = 30, gap = 22, nw = 12, H = 420;
+  if (seg.length) cols.unshift(seg);
+  const W = seg.length ? 1060 : 900, top = 30, gap = 22, nw = 12, H = 420;
   const tot = perdita ? c.ric - c.op : c.ric, maxn = Math.max(...cols.map(l => l.length));
   const k = (H - top - 20 - gap * (maxn - 1)) / tot;
   const xs = cols.map((_, i) => 8 + i * (cols.length > 1 ? (W - 190) / (cols.length - 1) : 0));
-  cols.forEach((l, i) => { let y = top; l.forEach((n, j) => { n.x = xs[i]; n.h = Math.max(1.5, (n.vis ?? n.v) * k); n.y = y; n.o = 0; n.oi = 0; y += n.h + ((perdita && i === 0) ? 0 : gap); }); });
-  const col = t => t === 'prof' ? '#3B6448' : t === 'cost' ? 'var(--brick)' : t === 'loss' ? '#7a2b20' : '#5f5a50';
+  cols.forEach((l, i) => { let y = top; l.forEach((n, j) => { n.x = xs[i]; n.h = Math.max(1.5, (n.vis ?? n.v) * k); n.y = y; n.o = 0; n.oi = 0; y += n.h + ((perdita && l[0].n === 'Ricavi') ? 0 : gap); }); });
+  const col = t => t === 'seg' ? '#8a8272' : t === 'prof' ? '#3B6448' : t === 'cost' ? 'var(--brick)' : t === 'loss' ? '#7a2b20' : '#5f5a50';
   let ps = '';
   const band = (x0, y0, x1, y1, h, t, tip) => { const m = (x0 + x1) / 2; ps += `<path class="fl-l fl-${t}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z"><title>${E(tip)}</title></path>`; };
+  if (seg.length) { const ric = cols[1][0]; seg.forEach(n => { band(n.x + nw, n.y, ric.x, ric.y + ric.oi, n.h, 'seg', `${n.n}: ${fm(n.v)} (${Math.round(n.v / c.seg.voci.reduce((a, v) => a + v[1], 0) * 100)}% dei ricavi)`); ric.oi += n.h; }); }
   if (perdita) {
-    const [ric, lo] = cols[0]; let y0 = ric.y;
-    cols[1].forEach(n => { band(ric.x + nw, y0, n.x, n.y, n.h, 'cost', `${n.n}: ${fm(n.v)}`); y0 += n.h; });
+    const [ric, lo] = cols[seg.length ? 1 : 0]; let y0 = ric.y;
+    cols[cols.length - 1].forEach(n => { band(ric.x + nw, y0, n.x, n.y, n.h, 'cost', `${n.n}: ${fm(n.v)}`); y0 += n.h; });
   } else links.forEach(([s, d]) => { const h = d.h; band(s.x + nw, s.y + s.o, d.x, d.y, h, d.t, `${s.n} → ${d.n}: ${fm(d.v)} (${pr(d.v)} dei ricavi)`); s.o += h; });
   // etichette: a destra del nodo, spinte in basso se si sovrappongono
   let lab = '';
   cols.forEach((l, i) => { let last = -99; l.forEach(n => { let y = Math.max(n.y + Math.min(n.h, 60) / 2 + 4, last + 40); last = y; const x = n.x + nw + 8, big = n.t === 'ric' || n.t === 'prof';
-    lab += `<text class="fl-n${big ? ' b' : ''}" x="${x}" y="${y}">${E(n.n)}</text><text class="fl-v" x="${x}" y="${y + 15}">${fm(n.t === 'loss' ? -n.v : n.v)} · ${pr(n.v)}</text>`; }); });
+    const nn = n.n.length > 28 ? n.n.slice(0, 26) + '…' : n.n;
+    lab += `<text class="fl-n${big ? ' b' : ''}" x="${x}" y="${y}"><title>${E(n.n)}</title>${E(nn)}</text><text class="fl-v" x="${x}" y="${y + 15}">${fm(n.t === 'loss' ? -n.v : n.v)} · ${n.t === 'seg' ? Math.round(n.v / c.seg.voci.reduce((a, v) => a + v[1], 0) * 100) + '%' : pr(n.v)}</text>`; }); });
   const nodes = cols.flat().map(n => `<rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" fill="${col(n.t)}"><title>${E(n.n)}: ${fm(n.v)}</title></rect>`).join('');
   const hmax = Math.max(...cols.flat().map(n => n.y + n.h), ...[...lab.matchAll(/y="([\d.]+)"/g)].map(m => +m[1])) + 24;
   const nota = perdita ? `Costi oltre i ricavi: la differenza è la perdita operativa. Utile netto ${fm(c.un ?? 0)}.` : (cols.length < 4 && c.un != null ? `Dopo l'utile operativo: imposte ${fm(c.tax ?? 0)}, utile netto ${fm(c.un)} (interessi, proventi e voci straordinarie spiegano la differenza).` : 'Ogni banda è proporzionale ai dollari: passa sopra per leggere l\'importo.');
   return `<section class="band" id="s-soldi"><div class="in"><div class="rp fl">${IL.perSettore(r.settore)}<span class="rp-r">Flussi</span>
   <p class="rp-k">Conto economico · anno fiscale ${c.a}</p>
-  <h3>Dove vanno i <em>soldi</em> di ${E(r.ticker)}</h3>
+  <h3>${seg.length ? 'Da dove arrivano e dove vanno' : 'Dove vanno'} i <em>soldi</em> di ${E(r.ticker)}</h3>
   <p class="rp-n">Su ${fm(c.ric)} di ricavi${perdita ? '' : `, ${fm(c.op)} restano come utile operativo (${pr(c.op)})`}. Dati del 10-K, senza stime.</p>
   <p class="fl-h">Scorri il grafico di lato →</p>
   <div class="fl-w"><svg viewBox="0 0 ${W} ${hmax}" role="img" aria-label="Flussi dai ricavi all'utile di ${E(r.ticker)}">${ps}${nodes}${lab}</svg></div>
   <p class="rp-n">${nota}</p>
-  <p class="rp-n fl-x">I ricavi per linea di prodotto non sono ancora nei nostri dati: il grafico parte dal totale del 10-K.${c.voci.some(v => v[0] === 'Altri costi operativi') ? ' «Altri costi operativi» raccoglie le voci che il bilancio non separa in modo uniforme.' : ''}</p>
+  <p class="rp-n fl-x">${seg.length ? `A sinistra i ricavi ${({ prodotti: 'per linea di prodotto', segmenti: 'per segmento', aree: 'per area geografica' })[c.seg.asse]}, come li dichiara il <a href="${E(c.seg.fonte)}" target="_blank" rel="noopener">10-K</a>.` : 'Il 10-K non dà un dettaglio dei ricavi che torni con il totale: il grafico parte dal totale.'}${c.voci.some(v => v[0] === 'Altri costi operativi') ? ' «Altri costi operativi» raccoglie le voci che il bilancio non separa in modo uniforme.' : ''}</p>
 </div></div></section>`;
 }
 
