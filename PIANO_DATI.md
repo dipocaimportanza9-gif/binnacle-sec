@@ -11,15 +11,18 @@ Versione 1 — 20/12/2026. Programma di lavoro per la parte dati e calcoli: deve
 ## Decisioni prese
 1. **Bilanci ripresentati: vale il 10-K originale.** Ogni anno prende i numeri dal 10-K depositato per quell'anno. Se un 10-K successivo riporta lo stesso dato molto diverso, il numero non cambia ma compare un avviso, e l'avviso pesa sul voto di affidabilità.
 2. **FMP (piano da circa 500 $ l'anno)** serve per il controllo incrociato, i prezzi e l'anagrafica, e per i buchi dove la regola lo ammette (come già per il leasing). Non sovrascrive mai la SEC. Quali dati sono compresi nel piano va verificato con la chiave.
-3. **Storico fino a 30 anni.** La SEC resta la fonte principale dove esiste (dati XBRL dal 2009 circa). Gli anni più vecchi si prendono da FMP, segnati come "fonte FMP" e con un peso diverso sul voto di affidabilità. Da decidere: questi anni entrano nei calcoli del motore o servono solo da storico da guardare?
+3. **Storico fino a 30 anni.** La SEC resta la fonte principale dove esiste (dati XBRL dal 2009 circa). Gli anni più vecchi si prendono da FMP, segnati come "fonte FMP" e con un peso diverso sul voto di affidabilità. **Per ora solo storico da guardare: non entrano nei calcoli del motore** (decisione del 20/12/2026, vedi Decisioni aperte).
 4. **TTM** (ultimi 12 mesi) accanto agli anni.
 5. **Ultimi 4 trimestri**: una sezione a parte nella scheda dell'azienda, che si sceglie da un menu a tendina sopra lo storico (Annuale / TTM / Ultimi 4 trimestri). Il quarto trimestre si ricava come anno intero meno i primi nove mesi, perché non ha un 10-Q proprio.
+
+## Decisioni aperte (da prendere prima o poi)
+- **Anni FMP nei calcoli?** Oggi gli anni prima dei dati SEC sono solo storico. Prima o poi va deciso se il motore li usa: ad esempio per medie di ROIC su cicli più lunghi, o per l'affidabilità. Da riproporre quando lo storico a 30 anni sarà pronto e si potrà misurare quanto cambiano i risultati.
 
 ## Fasi
 **Fase 0. Fotografia (sola lettura)** — primo giro fatto, vedi `piano/FASE0_COPERTURA.md`
 - Mappa: estrattore → `data/sec_*.json`; laboratorio → `impronte/`; motore (`binnacle/`) → `web/*.json` → sito.
 - Copertura per azienda e anno, TTM, riesposizioni, avvisi.
-- Da completare: per ogni indicatore, quali campi usa; prova del piano FMP (con un workflow che usa `FMP_KEY`); approvazione delle aziende campione.
+- Da completare: per ogni indicatore, quali campi usa; prova del piano FMP (con un workflow che usa `FMP_KEY`).
 
 **Fase 1. Un solo vocabolario dei dati**
 - `regole/concetti.json`. Per ogni voce: i tag us-gaap in ordine di priorità, il segno, se è un dato di periodo o di fine anno, le quadrature che deve rispettare.
@@ -48,5 +51,5 @@ Versione 1 — 20/12/2026. Programma di lavoro per la parte dati e calcoli: deve
 - Una sola catena notturna, in ordine: SEC → laboratorio → controlli → motore → sito. Dentro anche `segmenti.py`.
 - Ogni giorno un rapporto con le anomalie nuove. Il campione si allarga solo quando le aziende campione tengono.
 
-## Aziende campione proposte (da approvare)
+## Aziende campione (approvate il 20/12/2026)
 AAPL (esercizio a settembre), MSFT (esercizio a giugno), KO (partecipazioni), COST (52/53 settimane, leasing), HD (leasing), NKE (esercizio a maggio), MCD (affiliati, leasing), ADBE (esercizio a novembre, acquisizioni), GOOGL (R&S), META (R&S), ORCL (debito, acquisizioni, voto basso), PEP (partecipazioni), JNJ (scissione di Kenvue), LOW e SBUX (patrimonio netto negativo), AMD (acquisizione di Xilinx).
