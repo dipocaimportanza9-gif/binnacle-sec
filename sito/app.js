@@ -623,7 +623,7 @@ function portolano() {
   const vol = {}; L.forEach((a, i) => vol[a.id] = i + 1);
   const H = [300, 270, 320, 285, 305, 260, 315, 290];
   const tomo = (a, i) => { const p = a.stato === 'pubblicato'; return `<a class="po-tomo ${PILASTRI[a.cat]?.[2] || 'po-m'}${p ? ' pub' : ''}" href="#diario/${E(a.id)}" style="--h:${H[i % H.length]}px" title="${E(a.t)}${p ? '' : ' · in preparazione'}">
-    <span class="po-b"></span><span class="po-n">${ROM(vol[a.id])}</span><span class="po-tt">${E(a.t)}</span>${rosa(p ? .35 : .15)}<span class="po-b"></span><span class="po-c">${E(a.cat)}</span></a>`; };
+    <span class="po-b"></span><span class="po-n">${ROM(vol[a.id])}</span><span class="po-et"><span class="po-tt">${E(DORSI[a.id] || a.t)}</span></span>${rosa(p ? .35 : .15)}<span class="po-b"></span><span class="po-c">${E(a.cat)}</span></a>`; };
   return `<section class="band po-hero"><div class="in">
   <p class="kick">Diario di bordo</p>
   <h1>Il <em>portolano</em></h1>
@@ -647,6 +647,37 @@ const tomoMini = a => `<article class="ar mini po-mini ${PILASTRI[a.cat]?.[2] ||
 
 /* ---------- pagine riassuntive (stessa logica di Mercato): riquadri brevi, pulsanti verso la pagina completa ---------- */
 const crumbs = (sec, lab, tit) => `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#${sec}">${lab}</a> › ${tit}</div></div></section>`;
+// Metodo: "prima pagina" con i maestri. Fatti presi dalle schede dell'archivio delle fonti (lettere di Buffett, biografia di Damodaran, Greenwald, Klarman).
+const giornale = () => `<section class="band gz-w"><div class="in"><div class="gz gz-p">
+  <div class="gz-h"><span>Edizione del metodo</span><h2>Il Giornale di Bordo</h2><span>Appunti dai nostri libri</span></div>
+  <p class="gz-sh">I maestri da cui impariamo · cosa prendiamo da ognuno, e dove lo trovi in Binnacle</p>
+  <div class="gz-g">
+    <article class="gz-a gz-main">${IL.svg('lettera')}<p class="gz-k">Omaha · Berkshire Hathaway</p>
+      <h3>Warren Buffett: 48 lettere per imparare a possedere un’azienda</h3>
+      <div class="gz-col"><p>Prese il controllo di Berkshire Hathaway nell’aprile del 1965, quando un’azione valeva circa 18 dollari. Allievo di Benjamin Graham, ogni anno ha spiegato ai soci come ragiona, in lettere che abbiamo letto e riassunto una per una, dal 1965 al 2012.</p>
+      <p>In quei 48 anni il valore contabile per azione di Berkshire è cresciuto del 19,7% l’anno, contro il 9,4% dell’indice S&amp;P 500 con i dividendi.</p></div>
+      <p class="gz-imp"><b>Cosa impariamo.</b> Contano gli utili del proprietario, non quelli di bilancio (lettera del 1986). Il mercato è un socio lunatico da sfruttare, non da seguire (1987). Le aziende migliori hanno un franchise che i concorrenti non possono copiare (1991).</p>
+      <p class="gz-ln"><a href="#metodo/owner">Utili del proprietario →</a><a href="#metodo/margine">Margine di sicurezza →</a><a href="#metodo/f-buffett">La fonte →</a></p></article>
+    <article class="gz-a gz-side">${IL.svg('bilancia')}<p class="gz-k">New York · NYU Stern</p>
+      <h3>Aswath Damodaran, «il decano della valutazione»</h3>
+      <p>Professore di finanza alla Stern School della New York University, dove insegna finanza aziendale e valutazione: lo chiamano «the Dean of Valuation». Pubblica ogni anno, gratis, i dati di settore che usiamo anche noi.</p>
+      <p class="gz-imp"><b>Cosa impariamo.</b> Il modello a 10 anni del nostro Modello regolabile; ricerca e sviluppo da trattare come investimento, non come costo; costo del capitale dalle tabelle di settore.</p>
+      <p class="gz-ln"><a href="#metodo/ginzu">Il modello a 10 anni →</a><a href="#metodo/rd">R&amp;S →</a></p></article>
+    <article class="gz-a">${IL.svg('fossato')}<p class="gz-k">Columbia Business School</p>
+      <h3>Bruce Greenwald: il valore che non dipende dalla crescita</h3>
+      <p>Tre valori, dal più sicuro al più incerto: quello degli attivi, quello degli utili sostenibili di oggi, quello della crescita. E la crescita crea valore solo dentro un vantaggio competitivo protetto da barriere.</p>
+      <p class="gz-ln"><a href="#metodo/epv">Ancora →</a><a href="#metodo/fossato">Il fossato →</a></p></article>
+    <article class="gz-a">${IL.svg('lente')}<p class="gz-k">Margin of Safety, 1991</p>
+      <h3>Seth Klarman: comprare con uno sconto, sempre</h3>
+      <p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
+      <p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a></p></article>
+  </div>
+  <p class="gz-f">Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>.</p>
+</div></div></section>`;
+// Notizie: identità per categoria (colore e disegno) e prima pagina in evidenza
+const CAT_ST = { Aziende: ['#B4533F', 'rete', 'ca-a'], Macro: ['#A9772F', 'tassi', 'ca-m'], Geopolitica: ['#2F4A5E', 'nave', 'ca-g'] };
+const DORSI = { 'tre-regole': 'Tre regole', 'rd-investimento': 'R&S', 'roic-utili': 'Il ROIC', 'tre-valori': 'Tre valori', 'fossato-numeri': 'Il fossato', 'lettere-buffett': 'Buffett', 'leggere-10k': 'Il 10-K', 'commissioni': 'Commissioni' };
+
 function metodoHub() {
   const fuori = ROWS.filter(r => r.fuori).length, val = ROWS.filter(r => !r.fuori);
   const bands = [['0–3', val.filter(r => r.p < 4).length, 's-bad', 'non considerabile'], ['4–6', val.filter(r => r.p >= 4 && r.p < 7).length, 's-warn', 'da verificare'], ['7–10', val.filter(r => r.p >= 7).length, 's-ok', 'affidabile']];
@@ -658,6 +689,7 @@ function metodoHub() {
   <p class="kick">Metodo</p><h1>Il metodo, <em>in breve</em></h1>
   <p class="lead">Solo dati ufficiali, nessuna stima. Qui i punti principali; il metodo scritto per intero, con concetti, fonti e domande, è nella pagina completa.</p>
 </div></section>
+${giornale()}
 <section class="band mk-sec"><div class="in mk-grid">
   <article class="mk-t mk-occ"><p class="mk-k">Come lavora il motore</p><h2><strong>3</strong> passaggi, dai bilanci al valore</h2>
     <ol class="hb-passi">${passi.map((p, i) => `<li><span>${i + 1}</span><div><b>${p[0]}</b><small>${E(p[1])}</small></div></li>`).join('')}</ol>
@@ -692,14 +724,18 @@ function notizieHub() {
   <p class="lead">Quello che succede fuori, letto con i numeri della piattaforma. Qui i titoli principali; tutti gli articoli, dal primo all’ultimo, sono nell’archivio.</p>
 </div></section>
 <section class="band mk-sec"><div class="in mk-grid">
-  <div class="hb-lead">${artCard(lead)}<a class="btn mk-b hb-lb" href="#notizie/${E(lead.id)}">Leggi nell’archivio →</a></div>
-  ${cats.map(c => { const l = L.filter(a => a.cat === c); return `<article class="mk-t"><p class="mk-k">${E(c)} · ${l.length}</p><h3>${E(desc[c] || '')}</h3>
+  <article class="hb-front ${(CAT_ST[lead.cat] || [])[2] || ''}">${IL.svg(ART_IL[lead.id] || 'rete')}<span class="hb-fv">In prima pagina</span>
+    <p class="hb-fk"><span>${E(lead.cat)}</span>${lead.stato === 'pubblicato' ? E(lead.data) : 'In preparazione'}</p>
+    <h2><a href="#notizie/${E(lead.id)}">${E(lead.t)}</a></h2><p class="hb-fb">${E(lead.b)}</p>
+    <div class="hb-fl">${lead.az.map(t => R[t] ? `<a class="ar-az" href="#${t.toLowerCase()}">${E(t)}</a>` : '').join('')}${lead.c.map(c => `<a class="ar-co" href="#metodo/${c}">${E(CONCETTI[c].t)}</a>`).join('')}</div>
+    <a class="btn dark hb-fbtn" href="#notizie/${E(lead.id)}">Leggi l’articolo →</a></article>
+  ${cats.map(c => { const l = L.filter(a => a.cat === c), st = CAT_ST[c] || ['#5C6964', 'rete', '']; return `<article class="mk-t hb-cat ${st[2]}" style="--cc:${st[0]}"><div class="hb-ch">${IL.svg(st[1])}<p class="hb-cn">${E(c)}</p><span class="hb-cc">${l.length} ${l.length === 1 ? 'articolo' : 'articoli'}</span></div><h3>${E(desc[c] || '')}</h3>
     <ul class="hb-tit">${l.slice(0, 3).map(a => `<li><a href="#notizie/${E(a.id)}">${E(a.t)}</a><small>${a.stato === 'pubblicato' ? E(a.data) : 'in preparazione'}</small></li>`).join('')}</ul>
     <a class="btn mk-b" href="#notizie/tutte-${E(c.toLowerCase())}">Tutte su ${E(c.toLowerCase())} →</a></article>`; }).join('')}
   <article class="mk-t"><p class="mk-k">Aziende citate</p><h3>Le notizie toccano ${tks.length} aziende</h3>
     <div class="hb-chips">${tks.map(t => `<a href="#${t.toLowerCase()}">${E(t)}</a>`).join('')}</div>
     <p class="mk-n">Ogni scheda azienda mostra le notizie che la riguardano.</p></article>
-  <article class="mk-t mk-all hb-arch"><p class="mk-k">Archivio</p><h2><strong>${L.length}</strong> articoli</h2><p class="mk-n">Dal primo all’ultimo, con filtri per argomento.</p><a class="btn mk-b" href="#notizie/tutte">Apri l’archivio →</a></article>
+  <article class="mk-t mk-all hb-arch hb-r2"><p class="mk-k">Archivio</p><h2><strong>${L.length}</strong> articoli</h2><p class="mk-n">Dal primo all’ultimo, con filtri per argomento.</p><a class="btn mk-b" href="#notizie/tutte">Apri l’archivio →</a></article>
 </div></section>`;
 }
 function diarioHub() {

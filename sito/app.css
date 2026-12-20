@@ -706,3 +706,63 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 .mk-t .po-pth{font-size:30px;font-weight:400}
 .hb-arch1{background:linear-gradient(160deg,var(--panel),var(--sea))}
 @media(max-width:1000px){.hb-r2{grid-column:1/-1}}
+/* ---------- metodo: il giornale di bordo ---------- */
+.gz-w{padding-top:8px;padding-bottom:8px}
+.gz.gz-p{display:block;position:relative;background:#F3EEE2;background-image:radial-gradient(#00000007 1px,transparent 1px);background-size:5px 5px;color:#1f2321;border:1px solid #d6cfbd;border-radius:4px;padding:clamp(18px,3vw,34px);box-shadow:0 18px 40px -26px #17302980,0 2px 0 #00000008}
+.gz-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;border-bottom:3px double #1f2321;padding-bottom:10px}
+.gz-h span{font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:#5a5a52}.gz-h span:last-child{text-align:right}
+.gz-h h2{margin:0;font:600 clamp(34px,5.6vw,68px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;text-align:center}
+.gz-sh{margin:8px 0 18px;text-align:center;font:italic 15px var(--s);color:#4a4a44;border-bottom:1px solid #1f2321;padding-bottom:8px;max-width:none}
+.gz-g{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:0}
+.gz-a{position:relative;overflow:hidden;padding:4px 22px 18px}
+.gz-a:nth-child(odd){padding-left:0}
+.gz-a+.gz-a{border-left:1px solid #1f232140}
+.gz-a:nth-child(3){border-left:0;border-top:1px solid #1f232140;padding-top:16px}
+.gz-a:nth-child(4){border-top:1px solid #1f232140;padding-top:16px}
+.gz-a .ill{position:absolute;right:-20px;top:-10px;width:170px;opacity:.16;pointer-events:none}
+.gz-main{grid-row:span 1}
+.gz-main .ill{width:260px;opacity:.14;right:-10px;top:10px}
+.gz-k{margin:0 0 4px;font:600 11px var(--f);letter-spacing:.12em;text-transform:uppercase;color:#8a3e2e}
+.gz-a h3{position:relative;font:600 24px/1.08 'Cormorant Garamond',Georgia,serif;margin:0 0 10px;letter-spacing:0}
+.gz-main h3{font-size:clamp(30px,3.4vw,44px)}
+.gz-a p{position:relative;font:400 15px/1.55 Georgia,'Instrument Serif',serif;color:#2b2e2c;margin:0 0 10px;max-width:none}
+.gz-col{column-count:2;column-gap:24px;column-rule:1px solid #1f232126}
+.gz-col p:first-child::first-letter{float:left;font:600 54px/.8 'Cormorant Garamond',Georgia,serif;padding:6px 8px 0 0}
+.gz-imp{background:#00000008;border-left:3px solid #8a3e2e;padding:8px 12px}
+.gz-ln{display:flex;flex-wrap:wrap;gap:4px 16px}
+.gz-ln a{font:600 13px var(--f)!important;color:var(--mag);text-decoration:none}
+.gz-ln a:hover{text-decoration:underline}
+.gz-f{margin:14px 0 0;border-top:1px solid #1f2321;padding-top:8px;font:italic 12.5px var(--s);color:#5a5a52;max-width:none;text-align:center}
+.gz-f a{color:inherit}
+@media(max-width:820px){.gz-g{grid-template-columns:1fr}.gz-a,.gz-a:nth-child(odd){padding:14px 0;border-left:0!important;border-top:1px solid #1f232140}.gz-a:first-child{border-top:0}.gz-col{column-count:1}.gz-h{grid-template-columns:1fr}.gz-h span{display:none}}
+/* ---------- notizie: prima pagina e categorie ---------- */
+.hb-front{--cc:#B4533F;grid-column:1/-1;position:relative;overflow:hidden;background:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px;border-radius:6px;padding:clamp(22px,3.4vw,44px);min-height:380px;box-shadow:0 24px 50px -30px #12302a99,inset 0 0 0 1px #00000010;color:#1d2220}
+.hb-front.ca-m{--cc:#A9772F}.hb-front.ca-g{--cc:#2F4A5E}
+.hb-front .ill{position:absolute;right:2%;bottom:-40px;width:min(44%,440px);opacity:.9;pointer-events:none}
+.hb-fv{position:absolute;right:18px;top:20px;writing-mode:vertical-rl;font:600 clamp(40px,5vw,64px)/1 var(--cond);color:var(--cc)}
+.hb-front>*:not(.ill):not(.hb-fv){position:relative;max-width:min(56%,640px)}
+.hb-fk{display:flex;gap:16px;align-items:center;margin:0 0 12px;font:12.5px var(--mono);color:#4a4f4c}
+.hb-fk span{background:var(--cc);color:#fff;padding:3px 10px;font:600 12px var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.hb-front h2{font:500 clamp(38px,5vw,66px)/1 var(--cond);letter-spacing:-.005em;margin:0 0 14px}
+.hb-front h2 a{text-decoration:none}.hb-front h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hb-fb{font-size:17px;color:#3d4441}
+.hb-fl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.hb-fbtn{display:inline-flex}
+.hb-cat{--cc:#5C6964;padding-top:0;overflow:hidden}
+.hb-ch{position:relative;margin:0 -22px 6px;padding:18px 22px 14px;background:color-mix(in srgb,var(--cc) 11%,var(--panel));border-bottom:3px solid var(--cc);min-height:110px;overflow:hidden}
+.hb-ch .ill{position:absolute;right:-8px;top:-14px;width:150px;opacity:.55;stroke:var(--cc);pointer-events:none}
+.hb-ch .ill .q{stroke:var(--cc)}
+.hb-cn{position:relative;margin:0;font:600 34px/1 var(--cond);letter-spacing:.01em;text-transform:uppercase;color:var(--cc)}
+.hb-cc{position:relative;font:12px var(--mono);color:#4a4f4c}
+.hb-cat .hb-tit a{color:var(--ink)}
+@media(max-width:700px){.hb-front>*:not(.ill):not(.hb-fv){max-width:100%}.hb-front .ill{opacity:.22;width:80%}.hb-fv{display:none}}
+/* ---------- diario: etichette dei dorsi ---------- */
+.po-et{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;width:calc(100% - 16px);margin:4px 0;padding:8px 0;border:1px solid currentColor;outline:1px solid currentColor;outline-offset:2px;background:#00000026;border-radius:1px}
+.po-tomo:not(.pub) .po-et{background:#ffffff40}
+.po-et .po-tt{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font:600 17px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%;padding:0}
+.po-n{font:600 18px 'Cormorant Garamond',Georgia,serif}
+.po-c{font:600 9px var(--f);letter-spacing:.16em}
+.mk-all.hb-r2{grid-column:span 2}
+@media(max-width:1000px){.mk-all.hb-r2{grid-column:1/-1}}
+.po-et .po-tt{font-size:15px;letter-spacing:.1em;white-space:normal;line-height:1.05;text-overflow:clip;text-align:center}
+.po-rosa{width:22px;height:22px}
