@@ -38,7 +38,7 @@ function boot() {
 function route() {
   const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
   if (!h || h === 'mappa' || h === 'mercato') return ['mappa'];
-  if (['metodo', 'diario', 'spese'].includes(h)) return [h];
+  if (['metodo', 'diario', 'spese', 'occasioni', 'elenco'].includes(h)) return [h];
   const t = h.toUpperCase();
   if (R[t]) return ['scheda', t];
   return ['mappa'];
@@ -46,12 +46,14 @@ function route() {
 
 function render() {
   const [p, t] = route();
-  document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === p));
+  document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === (['occasioni', 'elenco'].includes(p) ? 'mappa' : p)));
   const m = $('main');
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
   else if (p === 'metodo') { m.innerHTML = metodo(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'spese') { m.innerHTML = presto(p); document.title = 'Binnacle'; }
-  else { m.innerHTML = mappa(); lista(); document.title = 'Binnacle'; }
+  else if (p === 'occasioni') { m.innerHTML = occasioni(); document.title = 'Occasioni · Binnacle'; }
+  else if (p === 'elenco') { m.innerHTML = elenco(); lista(); document.title = 'Elenco · Binnacle'; }
+  else { m.innerHTML = mappa(); document.title = 'Binnacle'; }
   window.scrollTo(0, 0);
 }
 
@@ -94,31 +96,52 @@ const nbPts = () => ROWS.filter(r => r.usab && ok(r.pv) && ok(r.roic) && r.val >
 const nbX = pv => (Math.log(Math.min(Math.max(pv, 0.25), 6)) - NB.x0) / (NB.x1 - NB.x0) * 100;
 const nbY = ro => (1 - Math.min(Math.max(ro, 0), NB.ym) / NB.ym) * 100;
 function mappa() {
-  const pts = nbPts(), sotto = pts.filter(r => r.pv < 1);
-  const aff = ROWS.filter(r => r.p >= 7 && !r.fuori).length;
-  const dot = (r, lab) => `<i class="d${r.pv < 1 ? ' u' : ''}" style="--px:${nbX(r.pv).toFixed(2)};--py:${nbY(r.roic).toFixed(2)};--s:${12 + Math.min(r.p, 10) * 1.6}px">${lab ? `<b>${E(r.tk)}</b>` : ''}</i>`;
-  const grid = [0.2, 0.4, 0.6].map(v => `<span class="gy" style="--py:${nbY(v)}">${v * 100}%</span>`).join('') +
-    `<span class="gx" style="--px:${nbX(1)}"></span><span class="gl l">← costa meno del suo valore</span><span class="gl r">costa più del suo valore →</span><span class="gl t">↑ rende di più sul capitale</span>`;
-  const fig = (n, t, ic, hot) => `<div class="sk-d${hot ? ' hot' : ''}"><i class="mp-ic" aria-hidden="true">${ic}</i><div><b>${n}</b><span>${t}</span></div></div>`;
-  return `<section class="band sk-hero mp-hero"><div class="in">
-  <p class="kick">Il mercato, letto dai bilanci SEC</p>
-  <h1>Su ${pts.length} aziende valutate, <em>${sotto.length}</em> costano meno di quanto valgono</h1>
-  <p class="lead" style="max-width:60ch">Ogni valore viene dai 10-K ufficiali, senza stime né correzioni a mano. Filtra la lista, scegli un settore, apri una scheda.</p>
-  <div class="cta"><button class="btn dark" data-go="lista">Vai alla lista</button><a class="btn" href="#metodo">Come leggiamo i bilanci</a></div>
-  <div class="sk-dials mp-figs">
-    ${fig(ROWS.length, 'aziende lette dai bilanci SEC', '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z M15 3v4h4 M9 12h7M9 16h7"/></svg>')}
-    ${fig(aff, 'con affidabilità 7 o più', '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6Z M9 12l2 2 4-4"/></svg>')}
-    ${fig(pts.length, 'valutate in automatico', '<svg viewBox="0 0 24 24"><path d="M12 4v16 M5 8h14 M5 8l-3 6h6Z M19 8l-3 6h6Z M8 20h8"/></svg>')}
-    ${fig(sotto.length, 'con il prezzo sotto il valore', '<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6 M20 9v5h-5"/></svg>', 1)}
-  </div>
+  const pts = nbPts(), sotto = pts.filter(r => r.pv < 1).sort((a, b) => a.pv - b.pv), care = pts.filter(r => r.pv > 1).sort((a, b) => b.pv - a.pv);
+  const top = ROWS.filter(r => r.usab && r.p >= 7 && ok(r.roic)).sort((a, b) => b.roic - a.roic);
+  const short = s => nome(s).replace(/^Services-/, '').replace(/\s*\(.*\)$/, '').replace(/,? Etc\.?$/, '');
+  const sets = Object.values(pts.reduce((a, r) => ((a[r.set] ||= { s: r.set, v: [] }).v.push(r.pv), a), {})).filter(x => x.v.length > 1)
+    .map(x => { const v = x.v.sort((a, b) => a - b); return { s: x.s, n: v.length, m: v[Math.floor((v.length - 1) / 2)] }; }).sort((a, b) => a.m - b.m).slice(0, 4);
+  const bands = [['10/10', ROWS.filter(r => !r.fuori && r.p === 10).length, 'var(--ok)'], ['7–9', ROWS.filter(r => !r.fuori && r.p >= 7 && r.p < 10).length, '#6FAF8C'], ['4–6', ROWS.filter(r => !r.fuori && r.p >= 4 && r.p < 7).length, 'var(--warn)'], ['sotto 4 o fuori perimetro', ROWS.filter(r => r.fuori || !(r.p >= 4)).length, '#B9B7AE']];
+  const li = (r, v, c) => `<li><a href="#${E(r.tk.toLowerCase())}"><b>${E(r.tk)}</b><span>${E(r.nm)}</span><em class="${c}">${v}</em></a></li>`;
+  const it = s => s ? s.split('-').reverse().join('/') : '';
+  return `<section class="band mk-hero"><div class="in">
+  <p class="kick">Mercato</p>
+  <h1>Il mercato, <em>in breve</em></h1>
+  <p class="lead">${ROWS.length} aziende lette dai bilanci 10-K, ${pts.length} valutate in automatico. Bilanci al ${it(D.aggiornato)}${D.prezzi_del ? ', prezzi del ' + it(D.prezzi_del) : ''}.</p>
 </div></section>
-${vetrina(pts)}
-<section class="band" id="s-lista"><div class="in">
-  <h2>Le <em>aziende</em></h2>
+<section class="band mk-sec"><div class="in mk-grid">
+  <article class="mk-t mk-occ"><p class="mk-k">Occasioni</p><h2><strong>${sotto.length}</strong> aziende costano meno del loro valore</h2>
+    <ul class="mk-l">${sotto.slice(0, 6).map(r => li(r, '−' + pc(1 - r.pv, 0), 'g')).join('')}</ul>
+    <a class="btn mk-b" href="#occasioni">Vedi le occasioni →</a></article>
+  <article class="mk-t"><p class="mk-k">Le più care</p><h3>Il prezzo supera di più il valore</h3>
+    <ul class="mk-l">${care.slice(0, 3).map(r => li(r, '+' + pc(r.pv - 1, 0), 'r')).join('')}</ul>
+    <button class="btn mk-b" data-el="valutabili|pv|-1">Vedi l’elenco →</button></article>
+  <article class="mk-t"><p class="mk-k">Qualità</p><h3>Il capitale che rende di più</h3><p class="mk-n">ROIC medio a 10 anni, solo bilanci affidabili</p>
+    <ul class="mk-l">${top.slice(0, 3).map(r => li(r, pc(r.roic, 0), '')).join('')}</ul>
+    <button class="btn mk-b" data-el="valutabili|roic|-1">Vedi l’elenco →</button></article>
+  <article class="mk-t"><p class="mk-k">Settori</p><h3>I più convenienti</h3><p class="mk-n">Prezzo/valore mediano, settori con almeno 2 aziende</p>
+    <ul class="mk-s">${sets.map(x => `<li><span>${E(short(x.s))} <small>${x.n}</small></span><b class="${x.m < 1 ? 'under' : ''}">${nf(x.m, 2)}</b></li>`).join('')}</ul>
+    <button class="btn mk-b" data-el="valutabili|pv|1">Filtra per settore →</button></article>
+  <article class="mk-t"><p class="mk-k">Affidabilità dei bilanci</p><h3>Quanto ci si può fidare dei numeri</h3>
+    <div class="mk-bar">${bands.map(b => `<i style="flex:${b[1]};background:${b[2]}" title="${b[0]}: ${b[1]}"></i>`).join('')}</div>
+    <ul class="mk-s">${bands.map(b => `<li><span><i style="background:${b[2]}"></i>${b[0]}</span><b>${b[1]}</b></li>`).join('')}</ul>
+    <button class="btn mk-b" data-el="tutte|p|-1">Vedi l’elenco →</button></article>
+  <article class="mk-t mk-all"><p class="mk-k">Tutte le aziende</p><h2><strong>${ROWS.length}</strong> aziende</h2>
+    <form class="mk-q" id="mkq"><input type="search" id="mkqi" placeholder="Cerca nome o ticker" aria-label="Cerca nell'elenco"><button class="btn dark">Cerca</button></form>
+    <p class="mk-n"><button class="mk-wl" data-el="wl|pv|1">★ La mia lista: ${WL.length} ${WL.length === 1 ? 'azienda' : 'aziende'}</button></p>
+    <button class="btn mk-b" data-el="tutte|pv|1">Apri l’elenco →</button></article>
+</div></section>`;
+}
+function occasioni() {
+  return `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#mercato">Mercato</a> › Occasioni</div></div></section>${vetrina(nbPts())}`;
+}
+function elenco() {
+  return `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#mercato">Mercato</a> › Elenco</div><h1 style="margin-top:14px">Tutte le <em>aziende</em></h1></div></section>
+<section class="band" id="s-lista" style="padding-top:8px"><div class="in">
   <div class="mp-tools">
     <input id="lq" type="search" placeholder="Cerca per nome, ticker o settore" aria-label="Filtra la lista" value="${E(st.q)}">
     <select id="ls" aria-label="Ordina per">
-      ${[['pv:1', 'Prezzo/valore: più conveniente'], ['irr:-1', 'Rendimento atteso: più alto'], ['roic:-1', 'ROIC: più alto'], ['p:-1', 'Affidabilità: più alta'], ['tk:1', 'Ticker A-Z'], ['nm:1', 'Nome A-Z']].map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}
+      ${[['pv:1', 'Prezzo/valore: più conveniente'], ['pv:-1', 'Prezzo/valore: più caro'], ['irr:-1', 'Rendimento atteso: più alto'], ['roic:-1', 'ROIC: più alto'], ['p:-1', 'Affidabilità: più alta'], ['tk:1', 'Ticker A-Z'], ['nm:1', 'Nome A-Z']].map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}
     </select>
   </div>
   <div class="mp-chips" id="mpf" role="group" aria-label="Quali aziende"></div>
@@ -387,6 +410,8 @@ document.addEventListener('click', e => {
   if (g) { e.preventDefault(); $('s-' + g.dataset.go)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
   const w = e.target.closest('[data-w]');
   if (w) { e.stopPropagation(); const t = w.dataset.w; WL = WL.includes(t) ? WL.filter(x => x !== t) : [...WL, t]; store.set('binnacle-wl', WL); w.setAttribute('aria-pressed', WL.includes(t)); if ($('tb') && st.f === 'wl') lista(); return; }
+  const el = e.target.closest('[data-el]');
+  if (el) { const [f, k, d] = el.dataset.el.split('|'); Object.assign(st, { f, s: k, d: +d, q: '', set: '' }); store.set('binnacle-lista', st); location.hash = 'elenco'; return; }
   const fb = e.target.closest('#mpf [data-f]');
   if (fb) { st.f = fb.dataset.f; lista(); return; }
   const sb = e.target.closest('#mps [data-set]');
@@ -400,6 +425,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'lq') { st.q = e.target.value; lista(); }
   if (e.target.id === 'q') suggest();
 });
+document.addEventListener('submit', e => { if (e.target.id === 'mkq') { e.preventDefault(); Object.assign(st, { f: 'tutte', q: $('mkqi').value, set: '' }); store.set('binnacle-lista', st); location.hash = 'elenco'; } });
 document.addEventListener('change', e => {
   if (e.target.id === 'ls') { const [k, d] = e.target.value.split(':'); st.s = k; st.d = +d; lista(); }
   if (e.target.id === 'mpsx') { st.set = e.target.value; lista(); }
