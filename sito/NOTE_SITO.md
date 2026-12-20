@@ -27,3 +27,10 @@ Lavoro sul branch `claude/youthful-edison-diifcg` (non ancora unito a main: il s
 - Blog e foglio spese.
 - Unire il branch a main quando la home è approvata.
 - Repo privato: prima serve FG2Dati_v14 con token (oggi legge le impronte da raw.githubusercontent senza autenticazione).
+
+## Aggiornamento 20/12/2026
+- Mercato = pagina indice a riquadri (#mercato); pagine #occasioni ed #elenco. #mappa resta valido.
+- Nuove pagine: #notizie (aziende, macro, geopolitica) e #diario (metodo, modelli, tesi). Articoli in `ARTICOLI` (app.js): `stato` 'pubblicato' o 'in preparazione' (anteprime). Collegamenti: `az` (ticker) e `c` (concetti).
+- Metodo: sezioni "I concetti" (`CONCETTI`, link #metodo/<id>) e "Le fonti" (`FONTI`, link #metodo/f-<id>), prese dall'archivio binnacle-sapere.
+- Collegamenti: scheda (riquadro "Da leggere" e link "→" ai concetti), Mercato e Elenco (pulsanti "Nota"), Occasioni, home (diario).
+- Per pubblicare un articolo: in ARTICOLI metti stato 'pubblicato', data e `testo`.
