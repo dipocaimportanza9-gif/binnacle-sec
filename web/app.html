@@ -777,6 +777,21 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 @media(max-width:1000px){.mk-all.hb-r2{grid-column:1/-1}}
 .po-et .po-tt{font-size:15px;letter-spacing:.1em;white-space:normal;line-height:1.05;text-overflow:clip;text-align:center}
 .po-rosa{width:22px;height:22px}
+.gz-sep{display:flex;align-items:center;gap:14px;margin:22px 0 14px;border-top:4px solid #1f2321;border-bottom:1px solid #1f2321;padding:6px 0}
+.gz-sep span{font:600 13px var(--f);letter-spacing:.18em;text-transform:uppercase}
+.gz-sep2{border-top-width:2px;margin-top:20px}.gz-sep2 span{font-size:11px;color:#4a4a44}
+.gz-m2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gz-m2 div{padding:10px 18px;border-left:1px solid #1f232159}
+.gz-m2 div:nth-child(3n+1){border-left:0;padding-left:0}
+.gz-m2 div:nth-child(n+4){border-top:1px solid #1f232133}
+.gz-m2 b{display:block;font:600 21px/1.1 'Cormorant Garamond',Georgia,serif}
+.gz-m2 i{display:block;font:italic 14px/1.35 Georgia,serif;color:#33362f;margin-top:3px}
+.gz-m2 small{display:block;font:600 10.5px var(--f);letter-spacing:.12em;text-transform:uppercase;color:#8a3e2e;margin-top:5px}
+.gz-m3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;max-width:none}
+.gz-m3 span{font:12px/1.45 Georgia,serif;color:#4a4a44;padding:0 14px;border-left:1px solid #1f232140}
+.gz-m3 span:first-child{border-left:0;padding-left:0}
+.gz-m3 b{display:block;font:600 10.5px var(--f);letter-spacing:.12em;text-transform:uppercase;color:#1f2321;margin-bottom:3px}
+@media(max-width:820px){.gz-m2{grid-template-columns:1fr 1fr}.gz-m2 div,.gz-m2 div:nth-child(3n+1){border-left:0;padding:10px 0;border-top:1px solid #1f232133}.gz-m2 div:nth-child(2n){padding-left:14px;border-left:1px solid #1f232159}.gz-m3{grid-template-columns:1fr}.gz-m3 span{border-left:0;padding:8px 0;border-top:1px solid #1f232126}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1502,6 +1517,11 @@ const giornale = () => `<section class="band gz-w"><div class="in"><div class="g
       <p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
       <p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a></p></article>
   </div>
+  <div class="gz-sep"><span>Gli altri maestri</span></div>
+  <div class="gz-m2">${[['Michael Porter', 'Competitive Strategy · Competitive Advantage', 'Harvard Business School'], ['Robert Hagstrom', 'The Warren Buffett Way · The Warren Buffett Portfolio', ''], ['Terry Smith', 'Investing for Growth', ''],
+    ['Philip Fisher', 'Common Stocks and Uncommon Profits', ''], ['Charlie Munger', 'Poor Charlie’s Almanack', ''], ['Joel Greenblatt', 'The Little Book That Still Beats the Market', '']].map(m => `<div><b>${m[0]}</b><i>${m[1]}</i>${m[2] ? `<small>${m[2]}</small>` : ''}</div>`).join('')}</div>
+  <div class="gz-sep gz-sep2"><span>Sullo scaffale, anche</span></div>
+  <p class="gz-m3"><span><b>Damodaran</b> Investment Valuation · The Corporate Life Cycle · The Dark Side of Valuation · Narrative and Numbers · Applied Corporate Finance · Working capital in valuation</span><span><b>Greenwald</b> Competition Demystified (con Kahn) · The Curse of the Mogul (con Knee e Seave) · interviste del 2014, 2020 e 2022</span><span><b>Buffett su Fortune</b> How Inflation Swindles the Equity Investor (1977) · Mr. Buffett on the Stock Market (1999) · Why stocks beat gold and bonds</span><span><b>Contabilità e circolante</b> Accounting All-in-One e Financial Accounting For Dummies · tre studi sul capitale circolante (2018–2019)</span></p>
   <p class="gz-f">Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>.</p>
 </div></div></section>`;
 // Notizie: identità per categoria (colore e disegno) e prima pagina in evidenza

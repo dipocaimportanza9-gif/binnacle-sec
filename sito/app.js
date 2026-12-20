@@ -672,6 +672,11 @@ const giornale = () => `<section class="band gz-w"><div class="in"><div class="g
       <p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
       <p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a></p></article>
   </div>
+  <div class="gz-sep"><span>Gli altri maestri</span></div>
+  <div class="gz-m2">${[['Michael Porter', 'Competitive Strategy · Competitive Advantage', 'Harvard Business School'], ['Robert Hagstrom', 'The Warren Buffett Way · The Warren Buffett Portfolio', ''], ['Terry Smith', 'Investing for Growth', ''],
+    ['Philip Fisher', 'Common Stocks and Uncommon Profits', ''], ['Charlie Munger', 'Poor Charlie’s Almanack', ''], ['Joel Greenblatt', 'The Little Book That Still Beats the Market', '']].map(m => `<div><b>${m[0]}</b><i>${m[1]}</i>${m[2] ? `<small>${m[2]}</small>` : ''}</div>`).join('')}</div>
+  <div class="gz-sep gz-sep2"><span>Sullo scaffale, anche</span></div>
+  <p class="gz-m3"><span><b>Damodaran</b> Investment Valuation · The Corporate Life Cycle · The Dark Side of Valuation · Narrative and Numbers · Applied Corporate Finance · Working capital in valuation</span><span><b>Greenwald</b> Competition Demystified (con Kahn) · The Curse of the Mogul (con Knee e Seave) · interviste del 2014, 2020 e 2022</span><span><b>Buffett su Fortune</b> How Inflation Swindles the Equity Investor (1977) · Mr. Buffett on the Stock Market (1999) · Why stocks beat gold and bonds</span><span><b>Contabilità e circolante</b> Accounting All-in-One e Financial Accounting For Dummies · tre studi sul capitale circolante (2018–2019)</span></p>
   <p class="gz-f">Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>.</p>
 </div></div></section>`;
 // Notizie: identità per categoria (colore e disegno) e prima pagina in evidenza
