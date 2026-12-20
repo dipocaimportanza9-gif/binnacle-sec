@@ -256,6 +256,45 @@ h1,h2{text-wrap:balance}
 @keyframes snow{to{background-position:40px 300px}}
 .logo{gap:12px}.logo svg{width:34px;height:34px;flex:none}.wm{font:600 19px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#F4ECD6;padding-top:2px}
 .logo svg{width:36px;height:36px}.wm{font:400 27px/1 'Instrument Serif',Georgia,serif;letter-spacing:0;text-transform:none;color:#F4ECD6;padding-top:0}
+/* velo con sonar */
+@property --x{syntax:'<length-percentage>';inherits:true;initial-value:50%}
+@property --y{syntax:'<length-percentage>';inherits:true;initial-value:36%}
+.co{--x:50%;--y:36%;padding:22px 22px 100px;touch-action:pan-y}
+@media(prefers-reduced-motion:no-preference){.co{transition:--x .35s cubic-bezier(.2,.7,.2,1),--y .35s cubic-bezier(.2,.7,.2,1)}}
+.co .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.co h3{margin:4px 0 0}
+.ring{width:50px;height:50px;flex:none}.ring text{font:600 15px var(--h);fill:var(--ink)}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:96px;margin-bottom:12px}
+.bars i{flex:1;background:linear-gradient(#7CF2C0,#7CF2C04d);border-radius:4px 4px 1px 1px;min-height:3px}
+.bars i.neg{background:#FF7A45}
+.fog{position:absolute;inset:84px 0 0;z-index:2;pointer-events:none;backdrop-filter:blur(7px) saturate(.5);-webkit-backdrop-filter:blur(7px) saturate(.5);background:#04161f99;-webkit-mask:radial-gradient(circle 92px at var(--x) calc(var(--y) - 84px),transparent 0 70%,#000 100%);mask:radial-gradient(circle 92px at var(--x) calc(var(--y) - 84px),transparent 0 70%,#000 100%)}
+.sonar{position:absolute;z-index:3;left:var(--x);top:var(--y);width:184px;height:184px;margin:-92px 0 0 -92px;border-radius:50%;border:1px solid #7CF2C055;pointer-events:none;box-shadow:inset 0 0 40px #7CF2C012}
+.sonar::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #7CF2C0;opacity:0}
+@media(prefers-reduced-motion:no-preference){.sonar::after{animation:ping 2.8s ease-out infinite}}
+@keyframes ping{from{transform:scale(.25);opacity:.9}to{transform:scale(1.1);opacity:0}}
+.co .lock{z-index:4}
+.lockd b span{filter:blur(6px);user-select:none}
+.lk{width:13px;height:13px;margin-right:6px;vertical-align:-1px}
+/* diario di bordo */
+.log{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:40px}
+.ent{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);border:1px solid #ffffff1a;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#ffffff0b,#ffffff03);box-shadow:inset 0 1px 0 #ffffff12,0 40px 80px -40px #0009;text-decoration:none;color:inherit}
+.ent figure{margin:0;position:relative;min-height:150px;background:linear-gradient(135deg,#0f4a52,#05202a)}.ent figure svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ent .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.ent.big{grid-row:span 3;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(240px,1fr) auto}
+.ent.big .tx{padding:26px 28px 28px}
+.ent.big h3{font:500 clamp(28px,3vw,42px)/1.06 var(--h)}
+.ent h3{font:500 20px/1.2 var(--h);margin:0}
+.ent p{color:var(--soft);margin:0;font-size:15px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft);align-items:baseline}
+.st{font:600 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.st.soon{color:var(--soft)}
+.cat{font:italic 18px/1.2 var(--s);color:var(--mint)}
+.more{margin-top:auto;padding-top:12px;font-weight:500;color:var(--mint)}
+@media(prefers-reduced-motion:no-preference){a.ent{transition:border-color .4s,transform .4s}a.ent:hover{transform:translateY(-3px)}}
+a.ent:hover{border-color:#ffffff40}
+@media(max-width:900px){.log{grid-template-columns:minmax(0,1fr)}.ent.big{grid-row:auto}}
+@media(max-width:520px){.ent{grid-template-columns:minmax(0,1fr)}.ent figure{min-height:130px}}
 </style>
 </head>
 <body>
@@ -352,17 +391,19 @@ h1,h2{text-wrap:balance}
 <section class="lv" id="l4" data-d="500"><div class="bub"></div><div class="in">
   <span class="depth">−500 m · quello che non si vede in superficie</span>
   <h2>Dieci anni di bilanci, <em>letti uno per uno.</em></h2>
-  <p class="lead">Per ogni azienda: quanto rende il capitale, quanto reinveste, cosa non torna nei conti, quanto vale. Ecco un assaggio: il resto è sotto il velo.</p>
+  <p class="lead">Per ogni azienda: quanto rende il capitale, quanto reinveste, cosa non torna nei conti, quanto vale. Passa il sonar sulle schede: i dati si vedono, il valore resta sotto il velo.</p>
   <div class="veil" id="veil"></div>
 </div></section>
 
 <section class="lv" id="l5" data-d="1000"><div class="bub"></div><div class="in">
   <span class="depth">−1000 m · il diario di bordo</span>
   <h2>Imparare a navigare, <em>una lettura alla volta.</em></h2>
-  <div class="posts">
-    <article class="post"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#0b3440"/><path d="M30 120h240" stroke="#ffffff22"/><path d="M50 120v-30M90 120v-46M130 120v-38M170 120v-70M210 120v-58M250 120v-90" stroke="#7CF2C0" stroke-width="16"/></svg><div><small>Prossimamente · metodo</small><h3>Perché il ROIC conta più degli utili</h3><p>Un’azienda che guadagna tanto ma divora capitale non ti renderà ricco.</p></div></article>
-    <article class="post"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#2a1a14"/><path d="M60 90q70-40 150-14l30-18-6 26 6 26-30-16q-80 22-150-4Z" fill="#FF7A45" opacity=".85"/><path d="M130 62l14-28 10 30Z" fill="#FF7A45" opacity=".85"/></svg><div><small>Prossimamente · squali</small><h3>Le commissioni che non vedi</h3><p>Quanto ti costa davvero un fondo all’1,8% in trent’anni. Con i conti alla mano.</p></div></article>
-    <article class="post"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#1d2a1a"/><rect x="90" y="24" width="120" height="104" rx="6" fill="#E8F1EE"/><path d="M106 48h88M106 64h88M106 80h60M106 96h80" stroke="#1d2a1a" stroke-width="5"/><circle cx="196" cy="110" r="22" fill="none" stroke="#F2D28B" stroke-width="5"/><path d="M212 126l18 18" stroke="#F2D28B" stroke-width="6"/></svg><div><small>Prossimamente · rotta</small><h3>Leggere un 10-K in venti minuti</h3><p>Dove guardare, cosa saltare e le tre righe che dicono quasi tutto.</p></div></article>
+  <p class="lead">Note di metodo e tesi sulle aziende, scritte solo dopo averle analizzate davvero, con i numeri della piattaforma accanto.</p>
+  <div class="log">
+    <a class="ent big" href="app.html#diario"><figure><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="dg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f4a52"/><stop offset="1" stop-color="#05202a"/></linearGradient></defs><rect width="400" height="260" fill="url(#dg1)"/><path d="M0 26H400M0 52H400M0 78H400M0 104H400M0 130H400M0 156H400M0 182H400M0 208H400M0 234H400" stroke="#ffffff0b"/><g fill="#F2D28B0d" stroke="#F2D28B" stroke-width="1.5"><rect x="70" y="70" width="70" height="140" rx="2"/><rect x="165" y="44" width="70" height="166" rx="2"/><rect x="260" y="90" width="70" height="120" rx="2"/></g><g font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="46" fill="#F2D28B" text-anchor="middle"><text x="105" y="156">I</text><text x="200" y="142">II</text><text x="295" y="166">III</text></g><path d="M40 210h320" stroke="#F2D28B" stroke-width="1.5"/><path d="M200 18l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#F2D28B"/></svg></figure><div class="tx"><div class="meta"><span class="st">Voce n. 1</span><span>4 dicembre 2026 · 2 minuti</span></div><span class="cat">Metodo</span><h3>Come lavoriamo: tre regole</h3><p>Primo: i dati sono quelli ufficiali del 10-K di ogni anno. Secondo: servono dieci anni di storia, e dove mancano lo diciamo. Terzo: nessuna stima per riempire i buchi.</p><span class="more">Leggi la voce →</span></div></a>
+    <article class="ent"><figure><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="dg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3440"/><stop offset="1" stop-color="#04161f"/></linearGradient></defs><rect width="400" height="260" fill="url(#dg2)"/><path d="M0 26H400M0 52H400M0 78H400M0 104H400M0 130H400M0 156H400M0 182H400M0 208H400M0 234H400" stroke="#ffffff0b"/><rect x="46" y="180" width="20" height="40" rx="3" fill="#7CF2C0" fill-opacity="0.35"/><rect x="78" y="168" width="20" height="52" rx="3" fill="#7CF2C0" fill-opacity="0.41"/><rect x="110" y="172" width="20" height="48" rx="3" fill="#7CF2C0" fill-opacity="0.47"/><rect x="142" y="154" width="20" height="66" rx="3" fill="#7CF2C0" fill-opacity="0.53"/><rect x="174" y="146" width="20" height="74" rx="3" fill="#7CF2C0" fill-opacity="0.59"/><rect x="206" y="150" width="20" height="70" rx="3" fill="#7CF2C0" fill-opacity="0.65"/><rect x="238" y="128" width="20" height="92" rx="3" fill="#7CF2C0" fill-opacity="0.71"/><rect x="270" y="116" width="20" height="104" rx="3" fill="#7CF2C0" fill-opacity="0.77"/><rect x="302" y="102" width="20" height="118" rx="3" fill="#7CF2C0" fill-opacity="0.83"/><rect x="334" y="84" width="20" height="136" rx="3" fill="#7CF2C0" fill-opacity="0.89"/><path d="M56 174 L88 162 L120 166 L152 148 L184 140 L216 144 L248 122 L280 110 L312 96 L344 78" fill="none" stroke="#F2D28B" stroke-width="2"/><circle cx="344" cy="78" r="5" fill="#F2D28B"/></svg></figure><div class="tx"><div class="meta"><span class="st soon">In preparazione</span></div><span class="cat">Metodo</span><h3>Perché il ROIC conta più degli utili</h3><p>Un’azienda che guadagna tanto ma divora capitale non ti renderà ricco.</p></div></article>
+    <article class="ent"><figure><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="dg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a22"/><stop offset="1" stop-color="#0a1a1e"/></linearGradient></defs><rect width="400" height="260" fill="url(#dg3)"/><path d="M0 26H400M0 52H400M0 78H400M0 104H400M0 130H400M0 156H400M0 182H400M0 208H400M0 234H400" stroke="#ffffff0b"/><path d="M40 210 L56 203 L72 196 L88 189 L104 180 L120 172 L136 162 L152 152 L168 142 L184 130 L200 118 L216 105 L232 91 L248 76 L264 60 L280 43 L296 25 L312 5 L328 -16 L344 -39 L360 -63 L360 43 L344 56 L328 68 L312 80 L296 91 L280 102 L264 112 L248 121 L232 130 L216 139 L200 147 L184 155 L168 162 L152 170 L136 176 L120 183 L104 189 L88 194 L72 200 L56 205 L40 210Z" fill="#FF7A45" fill-opacity=".28"/><path d="M40 210 L56 203 L72 196 L88 189 L104 180 L120 172 L136 162 L152 152 L168 142 L184 130 L200 118 L216 105 L232 91 L248 76 L264 60 L280 43 L296 25 L312 5 L328 -16 L344 -39 L360 -63" fill="none" stroke="#7CF2C0" stroke-width="2.4"/><path d="M40 210 L56 205 L72 200 L88 194 L104 189 L120 183 L136 176 L152 170 L168 162 L184 155 L200 147 L216 139 L232 130 L248 121 L264 112 L280 102 L296 91 L312 80 L328 68 L344 56 L360 43" fill="none" stroke="#FF7A45" stroke-width="2.4"/><path d="M360 -63V43" stroke="#F2D28B" stroke-dasharray="3 4"/></svg></figure><div class="tx"><div class="meta"><span class="st soon">In preparazione</span></div><span class="cat">Squali</span><h3>Le commissioni che non vedi</h3><p>Quanto ti costa davvero un fondo all’1,8% in trent’anni, con i conti alla mano.</p></div></article>
+    <article class="ent"><figure><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="dg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2f26"/><stop offset="1" stop-color="#06171c"/></linearGradient></defs><rect width="400" height="260" fill="url(#dg4)"/><path d="M0 26H400M0 52H400M0 78H400M0 104H400M0 130H400M0 156H400M0 182H400M0 208H400M0 234H400" stroke="#ffffff0b"/><rect x="110" y="30" width="170" height="210" rx="6" fill="#E8F1EE"/><g stroke="#9fb0aa" stroke-width="5" stroke-linecap="round"><path d="M132 62h126M132 80h110M132 98h126M132 134h96M132 152h126M132 170h80M132 206h120"/></g><rect x="126" y="108" width="140" height="16" rx="3" fill="#F2D28B" fill-opacity=".75"/><path d="M132 116h118" stroke="#5a4a20" stroke-width="5" stroke-linecap="round"/><circle cx="286" cy="176" r="34" fill="#ffffff14" stroke="#F2D28B" stroke-width="5"/><path d="M310 200l28 28" stroke="#F2D28B" stroke-width="8" stroke-linecap="round"/></svg></figure><div class="tx"><div class="meta"><span class="st soon">In preparazione</span></div><span class="cat">Rotta</span><h3>Leggere un 10-K in venti minuti</h3><p>Dove guardare, cosa saltare e le tre righe che dicono quasi tutto.</p></div></article>
   </div>
 </div></section>
 
@@ -674,9 +715,19 @@ setQ('bil');
   });
 }
 
-/* velo sui dati */
-$('veil').innerHTML = Object.keys(C).slice(0, 3).map(t => { const c = C[t], mx = Math.max(...c.roic.map(x => Math.min(x, 1)), .01);
-  return `<div class="co"><div class="tk">${E(t)} · affidabilità ${c.p}/10</div><h3>${E(c.nome)}</h3><div class="row"><span>ROIC medio 10 anni</span><b>${Math.round(c.roic10 * 100)}%</b></div><div class="spark">${c.roic.map(x => `<i style="height:${Math.max(4, Math.min(x, 1) / mx * 100)}%"></i>`).join('')}</div><div class="row"><span>Valore Autopilota</span><b class="blur">${usd(c.val)}</b></div><div class="row"><span>Anomalie nei conti</span><b class="blur">${c.an} anni su 10</b></div><div class="row"><span>Rendimento atteso</span><b class="blur">${(c.irr * 100).toFixed(1)}%</b></div><div class="lock"><a class="btn on" href="app.html#${E(t.toLowerCase())}">Togli il velo</a></div></div>`; }).join('');
+/* velo sui dati: sonar che solleva il velo */
+const ring = p => `<svg class="ring" viewBox="0 0 44 44" role="img" aria-label="Affidabilità ${p} su 10"><circle cx="22" cy="22" r="19" fill="none" stroke="#ffffff1a" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="#7CF2C0" stroke-width="3" stroke-dasharray="${(p / 10 * 119.4).toFixed(1)} 200" transform="rotate(-90 22 22)" stroke-linecap="round"/><text x="22" y="27" text-anchor="middle">${p}</text></svg>`;
+const LK = '<svg class="lk" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="#F2D28B"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#F2D28B" stroke-width="1.6"/></svg>';
+$('veil').innerHTML = Object.keys(C).slice(0, 3).map(t => { const c = C[t], mx = Math.max(...c.roic.map(x => Math.min(Math.abs(x), 1)), .01);
+  return `<article class="co"><div class="top"><div><div class="tk">${E(t)}</div><h3>${E(c.nome)}</h3></div>${ring(c.p)}</div>
+  <div class="lbl">ROIC anno per anno, ultimi 10 anni</div><div class="bars">${c.roic.map(x => `<i class="${x < 0 ? 'neg' : ''}" style="height:${Math.max(4, Math.min(Math.abs(x), 1) / mx * 100).toFixed(0)}%"></i>`).join('')}</div>
+  <div class="row"><span>ROIC medio 10 anni</span><b>${Math.round(c.roic10 * 100)}%</b></div><div class="row"><span>Anomalie nei conti</span><b>${c.an} anni su 10</b></div><div class="row"><span>Rendimento atteso</span><b>${(c.irr * 100).toFixed(1).replace('.', ',')}%</b></div><div class="row lockd"><span>Valore Autopilota</span><b>${LK}<span>${usd(c.val)}</span></b></div>
+  <div class="fog" aria-hidden="true"></div><span class="sonar" aria-hidden="true"></span><div class="lock"><a class="btn on" href="app.html#${E(t.toLowerCase())}">Togli il velo</a></div></article>`; }).join('');
+document.querySelectorAll('#veil .co').forEach(el => {
+  const mv = e => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', (e.clientX - r.left) + 'px'); el.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
+  el.addEventListener('pointermove', mv); el.addEventListener('pointerdown', mv);
+  el.addEventListener('pointerleave', () => { el.style.removeProperty('--x'); el.style.removeProperty('--y'); });
+});
 }
 </script>
 </body>
