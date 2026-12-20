@@ -195,6 +195,80 @@ footer b{font-family:var(--h)}
 .wm{color:var(--ink)}.logo svg circle,.logo svg path[stroke]{stroke:#A8813A}.logo svg circle:last-child{fill:var(--ink)}
 .logo svg{width:36px;height:36px}.logo svg text{fill:var(--ink)}.logo svg path{fill:#A8813A}.wm{font:400 27px/1 'Instrument Serif',Georgia,serif;letter-spacing:0;text-transform:none;padding-top:0}
 .logo svg text{font:600 58px 'Cormorant Garamond',Georgia,serif}
+/* ---------- scheda azienda v2 ---------- */
+.sk-hero{background:radial-gradient(90% 70% at 85% 0%,#fff8 0,transparent 60%),var(--bg)}
+.sk-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:14px}
+.sk-name{display:flex;align-items:center;gap:14px}
+.sk-head{font:400 clamp(30px,4vw,52px)/1.08 var(--s);margin:26px 0 0;max-width:20ch}
+.sk-head em{color:var(--mag)}
+.sk-sub{color:var(--soft);max-width:56ch;margin:12px 0 0}
+.sk-balw{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px}
+.sk-bal{width:100%;height:auto;display:block}
+.sk-bal text{font:500 13px var(--f);fill:var(--ink)}
+.sk-bal #skBeam,.sk-bal #skL,.sk-bal #skR{transform-box:view-box;transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
+.sk-bal #skBeam{transform-origin:160px 40px}
+.sk-dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
+.sk-d{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:88px}
+.sk-d b{display:block;font:500 24px/1.1 var(--h);letter-spacing:-.01em}
+.sk-d span{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+.sk-d.hot{background:var(--ink);color:#fff;border-color:var(--ink)}.sk-d.hot span{color:#c9d6d1}
+.sk-ring text{font:600 17px var(--h);fill:var(--ink)}
+.sk-ring{flex:none}
+.sk-spark{width:96px;height:34px;flex:none}
+.sk-irr{position:relative;display:block;height:8px;background:var(--sea);border-radius:9px;margin-top:9px}
+.sk-irr u{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:9px}
+.sk-irr s{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink)}
+.sk-nav{position:sticky;top:76px;z-index:4;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.sk-nav .sec a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+html:has(.sk-nav){scroll-padding-top:150px}
+.sk-rb{border-top:1px solid #ffffff18;margin-top:6px;padding-top:8px}
+.sk-rb small{color:#9aa7a2;font-size:12px}
+#roicb{display:block;width:100%;height:110px}
+#roicc,#roicb{touch-action:pan-y;cursor:crosshair}
+.sk-more{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:4px 16px}
+.sk-more summary{cursor:pointer;font-weight:500;padding:12px 0;min-height:44px}
+.sk-more[open]{padding-bottom:14px}
+.sk-pen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sk-penl{display:flex;gap:22px;align-items:center}
+.sk-penl .sk-ring text{font-size:15px}
+.sk-check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk-check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative}
+.sk-check li::before{position:absolute;left:14px;top:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--f);color:#fff}
+.sk-check .no::before{content:"−";background:var(--bad)}.sk-check .si::before{content:"✓";background:var(--ok)}.sk-check .info::before{content:"i";background:var(--warn)}
+.sk-vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.sk-v{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sk-v small{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--soft)}
+.sk-v b{display:block;font:400 clamp(40px,5vw,56px)/1.05 var(--s);margin:6px 0 10px}
+.sk-v p{margin:0 0 6px;font-size:14.5px}
+.sk-v.hot{background:var(--ink);color:#fff;border-color:var(--ink)}.sk-v.hot small{color:#c9d6d1}
+.sk-fall{display:grid;gap:6px;margin-top:14px}
+.sk-fall .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) auto;gap:10px;align-items:center;font-size:14px}
+.sk-fall .t{position:relative;height:16px;background:var(--sea);border-radius:5px}
+.sk-fall .t i{position:absolute;top:0;bottom:0;border-radius:5px}
+.sk-fall .p{background:var(--mint)}.sk-fall .n{background:#d98b7c}.sk-fall .k{background:var(--ink)}
+.sk-fall .tot span,.sk-fall .tot b{font-weight:600}
+.sk-fall .fin{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.sk-fall .fin .t{background:none}
+.sk-mod{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sk-res{margin-top:22px;background:var(--ink);color:#fff;border-radius:18px;padding:20px}
+.sk-res small{color:#c9d6d1}
+.sk-res b{display:block;font:400 clamp(44px,6vw,68px)/1.05 var(--s);margin:4px 0 8px}
+.sk-res p{font-size:14.5px;color:#dfe7e3;margin:0 0 14px}
+.sk-res .btn{background:transparent;color:#fff;border:1px solid #ffffff55}
+.sk-sl{display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 18px}
+.sk-sl .q label{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding-top:8px}
+.sk-sl output{font-weight:600}
+.sk-sl input[type=range]{width:100%;accent-color:var(--ok);height:32px;margin:0}
+.sk-grid{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px;margin-top:14px;font-size:13.5px}
+.sk-grid .sh{color:var(--soft);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 4px}
+.sk-grid .sh:first-child{flex-direction:column;align-items:flex-start;gap:2px}
+.sk-grid .c{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 4px;text-align:center;font-weight:500}
+.sk-grid .g1{background:#d9efe2}.sk-grid .g2{background:#a9dcbf}.sk-grid .b{background:#f2d3cc}
+.sk-grid .me{outline:2.5px solid var(--ink);outline-offset:-1px}
+@media(max-width:820px){.sk-top,.sk-pen,.sk-mod{grid-template-columns:1fr}.sk-nav{top:66px}.sk-penl{align-items:flex-start}.sk-fall .r{grid-template-columns:minmax(0,1fr) 70px auto;font-size:13px}.sk-grid{font-size:12px}.sk-grid .c{padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){.sk-bal #skBeam,.sk-bal #skL,.sk-bal #skR{transition:none}}
+@media(max-width:760px){.sk-nav{top:126px}html:has(.sk-nav){scroll-padding-top:200px}}
+@media(max-width:560px){.sk-dials{grid-template-columns:1fr 1fr;gap:8px}.sk-d{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;min-height:0}.sk-d .sk-ring{width:44px;height:44px}.sk-d b{font-size:20px}.sk-spark{width:80px;height:26px}.sk-d:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -433,50 +507,58 @@ function drawMap() {
 }
 
 /* ---------- SCHEDA ---------- */
+const SK_STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const skRing = (p, sz = 64) => { const c = 2 * Math.PI * 26, f = ok(p) ? Math.max(0, Math.min(10, p)) / 10 : 0; return `<svg class="sk-ring" viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="30" cy="30" r="26" fill="none" stroke="${p >= 7 ? 'var(--ok)' : p >= 4 ? 'var(--warn)' : 'var(--bad)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(f * c).toFixed(1)} 400" transform="rotate(-90 30 30)"/><text x="30" y="36" text-anchor="middle">${ok(p) ? p : '–'}</text></svg>`; };
+const skSpark = r => { const s = [...r.serie].reverse().map(x => x.roic).filter(ok); if (s.length < 2) return ''; const mx = Math.max(...s), mn = Math.min(0, ...s), W = 96, H = 34; const pts = s.map((v, i) => [(i / (s.length - 1) * W), (H - 3 - (v - mn) / (mx - mn || 1) * (H - 6))]); return `<svg class="sk-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="3" fill="var(--mint)"/></svg>`; };
+const skBal = (p, v) => `<svg class="sk-bal" viewBox="0 0 320 200" role="img" aria-label="Bilancia tra prezzo ${usd(p)} e valore ${usd(v)}"><defs><linearGradient id="skB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7cf96"/><stop offset="1" stop-color="#9a7431"/></linearGradient></defs><path d="M118 194h84l-14-14h-56Z" fill="url(#skB)"/><rect x="157" y="44" width="6" height="138" rx="2" fill="url(#skB)"/><g id="skBeam"><rect x="44" y="37" width="232" height="6" rx="3" fill="url(#skB)"/></g><circle cx="160" cy="40" r="8" fill="url(#skB)"/><g id="skL"><path d="M60 40 32 116M60 40 88 116" stroke="#9a7431"/><path d="M22 116h76q-6 16-38 16t-38-16Z" fill="#9aa7a2"/><text x="60" y="152" text-anchor="middle">prezzo ${usd(p)}</text></g><g id="skR"><path d="M260 40 232 116M260 40 288 116" stroke="#9a7431"/><path d="M222 116h76q-6 16-38 16t-38-16Z" fill="#C9A45C"/><text x="260" y="152" text-anchor="middle">valore ${usd(v)}</text></g></svg>`;
+function skTilt(p, v) { const b = $('skBeam'); if (!b) return; const k = Math.max(-1, Math.min(1, (v - p) / Math.max(v, p))), a = k * 14, dy = Math.sin(a * Math.PI / 180) * 100; setTimeout(() => { b.style.transform = `rotate(${a.toFixed(2)}deg)`; $('skL').style.transform = `translate(0px,${(-dy).toFixed(1)}px)`; $('skR').style.transform = `translate(0px,${dy.toFixed(1)}px)`; }, 60); }
+const skBar = x => ok(x) ? Math.max(0, Math.min(100, x / .2 * 100)).toFixed(1) : 0;
+
 function scheda(r) {
-  const o = row(r), v = r.valutazione || {}, fuori = o.fuori;
-  let verdict;
-  if (fuori) verdict = `Fuori perimetro: ${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico.`;
-  else if (!ok(o.val)) verdict = `Nessuna valutazione automatica: ${E(v.motivo || 'dati insufficienti')}.`;
-  else verdict = `Al prezzo di ${usd(o.prezzo)} quota ${o.pv < 1 ? `il ${pc(1 - o.pv, 0)} sotto` : `il ${pc(o.pv - 1, 0)} sopra`} il valore Autopilota di ${usd(o.val)}.`;
-  const has = !!r.autopilota;
-  const secs = [['rend', 'Rendimenti'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello regolabile'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
-  return `<section class="band"><div class="in">
+  const o = row(r), v = r.valutazione || {}, fuori = o.fuori, has = !!r.autopilota, okv = !fuori && ok(o.val) && o.val > 0;
+  const head = fuori ? 'Fuori dal <em>perimetro</em> del metodo.' : !okv ? 'Nessuna valutazione <em>automatica</em>.' : o.pv < 1 ? `Quota il ${pc(1 - o.pv, 0)} <em>sotto</em> il suo valore.` : `Quota il ${pc(o.pv - 1, 0)} <em>sopra</em> il suo valore.`;
+  const sub = fuori ? `${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico.` : !okv ? `${E(v.motivo || 'Dati insufficienti')}.` : `Prezzo di oggi ${usd(o.prezzo)}, valore Autopilota ${usd(o.val)}: calcolato solo dai bilanci 10-K.`;
+  const secs = [['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
+  return `<section class="band sk-hero"><div class="in">
   <div class="crumbs"><a href="#mappa">Mappa</a> › ${E(r.ticker)}</div>
-  <div class="top"><div>
-    <h1>${E(o.nm)}</h1>
-    <p class="soft" style="margin:8px 0 0">${E(r.ticker)} · ${E(r.settore)} · ${r.anni} anni di bilanci${r.storia_10_anni ? '' : ' (storia sotto i 10 anni)'}</p>
-  </div><button class="star" data-w="${E(r.ticker)}" aria-pressed="${WL.includes(r.ticker)}" style="font-size:30px" aria-label="Metti nella mia lista">★</button></div>
-  <p class="verdict">${verdict}</p>
-  <div class="figs">
-    <div class="fig"><b>${r.punteggio}/10</b><span>affidabilità: ${liv(r.punteggio)}</span></div>
-    <div class="fig"><b>${pc(r.roic10, 0)}</b><span>ROIC medio 10 anni</span></div>
-    <div class="fig"><b>${usd(o.prezzo)}</b><span>prezzo</span></div>
-    <div class="fig hot"><b>${usd(o.val)}</b><span>valore Autopilota</span></div>
-    ${has ? `<div class="fig"><b>${usd(o.anc)}</b><span>valore Ancora (senza crescita)</span></div>
-    <div class="fig"><b>${pc(o.irr)}</b><span>rendimento atteso, costo del capitale ${pc(o.wacc)}</span></div>` : ''}
+  <div class="sk-top"><div>
+    <p class="kick">${E(r.ticker)} · ${E(r.settore)}</p>
+    <div class="sk-name"><h1>${E(o.nm)}</h1><button class="star" data-w="${E(r.ticker)}" aria-pressed="${WL.includes(r.ticker)}" aria-label="Metti nella mia lista">★</button></div>
+    <p class="soft" style="margin-top:8px">${r.anni} anni di bilanci 10-K${r.storia_10_anni ? '' : ' (storia sotto i 10 anni)'}</p>
+    <p class="sk-head">${head}</p><p class="sk-sub">${sub}</p>
+  </div>${okv ? `<div class="sk-balw">${skBal(o.prezzo, o.val)}</div>` : ''}</div>
+  <div class="sk-dials">
+    <div class="sk-d">${skRing(r.punteggio)}<div><b>${r.punteggio ?? '–'}/10</b><span>affidabilità · ${liv(r.punteggio)}</span></div></div>
+    <div class="sk-d">${skSpark(r)}<div><b>${pc(r.roic10, 0)}</b><span>ROIC medio 10 anni</span></div></div>
+    <div class="sk-d"><div><b>${usd(o.prezzo)}</b><span>prezzo di oggi</span></div></div>
+    <div class="sk-d hot"><div><b>${usd(o.val)}</b><span>valore Autopilota</span></div></div>
+    ${has ? `<div class="sk-d"><div><b>${usd(o.anc)}</b><span>valore Ancora, senza crescita</span></div></div>
+    <div class="sk-d"><div style="flex:1"><b>${pc(o.irr)}</b><span>rendimento atteso · costo del capitale ${pc(o.wacc)}</span><i class="sk-irr"><u style="width:${skBar(o.irr)}%"></u><s style="left:${skBar(o.wacc)}%"></s></i></div></div>` : ''}
   </div>
 </div></section>
-<nav class="band" style="padding-block:14px;border-bottom:1px solid var(--line)" aria-label="Sezioni della scheda"><div class="in scroll"><div class="sec">${secs.map(s => `<a href="#${E(r.ticker.toLowerCase())}" data-go="${s[0]}">${s[1]}</a>`).join('')}</div></div></nav>
-<section class="band" id="s-rend"><div class="in grid2">
-  <div><h2>Quanto rende il capitale investito</h2><p class="soft">Milioni di dollari, con R&amp;S e marketing trattati come investimento. Il ROIC di ogni anno è nella tabella sotto.</p>
+<nav class="sk-nav" aria-label="Sezioni della scheda"><div class="in scroll"><div class="sec">${secs.map(s => `<a href="#${E(r.ticker.toLowerCase())}" data-go="${s[0]}">${s[1]}</a>`).join('')}</div></div></nav>
+<section class="band" id="s-rend"><div class="in">
+  <h2>Quanto rende il capitale <em>investito</em></h2><p class="soft">Milioni di dollari, con R&amp;S e marketing trattati come investimento. Passa sul grafico per leggere ogni anno; i punti segnano le anomalie non spiegate.</p>
   <div class="lw"><div class="lwh"><div class="leg"><span><i class="l1"></i>NOPAT</span><span><i class="l2"></i>Capitale investito</span></div>
   <div class="calls"><div class="c1"><small>ROIC medio 10 anni</small><b>${pc(r.roic10, 0)}</b></div><div class="c2"><small>NOPAT ${r.serie[0]?.anno ?? ''}</small><b>${nf(r.serie[0]?.nopat)}</b></div></div></div>
-  <svg class="chart" id="roicc" role="img" aria-label="NOPAT e capitale investito per anno"></svg></div></div>
-  <div><h3>Perché il punteggio non è 10</h3>${r.penalita.length ? `<ul class="pen">${r.penalita.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : '<p>Nessuna penalità.</p>'}
-  ${r.avvisi.length ? `<h3 style="margin-top:20px">Avvisi di lettura</h3><ul class="pen">${r.avvisi.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : ''}</div>
-</div>
-<div class="in" style="margin-top:28px"><h3>Anno per anno (milioni di dollari)</h3><div class="scroll"><table>
-<thead><tr><th>Anno</th><th>NOPAT</th><th>Capitale investito</th><th>Reinvestimento</th><th>ROIC</th><th>Anomalia</th></tr></thead>
-<tbody>${r.serie.map(s => `<tr style="cursor:default"><td>${s.anno}</td><td>${nf(s.nopat)}</td><td>${nf(s.capitale)}</td><td>${nf(s.reinvestimento)}</td><td>${pc(s.roic)}</td><td>${s.anomalia ? '<span class="under">sì</span>' : ''}</td></tr>`).join('')}</tbody></table></div></div></section>
-<section class="band sea" id="s-scen"><div class="in">
-  <h2>Cinque modi di leggere lo stesso bilancio</h2><p class="soft">ROIC medio a 10 anni secondo la variante contabile. Evidenziata quella usata nella scheda.</p>
+  <svg class="chart" id="roicc" role="img" aria-label="NOPAT e capitale investito per anno"></svg>
+  <div class="sk-rb"><small>ROIC anno per anno</small><svg id="roicb" role="img" aria-label="ROIC per anno"></svg></div></div>
+  <details class="sk-more"><summary>Tabella anno per anno (milioni di dollari)</summary><div class="scroll"><table>
+  <thead><tr><th>Anno</th><th>NOPAT</th><th>Capitale investito</th><th>Reinvestimento</th><th>ROIC</th><th>Anomalia</th></tr></thead>
+  <tbody>${r.serie.map(s => `<tr style="cursor:default"><td>${s.anno}</td><td>${nf(s.nopat)}</td><td>${nf(s.capitale)}</td><td>${nf(s.reinvestimento)}</td><td>${pc(s.roic)}</td><td>${s.anomalia ? '<span class="under">sì</span>' : ''}</td></tr>`).join('')}</tbody></table></div></details>
+</div></section>
+<section class="band sea" id="s-pen"><div class="in sk-pen">
+  <div class="sk-penl">${skRing(r.punteggio, 120)}<div><h2>Perché il punteggio è ${r.punteggio ?? '–'}/10</h2><p class="soft">Lettura ${liv(r.punteggio)}. Ogni penalità toglie affidabilità alla lettura dei bilanci; gli avvisi dicono dove guardare con attenzione.</p></div></div>
+  <ul class="sk-check">${r.penalita.length ? r.penalita.map(x => `<li class="no">${E(x)}</li>`).join('') : '<li class="si">Nessuna penalità.</li>'}${(r.avvisi || []).map(x => `<li class="info">${E(x)}</li>`).join('')}</ul>
+</div></section>
+<section class="band" id="s-scen"><div class="in">
+  <h2>Cinque modi di leggere lo stesso <em>bilancio</em></h2><p class="soft">ROIC medio a 10 anni secondo la variante contabile. Evidenziata quella usata nella scheda.</p>
   ${scenari(r)}
 </div></section>
 ${has ? valut(r) + modello(r) : ''}
-<section class="band" id="s-segn"><div class="in"><h2>Segnali del motore</h2><p class="soft">Gli anni in cui il motore ha acceso un segnale.</p>${heat(r)}</div></section>
-<section class="band sea" id="s-mot"><div class="in"><h2>Il motore, riga per riga</h2><p class="soft">Valori in milioni di dollari; aliquote in percentuale.</p>${motore(r)}</div></section>
-<section class="band" id="s-note"><div class="in">${note(r)}</div></section>`;
+<section class="band sea" id="s-segn"><div class="in"><h2>Segnali del <em>motore</em></h2><p class="soft">Gli anni in cui il motore ha acceso un segnale.</p>${heat(r)}</div></section>
+<section class="band" id="s-mot"><div class="in"><h2>Il motore, riga per <em>riga</em></h2><p class="soft">Valori in milioni di dollari; aliquote in percentuale.</p><details class="sk-more"><summary>Mostra tutte le voci del motore</summary>${motore(r)}</details></div></section>
+<section class="band sea" id="s-note"><div class="in">${note(r)}</div></section>`;
 }
 
 function scenari(r) {
@@ -486,47 +568,60 @@ function scenari(r) {
   return `<div class="bars">${sc.map((s, i) => `<div class="r${i === hl ? ' hl' : ''}"><span>${E(s.nome)}<br><small class="soft">5 anni ${pc(s.roic5, 0)} · crescita ${pc(s.g10, 0)}</small></span><div class="t"><i style="width:${ok(s.roic10) ? Math.max(0, Math.min(s.roic10, 3)) / mx * 100 : 0}%"></i></div><span class="v">${pc(s.roic10, 0)}</span></div>`).join('')}</div>`;
 }
 
+function skFall(i, v) {
+  const items = [['Flussi dei prossimi 10 anni', i.pv_flussi], ['Valore dopo l’anno 10', i.pv_terminale], ['Valore operativo', null, 1], ['Debito, con leasing', -i.debito], ['Cassa', i.cassa], ['Attività non operative', i.non_operativi], ['Minoranze', -i.minoranze], ['Valore del patrimonio', null, 1]];
+  let cum = 0; const rows = items.map(([l, d, t]) => { if (t) return { l, a: 0, b: cum, t: 1 }; const a = cum; cum += d || 0; return { l, a, b: cum, d: d || 0 }; });
+  const all = rows.flatMap(x => [x.a, x.b]), mx = Math.max(...all, 1), mn = Math.min(0, ...all), pos = x => (x - mn) / (mx - mn) * 100;
+  return `<div class="sk-fall">${rows.map(x => { const lo = Math.min(x.a, x.b), hi = Math.max(x.a, x.b); return `<div class="r${x.t ? ' tot' : ''}"><span>${E(x.l)}</span><div class="t"><i class="${x.t ? 'k' : x.d < 0 ? 'n' : 'p'}" style="left:${pos(lo).toFixed(2)}%;width:${Math.max(.4, pos(hi) - pos(lo)).toFixed(2)}%"></i></div><b>${x.t ? nf(x.b) : (x.d < 0 ? '− ' : '+ ') + nf(Math.abs(x.d))}</b></div>`; }).join('')}<div class="r tot fin"><span>÷ ${nf(i.azioni, 1)} mln di azioni</span><div class="t"></div><b class="under">${usd(v.valore_per_azione)}</b></div></div>`;
+}
 function valut(r) {
   const a = r.autopilota, v = r.valutazione, an = r.ancora, re = r.rendimento, i = a.ingressi, c = a.costo_capitale, t = a.terminale;
-  const eq = i.valore_operativo - i.debito + i.cassa + i.non_operativi - i.minoranze;
-  const br = [['Flussi di cassa dei prossimi 10 anni, ad oggi', i.pv_flussi], ['Valore dopo l\'anno 10, ad oggi', i.pv_terminale], ['Valore operativo', i.valore_operativo, 1], ['− Debito (con leasing)', -i.debito], ['+ Cassa', i.cassa], ['+ Attività non operative', i.non_operativi], ['− Minoranze', -i.minoranze], ['Valore del patrimonio', eq, 1]];
-  return `<section class="band" id="s-val"><div class="in">
-  <h2>Tre valutazioni automatiche</h2>
-  <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
-    <div class="box"><h3>Autopilota · ${usd(v.valore_per_azione)}</h3><p>Flussi di cassa a 10 anni. Crescita ${pc(v.g)} (dalla storia: ${pc(v.g_fondamentale)}), reinvestimento ${pc(v.reinvestimento)} del NOPAT, ROIC dopo l'anno 10 ${pc(v.roic_terminale)}, costo del capitale ${pc(v.wacc)}. Il valore dopo l'anno 10 pesa il ${pc(v.quota_terminale, 0)}.</p>${(v.avvisi || []).map(x => `<p class="sm soft">${E(x)}</p>`).join('')}</div>
-    <div class="box"><h3>Ancora · ${usd(an.valore_per_azione)}</h3><p>Utili sostenibili di oggi (${nf(an.utili_sostenibili)} mln, margine ${pc(an.margine)}) che crescono solo al tasso privo di rischio (${pc(an.crescita)}). Margine di sicurezza ${pc(an.margine_sicurezza, 0)}.</p></div>
-    <div class="box"><h3>Rendimento atteso · ${pc(re.irr)}</h3><p>Comprando al prezzo di oggi, contro un costo del capitale di ${pc(re.wacc)}: differenza ${pc(re.spread)}. Utili per l'azionista ${nf(re.owner_earnings)} mln, rendimento di cassa ${pc(re.rendimento_cassa)}.</p></div>
+  return `<section class="band sea" id="s-val"><div class="in">
+  <h2>Tre valutazioni <em>automatiche</em></h2><p class="soft">Tre modi indipendenti di dare un prezzo all’azienda, tutti dagli stessi bilanci.</p>
+  <div class="sk-vals">
+    <div class="sk-v hot"><small>Autopilota</small><b>${usd(v.valore_per_azione)}</b><p>Flussi di cassa a 10 anni. Crescita ${pc(v.g)} (dalla storia: ${pc(v.g_fondamentale)}), reinvestimento ${pc(v.reinvestimento)} del NOPAT, ROIC dopo l'anno 10 ${pc(v.roic_terminale)}, costo del capitale ${pc(v.wacc)}. Il valore dopo l'anno 10 pesa il ${pc(v.quota_terminale, 0)}.</p>${(v.avvisi || []).map(x => `<p class="sm" style="opacity:.75">${E(x)}</p>`).join('')}</div>
+    <div class="sk-v"><small>Ancora</small><b>${usd(an.valore_per_azione)}</b><p>Utili sostenibili di oggi (${nf(an.utili_sostenibili)} mln, margine ${pc(an.margine)}) che crescono solo al tasso privo di rischio (${pc(an.crescita)}). Margine di sicurezza ${pc(an.margine_sicurezza, 0)}.</p></div>
+    <div class="sk-v"><small>Rendimento atteso</small><b>${pc(re.irr)}</b><p>Comprando al prezzo di oggi, contro un costo del capitale di ${pc(re.wacc)}: differenza ${pc(re.spread)}. Utili per l'azionista ${nf(re.owner_earnings)} mln, rendimento di cassa ${pc(re.rendimento_cassa)}.</p></div>
   </div>
-  <div class="grid2" style="margin-top:36px">
-    <div><h3>Dal valore operativo al valore per azione (milioni)</h3><div class="alloc"><span class="a1" style="flex:${Math.max(i.pv_flussi, 1)}">Prossimi 10 anni ${pc(i.pv_flussi / i.valore_operativo, 0)}</span><span class="a2" style="flex:${Math.max(i.pv_terminale, 1)}">Dopo l’anno 10 ${pc(i.pv_terminale / i.valore_operativo, 0)}</span></div><div class="bridge">${br.map(b => `<div class="r${b[2] ? ' tot' : ''}"><span>${b[0]}</span><span>${nf(b[1])}</span></div>`).join('')}<div class="r tot"><span>÷ ${nf(i.azioni, 1)} mln di azioni</span><span class="under">${usd(v.valore_per_azione)}</span></div></div></div>
+  <div class="grid2" style="margin-top:40px">
+    <div><h3>Dal valore operativo al valore per azione</h3><p class="soft sm">Milioni di dollari. Il ${pc(i.pv_terminale / i.valore_operativo, 0)} del valore operativo arriva dopo l’anno 10.</p>${skFall(i, v)}</div>
     <div><h3>Costo del capitale ${pc(c.wacc, 2)}</h3><p>Settore ${E(c.settore)}, beta senza debito ${nf(c.beta_u, 2)} → con debito ${nf(c.beta_l, 2)}, rating sintetico ${E(c.rating)}. Costo dell'equity ${pc(c.ke, 2)}, del debito ${pc(c.kd, 2)}. Dopo l'anno 10: crescita ${pc(t.g, 2)}, costo del capitale ${pc(t.costo_capitale, 2)}.</p></div>
   </div>
-  <h3 style="margin-top:32px">Proiezione a 10 anni (milioni)</h3>
-  <div class="scroll"><table><thead><tr><th>Anno</th><th>Crescita</th><th>EBIT</th><th>NOPAT</th><th>Reinvestimento</th><th>Flusso di cassa</th><th>Valore ad oggi</th></tr></thead>
-  <tbody>${a.tabella.map(x => `<tr style="cursor:default"><td>${x.anno}</td><td>${pc(x.crescita)}</td><td>${nf(x.ebit)}</td><td>${nf(x.nopat)}</td><td>${nf(x.reinvestimento)}</td><td>${nf(x.fcff)}</td><td>${nf(x.pv)}</td></tr>`).join('')}</tbody></table></div>
+  <details class="sk-more"><summary>Proiezione a 10 anni (milioni di dollari)</summary><div class="scroll"><table><thead><tr><th>Anno</th><th>Crescita</th><th>EBIT</th><th>NOPAT</th><th>Reinvestimento</th><th>Flusso di cassa</th><th>Valore ad oggi</th></tr></thead>
+  <tbody>${a.tabella.map(x => `<tr style="cursor:default"><td>${x.anno}</td><td>${pc(x.crescita)}</td><td>${nf(x.ebit)}</td><td>${nf(x.nopat)}</td><td>${nf(x.reinvestimento)}</td><td>${nf(x.fcff)}</td><td>${nf(x.pv)}</td></tr>`).join('')}</tbody></table></div></details>
 </div></section>`;
 }
 
-const GZF = [['g1', 'Crescita ricavi anno 1', 1], ['g2_5', 'Crescita anni 2-5', 1], ['margine1', 'Margine operativo anno 1', 1], ['margine_target', 'Margine obiettivo', 1], ['anno_conv', 'Anno in cui lo raggiunge', 0], ['s2c_1_5', 'Ricavi per $ investito, anni 1-5', 0], ['s2c_6_10', 'Ricavi per $ investito, anni 6-10', 0], ['wacc', 'Costo del capitale', 1], ['roic_term', 'ROIC dopo l\'anno 10', 1]];
+const GZF = [['g1', 'Crescita ricavi anno 1', 1, -20, 50, .5], ['g2_5', 'Crescita anni 2-5', 1, -20, 50, .5], ['margine1', 'Margine operativo anno 1', 1, -30, 70, .5], ['margine_target', 'Margine obiettivo', 1, -30, 70, .5], ['anno_conv', 'Anno in cui lo raggiunge', 0, 1, 10, 1], ['s2c_1_5', 'Ricavi per $ investito, anni 1-5', 0, .1, 8, .05], ['s2c_6_10', 'Ricavi per $ investito, anni 6-10', 0, .1, 8, .05], ['wacc', 'Costo del capitale', 1, 3, 16, .1], ['roic_term', 'ROIC dopo l\'anno 10', 1, 0, 80, .5]];
+let gzShown = 0, gzTw = 0;
 function modello(r) {
-  return `<section class="band sea" id="s-mod"><div class="in grid2">
-  <div><h2>Decidi tu la rotta</h2><p>Il modello a 10 anni di Damodaran (Ginzu), con le ipotesi che partono dalla storia di ${E(r.ticker)}. Cambia un numero e il valore si aggiorna.</p>
-    <div class="res" id="gzv"></div><p class="soft" id="gzs"></p><button id="gzr">Torna alle ipotesi dalla storia</button></div>
-  <div class="gz">${GZF.map(f => `<div><label for="gz-${f[0]}">${f[1]}${f[2] ? ' (%)' : ''}</label><input id="gz-${f[0]}" type="number" step="${f[2] ? 0.1 : 0.05}" inputmode="decimal"></div>`).join('')}</div>
-</div></section>`;
+  return `<section class="band" id="s-mod"><div class="in sk-mod">
+  <div><h2>Decidi tu la <em>rotta</em></h2><p>Il modello a 10 anni di Damodaran (Ginzu), con le ipotesi che partono dalla storia di ${E(r.ticker)}. Sposta un cursore e il valore si aggiorna.</p>
+    <div class="sk-res"><small>Valore per azione con le tue ipotesi</small><b id="gzv"></b><p id="gzs"></p><button class="btn" id="gzr">Torna alle ipotesi dalla storia</button></div></div>
+  <div class="sk-sl">${GZF.map(f => `<div class="q"><label for="gz-${f[0]}">${f[1]}<output id="go-${f[0]}"></output></label><input id="gz-${f[0]}" type="range" min="${f[3]}" max="${f[4]}" step="${f[5]}"></div>`).join('')}</div>
+</div>
+<div class="in"><h3 style="margin-top:44px">E se sbagli un po’?</h3><p class="soft sm">Righe: crescita dei ricavi negli anni 1-5. Colonne: margine obiettivo. Al centro, con il bordo, le tue ipotesi. Verde: il valore supera il prezzo di oggi; rosso: il prezzo è più alto.</p><div class="sk-grid" id="gzg"></div></div></section>`;
 }
+const gzFmt = (f, v) => f[2] ? nf(v, 1) + '%' : nf(v, f[5] < 1 ? 2 : 0);
 function gzFill(r) {
   const g = r.ginzu, o = GZ[r.ticker] || {};
-  GZF.forEach(f => { const v = o[f[0]] ?? g[f[0]]; $('gz-' + f[0]).value = ok(v) ? +(f[2] ? v * 100 : v).toFixed(f[2] ? 2 : 2) : ''; });
+  GZF.forEach(f => { const v = o[f[0]] ?? g[f[0]], el = $('gz-' + f[0]); if (!ok(v)) return; const d = f[2] ? v * 100 : v; if (d < +el.min) el.min = Math.floor(d); if (d > +el.max) el.max = Math.ceil(d); el.value = d; $('go-' + f[0]).textContent = gzFmt(f, d); });
   gzCalc(r);
 }
+const gzRun = a => { try { const o = ginzu(a); return o && ok(o.vps) ? o : null; } catch (e) { return null; } };
 function gzCalc(r) {
-  const a = Object.assign({}, r.ginzu, GZ[r.ticker] || {});
-  let out; try { out = ginzu(a) } catch (e) { out = null }
-  if (!out || !ok(out.vps)) { $('gzv').textContent = 'n.d.'; $('gzs').textContent = 'Con queste ipotesi il modello non dà un valore (controlla che il costo del capitale finale superi la crescita).'; return; }
-  $('gzv').textContent = usd(out.vps);
-  const pv = r.prezzo / out.vps;
-  $('gzs').textContent = `valore per azione · il prezzo di ${usd(r.prezzo)} è ${out.vps > 0 ? (pv < 1 ? pc(1 - pv, 0) + ' sotto' : pc(pv - 1, 0) + ' sopra') : 'sopra'} questo valore. Valore operativo ${nf(out.op)} mln, di cui ${pc(out.pvtv / out.op, 0)} dopo l'anno 10.`;
+  const a = Object.assign({}, r.ginzu, GZ[r.ticker] || {}), out = gzRun(a);
+  if (!out) { gzShown = 0; $('gzv').textContent = 'n.d.'; $('gzs').textContent = 'Con queste ipotesi il modello non dà un valore (controlla che il costo del capitale superi la crescita finale).'; }
+  else {
+    cancelAnimationFrame(gzTw); const s0 = gzShown || out.vps, t0 = performance.now();
+    const f = n => { const p = SK_STILL ? 1 : Math.min(1, (n - t0) / 450); gzShown = s0 + (out.vps - s0) * (1 - (1 - p) ** 3); $('gzv').textContent = usd(gzShown); if (p < 1) gzTw = requestAnimationFrame(f); }; gzTw = requestAnimationFrame(f);
+    const pv = r.prezzo / out.vps;
+    $('gzs').textContent = `Il prezzo di ${usd(r.prezzo)} è ${out.vps > 0 ? (pv < 1 ? pc(1 - pv, 0) + ' sotto' : pc(pv - 1, 0) + ' sopra') : 'sopra'} questo valore. Valore operativo ${nf(out.op)} mln, di cui ${pc(out.pvtv / out.op, 0)} dopo l'anno 10.`;
+  }
+  const G = [4, 2, 0, -2, -4], M = [-10, -5, 0, 5, 10], ff = x => (x * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%';
+  let h = '<div class="sh"><span>margine →</span><span>crescita ↓</span></div>' + M.map(m => `<div class="sh">${ff(a.margine_target + m / 100)}</div>`).join('');
+  G.forEach(g => { const gg = a.g2_5 + g / 100; h += `<div class="sh">${ff(gg)}</div>` + M.map(m => { const o2 = gzRun(Object.assign({}, a, { g1: a.g1 + g / 100, g2_5: gg, margine_target: a.margine_target + m / 100 })), k = o2 && o2.vps > 0 ? o2.vps / r.prezzo : 0; return `<div class="c ${k >= 1.25 ? 'g2' : k >= 1 ? 'g1' : k >= .8 || !o2 ? '' : 'b'}${!g && !m ? ' me' : ''}">${o2 && o2.vps > 0 ? '$' + Math.round(o2.vps).toLocaleString('it-IT', { useGrouping: 'always' }) : 'n.d.'}</div>`; }).join(''); });
+  $('gzg').innerHTML = h;
 }
 
 function heat(r) {
@@ -554,39 +649,55 @@ function note(r) {
 }
 
 function drawRoic(r) {
-  const svg = $('roicc'); if (!svg) return;
-  const s = [...r.serie].reverse();
+  const svg = $('roicc'), sb = $('roicb'); if (!svg) return;
+  const s = [...r.serie].reverse(), n = s.length; let hov = -1, prog = SK_STILL ? 1 : 0;
+  const L = 26, Rm = 26, geo = el => { const W = el.clientWidth; return { W, H: el.clientHeight, X: i => L + (n > 1 ? i / (n - 1) : .5) * (W - L - Rm) }; };
   const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !s.length) return;
-    const all = s.flatMap(x => [x.nopat, x.capitale]).filter(ok);
-    const mx = Math.max(...all, 1), mn = Math.min(0, ...all);
-    const L = 8, Rm = 8, Tm = 16, B = 26, n = s.length;
-    const X = i => L + (n > 1 ? i / (n - 1) : .5) * (W - L - Rm);
+    const { W, H, X } = geo(svg); if (!W || !n) return;
+    const all = s.flatMap(x => [x.nopat, x.capitale]).filter(ok), mx = Math.max(...all, 1), mn = Math.min(0, ...all), Tm = 16, B = 26;
     const Y = v => Tm + (mx - v) / (mx - mn) * (H - Tm - B);
     const path = k => s.map((x, i) => ok(x[k]) ? `${i && ok(s[i - 1][k]) ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x[k]).toFixed(1)}` : '').join('');
-    let o = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc48f" stop-opacity=".28"/><stop offset="1" stop-color="#3cc48f" stop-opacity="0"/></linearGradient></defs>`;
+    let o = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc48f" stop-opacity=".28"/><stop offset="1" stop-color="#3cc48f" stop-opacity="0"/></linearGradient><clipPath id="rcl"><rect width="${(W * prog).toFixed(1)}" height="${H}"/></clipPath></defs>`;
     if (mn < 0) o += `<line x1="${L}" x2="${W - Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff40"/>`;
-    s.forEach((x, i) => {
-      o += `<line x1="${X(i)}" x2="${X(i)}" y1="${Tm}" y2="${H - B}" stroke="#ffffff10"/>`;
-      if (W > 520 || i % 2 === (n - 1) % 2) o += `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" style="fill:#9aa7a2">${x.anno}</text>`;
-    });
+    s.forEach((x, i) => { o += `<line x1="${X(i)}" x2="${X(i)}" y1="${Tm}" y2="${H - B}" stroke="#ffffff10"/>`; if (W > 520 || i % 2 === (n - 1) % 2) o += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="fill:#9aa7a2">${x.anno}</text>`; });
     const pn = path('nopat'), base = Y(Math.max(mn, 0));
+    o += '<g clip-path="url(#rcl)">';
     if (pn) o += `<path d="${pn}L${X(n - 1)} ${base}L${X(0)} ${base}Z" fill="url(#ga)"/>`;
-    o += `<path d="${path('capitale')}" fill="none" stroke="#c9a45c" stroke-width="2" stroke-dasharray="7 5"/>`;
-    o += `<path d="${pn}" fill="none" stroke="#3cc48f" stroke-width="3" stroke-linejoin="round"/>`;
-    s.forEach((x, i) => { if (x.anomalia && ok(x.nopat)) o += `<circle cx="${X(i)}" cy="${Y(x.nopat)}" r="5" fill="#3cc48f" stroke="#1d2220" stroke-width="2"><title>${x.anno}: anomalia non spiegata</title></circle>`; });
+    o += `<path d="${path('capitale')}" fill="none" stroke="#c9a45c" stroke-width="2" stroke-dasharray="7 5"/><path d="${pn}" fill="none" stroke="#3cc48f" stroke-width="3" stroke-linejoin="round"/>`;
+    s.forEach((x, i) => { if (x.anomalia && ok(x.nopat)) o += `<circle cx="${X(i)}" cy="${Y(x.nopat)}" r="5.5" fill="#1d2220" stroke="#3cc48f" stroke-width="2.5"><title>${x.anno}: anomalia non spiegata</title></circle>`; });
+    o += '</g>';
+    if (hov >= 0) {
+      const x = s[hov], hx = X(hov), bw = 170, bx = hx + bw + 16 > W ? hx - bw - 12 : hx + 12, rows = [['NOPAT', nf(x.nopat), '#3cc48f'], ['Capitale', nf(x.capitale), '#c9a45c'], ['ROIC', pc(x.roic), '#E9ECE6']];
+      o += `<line x1="${hx}" x2="${hx}" y1="${Tm}" y2="${H - B}" stroke="#ffffff66" stroke-dasharray="3 4"/>`;
+      if (ok(x.nopat)) o += `<circle cx="${hx}" cy="${Y(x.nopat)}" r="5" fill="#3cc48f"/>`; if (ok(x.capitale)) o += `<circle cx="${hx}" cy="${Y(x.capitale)}" r="5" fill="#c9a45c"/>`;
+      o += `<g transform="translate(${bx.toFixed(1)} ${Tm})"><rect width="${bw}" height="${x.anomalia ? 104 : 86}" rx="10" fill="#0f1513" stroke="#ffffff22"/><text x="12" y="20" style="fill:#E9ECE6;font-weight:600;font-size:13px">${x.anno}</text>${rows.map((q, k) => `<text x="12" y="${40 + k * 18}" style="fill:${q[2]};font-size:12px">${q[0]}</text><text x="${bw - 12}" y="${40 + k * 18}" text-anchor="end" style="fill:#E9ECE6;font-size:12px">${q[1]}</text>`).join('')}${x.anomalia ? `<text x="12" y="94" style="fill:#e9b36a;font-size:12px">anomalia non spiegata</text>` : ''}</g>`;
+    }
     svg.innerHTML = o;
+    if (sb) {
+      const g2 = geo(sb), rs = s.map(x => ok(x.roic) ? Math.min(x.roic, 3) : null), vv = rs.filter(ok), mxb = Math.max(...vv, .01), mnb = Math.min(0, ...vv), Hb = g2.H, T2 = 18, B2 = 4;
+      const Yb = v => T2 + (mxb - v) / (mxb - mnb) * (Hb - T2 - B2), bw2 = Math.max(6, (g2.W - L - Rm) / Math.max(1, n - 1) * .42);
+      let b = `<line x1="${L - bw2 / 2}" x2="${g2.W - Rm + bw2 / 2}" y1="${Yb(0)}" y2="${Yb(0)}" stroke="#ffffff26"/>`;
+      rs.forEach((v, i) => { if (!ok(v)) return; const y0 = Yb(0), y1 = Yb(v * prog), top = Math.min(y0, y1); b += `<rect x="${(g2.X(i) - bw2 / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw2.toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" rx="3" fill="${v < 0 ? '#e07a5f' : '#3cc48f'}" fill-opacity="${hov < 0 || hov === i ? .9 : .35}"/>`; if (g2.W > 520 || hov === i) b += `<text x="${g2.X(i)}" y="${(Math.min(top, y0) - 5).toFixed(1)}" text-anchor="middle" style="fill:#c9d2ce;font-size:11px">${pc(s[i].roic, 0)}</text>`; });
+      sb.innerHTML = b;
+    }
   };
-  const ro2 = new ResizeObserver(draw); ro2.observe(svg);
+  const pick = e => { const el = e.currentTarget, { W } = geo(el), x = e.clientX - el.getBoundingClientRect().left; hov = Math.max(0, Math.min(n - 1, Math.round((x - L) / (W - L - Rm) * (n - 1)))); draw(); };
+  [svg, sb].forEach(el => { if (!el) return; el.addEventListener('pointermove', pick); el.addEventListener('pointerdown', pick); el.addEventListener('pointerleave', () => { hov = -1; draw(); }); });
+  new ResizeObserver(draw).observe(svg);
+  if (!SK_STILL) { const t0 = performance.now(), st2 = now => { prog = Math.max(0, Math.min(1, (now - t0) / 1300)); prog = 1 - (1 - prog) ** 3; draw(); if (prog < 1) requestAnimationFrame(st2); }; requestAnimationFrame(st2); }
 }
 
 function after(r) {
   drawRoic(r);
+  const o = row(r); if (!o.fuori && ok(o.val) && o.val > 0) skTilt(o.prezzo, o.val);
+  const links = [...document.querySelectorAll('.sk-nav a[data-go]')];
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', 's-' + a.dataset.go === e.target.id)); }), { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('section[id^="s-"]').forEach(x => io2.observe(x));
   if (r.autopilota) {
-    gzFill(r);
+    gzShown = 0; gzFill(r);
     GZF.forEach(f => $('gz-' + f[0]).addEventListener('input', e => {
-      const v = parseFloat(String(e.target.value).replace(',', '.'));
-      if (!ok(v)) return;
+      const v = parseFloat(e.target.value); if (!ok(v)) return;
+      $('go-' + f[0]).textContent = gzFmt(f, v);
       (GZ[r.ticker] ||= {})[f[0]] = f[2] ? v / 100 : v;
       gzCalc(r);
     }));
