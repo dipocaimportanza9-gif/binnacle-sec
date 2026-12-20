@@ -320,44 +320,69 @@ html:has(.sk-nav){scroll-padding-top:150px}
 }
 @media(max-width:560px){.mp-figs .sk-d{flex-direction:row;align-items:center}.mp-ic{width:36px;height:36px}.mp-figs .sk-d b{font-size:24px}}
 .mp-chips select{width:auto!important;max-width:230px;flex:0 0 auto}
-/* ---------- il porto ---------- */
-.pt-sec{background:linear-gradient(180deg,var(--bg),#e4e6e1)}
-.pt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:20px}
-.pt-head .lead{max-width:62ch;margin:0}
-.pt-leg{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--soft)}
-.pt-leg span{display:flex;align-items:center;gap:8px}
-.pt-leg i{display:inline-block;width:18px;height:7px;border-radius:0 0 6px 6px}
-.pt-leg i.u{background:var(--ink)}.pt-leg i.o{background:#8b9793}
-.pt-leg i.s{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid #9aa7a2;background:none}
-.pt-leg i.s.b{border-left-width:8px;border-right-width:8px;border-bottom-width:16px;margin-left:-4px}
-.pt-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#d3e3de;min-height:360px;box-shadow:0 18px 40px -28px #12302a66}
-.pt-bg{position:absolute;inset:0;display:block}
-.pt-bg text{font-family:var(--f)}
-.pt-bg .dk{font:600 12px var(--f);fill:#fff7e6;letter-spacing:.08em;text-transform:uppercase}
-.pt-bg .zn{font:italic 400 17px var(--s);fill:#12302acc}
-.pt-bg .sc{font-size:11.5px;fill:#5c6964}
-.pt-b{position:absolute;transform:translate(-50%,-62%);background:none;border:0;padding:0;min-height:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--ink);transition:opacity .3s,filter .3s}
-.pt-b svg{width:48px;height:44px;transform:scale(var(--k));transform-origin:50% 90%;filter:drop-shadow(0 3px 2px #12302a26)}
-.pt-b b{font:600 11.5px/1 var(--f);margin-top:1px;padding:2px 5px;border-radius:6px;background:#ffffffb8}
-.pt-b.u b{background:#fff}
-.pt-b:hover b,.pt-b[aria-pressed] b,.pt-b:focus-visible b{background:var(--ink);color:#fff}
-.pt-b:focus-visible{outline:none}
-.pt-b.dim{opacity:.22;filter:grayscale(1)}
-.pt-card{position:absolute;left:0;top:0;width:240px;background:#1d2220;color:#e9ece6;border-radius:14px;padding:14px 16px;display:grid;gap:3px;font-size:13.5px;box-shadow:0 14px 30px -12px #0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
-.pt-card.on{opacity:1;pointer-events:auto}
-.pt-card small{color:#9aa7a2}.pt-card b{font:600 16px var(--h)}.pt-card strong{color:var(--mint)}
-.pt-card em{font:italic 16px var(--s);color:#f0b09f}.pt-card em.su{color:var(--mint)}
-.pt-card a{color:var(--mint);font-weight:600;text-decoration:none;margin-top:4px;min-height:32px;display:flex;align-items:center}
-@media(prefers-reduced-motion:no-preference){.pt-b svg{animation:ptbob 4s ease-in-out infinite;animation-delay:var(--d)}@keyframes ptbob{50%{transform:scale(var(--k)) translateY(-2.5px) rotate(-2deg)}}}
-@media(max-width:700px){.pt-head{align-items:flex-start}.pt-bg .zn{font-size:15px}}
+/* ---------- vetrina delle occasioni ---------- */
+.vt-sec{background:linear-gradient(180deg,var(--bg),var(--sea))}
+.vt-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:24px}
+.vt-head h2{margin:6px 0 0}
+.vt-head p{margin:0;max-width:52ch}
+.vt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vt-c{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.vt-c:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px #12302a88;border-color:#12302a55}
+.vt-c.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff;border-color:var(--ink);padding:26px 28px}
+.vt-t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.vt-t b{display:block;font:600 18px var(--h)}
+.vt-t div span{display:block;font-size:13.5px;color:var(--soft)}
+.vt-s{margin:-6px 0 0;font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.vt-d{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vt-d strong{font:400 clamp(44px,4.4vw,60px)/1 var(--s);color:var(--ok)}
+.vt-d span{font-size:13.5px;color:var(--soft)}
+.vt-bar{position:relative;height:10px;border-radius:9px;background:#2E7D5B33}
+.vt-bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--ok)}
+.vt-pv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--soft)}
+.vt-pv b{color:var(--ink);font-weight:600}
+.vt-c dl{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.vt-c dt{font-size:12px;color:var(--soft)}
+.vt-c dd{margin:2px 0 0;font-weight:600;display:flex;align-items:center;gap:8px}
+.vt-c dd small{font-weight:400;color:var(--soft)}
+.vt-c dd .sk-spark{width:56px;height:20px}
+.vt-c u{text-decoration:none;font-weight:600;font-size:14px;color:var(--mag);margin-top:auto}
+.vt-c.big .vt-t span,.vt-c.big .vt-s,.vt-c.big .vt-d span,.vt-c.big .vt-pv,.vt-c.big dt,.vt-c.big dd small{color:#b9c8c2}
+.vt-c.big .vt-pv b{color:#fff}
+.vt-c.big .vt-d strong{color:var(--mint);font-size:clamp(64px,8vw,112px)}
+.vt-c.big .vt-bar{height:14px;background:#3cc48f33}.vt-c.big .vt-bar i{background:var(--mint)}
+.vt-c.big dl{border-color:#ffffff22}.vt-c.big .dark-ok{color:var(--mint)}
+.vt-c.big u{color:var(--mint)}
+.vt-c.big .vt-t b{font-size:24px}
+.vt-h3{margin:40px 0 14px;font-size:20px}.vt-h3 span{font:400 15px var(--f)}
+.vt-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.vt-k{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.vt-k:hover{border-color:#12302a55}
+.vt-k b{font:600 15px var(--h)}.vt-k div span{display:block;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-k strong{font:400 32px/1 var(--s);color:var(--bad)}
+.vt-k small{font-size:12px;color:var(--soft)}
+.vt-bar.o{height:7px;background:#B23A2A33}.vt-bar.o i{background:#B23A2A99}
+@media(max-width:1100px){.vt-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.vt-head{grid-template-columns:1fr}.vt-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.vt-grid{grid-template-columns:1fr}.vt-c.big{grid-column:auto;grid-row:auto}.vt-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}.vt-k{flex:0 0 62%;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.vt-c{transition:none}.vt-c:hover{transform:none}}
+.vt-x{display:grid;gap:10px;margin-top:6px}
+.vt-rb{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:20px}
+.vt-rb span{flex:1;position:relative;background:linear-gradient(180deg,var(--mint),#3cc48f55);border-radius:6px 6px 2px 2px}
+.vt-rb em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:500 11px var(--f);font-style:normal;color:#c9d6d1;padding-bottom:3px}
+.vt-rb small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:11px;color:#9aa7a2;padding-top:4px}
+.vt-cap{margin:16px 0 0;font-size:12.5px;color:#9aa7a2}
+.vt-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vt-st div{background:#ffffff0f;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px}
+.vt-st small{display:block;font-size:12px;color:#9aa7a2}.vt-st b{font:500 17px var(--h)}
+@media(max-width:600px){.vt-x{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
-  <a class="logo" href="#mappa" aria-label="Binnacle, torna all'inizio"><svg viewBox="0 0 64 64" aria-hidden="true"><text x="28" y="54" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="58" fill="#F4ECD6">B</text><path d="M50 4L51.8 11.2L59 13L51.8 14.8L50 22L48.2 14.8L41 13L48.2 11.2Z" fill="#F2D28B"/></svg><span class="wm">Binnacle</span></a>
+  <a class="logo" href="#mercato" aria-label="Binnacle, torna all'inizio"><svg viewBox="0 0 64 64" aria-hidden="true"><text x="28" y="54" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="58" fill="#F4ECD6">B</text><path d="M50 4L51.8 11.2L59 13L51.8 14.8L50 22L48.2 14.8L41 13L48.2 11.2Z" fill="#F2D28B"/></svg><span class="wm">Binnacle</span></a>
   <nav id="nav" aria-label="Sezioni">
-    <a href="#mappa" data-p="mappa">Mercato</a>
+    <a href="#mercato" data-p="mappa">Mercato</a>
     <a href="#metodo" data-p="metodo">Metodo</a>
     <a href="#diario" data-p="diario">Diario</a>
     <a href="#spese" data-p="spese">Spese<span class="tag">presto</span></a>
@@ -439,7 +464,7 @@ function boot() {
 
 function route() {
   const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
-  if (!h || h === 'mappa') return ['mappa'];
+  if (!h || h === 'mappa' || h === 'mercato') return ['mappa'];
   if (['metodo', 'diario', 'spese'].includes(h)) return [h];
   const t = h.toUpperCase();
   if (R[t]) return ['scheda', t];
@@ -453,7 +478,7 @@ function render() {
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
   else if (p === 'metodo') { m.innerHTML = metodo(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'spese') { m.innerHTML = presto(p); document.title = 'Binnacle'; }
-  else { m.innerHTML = mappa(); drawMap(); lista(); document.title = 'Binnacle'; }
+  else { m.innerHTML = mappa(); lista(); document.title = 'Binnacle'; }
   window.scrollTo(0, 0);
 }
 
@@ -488,7 +513,6 @@ function lista() {
   $('cnt').textContent = `${rs.length} aziende mostrate. Valore = Autopilota (flussi di cassa a 10 anni). Barra verde: il prezzo è sotto il valore. Rendimento atteso in verde se supera il costo del capitale.`;
   document.querySelectorAll('#tab th').forEach(th => th.dataset.s === k ? th.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'));
   store.set('binnacle-lista', st);
-  ptDim();
 }
 
 /* ---------- HOME: la nebbia e la lente ---------- */
@@ -515,14 +539,7 @@ function mappa() {
     ${fig(sotto.length, 'con il prezzo sotto il valore', '<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6 M20 9v5h-5"/></svg>', 1)}
   </div>
 </div></section>
-<section class="band pt-sec" id="nebbia"><div class="in">
-  <div class="pt-head"><div>
-    <p class="kick">Il porto</p>
-    <h2>Chi è al riparo, chi è al <em>largo</em></h2>
-    <p class="lead">Ogni barca è un’azienda valutata. Più è vicina alla banchina, meno costa rispetto al suo valore. Vela più grande, bilancio più affidabile. Tocca una barca per vederla.</p>
-  </div><div class="pt-leg"><span><i class="u"></i>in porto: prezzo sotto il valore</span><span><i class="o"></i>al largo: prezzo sopra il valore</span><span><i class="s"></i><i class="s b"></i>affidabilità bassa → alta</span></div></div>
-  <div class="pt-box" id="porto"><svg class="pt-bg" id="ptbg" aria-hidden="true"></svg><div id="ptsea" role="list" aria-label="Aziende nel porto, ordinate da chi costa meno rispetto al valore"></div><div class="pt-card" id="ptc" role="status" aria-live="polite"></div></div>
-</div></section>
+${vetrina(pts)}
 <section class="band" id="s-lista"><div class="in">
   <h2>Le <em>aziende</em></h2>
   <div class="mp-tools">
@@ -540,70 +557,28 @@ function mappa() {
 </div></section>`;
 }
 
-const PT = { lo: Math.log(.35), hi: Math.log(3) };
-const ptF = pv => (Math.log(Math.min(Math.max(pv, .35), 3)) - PT.lo) / (PT.hi - PT.lo);
-const ptBoat = (u, c) => `<svg viewBox="0 0 48 44" aria-hidden="true"><path d="M23 4v28" stroke="#3a4a46" stroke-width="1.6"/><path d="M24.5 5 40 30H24.5Z" fill="${u ? '#fff' : '#eef1ef'}" stroke="#12302a22"/><path d="M21.5 9 9 30h12.5Z" fill="${u ? '#e3f1ea' : '#e2e6e4'}" stroke="#12302a22"/><path d="M23 4h8l-2 2 2 2h-8" fill="${c}"/><path d="M4 32h40l-6 8H10Z" fill="${u ? '#12302a' : '#8b9793'}"/><path d="M6 33.5h36" stroke="#fff" stroke-opacity=".35"/></svg>`;
-function drawMap() {
-  const box = $('porto'); if (!box) return;
-  const pts = nbPts().sort((a, b) => a.pv - b.pv), sea = $('ptsea'), bg = $('ptbg'), card = $('ptc');
-  const hs = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) / 997 - .5;
-  let sel = null, lastW = 0, geo = [];
-  sea.innerHTML = pts.map((r, i) => `<button class="pt-b${r.pv < 1 ? ' u' : ''}" role="listitem" data-t="${E(r.tk)}" data-set="${E(r.set)}" style="--k:${(.62 + Math.min(r.p, 10) / 10 * .55).toFixed(2)};--d:-${(i * .37 % 4).toFixed(2)}s" aria-label="${E(r.tk)}, ${E(r.nm)}: prezzo/valore ${nf(r.pv, 2)}, affidabilità ${r.p}/10">${ptBoat(r.pv < 1, r.pv < 1 ? '#2E7D5B' : '#B23A2A')}<b>${E(r.tk)}</b></button>`).join('');
-  const btns = [...sea.children];
-  const show = (i, keep) => {
-    if (i == null) { card.classList.remove('on'); btns.forEach(b => b.removeAttribute('aria-pressed')); sel = null; return; }
-    const r = pts[i], g = geo[i]; if (keep) sel = i;
-    btns.forEach((b, k) => b.toggleAttribute('aria-pressed', k === i));
-    card.innerHTML = `<small>${E(r.tk)} · affidabilità ${r.p}/10</small><b>${E(r.nm)}</b><span>ROIC 10 anni <strong>${pc(r.roic, 0)}</strong></span><span>Prezzo ${usd(r.prezzo)} · valore ${usd(r.val)}</span><em class="${r.pv < 1 ? 'su' : ''}">${r.pv < 1 ? `Costa il ${pc(1 - r.pv, 0)} meno del suo valore` : `Costa il ${pc(r.pv - 1, 0)} più del suo valore`}</em><a href="#${E(r.tk.toLowerCase())}">Apri la scheda →</a>`;
-    card.classList.add('on');
-    const W = box.clientWidth, H = box.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
-    const x = Math.min(Math.max(g.x - cw / 2, 8), W - cw - 8), y = g.y + 36 + ch < H ? g.y + 34 : g.y - 40 - ch;
-    card.style.transform = `translate(${x.toFixed(0)}px,${Math.max(8, y).toFixed(0)}px)`;
-  };
-  const draw = () => {
-    const W = box.clientWidth; if (!W || W === lastW) return; lastW = W;
-    const V = W < 700, D = V ? 58 : 84, lane = V ? 60 : 64, gap = V ? 50 : 66;
-    let len = V ? 560 : W, lanes, rows, pos;
-    for (; ;) {
-      const a0 = D + (V ? 52 : 60), a1 = len - (V ? 40 : 70);
-      pos = pts.map(r => a0 + ptF(r.pv) * (a1 - a0)); rows = []; const ends = [];
-      pos.forEach((p, i) => { let k = ends.findIndex(e => e <= p - gap); if (k < 0) { k = ends.length; ends.push(0); } ends[k] = p; rows[i] = k; });
-      lanes = ends.length;
-      if (!V || lanes * lane <= W - 40 || len > 2400) break; len += 60;
-    }
-    const cross = V ? W : Math.max(380, lanes * lane + 110), H = V ? len : cross;
-    box.style.height = H + 'px';
-    const c0 = V ? (W - 34 - lanes * lane) / 2 : (cross - 26 - lanes * lane) / 2 + 10;
-    geo = pts.map((r, i) => { const k = rows[i], vk = (lanes - 1) / 2 + (k % 2 ? (k + 1) / 2 : -k / 2) * (lanes % 2 ? 1 : 1), c = c0 + (Math.min(Math.max(Math.round(vk - .01), 0), lanes - 1) + .5) * lane + hs(r.tk) * 14, a = pos[i]; return V ? { x: c, y: a } : { x: a, y: c }; });
-    btns.forEach((b, i) => { b.style.left = geo[i].x + 'px'; b.style.top = geo[i].y + 'px'; });
-    // fondale
-    const A = f => (V ? D + 52 : D + 60) + f * ((V ? len - 40 : len - 70) - (V ? D + 52 : D + 60)), m1 = A(ptF(1));
-    const P = (a, c) => V ? `${c.toFixed(1)} ${a.toFixed(1)}` : `${a.toFixed(1)} ${c.toFixed(1)}`;
-    let s = `<defs><linearGradient id="ptw" x1="0" y1="0" x2="${V ? 0 : 1}" y2="${V ? 1 : 0}"><stop offset="0" stop-color="#dfeae6"/><stop offset="${(m1 / (V ? H : W)).toFixed(3)}" stop-color="#d3e3de"/><stop offset="1" stop-color="#b9d0cb"/></linearGradient><pattern id="ptp" width="${V ? 10 : 14}" height="${V ? 14 : 10}" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b89a6a"/><path d="${V ? 'M0 13.5h10' : 'M13.5 0v10'}" stroke="#8f7348" stroke-width="1"/></pattern></defs>`;
-    s += `<rect width="${W}" height="${H}" fill="url(#ptw)"/>`;
-    for (let k = 0; k < 14; k++) { const c = (k + .5) / 14 * (V ? W : H), a = 30 + ((k * 137) % 200); let d = ''; for (let t = a + D; t < (V ? H : W) - 20; t += 46 + (k % 3) * 9) d += `M${P(t, c)}q${V ? '3 5 0 10' : '5 -3 10 0'}`; s += `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`; }
-    s += `<rect x="0" y="0" width="${V ? W : D}" height="${V ? D : H}" fill="url(#ptp)"/><rect x="${V ? 0 : D - 5}" y="${V ? D - 5 : 0}" width="${V ? W : 5}" height="${V ? 5 : H}" fill="#7a5f38"/>`;
-    for (let k = 0; k < lanes + 1; k++) { const c = c0 + k * lane; if (c > 6 && c < (V ? W : H) - 6) s += `<circle cx="${V ? c : D - 14}" cy="${V ? D - 14 : c}" r="5" fill="#3a3530"/><circle cx="${V ? c : D - 14}" cy="${V ? D - 14 : c}" r="2.4" fill="#6b625a"/>`; }
-    s += `<text class="dk" x="${V ? 14 : D / 2}" y="${V ? D / 2 + 5 : 30}" ${V ? '' : 'text-anchor="middle"'}>Banchina</text>`;
-    const mouth = V ? [W * .38, W * .62] : [H * .4, H * .6], cl = V ? W : H;
-    s += `<path d="M${P(m1, 0)}L${P(m1, mouth[0])}M${P(m1, mouth[1])}L${P(m1, cl)}" stroke="#8d9a96" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 13"/>`;
-    s += `<path d="M${P(m1, 0)}L${P(m1, mouth[0])}M${P(m1, mouth[1])}L${P(m1, cl)}" stroke="#aab4b0" stroke-width="4" stroke-opacity=".7"/>`;
-    const lx = V ? mouth[0] : m1, ly = V ? m1 : mouth[0];
-    s += `<g transform="translate(${(V ? 14 : m1).toFixed(1)} ${(V ? m1 - 4 : H - 34).toFixed(1)})"><path d="M-5 0 -3.5 -22h7L5 0Z" fill="#f4f1ea" stroke="#12302a55"/><path d="M-4.2 -8h8.4M-3.8 -15h7.6" stroke="#B23A2A" stroke-width="3"/><rect x="-4" y="-27" width="8" height="5" fill="#E9C46A"/><path d="M-5 -27h10l-5 -5Z" fill="#12302a"/></g>`;
-    [.5, .75, 1, 1.5, 2, 3].forEach(v => { const a = A(ptF(v)); s += V ? `<text class="sc" x="${W - 6}" y="${a + 4}" text-anchor="end">${nf(v, v % 1 ? 2 : 0).replace(/,?0+$/, '')}×</text>` : `<text class="sc" x="${a}" y="${H - 10}" text-anchor="middle">${String(v).replace('.', ',')}×</text><path d="M${a} ${H - 26}v6" stroke="#5c6964"/>`; });
-    s += V ? `<text class="zn" x="10" y="${D + 24}">In porto</text><text class="zn" x="10" y="${m1 + 34}">Al largo</text>` : `<text class="zn" x="${D + 16}" y="26">In porto · costa meno del suo valore</text><text class="zn" x="${m1 + 16}" y="26">Al largo · costa più del suo valore</text><text class="sc" x="${W - 12}" y="${H - 30}" text-anchor="end">prezzo/valore</text>`;
-    bg.setAttribute('viewBox', `0 0 ${W} ${H}`); bg.setAttribute('width', W); bg.setAttribute('height', H); bg.innerHTML = s;
-    if (sel != null) show(sel, 1);
-  };
-  sea.addEventListener('click', e => { const b = e.target.closest('.pt-b'); if (!b) return; const i = btns.indexOf(b); sel === i ? show(null) : show(i, 1); e.stopPropagation(); });
-  sea.addEventListener('pointerover', e => { const b = e.target.closest('.pt-b'); if (b && e.pointerType === 'mouse') show(btns.indexOf(b)); });
-  sea.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.('.pt-b,.pt-card')) sel != null ? show(sel, 1) : show(null); });
-  sea.addEventListener('focusin', e => { const b = e.target.closest('.pt-b'); if (b) show(btns.indexOf(b)); });
-  box.addEventListener('click', e => { if (!e.target.closest('.pt-card,.pt-b')) show(null); });
-  new ResizeObserver(draw).observe(box); draw();
-  ptDim();
+function vetrina(pts) {
+  const R0 = R, sotto = pts.filter(r => r.pv < 1).sort((a, b) => a.pv - b.pv), care = pts.filter(r => r.pv > 1).sort((a, b) => b.pv - a.pv).slice(0, 6);
+  const short = s => nome(s).replace(/^Services-/, '').replace(/\s*\(.*\)$/, '').replace(/,? Etc\.?$/, '');
+  const card = (r, i) => `<a class="vt-c${i === 0 ? ' big' : ''}" href="#${E(r.tk.toLowerCase())}">
+    <div class="vt-t"><div><b>${E(r.tk)}</b><span>${E(r.nm)}</span></div>${pill(r.p)}</div>
+    <p class="vt-s">${E(short(r.set))}</p>
+    <div class="vt-d"><strong>−${pc(1 - r.pv, 0)}</strong><span>rispetto al valore</span></div>
+    <div class="vt-bar" role="img" aria-label="Prezzo ${usd(r.prezzo)} contro valore ${usd(r.val)}"><i style="width:${(r.pv * 100).toFixed(1)}%"></i></div>
+    <div class="vt-pv"><span>Prezzo <b>${usd(r.prezzo)}</b></span><span>Valore <b>${usd(r.val)}</b></span></div>
+    <dl><div><dt>ROIC 10 anni</dt><dd>${skSpark(R0[r.tk])}${pc(r.roic, 0)}</dd></div><div><dt>Rendimento atteso</dt><dd class="${ok(r.irr) && r.irr >= r.wacc ? 'dark-ok' : 'dark-bad'}">${pc(r.irr)}<small> vs ${pc(r.wacc)}</small></dd></div></dl>
+    ${i === 0 ? vtBig(r, R0[r.tk]) : ''}<u>Apri la scheda →</u></a>`;
+  const vtBig = (r, x) => { const se = [...(x.serie || [])].reverse().filter(q => ok(q.roic)), mx = Math.max(...se.map(q => q.roic), .01), n = se.length;
+    return `<div class="vt-x"><div class="vt-rb" aria-hidden="true">${se.map(q => `<span style="height:${Math.max(4, q.roic / mx * 100).toFixed(0)}%"><em>${pc(q.roic, 0)}</em><small>${String(q.anno).slice(2)}</small></span>`).join('')}</div><p class="vt-cap">ROIC anno per anno, ultimi ${n} bilanci</p>
+    <div class="vt-st"><div><small>Valore Ancora</small><b>${usd(r.anc)}</b></div><div><small>Costo del capitale</small><b>${pc(r.wacc)}</b></div><div><small>Affidabilità</small><b>${liv(r.p)}</b></div></div></div>`; };
+  const cara = r => `<a class="vt-k" href="#${E(r.tk.toLowerCase())}"><div><b>${E(r.tk)}</b><span>${E(r.nm)}</span></div><strong>+${pc(r.pv - 1, 0)}</strong><div class="vt-bar o"><i style="width:${(100 / r.pv).toFixed(1)}%"></i></div><small>Valore ${usd(r.val)} · prezzo ${usd(r.prezzo)}</small></a>`;
+  return `<section class="band vt-sec" id="s-vetrina"><div class="in">
+  <div class="vt-head"><div><p class="kick">Le occasioni</p><h2>Costano meno di quanto <em>valgono</em></h2></div>
+  <p class="soft">Le aziende valutate con il prezzo di oggi sotto il valore Autopilota, dalla più scontata. Calcoli automatici sui 10-K: un punto di partenza da verificare, non un consiglio.</p></div>
+  ${sotto.length ? `<div class="vt-grid">${sotto.map(card).join('')}</div>` : '<p class="soft">Oggi nessuna azienda valutata costa meno del suo valore.</p>'}
+  ${care.length ? `<h3 class="vt-h3">Le più care <span class="soft">· quanto il prezzo supera il valore</span></h3><div class="vt-row">${care.map(cara).join('')}</div>` : ''}
+</div></section>`;
 }
-const ptDim = () => document.querySelectorAll('.pt-b').forEach(b => b.classList.toggle('dim', !!st.set && b.dataset.set !== st.set));
 
 /* ---------- SCHEDA ---------- */
 const SK_STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -619,7 +594,7 @@ function scheda(r) {
   const sub = fuori ? `${E(r.fuori_perimetro.join('; '))}. Il metodo non la valuta in automatico.` : !okv ? `${E(v.motivo || 'Dati insufficienti')}.` : `Prezzo di oggi ${usd(o.prezzo)}, valore Autopilota ${usd(o.val)}: calcolato solo dai bilanci 10-K.`;
   const secs = [['rend', 'Rendimenti'], ['pen', 'Punteggio'], ['scen', 'Scenari'], has && ['val', 'Valutazione'], has && ['mod', 'Modello'], ['segn', 'Segnali'], ['mot', 'Motore'], ['note', 'Note dai 10-K']].filter(Boolean);
   return `<section class="band sk-hero"><div class="in">
-  <div class="crumbs"><a href="#mappa">Mappa</a> › ${E(r.ticker)}</div>
+  <div class="crumbs"><a href="#mercato">Mercato</a> › ${E(r.ticker)}</div>
   <div class="sk-top"><div>
     <p class="kick">${E(r.ticker)} · ${E(r.settore)}</p>
     <div class="sk-name"><h1>${E(o.nm)}</h1><button class="star" data-w="${E(r.ticker)}" aria-pressed="${WL.includes(r.ticker)}" aria-label="Metti nella mia lista">★</button></div>
@@ -830,7 +805,7 @@ const BORDO = [
 function presto(p) {
   if (p === 'diario') return `<section class="band"><div class="in"><p class="kick">Diario di bordo</p><h1>Note di metodo e <em>tesi</em></h1><p class="lead">Cosa pensiamo delle aziende che studiamo, con i numeri della piattaforma accanto. Scriviamo solo ciò che abbiamo davvero analizzato.</p></div></section>
 <section class="band sea"><div class="in">${BORDO.map(e => `<details open><summary>${E(e.titolo)} <small class="soft">${E(e.data)}</small></summary><p>${E(e.testo)}</p></details>`).join('')}<p class="soft" style="margin-top:16px">Le tesi sulle singole aziende arriveranno qui.</p></div></section>`;
-  return `<section class="band" style="min-height:50vh"><div class="in"><p class="kick">Spese</p><h1>Un foglio per le <em>spese</em></h1><p class="lead">Le spese di casa accanto agli investimenti. Questa sezione è in preparazione.</p><p><a class="btn" href="#mappa">Torna al mercato</a></p></div></section>`;
+  return `<section class="band" style="min-height:50vh"><div class="in"><p class="kick">Spese</p><h1>Un foglio per le <em>spese</em></h1><p class="lead">Le spese di casa accanto agli investimenti. Questa sezione è in preparazione.</p><p><a class="btn" href="#mercato">Torna al mercato</a></p></div></section>`;
 }
 
 /* ---------- EVENTI ---------- */
@@ -860,7 +835,7 @@ function suggest() {
   const q = $('q').value.trim().toLowerCase(), b = $('sug');
   if (!q || !ROWS) { b.style.display = 'none'; return; }
   const m = ROWS.filter(r => r.tk.toLowerCase().startsWith(q) || r.nm.toLowerCase().includes(q)).slice(0, 8);
-  b.innerHTML = m.map(r => `<a href="#${E(r.tk.toLowerCase())}" role="option"><b>${E(r.tk)}</b> · ${E(r.nm)}</a>`).join('') || '<a href="#mappa">Nessuna azienda trovata</a>';
+  b.innerHTML = m.map(r => `<a href="#${E(r.tk.toLowerCase())}" role="option"><b>${E(r.tk)}</b> · ${E(r.nm)}</a>`).join('') || '<a href="#mercato">Nessuna azienda trovata</a>';
   b.style.display = 'block';
 }
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { const a = $('sug').querySelector('a'); if (a) location.hash = a.getAttribute('href').slice(1); } if (e.key === 'Escape') $('sug').style.display = 'none'; });
