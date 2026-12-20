@@ -650,47 +650,82 @@ const tomoMini = a => `<article class="ar mini po-mini ${PILASTRI[a.cat]?.[2] ||
 const crumbs = (sec, lab, tit) => `<section class="band mk-top"><div class="in"><div class="crumbs"><a href="#${sec}">${lab}</a> › ${tit}</div></div></section>`;
 // Metodo: "prima pagina" con i maestri. Fatti presi dalle schede dell'archivio delle fonti (lettere di Buffett, biografia di Damodaran, Greenwald, Klarman).
 const giornale = () => {
-  const testa = (n, sez) => `<div class="gz-h"><span>${sez}</span><h2>Il Giornale di Bordo</h2><span>Pagina ${n} di 5</span></div>`;
-  const pg = (n, sez, corpo, cls = '') => `<article class="gz-pg ${cls}" data-n="${n}" aria-roledescription="pagina" aria-label="Pagina ${n} di 5: ${sez}"${n > 1 ? ' hidden' : ''}>${testa(n, sez)}${corpo}<span class="gz-num">${n}</span></article>`;
+  const NP = 5, it = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const logo = `<svg class="gz-logo" viewBox="0 0 64 64" aria-hidden="true"><text x="28" y="54" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="58" style="font-size:58px" fill="currentColor">B</text><path d="M50 4L51.8 11.2L59 13L51.8 14.8L50 22L48.2 14.8L41 13L48.2 11.2Z" fill="#8a3e2e"/></svg>`;
+  const testa = (n, sez) => n === 1 ? `<div class="gz-mast"><div class="gz-ear">${logo}<span>Un supplemento di<br><b>Binnacle</b></span></div><h2>Il Giornale di Bordo</h2><div class="gz-ear r"><span>Anno I · N. 1<br>Edizione del metodo</span><b class="gz-pr">Copia omaggio</b></div></div>
+    <div class="gz-date"><span>${it(D.aggiornato)}</span><span>I maestri da cui impariamo</span><span>Bilanci SEC al ${E((D.aggiornato || '').split('-').reverse().join('/'))}</span></div>`
+    : `<div class="gz-run"><span>${logo}Il Giornale di Bordo</span><span>${sez}</span><span>Pagina ${n}</span></div>`;
+  const fig = (k, cap) => `<figure class="gz-fig">${IL.svg(k)}<figcaption>${cap}</figcaption></figure>`;
+  const pg = (n, sez, corpo) => `<article class="gz-pg" data-n="${n}" aria-label="Pagina ${n} di ${NP}: ${sez}"${n > 1 ? ' hidden' : ''}><div class="gz-grana"></div>${testa(n, sez)}${corpo}<span class="gz-num">— ${n} —</span><i class="gz-ombra"></i></article>`;
+  // grafico 1: un dollaro del 1965 (raccolta delle lettere: +586.817% e +7.433% fra 1965 e 2012)
+  const g1 = `<svg class="gz-ch" viewBox="0 0 300 120" role="img" aria-label="Un dollaro del 1965 nel 2012: 5.869 dollari in Berkshire, 75 nell'S&P 500"><text x="0" y="14" class="t">1 dollaro del 1965, nel 2012</text>
+    <text x="0" y="46" class="l">Berkshire</text><rect x="78" y="34" width="212" height="18" class="b1"/><text x="284" y="47" class="v vi" text-anchor="end">5.869 $</text>
+    <text x="0" y="82" class="l">S&amp;P 500</text><rect x="78" y="70" width="${(212 * 75 / 5869).toFixed(1)}" height="18" class="b2"/><text x="${(84 + 212 * 75 / 5869).toFixed(1)}" y="83" class="v">75 $</text>
+    <text x="0" y="112" class="s">Valore contabile per azione e indice con dividendi</text></svg>`;
+  // grafico 2: ROIC contabile e con R&S e marketing (dati del motore)
+  const tk2 = ['ADBE', 'MSFT', 'GOOGL', 'META', 'CRM'].filter(t => R[t]?.scenari), sc = (t, n) => R[t].scenari.find(x => x.nome === n)?.roic10;
+  const mx2 = Math.max(...tk2.flatMap(t => [sc(t, 'Classico (contabile)'), sc(t, 'Con R&S e marketing')]).filter(ok), .1), X2 = v => 52 + Math.min(v, mx2) / mx2 * 160;
+  const g2 = `<svg class="gz-ch" viewBox="0 0 300 ${38 + tk2.length * 24}" role="img" aria-label="ROIC contabile e con R&S e marketing"><text x="0" y="14" class="t">ROIC 10 anni: ● contabile ○ con R&amp;S</text>
+    ${tk2.map((t, i) => { const a = sc(t, 'Classico (contabile)'), b = sc(t, 'Con R&S e marketing'), y = 36 + i * 24; return ok(a) && ok(b) ? `<text x="0" y="${y + 4}" class="l">${t}</text><line x1="${X2(a)}" x2="${X2(b)}" y1="${y}" y2="${y}" class="k"/><circle cx="${X2(a)}" cy="${y}" r="5" class="d1"/><circle cx="${X2(b)}" cy="${y}" r="5" class="d2"/><text x="300" y="${y + 4}" class="v" text-anchor="end">${pc(a, 0)} → ${pc(b, 0)}</text>` : ''; }).join('')}</svg>`;
+  // grafico 3: schema dei tre valori di Greenwald
+  const g3 = `<svg class="gz-ch" viewBox="0 0 300 118" role="img" aria-label="Schema dei tre valori"><text x="0" y="14" class="t">Tre valori, dal più sicuro al più incerto</text>
+    <rect x="0" y="52" width="90" height="48" class="b2"/><rect x="100" y="24" width="90" height="76" class="b1"/><rect x="200" y="40" width="90" height="60" class="b3"/>
+    <text x="45" y="114" class="l" text-anchor="middle">Attivi</text><text x="145" y="114" class="l" text-anchor="middle">Utili sostenibili</text><text x="245" y="114" class="l" text-anchor="middle">Crescita</text></svg>`;
+  // grafico 4: prezzo/valore delle aziende valutate, zona di sconto di un terzo
+  const pv = ROWS.filter(r => ok(r.pv) && r.pv > 0).map(r => r.pv), X4 = v => 10 + Math.min(v, 2.5) / 2.5 * 280, sc3 = pv.filter(v => v <= 2 / 3).length;
+  const g4 = `<svg class="gz-ch" viewBox="0 0 300 112" role="img" aria-label="${sc3} aziende su ${pv.length} con uno sconto di almeno un terzo"><text x="0" y="14" class="t">Prezzo/valore delle ${pv.length} aziende valutate</text>
+    <rect x="10" y="24" width="${X4(2 / 3) - 10}" height="56" class="zona"/><line x1="${X4(1)}" x2="${X4(1)}" y1="22" y2="84" class="k"/>
+    ${pv.map((v, i) => `<circle cx="${X4(v).toFixed(1)}" cy="${34 + (i * 37 % 40)}" r="3.4" class="${v <= 2 / 3 ? 'd1' : 'd3'}"/>`).join('')}
+    <text x="14" y="96" class="s">sconto di un terzo: ${sc3}</text><text x="${X4(1) + 4}" y="96" class="s">prezzo = valore</text><text x="290" y="96" class="s" text-anchor="end">2,5×</text></svg>`;
+  const occ = ROWS.filter(r => ok(r.pv) && r.pv < 1).length, pub = ARTICOLI.filter(a => a.sez === 'diario' && a.stato === 'pubblicato').length;
   const pagine = [
-    pg(1, 'Prima pagina', `${IL.svg('lettera')}<p class="gz-k">Omaha · Berkshire Hathaway</p>
-      <h3 class="gz-t1">Warren Buffett: 48 lettere per imparare a possedere un’azienda</h3>
-      <div class="gz-col"><p>Prese il controllo di Berkshire Hathaway nell’aprile del 1965, quando un’azione valeva circa 18 dollari. Allievo di Benjamin Graham, ogni anno ha spiegato ai soci come ragiona, in lettere che abbiamo letto e riassunto una per una, dal 1965 al 2012.</p>
-      <p>In quei 48 anni il valore contabile per azione di Berkshire è cresciuto del 19,7% l’anno, contro il 9,4% dell’indice S&amp;P 500 con i dividendi.</p></div>
-      <p class="gz-imp"><b>Cosa impariamo.</b> Contano gli utili del proprietario, non quelli di bilancio (lettera del 1986). Il mercato è un socio lunatico da sfruttare, non da seguire (1987). Le aziende migliori hanno un franchise che i concorrenti non possono copiare (1991).</p>
-      <p class="gz-ln"><a href="#metodo/owner">Utili del proprietario →</a><a href="#metodo/margine">Margine di sicurezza →</a><a href="#metodo/f-buffett">La fonte →</a></p>`, 'gz-p1'),
-    pg(2, 'Valutazione', `${IL.svg('bilancia')}<p class="gz-k">New York · NYU Stern</p>
-      <h3 class="gz-t1">Aswath Damodaran, «il decano della valutazione»</h3>
-      <div class="gz-col"><p>Professore di finanza alla Stern School della New York University, dove insegna finanza aziendale e valutazione: lo chiamano «the Dean of Valuation».</p><p>Pubblica ogni anno, gratis, i dati di settore che usiamo anche noi per il costo del capitale.</p></div>
-      <p class="gz-imp"><b>Cosa impariamo.</b> Il modello a 10 anni del nostro Modello regolabile; ricerca e sviluppo da trattare come investimento, non come costo; il costo del capitale dalle tabelle di settore.</p>
-      <p class="gz-ln"><a href="#metodo/ginzu">Il modello a 10 anni →</a><a href="#metodo/rd">R&amp;S →</a><a href="#metodo/costo">Costo del capitale →</a></p>`),
+    pg(1, 'Prima pagina', `<div class="gz-l1">
+      <div class="gz-lead"><p class="gz-k">Omaha · Berkshire Hathaway</p>
+        <h3 class="gz-t1">Buffett, 48 lettere per imparare a possedere un’azienda</h3>
+        <p class="gz-deck">Dal 1965 al 2012 il socio di maggioranza di Berkshire ha spiegato ogni anno come ragiona. Le abbiamo lette tutte.</p>
+        <div class="gz-col">${fig('lettera', 'Fig. 1 — Le lettere agli azionisti, dal 1965')}<p>Prese il controllo di Berkshire Hathaway nell’aprile del 1965, quando un’azione valeva circa 18 dollari. Allievo di Benjamin Graham, ogni anno ha raccontato ai soci gli affari dell’anno e il suo modo di pensare, in lettere che abbiamo letto e riassunto una per una.</p>
+        <p>In quei 48 anni il valore contabile per azione di Berkshire è cresciuto del 19,7% l’anno, contro il 9,4% dell’indice S&amp;P 500 con i dividendi.</p>
+        <p class="gz-imp"><b>Cosa impariamo.</b> Contano gli utili del proprietario, non quelli di bilancio (lettera del 1986). Il mercato è un socio lunatico da sfruttare, non da seguire (1987). Le aziende migliori hanno un franchise che i concorrenti non possono copiare (1991).</p></div>
+        <p class="gz-ln"><a href="#metodo/owner">Utili del proprietario →</a><a href="#metodo/margine">Margine di sicurezza →</a><a href="#metodo/f-buffett">La fonte →</a></p></div>
+      <aside class="gz-side">${g1}<div class="gz-box"><p class="gz-bt">Dal ponte di Binnacle</p><ul>
+        <li><b>${ROWS.length}</b> aziende lette dai bilanci 10-K</li><li><b>${occ}</b> costano meno del loro valore · <a href="#occasioni">le occasioni</a></li><li><b>${pub}</b> ${pub === 1 ? 'volume scritto' : 'volumi scritti'} nel <a href="#diario">portolano</a></li></ul></div>
+        <p class="gz-teas">All’interno: Damodaran, il decano della valutazione, p. 2 · Greenwald e Klarman, p. 3 · Gli altri maestri, p. 4</p></aside></div>`),
+    pg(2, 'Valutazione', `<p class="gz-k">New York · NYU Stern</p><h3 class="gz-t1 w">Damodaran, «il decano della valutazione»</h3>
+      <p class="gz-deck">Insegna finanza aziendale e valutazione alla Stern School della New York University. Da lui viene il motore che fa i conti di Binnacle.</p>
+      <div class="gz-l2"><div class="gz-col">${fig('bilancia', 'Fig. 2 — Prezzo e valore, i due piatti')}<p>Professore di finanza alla Stern School, lo chiamano «the Dean of Valuation». Ogni anno pubblica, gratis, le tabelle di settore con cui si calcola il costo del capitale: le usiamo anche noi.</p>
+        <p>Il suo modello a dieci anni è il cuore del nostro Modello regolabile. E da lui prendiamo un’idea che cambia i conti: ricerca e sviluppo non sono un costo dell’anno, ma un investimento che dura.</p>
+        <p class="gz-imp"><b>Cosa impariamo.</b> Il modello a 10 anni; la R&amp;S da capitalizzare; il costo del capitale dalle tabelle di settore.</p></div>
+        <aside class="gz-side">${g2}<p class="gz-cap">Con la R&amp;S e il marketing trattati come investimento il capitale cresce e il ROIC scende: numeri meno lusinghieri, ma più onesti. Dati del motore di Binnacle.</p>
+        <p class="gz-ln"><a href="#metodo/ginzu">Il modello →</a><a href="#metodo/rd">R&amp;S →</a><a href="#metodo/costo">Costo del capitale →</a></p></aside></div>
+      <div class="gz-brevi"><p class="gz-bt">Dal portolano · i volumi</p><div>${ARTICOLI.filter(a => a.sez === 'diario').slice(0, 4).map(a => `<a href="#diario/${a.id}"><span class="gz-k">${a.cat}${a.stato !== 'pubblicato' ? ' · in rilegatura' : ''}</span><b>${a.t}</b><span>${a.b}</span></a>`).join('')}</div></div>`),
     pg(3, 'Prudenza', `<div class="gz-2">
-      <div>${IL.svg('fossato')}<p class="gz-k">Columbia Business School</p><h3>Bruce Greenwald: il valore che non dipende dalla crescita</h3>
-        <p>Tre valori, dal più sicuro al più incerto: quello degli attivi, quello degli utili sostenibili di oggi, quello della crescita. E la crescita crea valore solo dentro un vantaggio competitivo protetto da barriere.</p>
-        <p class="gz-ln"><a href="#metodo/epv">Ancora →</a><a href="#metodo/fossato">Il fossato →</a></p></div>
-      <div>${IL.svg('lente')}<p class="gz-k">Margin of Safety, 1991</p><h3>Seth Klarman: comprare con uno sconto, sempre</h3>
-        <p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
-        <p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a></p></div></div>`),
-    pg(4, 'Gli altri maestri', `<p class="gz-sh">Sei autori che leggiamo e citiamo, con il loro libro di riferimento</p>
+      <div><p class="gz-k">Columbia Business School</p><h3>Greenwald: il valore che non dipende dalla crescita</h3>
+        ${g3}<p>Tre valori, dal più sicuro al più incerto: quello degli attivi, quello degli utili sostenibili di oggi, quello della crescita. E la crescita crea valore solo dentro un vantaggio competitivo protetto da barriere.</p>
+        <p class="gz-cap">Schema, non in scala.</p><p class="gz-ln"><a href="#metodo/epv">Ancora →</a><a href="#metodo/fossato">Il fossato →</a></p></div>
+      <div><p class="gz-k">Margin of Safety, 1991</p><h3>Klarman: comprare con uno sconto, sempre</h3>
+        ${g4}<p>Ogni valutazione sbaglia un po’: il margine di sicurezza protegge dagli errori. Il rischio vero non è che il prezzo oscilli, ma perdere il capitale per sempre.</p>
+        <p class="gz-cap">Ogni punto è un’azienda valutata da Binnacle; a sinistra, in rosso, quelle con uno sconto di almeno un terzo.</p><p class="gz-ln"><a href="#metodo/margine">Margine di sicurezza →</a><a href="#occasioni">Le occasioni →</a></p></div></div>
+      <div class="gz-brevi"><p class="gz-bt">Dal porto · in breve</p><div>${ARTICOLI.filter(a => a.sez === 'notizie').slice(0, 4).map(a => `<a href="#notizie/${a.id}"><span class="gz-k">${a.cat}${a.stato !== 'pubblicato' ? ' · in preparazione' : ''}</span><b>${a.t}</b><span>${a.b}</span></a>`).join('')}</div></div>`),
+    pg(4, 'Gli altri maestri', `<h3 class="gz-t1 w">Gli altri maestri</h3><p class="gz-deck">Sei autori che leggiamo e citiamo, con il loro libro di riferimento.</p>
       <div class="gz-m2">${[['Michael Porter', 'Competitive Strategy · Competitive Advantage', 'Harvard Business School'], ['Robert Hagstrom', 'The Warren Buffett Way · The Warren Buffett Portfolio', ''], ['Terry Smith', 'Investing for Growth', ''],
-        ['Philip Fisher', 'Common Stocks and Uncommon Profits', ''], ['Charlie Munger', 'Poor Charlie’s Almanack', ''], ['Joel Greenblatt', 'The Little Book That Still Beats the Market', '']].map(m => `<div><b>${m[0]}</b><i>${m[1]}</i>${m[2] ? `<small>${m[2]}</small>` : ''}</div>`).join('')}</div>`),
-    pg(5, 'Sullo scaffale', `<p class="gz-sh">Le altre letture, raggruppate</p>
-      <p class="gz-m3"><span><b>Damodaran</b> Investment Valuation · The Corporate Life Cycle · The Dark Side of Valuation · Narrative and Numbers · Applied Corporate Finance · Working capital in valuation</span><span><b>Greenwald</b> Competition Demystified (con Kahn) · The Curse of the Mogul (con Knee e Seave) · interviste del 2014, 2020 e 2022</span><span><b>Buffett su Fortune</b> How Inflation Swindles the Equity Investor (1977) · Mr. Buffett on the Stock Market (1999) · Why stocks beat gold and bonds</span><span><b>Contabilità e circolante</b> Accounting All-in-One e Financial Accounting For Dummies · tre studi sul capitale circolante (2018–2019)</span></p>
-      <p class="gz-f">Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>.</p>`)];
-  const sez = ['Buffett', 'Damodaran', 'Greenwald e Klarman', 'Gli altri maestri', 'Lo scaffale'];
+        ['Philip Fisher', 'Common Stocks and Uncommon Profits', ''], ['Charlie Munger', 'Poor Charlie’s Almanack', ''], ['Joel Greenblatt', 'The Little Book That Still Beats the Market', '']].map(m => `<div><span class="gz-in">${m[0].split(' ').map(x => x[0]).join('')}</span><b>${m[0]}</b><i>${m[1]}</i>${m[2] ? `<small>${m[2]}</small>` : ''}</div>`).join('')}</div>`),
+    pg(5, 'Lo scaffale', `<h3 class="gz-t1 w">Lo scaffale di bordo</h3><p class="gz-deck">Le altre letture, raggruppate per autore e per tema.</p>
+      <div class="gz-m3">${[['Damodaran', 'Investment Valuation · The Corporate Life Cycle · The Dark Side of Valuation · Narrative and Numbers · Applied Corporate Finance · Working capital in valuation'], ['Greenwald', 'Competition Demystified (con Kahn) · The Curse of the Mogul (con Knee e Seave) · interviste del 2014, 2020 e 2022'], ['Buffett su Fortune', 'How Inflation Swindles the Equity Investor (1977) · Mr. Buffett on the Stock Market (1999) · Why stocks beat gold and bonds'], ['Contabilità e circolante', 'Accounting All-in-One e Financial Accounting For Dummies · tre studi sul capitale circolante (2018–2019)']].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+      <div class="gz-colo">${logo}<p><b>Il Giornale di Bordo</b> è un supplemento di Binnacle. Una pagina nostra, non un giornale vero: riassunti e parafrasi dai libri e dalle lettere elencati nelle <a href="#metodo/fonti">fonti</a>; i grafici usano i dati del motore. Non è consulenza finanziaria.</p></div>`)];
+  const sez = ['Prima pagina', 'Damodaran', 'Greenwald e Klarman', 'Gli altri maestri', 'Lo scaffale'];
   return `<section class="band gz-w"><div class="in">
-  <div class="gz-book" id="gzb" data-p="1" tabindex="0" aria-label="Il Giornale di Bordo, da sfogliare">${pagine.join('')}</div>
+  <div class="gz-book" id="gzb" data-p="1" tabindex="0" aria-label="Il Giornale di Bordo, da sfogliare: frecce o trascinamento">${pagine.join('')}</div>
   <div class="gz-nav"><button class="gz-b" data-gz="-1" aria-label="Pagina precedente" disabled>‹</button>
     <div class="gz-dots">${sez.map((x, i) => `<button data-gzp="${i + 1}" aria-current="${i === 0}"><i></i><span>${x}</span></button>`).join('')}</div>
     <button class="gz-b" data-gz="1" aria-label="Pagina successiva">›</button></div>
 </div></section>`;
 };
 function gzVai(n) {
-  const b = $('gzb'); if (!b) return; const ps = [...b.querySelectorAll('.gz-pg')], cur = +b.dataset.p; n = Math.max(1, Math.min(ps.length, n)); if (n === cur) return;
-  const da = ps[cur - 1], a = ps[n - 1], av = n > cur, rid = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  b.dataset.p = n; a.hidden = false; a.classList.remove('esce', 'esce-r'); a.classList.add(av ? 'entra' : 'entra-r');
-  da.classList.add(av ? 'esce' : 'esce-r');
-  setTimeout(() => { da.hidden = true; da.classList.remove('esce', 'esce-r'); a.classList.remove('entra', 'entra-r'); }, rid ? 0 : 620);
+  const b = $('gzb'); if (!b || b.dataset.busy) return; const ps = [...b.querySelectorAll('.gz-pg')], cur = +b.dataset.p; n = Math.max(1, Math.min(ps.length, n)); if (n === cur) return;
+  const da = ps[cur - 1], a = ps[n - 1], av = n > cur, t = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
+  b.dataset.p = n; b.dataset.busy = 1; a.hidden = false;
+  if (av) { da.classList.add('gira'); a.classList.add('sotto'); } else { a.classList.add('torna'); da.classList.add('sotto'); }
+  setTimeout(() => { da.hidden = true; [da, a].forEach(x => x.classList.remove('gira', 'torna', 'sotto')); delete b.dataset.busy; }, t);
   document.querySelectorAll('.gz-dots button').forEach(d => d.setAttribute('aria-current', +d.dataset.gzp === n));
   document.querySelector('[data-gz="-1"]').disabled = n === 1; document.querySelector('[data-gz="1"]').disabled = n === ps.length;
 }
