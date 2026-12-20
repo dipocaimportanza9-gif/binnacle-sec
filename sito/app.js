@@ -260,15 +260,6 @@ ${inEvidenza(pts)}
   <article class="mk-t mk-occ"><p class="mk-k">Occasioni</p><h2><strong>${sotto.length}</strong> aziende costano meno del loro valore</h2>
     <ul class="mk-l">${sotto.slice(0, 6).map(r => li(r, '−' + pc(1 - r.pv, 0), 'g')).join('')}</ul>
     <a class="mk-m" href="#metodo/margine">Perché lo sconto conta →</a><a class="btn mk-b" href="#occasioni">Vedi le occasioni →</a></article>
-  <article class="mk-t"><p class="mk-k">Le più care</p><h3>Il prezzo supera di più il valore</h3>
-    <ul class="mk-l">${care.slice(0, 3).map(r => li(r, '+' + pc(r.pv - 1, 0), 'r')).join('')}</ul>
-    <a class="mk-m" href="#metodo/storico">Da dove viene il valore →</a><button class="btn mk-b" data-el="valutabili|pv|-1">Vedi l’elenco →</button></article>
-  <article class="mk-t"><p class="mk-k">Qualità</p><h3>Il capitale che rende di più</h3><p class="mk-n">ROIC medio a 10 anni, solo bilanci affidabili</p>
-    <ul class="mk-l">${top.slice(0, 3).map(r => li(r, pc(r.roic, 0), '')).join('')}</ul>
-    <a class="mk-m" href="#metodo/fossato">Il vantaggio durevole →</a><button class="btn mk-b" data-el="valutabili|roic|-1">Vedi l’elenco →</button></article>
-  <article class="mk-t"><p class="mk-k">Settori</p><h3>I più convenienti</h3><p class="mk-n">Prezzo/valore mediano, settori con almeno 2 aziende</p>
-    <ul class="mk-s">${sets.map(x => `<li><span>${E(short(x.s))} <small>${x.n}</small></span><b class="${x.m < 1 ? 'under' : ''}">${nf(x.m, 2)}</b></li>`).join('')}</ul>
-    <a class="mk-m" href="#metodo/perimetro">Settori che lasciamo fuori →</a><button class="btn mk-b" data-el="valutabili|pv|1">Filtra per settore →</button></article>
   <article class="mk-t"><p class="mk-k">Affidabilità dei bilanci</p><h3>Quanto ci si può fidare dei numeri</h3>
     <p class="af-n"><b>${bands[0][1] + bands[1][1]}</b><span>su ${ROWS.length} hanno bilanci affidabili</span></p>
     <div class="af-g" role="img" aria-label="${bands.map(b => `${b[0]}: ${b[1]}`).join(', ')}">${bands.map((b, k) => `<i class="m${k}"></i>`.repeat(b[1])).join('')}</div>

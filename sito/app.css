@@ -976,3 +976,6 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 @media(max-width:1000px){.mk-fx{grid-template-columns:1fr 1fr}.fx-c{grid-column:1/-1;border-left:0!important;border-top:1px solid #ffffff1a}}
 @media(max-width:640px){.mk-fx{grid-template-columns:1fr}.mk-fx>div+div{border-left:0;border-top:1px solid #ffffff1a}.mk-fx h2{font-size:52px}.pt-num li{padding-right:14px;margin-right:14px}.pt-num b{font-size:32px}.pt-num li:nth-child(2n){border-right:0}}
 .mk-fx svg .l{font-size:15px}.mk-fx svg .s{font-size:12.5px}
+/* Ponte senza "più care", "qualità" e "settori": occasioni larga accanto all'affidabilità */
+.mk-grid .mk-occ{grid-row:auto;grid-column:span 2}
+@media(max-width:1000px){.mk-grid .mk-occ{grid-column:1/-1}}
