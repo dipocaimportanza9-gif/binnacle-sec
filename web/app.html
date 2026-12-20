@@ -608,20 +608,6 @@ body.skd .bars .t{border-radius:1px;background:#00000010}body.skd .bars .t i{bor
 body.skd .rp h3{font:500 clamp(34px,3.6vw,48px)/1 var(--cond)}
 body.skd .mlink{white-space:normal}
 body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
-/* tavolozza del rapporto su tutto il sito: riquadri scuri con salvia chiaro */
-body.skd .mk-occ,body.skd .vt-c.big,body.skd .deep,body.skd .nb-card{--mint:#A9BFA4;--key:#E4CDB0}
-body.skd .mk-occ .mk-k{color:#cfc6b5}
-body.skd .mk-occ .mk-b{color:var(--deep)}
-body.skd .vt-bar{background:#3B644833}
-body.skd .vt-c.big .vt-bar{background:#A9BFA433}
-body.skd .vt-rb span{background:linear-gradient(180deg,#A9BFA4,#A9BFA455)}
-body.skd .vt-d strong,body.skd .vt-k strong,body.skd .mk-t h2 strong,body.skd .mk-l em,body.skd .verdict{font-family:var(--cond);font-weight:500;font-style:normal}
-body.skd .mk-l em{font-size:26px}
-body.skd .card,body.skd .vt-c,body.skd .vt-k,body.skd .mk-t,body.skd .co-c,body.skd .fo-c,body.skd .nb-card,body.skd .mapw,body.skd .vt-c.big .vt-x>*{border-radius:6px}
-body.skd .mk-t:not(.mk-occ),body.skd .vt-c:not(.big),body.skd .vt-k,body.skd .co-c,body.skd .fo-c,body.skd .card{background-color:var(--paper);background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px;border-color:#00000020}
-body.skd .mk-t h3,body.skd .vt-c h3{font-family:var(--cond)}
-body.skd .btn,body.skd .mk-b{border-radius:4px}
-body.skd .deep .card{background:#2c2b28;background-image:none;border-color:#ffffff1a}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -864,7 +850,7 @@ function render() {
   const [p, t, foc] = route();
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === (['occasioni', 'elenco'].includes(p) ? 'mappa' : p)));
   const m = $('main');
-  document.body.classList.add('skd');
+  document.body.classList.toggle('skd', p === 'scheda');
   if (p === 'scheda') { m.innerHTML = scheda(R[t]); after(R[t]); document.title = t + ' · Binnacle'; }
   else if (p === 'metodo') { m.innerHTML = metodo(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'notizie') { m.innerHTML = blog(p); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
@@ -920,7 +906,7 @@ function mappa() {
   const short = s => nome(s).replace(/^Services-/, '').replace(/\s*\(.*\)$/, '').replace(/,? Etc\.?$/, '');
   const sets = Object.values(pts.reduce((a, r) => ((a[r.set] ||= { s: r.set, v: [] }).v.push(r.pv), a), {})).filter(x => x.v.length > 1)
     .map(x => { const v = x.v.sort((a, b) => a - b); return { s: x.s, n: v.length, m: v[Math.floor((v.length - 1) / 2)] }; }).sort((a, b) => a.m - b.m).slice(0, 4);
-  const bands = [['10/10', ROWS.filter(r => !r.fuori && r.p === 10).length, 'var(--ok)'], ['7–9', ROWS.filter(r => !r.fuori && r.p >= 7 && r.p < 10).length, '#9DB09A'], ['4–6', ROWS.filter(r => !r.fuori && r.p >= 4 && r.p < 7).length, 'var(--warn)'], ['sotto 4 o fuori perimetro', ROWS.filter(r => r.fuori || !(r.p >= 4)).length, '#B9B7AE']];
+  const bands = [['10/10', ROWS.filter(r => !r.fuori && r.p === 10).length, 'var(--ok)'], ['7–9', ROWS.filter(r => !r.fuori && r.p >= 7 && r.p < 10).length, '#6FAF8C'], ['4–6', ROWS.filter(r => !r.fuori && r.p >= 4 && r.p < 7).length, 'var(--warn)'], ['sotto 4 o fuori perimetro', ROWS.filter(r => r.fuori || !(r.p >= 4)).length, '#B9B7AE']];
   const li = (r, v, c) => { const a = artDi(r.tk)[0]; return `<li><a href="#${E(r.tk.toLowerCase())}"><b>${E(r.tk)}</b><span>${E(r.nm)}</span><em class="${c}">${v}</em></a>${a ? `<a class="mk-nota" href="${artHref(a)}" title="${E(a.t)}">Nota</a>` : ''}</li>`; };
   const it = s => s ? s.split('-').reverse().join('/') : '';
   return `<section class="band mk-hero"><div class="in">
