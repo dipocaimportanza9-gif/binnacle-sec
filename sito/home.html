@@ -586,8 +586,8 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('[data-d]').forEach(s => io.observe(s));
 
 /* regata */
-const B = [['Warren Buffett', 'Berkshire Hathaway, 1965–2023', 19.8, '#F2D28B', 'y', 'Buffett'], ['L’indice S&P 500', 'media di lungo periodo', 10, '#7CF2C0', 'b', 'S&P 500'], ['Ray Dalio', 'portafoglio bilanciato, ipotesi', 6, '#7DB8F2', 'b', 'Dalio'], ['Un hedge fund', 'dopo le commissioni, ipotesi', 5, '#B79CF2', 'b', 'Hedge fund'], ['Il fondo della tua banca', 'dopo i costi, ipotesi', 3.5, '#E8907A', 's', 'Fondo banca'], ['Le Poste', 'buoni fruttiferi, ipotesi', 2.5, '#C9B48A', 'b', 'Poste'], ['Il conto in banca', 'ipotesi', 0.5, '#9FB6B0', 'b', 'Conto'], ['Il pesce pagliaccio', 'trader della domenica, ipotesi', -4, '#FF7A45', 'c', 'Pagliaccio']];
-const FEE = 1.8, FI = 4;
+const B = [['Warren Buffett', 'Berkshire Hathaway, 1965–2023', 19.8, '#F2D28B', 'y', 'Buffett'], ['L’indice S&P 500', 'media di lungo periodo', 10, '#7CF2C0', 'b', 'S&P 500'], ['Il fondo della tua banca', 'dopo i costi, ipotesi', 3.5, '#E8907A', 's', 'Fondo banca'], ['Il conto in banca', 'ipotesi', 0.5, '#9FB6B0', 'b', 'Conto'], ['Il pesce pagliaccio', 'trader della domenica, ipotesi', -4, '#FF7A45', 'c', 'Pagliaccio']];
+const FEE = 1.8, FI = 2;
 const ICO = {
   b: c => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3 22h38l-6 8H9Z" fill="${c}"/><path d="M5 23.5h34" stroke="#fff" stroke-opacity=".45"/><path d="M22 22V2l13 18Z" fill="#E8F1EE"/><path d="M20 22V6L8 20Z" fill="#cfe0db"/><path d="M22 2h7l-2 2.5 2 2.5h-7" fill="${c}"/></svg>`,
   y: c => `<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 21h42l-7 9H7Z" fill="${c}"/><path d="M3 22.5h38" stroke="#fff" stroke-opacity=".6"/><path d="M24 21V0l15 19Z" fill="#fffaf0"/><path d="M22 21V3L9 19Z" fill="#f3e6c4"/><path d="M14 21V11L5 19Z" fill="#e8d6a8"/><path d="M24 0h8l-2 2.5 2 2.5h-8" fill="#FF7A45"/></svg>`,
@@ -611,7 +611,7 @@ function show(t) {
   if (fee) fb.innerHTML = `In ${yy} ${yy === 1 ? 'anno' : 'anni'} le commissioni del fondo (${FEE.toLocaleString('it-IT')}% l’anno) ti costano <b>${eur(a * (1 + gr) ** t - a * (1 + r[FI]) ** t)}</b>: soldi che vanno allo squalo, non a te.`;
   const end = t >= Y - 1e-9, o = fin.map((v, i) => i).sort((x, y) => fin[y] - fin[x]);
   B.forEach((b, i) => { const k = o.indexOf(i), m = $('md' + i); m.textContent = end && k < 3 ? (k + 1) + '°' : ''; m.dataset.r = k + 1; });
-  $('podio').textContent = end ? `Vince ${B[o[0]][5]} con ${eur(fin[o[0]])}. Ultimo ${B[o[7]][5]}: ${eur(fin[o[7]])}.` : '';
+  $('podio').textContent = end ? `Vince ${B[o[0]][5]} con ${eur(fin[o[0]])}. Ultimo ${B[o.at(-1)][5]}: ${eur(fin[o.at(-1)])}.` : '';
   chart(t);
 }
 function chart(t) {
