@@ -1,0 +1,5 @@
+/* Blog: usa gli stili delle pagine Notizie (hb-*); il riquadro finale chiude la griglia */
+.mk-grid .bl-end{grid-row:auto;grid-column:auto}
+.bl-end h2 strong{font-size:clamp(56px,6vw,80px)}
+.bl-end .mk-n{color:#c9d6d0}
+.bl-end span.btn{background:transparent;color:var(--mint);border-color:#ffffff40;cursor:default}

@@ -179,7 +179,7 @@ function boot() {
 function route() {
   const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
   if (!h || h === 'mappa' || h === 'mercato' || h === 'ponte') return ['mappa'];
-  if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco', 'vedetta'].includes(h)) return [h];
+  if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco', 'vedetta', 'blog'].includes(h)) return [h];
   const sl = h.match(/^(metodo|diario|notizie)\/(.+)$/); if (sl) return [sl[1], null, sl[2]];
   const t = h.toUpperCase();
   if (R[t]) return ['scheda', t];
@@ -195,6 +195,7 @@ function render() {
   else if (p === 'metodo') { m.innerHTML = foc ? metodo() : metodoHub(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'notizie') { m.innerHTML = foc ? blog(p, foc) : p === 'diario' ? diarioHub() : notizieHub(); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
   else if (p === 'vedetta') { m.innerHTML = vedetta(); vedettaInit(); document.title = 'Vedetta · Binnacle'; }
+  else if (p === 'blog') { m.innerHTML = blogPagina(); document.title = 'Blog · Binnacle'; }
   else if (p === 'spese') { m.innerHTML = SPESE_HTML; speseInit(); document.title = 'Finanze · Binnacle'; }
   else if (p === 'occasioni') { m.innerHTML = occasioni(); document.title = 'Occasioni · Binnacle'; }
   else if (p === 'elenco') { m.innerHTML = elenco(); lista(); document.title = 'Elenco · Binnacle'; }
@@ -791,6 +792,33 @@ function vedettaInit() {
   document.querySelectorAll('[data-vi]').forEach(b => b.addEventListener('click', () => { veSel = +b.dataset.vi; document.querySelectorAll('[data-vi]').forEach(x => x.setAttribute('aria-selected', x === b)); $('ve-pc').innerHTML = vePort(); }));
   document.querySelectorAll('[data-vf]').forEach(b => b.addEventListener('click', () => { veFil = b.dataset.vf; document.querySelectorAll('[data-vf]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('ve-nl').innerHTML = veNews(); }));
   document.querySelectorAll('[data-ve]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.dataset.ve).scrollIntoView({ behavior: 'smooth' }); }));
+}
+
+/* ---------- BLOG (anteprima): gli articoli della Biblioteca dell'Archivio (binnacle/blog.py -> data/blog.json) ----------
+   Qui solo la vetrina, come le Notizie: un articolo in prima pagina e i titoli per argomento. Il blog vero sta altrove (BLOG_URL). */
+const BLOG_URL = '';   // indirizzo del blog completo: quando c'è, il pulsante in fondo porta lì
+const BL_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const blData = s => !s ? '' : s.length === 4 ? s : BL_MESI[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);
+const BL_ST = { 'Intelligenza artificiale e mercati': ['#3E6B5A', 'chip', 'AI e mercati'], 'Intelligenza artificiale ed economia': ['#5C6964', 'rete', 'AI ed economia'], 'Debito, inflazione e tassi': ['#A9772F', 'tassi', 'Debito e inflazione'], "Strategie d'investimento": ['#B4533F', 'libro', 'Strategie'], Geopolitica: ['#2F4A5E', 'nave', 'Geopolitica'] };
+const blLink = v => (v.link[0] || {}).url;
+function blogPagina() {
+  const V = (D.bl && D.bl.voci) || []; if (!V.length) return '<section class="band"><div class="in"><p class="soft">Il blog non è ancora stato caricato.</p></div></section>';
+  const lead = V.find(blLink) || V[0], args = [...new Set(V.map(v => v.argomento).filter(Boolean))], st = a => BL_ST[a] || ['#5C6964', 'rete', a];
+  const aut = l => [...new Set(l.map(v => v.autore.split(' · ')[0].split(' ').slice(-1)[0]))];
+  const tit = v => blLink(v) ? `<a href="${E(blLink(v))}" target="_blank" rel="noopener">${E(v.titolo)}</a>` : E(v.titolo);
+  return `<section class="band mk-hero"><div class="in">
+  <p class="kick">Blog</p><h1>Dal <em>blog</em></h1>
+  <p class="lead">Le letture che riportiamo in italiano: ${V.length} articoli di ${aut(V).length} autori, da Damodaran a Howard Marks. Qui un assaggio; il blog completo è a parte.</p>
+</div></section>
+<section class="band mk-sec"><div class="in mk-grid">
+  <article class="hb-front" style="--cc:${st(lead.argomento)[0]}">${IL.svg(st(lead.argomento)[1])}<span class="hb-fv">Novità</span>
+    <p class="hb-fk"><span>${E(st(lead.argomento)[2])}</span>${E(lead.autore)} · ${E(blData(lead.data))}</p>
+    <h2>${tit(lead)}</h2><p class="hb-fb">${E(lead.descrizione)}</p>
+    ${blLink(lead) ? `<a class="btn dark hb-fbtn" href="${E(blLink(lead))}" target="_blank" rel="noopener">Leggi l’originale →</a>` : ''}</article>
+  ${args.map(a => { const l = V.filter(v => v.argomento === a && v !== lead), s_ = st(a); if (!l.length) return ''; return `<article class="mk-t hb-cat" style="--cc:${s_[0]}"><div class="hb-ch">${IL.svg(s_[1])}<p class="hb-cn">${E(s_[2])}</p><span class="hb-cc">${l.length} ${l.length === 1 ? 'articolo' : 'articoli'}</span></div><h3>${E(aut(l).join(', '))}</h3>
+    <ul class="hb-tit">${l.slice(0, 3).map(v => `<li>${tit(v)}<small>${E(blData(v.data))}</small></li>`).join('')}</ul></article>`; }).join('')}
+  <article class="mk-t mk-occ bl-end"><p class="mk-k">Il blog completo</p><h2><strong>${V.length}</strong> articoli, interi e in italiano</h2><p class="mk-n">Qui trovi solo i titoli. Gli articoli completi, con grafici e traduzioni, sono nel blog.</p>${BLOG_URL ? `<a class="btn mk-b" href="${E(BLOG_URL)}" target="_blank" rel="noopener">Vai al blog →</a>` : '<span class="btn mk-b" aria-disabled="true">In arrivo</span>'}</article>
+</div></section>`;
 }
 
 /* ---------- METODO / PRESTO ---------- */
