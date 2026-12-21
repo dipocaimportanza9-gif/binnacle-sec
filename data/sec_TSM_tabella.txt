@@ -69,4 +69,4 @@ TTM: nessun 10-Q piu' recente del 10-K
 FUORI PORTATA: nessun dato us-gaap (probabile 20-F)
 NESSUN DATO: possibile cambio di CIK (aggiungere l'alias in cik_alias.json)
 
-Tempo: 1 s. File scritto: sec_TSM.json
+Tempo: 2 s. File scritto: sec_TSM.json
