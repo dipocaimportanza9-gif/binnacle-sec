@@ -447,7 +447,7 @@ function perTab(r, vista) {
   const ult = cols.length ? cols[cols.length - 1][2].fine : '';
   if (p.ttm && (vista !== 'a' || p.ttm.fine > ult)) cols.push(['Ultimi 12 mesi', 'Somma degli ultimi 4 trimestri, al ' + perIt(p.ttm.fine), p.ttm, 1]);
   if (!cols.length) return '<p class="soft">Nessun trimestre disponibile.</p>';
-  cols = cols.map(c => [c[0], c[1], perCol(c[2]), c[3]]);
+  cols = cols.map(c => [c[0], c[1], perCol(c[2]), c[3]]).reverse();   // il più recente a sinistra, il passato verso destra
   const righe = PER_R.filter(([k]) => cols.some(c => ok(c[2][k])));
   if (righe.length < 2) return '<p class="soft">I 10-Q di questa azienda non hanno le voci che leggiamo.</p>';
   return `<table class="per-t"><thead><tr><th class="l">Milioni di dollari</th>${cols.map(c => `<th${c[3] ? ' class="per-ttm"' : ''} title="${E(c[1])}">${E(c[0])}</th>`).join('')}</tr></thead>
@@ -633,8 +633,8 @@ function gzCalc(r) {
 }
 
 function heat(r) {
-  const yrs = [...r.anni_lista].reverse(), n = yrs.length;
-  const rows = (r.segnali || []).map(s => [s.nome, [...s.v].reverse()]);
+  const yrs = [...r.anni_lista], n = yrs.length;   // il più recente a sinistra
+  const rows = (r.segnali || []).map(s => [s.nome, [...s.v]]);
   return `<div class="scroll"><div class="heat" style="grid-template-columns:minmax(180px,280px) repeat(${n},minmax(34px,1fr));min-width:${200 + n * 38}px">
   <div></div>${yrs.map(y => `<div class="yr">${String(y).slice(2)}</div>`).join('')}
   ${rows.map(x => `<div class="lab" title="${E(x[0])}">${E(x[0])}</div>${x[1].map((v, i) => `<div class="c${v ? ' on' : ''}" title="${E(x[0])} · ${yrs[i]}${v ? ': sì' : ''}"></div>`).join('')}`).join('')}
