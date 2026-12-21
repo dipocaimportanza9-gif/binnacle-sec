@@ -1,89 +1,90 @@
 F (CIK 0000037996) - valori in milioni di dollari
-concetto                                                          2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
+concetto                                                          2009     2010     2011     2012     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
 
 --- LEASING OPERATIVI (dal 2019) ---
-Leasing operativi: debito totale                                     .        .        .        .    1,414    1,314    1,393    1,505    1,876    2,340    2,402        .
-Leasing operativi: quota corrente                                    .        .        .        0      367      323      345      404      481      558      567        .
-Leasing operativi: quota non corrente                                .        .        .        0    1,047      991    1,048    1,101    1,395    1,782    1,835        .
-Leasing operativi: costo (affitti) dell'anno                       460      474      526      552        .        .      444      463      580      650      744        .
+Leasing operativi: debito totale                                     .        .        .        .        .        .        .        .        .        .    1,414    1,314    1,393    1,505    1,876    2,340    2,402        .
+Leasing operativi: quota corrente                                    .        .        .        .        .        .        .        .        .        0      367      323      345      404      481      558      567        .
+Leasing operativi: quota non corrente                                .        .        .        .        .        .        .        .        .        0    1,047      991    1,048    1,101    1,395    1,782    1,835        .
+Leasing operativi: costo (affitti) dell'anno                       773      611      540      510      516      524      460      474      526      552        .        .      444      463      580      650      744        .
 
 --- LEASING FINANZIARI / CAPITAL LEASE ---
-Leasing finanziari: debito totale                                    .        .        .        .      177      414      565      574      638      805      890        .
-Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .       94      136        .
-Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .      711      754        .
-Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .
-Rimborsi capitale leasing finanziari                                 .        .        .        .       35      105       52       83       91      110      135        .
-Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .      177      414      565      574      638      805      890        .
+Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .       94      136        .
+Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .      711      754        .
+Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .       35      105       52       83       91      110      135        .
+Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- IMPEGNI LEASING OPERATIVI (prima del 2019, ASC 840) ---
-Impegni: totale                                                    922    1,384    1,406    1,511        .        .        .        .        .        .        .        .
-Impegni: entro 1 anno                                              278      342      337      363        .        .        .        .        .        .        .        .
-Impegni: anno 2                                                    225      275      289      271        .        .        .        .        .        .        .        .
-Impegni: anno 3                                                    156      202      207      193        .        .        .        .        .        .        .        .
-Impegni: anno 4                                                    107      137      136      141        .        .        .        .        .        .        .        .
-Impegni: anno 5                                                     76       88      100      106        .        .        .        .        .        .        .        .
-Impegni: oltre il quinto anno                                       80      340      337      437        .        .        .        .        .        .        .        .
+Impegni: totale                                                      .    1,141    1,213    1,098      973      883      922    1,384    1,406    1,511        .        .        .        .        .        .        .        .
+Impegni: entro 1 anno                                                .      249      249      269      246      268      278      342      337      363        .        .        .        .        .        .        .        .
+Impegni: anno 2                                                      .      214      236      230      211      219      225      275      289      271        .        .        .        .        .        .        .        .
+Impegni: anno 3                                                      .      176      185      178      166      158      156      202      207      193        .        .        .        .        .        .        .        .
+Impegni: anno 4                                                      .      129      146      129      123       92      107      137      136      141        .        .        .        .        .        .        .        .
+Impegni: anno 5                                                      .       95      125       96       75       63       76       88      100      106        .        .        .        .        .        .        .        .
+Impegni: oltre il quinto anno                                        .      278      272      196      152       83       80      340      337      437        .        .        .        .        .        .        .        .
 
 --- DEBITO FINANZIARIO ---
-Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Debito a lungo termine: non corrente                                 .        .        .      600      470      291        .        .        .        .        .        .
-Debito a lungo termine: totale                                       .        .        .        .        .        .        .        .        .        .        .        .
-Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .
-Debiti finanziari a breve                                            .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .      600      470      291        .        .        .        .        .        .
+Debito a lungo termine: totale                                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti finanziari a breve                                            .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- INVESTIMENTI NON OPERATIVI e OCI ---
-Equity in societa' non quotate (valore contabile)                   20      219      363      250    1,200    1,700      900      384      242      256      531        .
-Partecipazioni a patrimonio netto (equity method)                3,224    3,304    3,085    2,709    2,519    4,901    4,545    2,798    5,548    6,821    2,753        .
-Titoli di debito disponibili per la vendita (valore equo)            .        .        .        .        .        .        .        .        .        .        .        .
-Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .
-Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .
-OCI accumulato (utili/perdite non realizzati)                   -6,257   -7,013   -6,959   -7,366   -7,728   -8,294   -8,339   -9,339   -9,042   -9,639   -7,710        .
-OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .        .        .        .        .        .        .        .        .        .        .
+Equity in societa' non quotate (valore contabile)                    .       97       26       26        .        .       20      219      363      250    1,200    1,700      900      384      242      256      531        .
+Partecipazioni a patrimonio netto (equity method)                2,367    2,569    2,936    3,246    3,679    3,357    3,224    3,304    3,085    2,709    2,519    4,901    4,545    2,798    5,548    6,821    2,753        .
+Titoli di debito disponibili per la vendita (valore equo)            .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+OCI accumulato (utili/perdite non realizzati)                  -10,864  -14,313  -18,734  -22,854  -18,230   -5,265   -6,257   -7,013   -6,959   -7,366   -7,728   -8,294   -8,339   -9,339   -9,042   -9,639   -7,710        .
+OCI accumulato dei soli titoli disponibili per la vendita (cam       0       -2        0        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ACQUISIZIONI NON IN CONTANTI ---
-Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        .        .        .        .        .        .        .
-Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
-Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
-Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
-Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
-Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
-Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
-Svalutazione di avviamento                                           0        0        .        .        .        .        .        .        .        .        .        .
-Svalutazione di immobilizzazioni                                     0        0        .        .        .        .        .        0        0        0    9,435        .
-Costi di ristrutturazione                                            .        .        .        0        0    1,159       48       32       67        .        .        .
+Svalutazione di avviamento                                           .        .        .        .        .        .        0        0        .        .        .        .        .        .        .        .        .        .
+Svalutazione di immobilizzazioni                                   650        .        .        .        .        .        0        0        .        .        .        .        .        0        0        0    9,435        .
+Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        0        0    1,159       48       32       67        .        .        .
 
 --- DERIVATI (regole generali) ---
-Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .
-Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .
+Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- TAG PROPRI DELL'AZIENDA (estensioni, dai 10-K in iXBRL) ---
-f:FinanceLeaseRightofUseAssetAccumulatedDepreciation                 .        .        .        .        .        .       68      109      114      162        .        .
-f:FinanceLeaseRightofUseAssetGross                                   .        .        .        .        .        .      715      791      897    1,150        .        .
-f:LesseeFinanceLeaseAmountLeaseCommencedInCurrentYear                .        .        .        .        .      300        .        .        .        .        .        .
-f:LesseeFinanceLeaseLeaseNotyetCommencedFuturePayments               .        .        .        .      400      101      252      300      449      707        .        .
-f:LessorOperatingLeasePaymentToBeReceivedThereafter                  .        .        .        .        .        .        .       11        .        .        .        .
-f:NetInvestmentInOperatingLeaseNoncurrent                            .        .        .        .        .   27,951   26,361   22,772   21,384   22,947        .        .
-f:NetInvestmentInOperatingLeasesNoncurrent                           .        .        .        .        .        .        .        .        .   22,947   28,540        .
-f:WholesaleLoansPercentageForDealerFinancing                         .        .        .        .        .        .        .        .        .        .        0        .
-f:WholesaleLoansPercentageOfDealerFinancing                          .        .        .        .        0        0        0        0        0        0        .        .
+f:FinanceLeaseRightofUseAssetAccumulatedDepreciation                 .        .        .        .        .        .        .        .        .        .        .        .       68      109      114      162        .        .
+f:FinanceLeaseRightofUseAssetGross                                   .        .        .        .        .        .        .        .        .        .        .        .      715      791      897    1,150        .        .
+f:LesseeFinanceLeaseAmountLeaseCommencedInCurrentYear                .        .        .        .        .        .        .        .        .        .        .      300        .        .        .        .        .        .
+f:LesseeFinanceLeaseLeaseNotyetCommencedFuturePayments               .        .        .        .        .        .        .        .        .        .      400      101      252      300      449      707        .        .
+f:LessorOperatingLeasePaymentToBeReceivedThereafter                  .        .        .        .        .        .        .        .        .        .        .        .        .       11        .        .        .        .
+f:NetInvestmentInOperatingLeaseNoncurrent                            .        .        .        .        .        .        .        .        .        .        .   27,951   26,361   22,772   21,384   22,947        .        .
+f:NetInvestmentInOperatingLeasesNoncurrent                           .        .        .        .        .        .        .        .        .        .        .        .        .        .        .   22,947   28,540        .
+f:WholesaleLoansPercentageForDealerFinancing                         .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        0        .
+f:WholesaleLoansPercentageOfDealerFinancing                          .        .        .        .        .        .        .        .        .        .        0        0        0        0        0        0        .        .
 
 --- AVVISI ---
 Costi di ristrutturazione: ultimo anno 2023 (mancano anni recenti)
-2018 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2018 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2018 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-Prospetti 10-K letti per gli anni: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
+2009 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2009 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2009 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2008 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2008 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 26 voci in 6 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
+Prospetti 10-K letti per gli anni: 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
 afsDeb: EquityMethodInvestmentDividendsOrDistributions {2023: 381, 2024: 418, 2025: 420}
 ltInv: EquityMethodInvestmentDividendsOrDistributions {2023: 381, 2024: 418, 2025: 420}
 
-Tempo: 15 s. File scritto: sec_F.json
+Tempo: 38 s. File scritto: sec_F.json

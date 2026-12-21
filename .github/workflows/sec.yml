@@ -18,6 +18,10 @@ jobs:
           SEC_UA: ${{ secrets.SEC_UA }}
           OUT_DIR: data
         run: python estrattore_sec.py $(cat tickers.txt | tr '\n' ' ')
+      - name: Vedetta (portafogli 13F, comunicati 8-K)
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python binnacle/vedetta.py || echo "Vedetta non aggiornata"
       - name: Salva i risultati
         run: |
           git config user.name "sec-bot"

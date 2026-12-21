@@ -1,0 +1,1138 @@
+{
+ "AAPL": {
+  "a": 2026,
+  "asse": "prodotti",
+  "fine": "2026-09-26",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+  "totale": 478834,
+  "voci": [
+   [
+    "iPhone",
+    254098
+   ],
+   [
+    "Services",
+    123301
+   ],
+   [
+    "Mac",
+    37929
+   ],
+   [
+    "Wearables, Home and Accessories",
+    35577
+   ],
+   [
+    "iPad",
+    27929
+   ]
+  ]
+ },
+ "ABT": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/abt-20251231.htm",
+  "totale": 44328,
+  "voci": [
+   [
+    "Medical Devices",
+    21387
+   ],
+   [
+    "Diagnostics",
+    8937
+   ],
+   [
+    "Nutritionals",
+    8451
+   ],
+   [
+    "Established Pharmaceuticals",
+    5536
+   ]
+  ]
+ },
+ "ADBE": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-11-28",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+  "totale": 23769,
+  "voci": [
+   [
+    "Digital Media",
+    17649
+   ],
+   [
+    "Digital Experience",
+    5864
+   ],
+   [
+    "Publishing and Advertising",
+    256
+   ]
+  ]
+ },
+ "AIG": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/5272/000000527226000023/aig-20251231.htm",
+  "totale": 26775,
+  "voci": [
+   [
+    "International",
+    14076
+   ],
+   [
+    "North America",
+    12699
+   ]
+  ]
+ },
+ "AMD": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-27",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+  "totale": 34639,
+  "voci": [
+   [
+    "Datacenter",
+    16635
+   ],
+   [
+    "Client and Gaming",
+    14550
+   ],
+   [
+    "Embedded",
+    3454
+   ]
+  ]
+ },
+ "AMT": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1053507/000105350726000035/amt-20251231.htm",
+  "totale": 10645,
+  "voci": [
+   [
+    "U.S. & Canada",
+    5249
+   ],
+   [
+    "Latin America",
+    1643
+   ],
+   [
+    "Africa & APAC",
+    1423
+   ],
+   [
+    "Data Centers",
+    1053
+   ],
+   [
+    "Europe",
+    938
+   ],
+   [
+    "Services",
+    340
+   ]
+  ]
+ },
+ "AMZN": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+  "totale": 716924,
+  "voci": [
+   [
+    "North America",
+    426305
+   ],
+   [
+    "International",
+    161894
+   ],
+   [
+    "AWS",
+    128725
+   ]
+  ]
+ },
+ "BA": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+  "totale": 89463,
+  "voci": [
+   [
+    "Commercial Airplanes",
+    41494
+   ],
+   [
+    "Defense, Space & Security",
+    27234
+   ],
+   [
+    "Global Services",
+    20923
+   ]
+  ]
+ },
+ "BAC": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm",
+  "totale": 113097,
+  "voci": [
+   [
+    "U.S.",
+    97687
+   ],
+   [
+    "Europe, Middle East and Africa",
+    7561
+   ],
+   [
+    "Asia",
+    6004
+   ],
+   [
+    "Latin America and the Caribbean",
+    1845
+   ]
+  ]
+ },
+ "BRK-B": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+  "totale": 371444,
+  "voci": [
+   [
+    "Berkshire Hathaway Insurance Group",
+    104212
+   ],
+   [
+    "Manufacturing Businesses",
+    78487
+   ],
+   [
+    "Mc Lane Company",
+    50998
+   ],
+   [
+    "Service And Retailing Businesses",
+    42647
+   ],
+   [
+    "Pilot Travel Centers LLC",
+    42198
+   ],
+   [
+    "Berkshire Hathaway Energy Company",
+    26297
+   ],
+   [
+    "Burlington Northern Santa Fe Corporation",
+    23533
+   ]
+  ]
+ },
+ "CAT": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+  "totale": 67589,
+  "voci": [
+   [
+    "Machinery, Power & Energy",
+    63980
+   ],
+   [
+    "Financial Products",
+    3609
+   ]
+  ]
+ },
+ "COP": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+  "totale": 58944,
+  "voci": [
+   [
+    "Lower 48",
+    41395
+   ],
+   [
+    "Europe, Middle East and North Africa",
+    6484
+   ],
+   [
+    "Alaska",
+    5638
+   ],
+   [
+    "Canada",
+    3625
+   ],
+   [
+    "Asia Pacific",
+    1770
+   ]
+  ]
+ },
+ "COST": {
+  "a": 2026,
+  "asse": "prodotti",
+  "fine": "2026-08-30",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "totale": 303154,
+  "voci": [
+   [
+    "Food and Sundries",
+    116788
+   ],
+   [
+    "Non-Foods",
+    77375
+   ],
+   [
+    "Warehouse ancillary and other businesses",
+    61369
+   ],
+   [
+    "Fresh Foods",
+    41715
+   ],
+   [
+    "Membership fees",
+    5907
+   ]
+  ]
+ },
+ "CRM": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2025-01-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+  "totale": 37895,
+  "voci": [
+   [
+    "Agentforce Service",
+    9054
+   ],
+   [
+    "Agentforce Sales",
+    8322
+   ],
+   [
+    "Agentforce 360 Platform, Slack and Other",
+    7247
+   ],
+   [
+    "Agentforce Integration and Agentforce Analytics",
+    5775
+   ],
+   [
+    "Agentforce Marketing and Agentforce Commerce",
+    5281
+   ],
+   [
+    "Professional services and other",
+    2216
+   ]
+  ]
+ },
+ "DAL": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+  "totale": 63364,
+  "voci": [
+   [
+    "Airline",
+    58287
+   ],
+   [
+    "Refinery",
+    6961
+   ]
+  ]
+ },
+ "DIS": {
+  "a": 2026,
+  "asse": "segmenti",
+  "fine": "2026-10-03",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm",
+  "totale": 102344,
+  "voci": [
+   [
+    "Entertainment",
+    46562
+   ],
+   [
+    "Experiences",
+    39566
+   ],
+   [
+    "Sports",
+    18632
+   ]
+  ]
+ },
+ "DUK": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000014/duk-20251231.htm",
+  "totale": 31741,
+  "voci": [
+   [
+    "Retail Electric",
+    25504
+   ],
+   [
+    "Retail Natural Gas",
+    2782
+   ],
+   [
+    "Wholesale Electric",
+    2423
+   ],
+   [
+    "Other",
+    1651
+   ]
+  ]
+ },
+ "ETSY": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000019/etsy-20251231.htm",
+  "totale": 2884,
+  "voci": [
+   [
+    "Marketplace revenue",
+    2007
+   ],
+   [
+    "Services revenue",
+    876
+   ]
+  ]
+ },
+ "F": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+  "totale": 187267,
+  "voci": [
+   [
+    "Vehicles, parts, and accessories",
+    167310
+   ],
+   [
+    "Financing income",
+    8211
+   ],
+   [
+    "Leasing income",
+    5143
+   ],
+   [
+    "Services and other revenue",
+    3586
+   ],
+   [
+    "Used vehicles",
+    2853
+   ],
+   [
+    "Insurance income",
+    164
+   ]
+  ]
+ },
+ "GE": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm",
+  "totale": 45855,
+  "voci": [
+   [
+    "U.S.",
+    18194
+   ],
+   [
+    "Asia",
+    10819
+   ],
+   [
+    "Europe",
+    8603
+   ],
+   [
+    "Middle East and Africa",
+    4575
+   ],
+   [
+    "Americas",
+    3664
+   ]
+  ]
+ },
+ "GM": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+  "totale": 185019,
+  "voci": [
+   [
+    "GM North America",
+    154317
+   ],
+   [
+    "GM Financial",
+    17060
+   ],
+   [
+    "GMI",
+    13427
+   ],
+   [
+    "Cruise",
+    1
+   ]
+  ]
+ },
+ "GOOGL": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+  "totale": 402836,
+  "voci": [
+   [
+    "Google Services",
+    342721
+   ],
+   [
+    "Google Cloud",
+    58705
+   ],
+   [
+    "Other Bets",
+    1537
+   ]
+  ]
+ },
+ "HD": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2026-02-01",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm",
+  "totale": 164683,
+  "voci": [
+   [
+    "Primary",
+    151966
+   ],
+   [
+    "Other",
+    12717
+   ]
+  ]
+ },
+ "INTC": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-27",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+  "totale": 52853,
+  "voci": [
+   [
+    "United States",
+    15757
+   ],
+   [
+    "China",
+    12694
+   ],
+   [
+    "Singapore",
+    9535
+   ],
+   [
+    "Taiwan",
+    7672
+   ],
+   [
+    "Other regions",
+    7195
+   ]
+  ]
+ },
+ "JNJ": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-28",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+  "totale": 94193,
+  "voci": [
+   [
+    "Innovative Medicine",
+    60401
+   ],
+   [
+    "MedTech",
+    33792
+   ]
+  ]
+ },
+ "JPM": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+  "totale": 182447,
+  "voci": [
+   [
+    "North America",
+    139689
+   ],
+   [
+    "Europe/Middle East/Africa",
+    24478
+   ],
+   [
+    "Asia-Pacific",
+    14065
+   ],
+   [
+    "Latin America/Caribbean",
+    4215
+   ]
+  ]
+ },
+ "KO": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+  "totale": 47941,
+  "voci": [
+   [
+    "North America",
+    19586
+   ],
+   [
+    "EMEA",
+    11513
+   ],
+   [
+    "Latin America",
+    6334
+   ],
+   [
+    "Bottling Investments",
+    5735
+   ],
+   [
+    "Asia Pacific",
+    5638
+   ]
+  ]
+ },
+ "LLY": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+  "totale": 65179,
+  "voci": [
+   [
+    "Net product revenue",
+    60958
+   ],
+   [
+    "Jardiance",
+    3432
+   ]
+  ]
+ },
+ "META": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+  "totale": 200966,
+  "voci": [
+   [
+    "United States",
+    74780
+   ],
+   [
+    "Asia Pacific",
+    53817
+   ],
+   [
+    "Europe",
+    46569
+   ],
+   [
+    "Rest Of World",
+    21714
+   ]
+  ]
+ },
+ "MSFT": {
+  "a": 2026,
+  "asse": "segmenti",
+  "fine": "2026-06-30",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+  "totale": 331839,
+  "voci": [
+   [
+    "Productivity And Business Processes",
+    139996
+   ],
+   [
+    "Intelligent Cloud",
+    137791
+   ],
+   [
+    "More Personal Computing",
+    54052
+   ]
+  ]
+ },
+ "NKE": {
+  "a": 2026,
+  "asse": "prodotti",
+  "fine": "2026-05-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
+  "totale": 46398,
+  "voci": [
+   [
+    "Footwear",
+    30538
+   ],
+   [
+    "Apparel",
+    13497
+   ],
+   [
+    "Equipment",
+    2220
+   ],
+   [
+    "Other",
+    143
+   ]
+  ]
+ },
+ "NVDA": {
+  "a": 2026,
+  "asse": "prodotti",
+  "fine": "2026-01-25",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+  "totale": 215938,
+  "voci": [
+   [
+    "Compute",
+    162361
+   ],
+   [
+    "Networking",
+    31376
+   ],
+   [
+    "Gaming",
+    16042
+   ],
+   [
+    "Professional Visualization",
+    3191
+   ],
+   [
+    "Automotive",
+    2349
+   ],
+   [
+    "OEM and Other",
+    619
+   ]
+  ]
+ },
+ "ORCL": {
+  "a": 2026,
+  "asse": "segmenti",
+  "fine": "2026-05-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+  "totale": 67357,
+  "voci": [
+   [
+    "Cloud And Software Business",
+    58530
+   ],
+   [
+    "Services Business",
+    5743
+   ],
+   [
+    "Hardware Business",
+    3084
+   ]
+  ]
+ },
+ "PEP": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-27",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+  "totale": 93925,
+  "voci": [
+   [
+    "PepsiCo Beverages North America",
+    28197
+   ],
+   [
+    "PepsiCo Foods North America",
+    27528
+   ],
+   [
+    "Europe, Middle East & Africa",
+    18025
+   ],
+   [
+    "Latin America Foods",
+    10549
+   ],
+   [
+    "International Beverage Franchise",
+    4997
+   ],
+   [
+    "Asia Pacific Foods",
+    4629
+   ]
+  ]
+ },
+ "PFE": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+  "totale": 62579,
+  "voci": [
+   [
+    "U.S.",
+    37078
+   ],
+   [
+    "Developed Markets",
+    16188
+   ],
+   [
+    "Emerging Markets",
+    9313
+   ]
+  ]
+ },
+ "PG": {
+  "a": 2026,
+  "asse": "segmenti",
+  "fine": "2026-06-30",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm",
+  "totale": 87032,
+  "voci": [
+   [
+    "Fabric & Home Care",
+    30314
+   ],
+   [
+    "Baby, Feminine & Family Care",
+    20401
+   ],
+   [
+    "Beauty",
+    16023
+   ],
+   [
+    "Health Care",
+    12456
+   ],
+   [
+    "Grooming",
+    6918
+   ]
+  ]
+ },
+ "PLD": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526051453/pld-20251231.htm",
+  "totale": 8790,
+  "voci": [
+   [
+    "Real Estate Operations",
+    8198
+   ],
+   [
+    "Strategic Capital",
+    592
+   ]
+  ]
+ },
+ "PLTR": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+  "totale": 4475,
+  "voci": [
+   [
+    "Government Operating Segment",
+    2402
+   ],
+   [
+    "Commercial",
+    2073
+   ]
+  ]
+ },
+ "RIVN": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm",
+  "totale": 5387,
+  "voci": [
+   [
+    "Automotive",
+    3830
+   ],
+   [
+    "Software and Services",
+    1557
+   ]
+  ]
+ },
+ "SBUX": {
+  "a": 2026,
+  "asse": "segmenti",
+  "fine": "2026-09-27",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+  "totale": 37911,
+  "voci": [
+   [
+    "North America Segment",
+    28898
+   ],
+   [
+    "International",
+    6744
+   ],
+   [
+    "Channel Development",
+    2173
+   ]
+  ]
+ },
+ "SNOW": {
+  "a": 2026,
+  "asse": "prodotti",
+  "fine": "2026-01-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+  "totale": 4684,
+  "voci": [
+   [
+    "Product revenue",
+    4472
+   ],
+   [
+    "Professional services and other revenue",
+    212
+   ]
+  ]
+ },
+ "T": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm",
+  "totale": 125648,
+  "voci": [
+   [
+    "Communications",
+    120896
+   ],
+   [
+    "Latin America",
+    4379
+   ]
+  ]
+ },
+ "TGT": {
+  "a": 2025,
+  "asse": "prodotti",
+  "fine": "2026-01-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm",
+  "totale": 104780,
+  "voci": [
+   [
+    "Food & beverage",
+    24136
+   ],
+   [
+    "Household essentials",
+    18017
+   ],
+   [
+    "Hardlines",
+    15800
+   ],
+   [
+    "Apparel And Accessories",
+    15737
+   ],
+   [
+    "Home Furnishings and Decor",
+    15608
+   ],
+   [
+    "Beauty",
+    13214
+   ],
+   [
+    "Advertising revenue",
+    915
+   ],
+   [
+    "Other",
+    626
+   ],
+   [
+    "Credit card profit sharing",
+    522
+   ],
+   [
+    "Other merchandise sales",
+    205
+   ]
+  ]
+ },
+ "TSLA": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+  "totale": 94827,
+  "voci": [
+   [
+    "Automotive",
+    82056
+   ],
+   [
+    "Energy generation and storage segment",
+    12771
+   ]
+  ]
+ },
+ "UBER": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+  "totale": 52017,
+  "voci": [
+   [
+    "Mobility",
+    29670
+   ],
+   [
+    "Delivery",
+    17248
+   ],
+   [
+    "Freight",
+    5099
+   ]
+  ]
+ },
+ "UPS": {
+  "a": 2025,
+  "asse": "aree",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/1090727/000162828026008432/ups-20251231.htm",
+  "totale": 88661,
+  "voci": [
+   [
+    "United States",
+    67432
+   ],
+   [
+    "International",
+    21229
+   ]
+  ]
+ },
+ "VZ": {
+  "a": 2025,
+  "asse": "segmenti",
+  "fine": "2025-12-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+  "totale": 138191,
+  "voci": [
+   [
+    "Consumer",
+    106807
+   ],
+   [
+    "Business",
+    29069
+   ]
+  ]
+ },
+ "WMT": {
+  "a": 2026,
+  "asse": "segmenti",
+  "fine": "2026-01-31",
+  "fonte": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+  "totale": 713163,
+  "voci": [
+   [
+    "Walmart U.S.",
+    485599
+   ],
+   [
+    "Walmart International",
+    131988
+   ],
+   [
+    "Sam's Club U.S.",
+    95540
+   ]
+  ]
+ }
+}

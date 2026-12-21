@@ -1,0 +1,46 @@
+/* Vedetta: portafogli dei grandi, conti del trimestre, comunicati */
+.ve-hero h1{margin:6px 0 10px}
+.ve-jump{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.ve-jump a{border:1px solid var(--ink);border-radius:99px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:500}
+.ve-jump a:hover{background:var(--key)}
+.ve-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.ve-chips button{padding:8px 14px;min-height:40px;border-color:var(--line);background:var(--panel);font-size:14px}
+.ve-chips button[aria-selected="true"],.ve-chips button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.ve-pc{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px clamp(14px,2.4vw,26px)}
+.ve-ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.ve-ph small{color:var(--soft)}.ve-ph h3{margin:2px 0 0;font-size:26px}
+.ve-ph dl{display:flex;gap:22px;margin:0}.ve-ph dt{font-size:12px;color:var(--soft)}.ve-ph dd{margin:0;font-weight:600;font-size:18px}
+.ve-bars .ve-r{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:6px 0;font-size:15px}
+.ve-bars .t{height:12px;background:var(--sea);border-radius:6px;overflow:hidden}.ve-bars .t i{display:block;height:100%;background:var(--ok)}
+.ve-pv{text-align:end;font-variant-numeric:tabular-nums}
+.ve-nm a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.ve-b{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;margin-left:4px;white-space:nowrap}
+.ve-n{background:var(--ok);color:#fff}.ve-up{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.ve-dn{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.ve-usc{font-size:14px;margin:12px 0 4px}
+.ve-h3{margin:26px 0 10px;font-size:18px}
+.ve-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.ve-in a{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);display:grid;gap:2px}
+.ve-in a:hover{border-color:var(--ink)}.ve-in b{font-size:17px}.ve-in span{font-size:13px;color:var(--ok);font-weight:600}.ve-in small{font-size:12px;color:var(--soft)}
+.ve-tt-t td,.ve-tt-t th{padding:9px 10px;text-align:end;white-space:nowrap}.ve-tt-t .l{text-align:start}
+.ve-tt-t td.l .soft{font-size:13px}.ve-pos{color:var(--ok);font-weight:600}.ve-neg{color:var(--bad);font-weight:600}
+.ve-nl{list-style:none;margin:0;padding:0}
+.ve-nl li{display:grid;grid-template-columns:6.5em 4.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ve-nl time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.ve-tk{font-weight:700;color:var(--ink);text-decoration:none}
+.ve-tt em{font-style:normal;display:inline-block;margin:2px 6px 2px 0;padding:3px 9px;border-radius:99px;background:var(--sea);font-size:13px}
+.ve-go{font-size:14px;white-space:nowrap}
+@media(max-width:700px){.ve-bars .ve-r{grid-template-columns:minmax(0,1fr) 3.6em;row-gap:4px}.ve-bars .ve-nm{grid-column:1/-1}.ve-ph dl{gap:14px}
+.ve-nl li{grid-template-columns:auto minmax(0,1fr);row-gap:4px}.ve-nl .ve-tt{grid-column:1/-1}.ve-nl .ve-go{grid-column:1/-1}}
+
+/* riquadro Vedetta nel Ponte */
+.mk-ve{grid-column:1/-1}
+.mk-vg{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.mk-vk{margin:2px 0 4px;font-size:13px;color:var(--soft)}
+.mk-vl{list-style:none;margin:0;padding:0}
+.mk-vl li{display:grid;grid-template-columns:5.5em auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.mk-vl li>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-vl b{font:600 15px var(--h)}.mk-vl small{color:var(--soft);font-size:12.5px}
+.mk-vl li:not(:has(em)){grid-template-columns:5.5em minmax(0,1fr) auto}
+@media(max-width:800px){.mk-vg{grid-template-columns:1fr}}
+@media(max-width:620px){.mk-vl li{grid-template-columns:4.6em minmax(0,1fr) auto;gap:4px 10px}.mk-vl li>em{grid-column:2;grid-row:1;justify-self:start;margin:0}.mk-vl li>small{grid-column:3;grid-row:1}.mk-vl li>span{grid-column:2/4;grid-row:2;white-space:normal}
+.mk-vl li:not(:has(em))>span{grid-column:2;grid-row:1;white-space:nowrap}}

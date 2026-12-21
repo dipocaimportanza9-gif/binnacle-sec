@@ -1,18 +1,21 @@
 """Binnacle - lancio su tutte le aziende: scrive web/dati.json (indice) e web/<TK>.json (dettaglio). uso: python3 batch.py quotes.json"""
 import sys, os, glob, json, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento
+import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento, periodi, montecarlo, controlli
 OUT = os.environ.get('BINNACLE_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
 ESTERE = {'BABA', 'TSM'}
 ANAG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json')) else {}   # anno di quotazione (FMP)
 def r2(x, n=4): return None if x is None else round(float(x), n)
 def main(qf):
     Q = json.load(open(qf)); rf = conv.carica_dgs10(f'{rt.DATA}/dgs10.csv')[-1][1]
+    sd_rf = montecarlo.sd_riskfree(conv.carica_dgs10(f'{rt.DATA}/dgs10.csv'))   # Monte Carlo: incertezza sul tasso privo di rischio
     os.makedirs(OUT, exist_ok=True); idx = []
     for f in sorted(glob.glob(f'{rt.DATA}/sec_*.json')):
         tk = os.path.basename(f)[4:-5]; S = json.load(open(f))
         if tk in ESTERE: continue   # emittenti esteri (20-F): niente 10-K, fuori dal perimetro
         rec = {'ticker': tk, 'nome': S.get('nome'), 'settore': S.get('sic_descrizione')}
+        try: rec['per'] = periodi.periodi(S, tk)   # trimestri e ultimi 12 mesi (solo lettura, non entrano nella valutazione)
+        except Exception as e: rec['per'] = None; print(tk, 'trimestri non letti:', repr(e)[:80])
         try:
             inp, av = rt.carica(tk, f'{rt.DATA}/dgs10.csv')
             o = motore.calcola(inp)
@@ -20,6 +23,14 @@ def main(qf):
             ys = inp['years']; dd = inp['dati']
             p = punteggio.punteggio(S, [dd[y].get(4) for y in ys], [dd[y].get(5) for y in ys], dd[ys[0]].get(26), o)
             rec.update(punteggio=p['score'], penalita=p['penalita'], fuori_perimetro=p['fuori_perimetro'])
+            # controlli automatici sui dati (binnacle/controlli.py): ogni anno con un controllo fallito toglie un punto, al massimo 2
+            try:
+                Su = json.load(open(f'{rt.WORK}/sec_{tk}_unito.json'))   # storico gia' completato dalle pagine R (scritto da carica)
+                cc = controlli.controlli(Su['storico'], dd, ys); rec['controlli'] = {'falliti': cc, 'anni': min(10, len(ys))}
+                na = len({c['anno'] for c in cc})
+                if na and rec['punteggio'] is not None:
+                    rec['punteggio'] = max(0, rec['punteggio'] - min(2, na)); rec['penalita'] = rec['penalita'] + ['-%d controlli sui dati falliti in %d anni (vedi Note dai 10-K)' % (min(2, na), na)]
+            except Exception as e: print(tk, 'controlli non eseguiti:', repr(e)[:80])
             ag = motore.aggregati(o)
             rec['roic10'] = r2(ag[112][0]); rec['anni'] = len(o[27])
             rec['serie'] = [{'anno': ys[i], 'nopat': r2(o[29][i], 1), 'capitale': r2(o[110][i], 1), 'reinvestimento': r2(o[111][i], 1), 'roic': r2(o[112][i]), 'anomalia': o[79][i]} for i in range(len(o[27]))]
@@ -55,6 +66,8 @@ def main(qf):
                     if rec['ancora'] and rec['ancora'].get('valore_per_azione') is not None and rec['ancora']['valore_per_azione'] <= 0:
                         rec['ancora'] = {'valore_per_azione': None, 'motivo': 'valore per azione negativo: il modello non è affidabile per questa azienda'}
                     rec['ginzu'] = {k: r2(x, 5) for k, x in modelli_extra.ginzu_default(o, dd, ys, pr, mc / pr, v['wacc']['wacc'], rf, v['debito'], v['cassa'], v['non_operativi'], 0.0).items()}
+                    try: rec['mc'] = montecarlo.parametri(rec['ginzu'], o, dd, ys, sd_rf)   # Monte Carlo: incertezza delle ipotesi dalla storia dei 10-K
+                    except Exception as e: print(tk, 'Monte Carlo non preparato:', repr(e)[:80])
                 else: rec['valutazione'] = {'motivo': v.get('motivo')}
         except Exception as e:
             rec['errore'] = repr(e)[:120]; rec['punteggio'] = None

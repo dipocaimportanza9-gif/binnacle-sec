@@ -1,121 +1,121 @@
 JPM (CIK 0000019617) - valori in milioni di dollari
-concetto                                                          2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
+concetto                                                          2009     2010     2011     2012     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
 
 --- LEASING OPERATIVI (dal 2019) ---
-Leasing operativi: debito totale                                     .        .        .        .    8,505    8,508    8,328    8,183    8,833    8,900    9,337        .
-Leasing operativi: quota corrente                                    .        .        .        .        .        .        .        .        .        .        .        .
-Leasing operativi: quota non corrente                                .        .        .        .        .        .        .        .        .        .        .        .
-Leasing operativi: costo (affitti) dell'anno                     1,604    1,619    1,602    1,642    2,057    2,094    2,086    2,079    2,079    2,231    2,388        .
+Leasing operativi: debito totale                                     .        .        .        .        .        .        .        .        .        .    8,505    8,508    8,328    8,183    8,833    8,900    9,337        .
+Leasing operativi: quota corrente                                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing operativi: quota non corrente                                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing operativi: costo (affitti) dell'anno                     1,712    1,667    1,825    1,924    1,846    1,872    1,604    1,619    1,602    1,642    2,057    2,094    2,086    2,079    2,079    2,231    2,388        .
 
 --- LEASING FINANZIARI / CAPITAL LEASE ---
-Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .        .        .
-Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .
-Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .
-Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .        .        .
-Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- IMPEGNI LEASING OPERATIVI (prima del 2019, ASC 840) ---
-Impegni: totale                                                 11,829   10,115    9,877   10,992        .        .        .        .        .        .        .        .
-Impegni: entro 1 anno                                            1,668    1,598    1,526    1,561        .        .        .        .        .        .        .        .
-Impegni: anno 2                                                  1,647    1,479    1,450    1,520        .        .        .        .        .        .        .        .
-Impegni: anno 3                                                  1,447    1,301    1,300    1,320        .        .        .        .        .        .        .        .
-Impegni: anno 4                                                  1,263    1,151    1,029    1,138        .        .        .        .        .        .        .        .
-Impegni: anno 5                                                  1,125      885      815      973        .        .        .        .        .        .        .        .
-Impegni: oltre il quinto anno                                    4,679    3,701    3,757    4,480        .        .        .        .        .        .        .        .
+Impegni: totale                                                      .   16,000   15,014   14,355   14,266   12,441   11,829   10,115    9,877   10,992        .        .        .        .        .        .        .        .
+Impegni: entro 1 anno                                                .    1,884    1,753    1,788    1,936    1,722    1,668    1,598    1,526    1,561        .        .        .        .        .        .        .        .
+Impegni: anno 2                                                      .    1,804    1,758    1,711    1,845    1,682    1,647    1,479    1,450    1,520        .        .        .        .        .        .        .        .
+Impegni: anno 3                                                      .    1,674    1,577    1,571    1,687    1,534    1,447    1,301    1,300    1,320        .        .        .        .        .        .        .        .
+Impegni: anno 4                                                      .    1,497    1,438    1,431    1,529    1,281    1,263    1,151    1,029    1,138        .        .        .        .        .        .        .        .
+Impegni: anno 5                                                      .    1,363    1,300    1,318    1,267    1,121    1,125      885      815      973        .        .        .        .        .        .        .        .
+Impegni: oltre il quinto anno                                        .    7,778    7,188    6,536    6,002    5,101    4,679    3,701    3,757    4,480        .        .        .        .        .        .        .        .
 
 --- DEBITO FINANZIARIO ---
-Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .        .        .        .
-Debito a lungo termine: totale                                 288,651  295,245  284,080  282,031  291,498  281,685  301,005  295,865  391,825  401,418  435,206        .
-Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .
-Debiti finanziari a breve                                       15,562   34,443   51,802   69,276   40,920   45,208   53,594   44,027   44,712   52,893   64,776        .
+Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: totale                                 266,318  270,653  256,775  249,024  267,889  276,379  288,651  295,245  284,080  282,031  291,498  281,685  301,005  295,865  391,825  401,418  435,206        .
+Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti finanziari a breve                                       41,794   35,363   51,631   55,367   57,848   66,344   15,562   34,443   51,802   69,276   40,920   45,208   53,594   44,027   44,712   52,893   64,776        .
 
 --- INVESTIMENTI NON OPERATIVI e OCI ---
-Equity in societa' non quotate (valore contabile)                    .        .        .    1,510    2,441    2,368    3,642    4,096    4,457    3,737    4,873        .
-Partecipazioni a patrimonio netto (equity method)                    .        .        .        .        .        .        .        .        .        .        .        .
-Titoli di debito disponibili per la vendita (valore equo)      239,667  237,965  201,678  230,394  350,699  388,178        .        .        .        .        .        .
-Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .
-Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .
-OCI accumulato (utili/perdite non realizzati)                      192   -1,175     -119   -1,507    1,569    7,986      -84  -17,341  -10,443  -12,456   -4,290        .
-OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .        .        .        .        .        .        .        .        .        .        .
+Equity in societa' non quotate (valore contabile)                    .        .        .        .        .        .        .        .        .    1,510    2,441    2,368    3,642    4,096    4,457    3,737    4,873        .
+Partecipazioni a patrimonio netto (equity method)                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Titoli di debito disponibili per la vendita (valore equo)            .        .        .        .  326,835  296,222  239,667  237,965  201,678  230,394  350,699  388,178        .        .        .        .        .        .
+Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+OCI accumulato (utili/perdite non realizzati)                      -91    1,001      944    4,102    1,199    2,189      192   -1,175     -119   -1,507    1,569    7,986      -84  -17,341  -10,443  -12,456   -4,290        .
+OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ACQUISIZIONI NON IN CONTANTI ---
-Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        .        .        .        .        .        .        .
-Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
-Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
-Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
-Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
-Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
-Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
-Svalutazione di avviamento                                           0        0        0        0        0        .        .        .        .        .        .        .
-Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        .        .        .
-Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        .        .        .
+Svalutazione di avviamento                                           .        .        .        .        .        .        0        0        0        0        0        .        .        .        .        .        .        .
+Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- DERIVATI (regole generali) ---
-Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .
-Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .
+Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- TAG PROPRI DELL'AZIENDA (estensioni, dai 10-K in iXBRL) ---
-jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYield             .        .        .        0        .        .        .        .        .        .        .        .
-jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldAfterF       .        .        .        0        .        .        .        .        .        .        .        .
-jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldAfterO       .        .        .        0        .        .        .        .        .        .        .        .
-jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldAfterT       .        .        .        0        .        .        .        .        .        .        .        .
-jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldWithin       .        .        .        0        .        .        .        .        .        .        .        .
-jpm:DebtInstrumentWeightedAverageInterestRateModifiedForEffect       .        .        0        0        0        0        0        0        0        0        0        .
-jpm:DebtInstrumentWeightedAverageInterestRateStatedPercentageE       .        .        0        0        0        0        0        0        0        0        0        .
-jpm:DebtSecuritiesAvailableForSaleAndHeldToMaturityAccruedInte       .        .        .        .        .    2,100    1,900    2,500    2,800    3,700    4,600        .
-jpm:DebtSecuritiesAvailableforsaleMaturityWeightedAverageYield       .        .        .        .        0        0        .        .        .        .        .        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .  151,020        .        .        .        .        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .   92,742        .        .        .        .        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .   94,243        .        .        .        .        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .   25,741        .        .        .        .        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .  181,468  161,382  128,881  108,668        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .  101,470   77,939   76,869   42,668        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .  108,179   66,647   48,634  100,374        .
-jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .   34,255   63,974   20,187   18,489        .
-jpm:DebtSecuritiesHeldToMaturityExternalCreditRatingPercentRat       .        .        .        .        .        0        0        0        0        0        .        .
-jpm:DebtSecuritiesHeldToMaturityNetOfAllowanceForCreditLosses        .        .        .        .   47,540  201,821        .        .        .        .        .        .
-jpm:DebtSecuritiesHeldtomaturityMaturityWeightedAverageYield         .        .        .        .        0        0        .        .        .        .        .        .
-jpm:DebtSecuritiesNetCarryingAmount                                  .        .        .        .  398,239  589,999  672,232  631,162  571,552  681,320  777,332        .
-jpm:DefinedBenefitPlanAmountOfPlanInvestmentsHeldInFundsThatAr       .        .    6,000    3,700    3,100    2,700    2,500    1,700    1,800    1,800    2,100        .
-jpm:FinancingReceivableAllowanceForCreditLossAndOffBalanceShee       .        .        .   14,500   14,314   30,737        .        .        .        .        .        .
-jpm:FinancingReceivableAndDebtSecuritiesAllowanceForCreditLoss       .        .        .        .   14,314   30,815   18,689   22,204   24,522   26,598   30,942        .
-jpm:FinancingReceivableBeforeAllowanceForCreditLossesNetofDefe       .        .        .        .  997,620 1,012,853        .        .        .        .        .        .
-jpm:FinancingReceivableExcludingAccruedInterestBeforeAllowance       .        .        .        .        . 1,012,853 1,077,714 1,135,647 1,323,706 1,347,988 1,493,429        .
-jpm:HeldToMaturitySecuritiesDebtMaturitiesAverageYield               .        .        .        0        .        .        .        .        .        .        .        .
-jpm:HeldToMaturitySecuritiesDebtMaturitiesAverageYieldAfterFiv       .        .        .        0        .        .        .        .        .        .        .        .
-jpm:HeldToMaturitySecuritiesDebtMaturitiesAverageYieldAfterTen       .        .        .        0        .        .        .        .        .        .        .        .
-jpm:InvestmentSecuritiesContinuousUnrealizedLossPosition12Mont       .        .      382    1,185      131        .        .        .        .        .        .        .
-jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionAggreg       .        .      671    1,758      441        .        .        .        .        .        .        .
-jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionFairVa       .        .   75,851   99,624   88,400        .        .        .        .        .        .        .
-jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionLessTh       .        .   58,841   54,722   67,234        .        .        .        .        .        .        .
-jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionLessth       .        .      289      573      310        .        .        .        .        .        .        .
-jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionTwelve       .        .   17,010   44,902   21,166        .        .        .        .        .        .        .
-jpm:LesseeOperatingLeaseLeaseNotYetCommencedAmount                   .        .        .        .    1,200    1,200      900      588      420        .        .        .
-jpm:LongTermDebtCollateral                                           .        .  208,400  207,000  186,100  166,400  170,600  208,300  218,500  185,500  191,000        .
-jpm:LongTermDebtMaturingInYearsOneThroughFive                        .        .        .  129,391  121,032   97,268  124,204  129,666        .        .        .        .
-jpm:LongTermDebtMaturitiesRepaymentsOfPrincipalInRollingYearsO       .        .        .        .        .        .        .        .  207,553  217,508  232,318        .
-jpm:OperatingLeasesFutureMinimumPaymentsDueNetOfFutureMinimumS       .        .        .   10,167        .        .        .        .        .        .        .        .
-jpm:PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetA       .        .        .        .        .        .        .   27,734   30,157   32,223   36,244        .
-jpm:ReceivablesAndDebtSecuritiesAllowanceForCreditLossAndOffBa       .        .        .        .        .        .        .        .   24,800   26,900   31,200        .
-jpm:RedeemableLongTermDebt                                           .        .        .  138,200  141,300  151,300  185,000  194,900  208,200  297,100  320,400        .
+jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYield             .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldAfterF       .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldAfterO       .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldAfterT       .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:AvailableForSaleSecuritiesDebtMaturitiesAverageYieldWithin       .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:DebtInstrumentWeightedAverageInterestRateModifiedForEffect       .        .        .        .        .        .        .        .        0        0        0        0        0        0        0        0        0        .
+jpm:DebtInstrumentWeightedAverageInterestRateStatedPercentageE       .        .        .        .        .        .        .        .        0        0        0        0        0        0        0        0        0        .
+jpm:DebtSecuritiesAvailableForSaleAndHeldToMaturityAccruedInte       .        .        .        .        .        .        .        .        .        .        .    2,100    1,900    2,500    2,800    3,700    4,600        .
+jpm:DebtSecuritiesAvailableforsaleMaturityWeightedAverageYield       .        .        .        .        .        .        .        .        .        .        0        0        .        .        .        .        .        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .        .        .        .        .        .        .  151,020        .        .        .        .        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .        .        .        .        .        .        .   92,742        .        .        .        .        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .        .        .        .        .        .        .   94,243        .        .        .        .        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostBeforeAllowanceFo       .        .        .        .        .        .        .        .        .        .        .        .   25,741        .        .        .        .        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .        .        .        .        .        .        .  181,468  161,382  128,881  108,668        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .        .        .        .        .        .        .  101,470   77,939   76,869   42,668        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .        .        .        .        .        .        .  108,179   66,647   48,634  100,374        .
+jpm:DebtSecuritiesHeldToMaturityAmortizedCostExcludingAccruedI       .        .        .        .        .        .        .        .        .        .        .        .        .   34,255   63,974   20,187   18,489        .
+jpm:DebtSecuritiesHeldToMaturityExternalCreditRatingPercentRat       .        .        .        .        .        .        .        .        .        .        .        0        0        0        0        0        .        .
+jpm:DebtSecuritiesHeldToMaturityNetOfAllowanceForCreditLosses        .        .        .        .        .        .        .        .        .        .   47,540  201,821        .        .        .        .        .        .
+jpm:DebtSecuritiesHeldtomaturityMaturityWeightedAverageYield         .        .        .        .        .        .        .        .        .        .        0        0        .        .        .        .        .        .
+jpm:DebtSecuritiesNetCarryingAmount                                  .        .        .        .        .        .        .        .        .        .  398,239  589,999  672,232  631,162  571,552  681,320  777,332        .
+jpm:DefinedBenefitPlanAmountOfPlanInvestmentsHeldInFundsThatAr       .        .        .        .        .        .        .        .    6,000    3,700    3,100    2,700    2,500    1,700    1,800    1,800    2,100        .
+jpm:FinancingReceivableAllowanceForCreditLossAndOffBalanceShee       .        .        .        .        .        .        .        .        .   14,500   14,314   30,737        .        .        .        .        .        .
+jpm:FinancingReceivableAndDebtSecuritiesAllowanceForCreditLoss       .        .        .        .        .        .        .        .        .        .   14,314   30,815   18,689   22,204   24,522   26,598   30,942        .
+jpm:FinancingReceivableBeforeAllowanceForCreditLossesNetofDefe       .        .        .        .        .        .        .        .        .        .  997,620 1,012,853        .        .        .        .        .        .
+jpm:FinancingReceivableExcludingAccruedInterestBeforeAllowance       .        .        .        .        .        .        .        .        .        .        . 1,012,853 1,077,714 1,135,647 1,323,706 1,347,988 1,493,429        .
+jpm:HeldToMaturitySecuritiesDebtMaturitiesAverageYield               .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:HeldToMaturitySecuritiesDebtMaturitiesAverageYieldAfterFiv       .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:HeldToMaturitySecuritiesDebtMaturitiesAverageYieldAfterTen       .        .        .        .        .        .        .        .        .        0        .        .        .        .        .        .        .        .
+jpm:InvestmentSecuritiesContinuousUnrealizedLossPosition12Mont       .        .        .        .        .        .        .        .      382    1,185      131        .        .        .        .        .        .        .
+jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionAggreg       .        .        .        .        .        .        .        .      671    1,758      441        .        .        .        .        .        .        .
+jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionFairVa       .        .        .        .        .        .        .        .   75,851   99,624   88,400        .        .        .        .        .        .        .
+jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionLessTh       .        .        .        .        .        .        .        .   58,841   54,722   67,234        .        .        .        .        .        .        .
+jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionLessth       .        .        .        .        .        .        .        .      289      573      310        .        .        .        .        .        .        .
+jpm:InvestmentSecuritiesContinuousUnrealizedLossPositionTwelve       .        .        .        .        .        .        .        .   17,010   44,902   21,166        .        .        .        .        .        .        .
+jpm:LesseeOperatingLeaseLeaseNotYetCommencedAmount                   .        .        .        .        .        .        .        .        .        .    1,200    1,200      900      588      420        .        .        .
+jpm:LongTermDebtCollateral                                           .        .        .        .        .        .        .        .  208,400  207,000  186,100  166,400  170,600  208,300  218,500  185,500  191,000        .
+jpm:LongTermDebtMaturingInYearsOneThroughFive                        .        .        .        .        .        .        .        .        .  129,391  121,032   97,268  124,204  129,666        .        .        .        .
+jpm:LongTermDebtMaturitiesRepaymentsOfPrincipalInRollingYearsO       .        .        .        .        .        .        .        .        .        .        .        .        .        .  207,553  217,508  232,318        .
+jpm:OperatingLeasesFutureMinimumPaymentsDueNetOfFutureMinimumS       .        .        .        .        .        .        .        .        .   10,167        .        .        .        .        .        .        .        .
+jpm:PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetA       .        .        .        .        .        .        .        .        .        .        .        .        .   27,734   30,157   32,223   36,244        .
+jpm:ReceivablesAndDebtSecuritiesAllowanceForCreditLossAndOffBa       .        .        .        .        .        .        .        .        .        .        .        .        .        .   24,800   26,900   31,200        .
+jpm:RedeemableLongTermDebt                                           .        .        .        .        .        .        .        .        .  138,200  141,300  151,300  185,000  194,900  208,200  297,100  320,400        .
 
 --- AVVISI ---
 Il tag del debito include i leasing finanziari negli anni 2014-2025: non sommarli di nuovo
-2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2017 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2016 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2016 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 6 voci in 2 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
-Prospetti 10-K letti per gli anni: 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
+2009 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2009 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2008 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2008 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2009 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 12 voci in 5 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
+Prospetti 10-K letti per gli anni: 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 FUORI PORTATA (SIC 6021 National Commercial Banks)
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
@@ -144,4 +144,4 @@ ltInv: SecuritiesLoanedAsset {2023: 43610, 2024: 48371, 2025: 71170}
 ltInv: SecuritiesBorrowedLiability {2023: 43610, 2024: 48371, 2025: 71170}
 ltInv: SecuritiesBorrowedNotSubjectToMasterNettingArrangementDeduction {2023: 50700}
 
-Tempo: 64 s. File scritto: sec_JPM.json
+Tempo: 103 s. File scritto: sec_JPM.json

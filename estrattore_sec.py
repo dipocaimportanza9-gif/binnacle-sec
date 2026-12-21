@@ -5,7 +5,8 @@ Per il ticker produce sec_<TICKER>.json con, per ogni 'concetto' del catalogo, i
 1) tag standard us-gaap da 'companyfacts' (con alternative in ordine di priorita');
 2) tag PROPRI dell'azienda (estensioni, es. financing obligations) letti dagli ultimi 10-K in formato iXBRL.
 Stampa una tabella concetto x anno da confrontare col Convertitore Leasing."""
-NK10 = 10   # 10-K letti per ticker (copre 10 anni di prospetti)
+NK10 = 20   # massimo 10-K letti per ticker
+DAL_10K = "2009-06-01"   # si leggono tutti i 10-K depositati da qui (i primi con file XBRL): ogni anno dal SUO 10-K
 import os, re, sys, json, gzip, time, datetime, urllib.request, urllib.parse
 
 UA = os.environ.get("SEC_UA", "").strip()
@@ -14,7 +15,7 @@ if "@" not in UA:
 TICKERS = [t.upper() for t in sys.argv[1:]] or ["AMZN"]
 OUT = os.environ.get("OUT_DIR", ".")
 os.makedirs(OUT, exist_ok=True)
-ANNI = list(range(2015, datetime.date.today().year + 1))
+ANNI = list(range(2009, datetime.date.today().year + 1))
 
 # concetto -> (descrizione, [tag us-gaap in ordine di priorita'])
 CAT = [
@@ -191,6 +192,8 @@ def custom_da_ixbrl(html):
     return out
 
 
+VOCI_RENDICONTO = ("netcashprovidedbyusedin", "proceedsfrom", "paymentsfor", "paymentsof", "paymentstoacquire", "repaymentsof", "incometaxespaid",
+                   "interestpaid", "cashcashequivalentsrestrictedcash", "cashandcashequivalentsperiodincrease", "effectofexchangerate")
 def prospetti_da_ixbrl(html):
     """I tre prospetti (conto economico i, stato patrimoniale b, rendiconto c) del 10-K, NELL'ORDINE delle righe del documento (come "as reported").
     Ritorna {anno_fiscale: {"date": fine_esercizio, "i": {tag: dollari}, "b": {...}, "c": {...}}}. Tag in minuscolo senza prefisso (come FMP).
@@ -212,7 +215,7 @@ def prospetti_da_ixbrl(html):
     if fy0 is None:   # ripiego: anno della data di chiusura piu' recente del documento
         ee = [v[1] for v in ctx.values() if v[0] == "b"]
         fy0 = max(ee).year if ee else None
-    tabs = []
+    tabs = []; tutte = []   # tutte: (inizio, fine, voci) di ogni tabella con fatti, anche piccola: servono per le continuazioni
     for tm in re.finditer(r"<table\b.*?</table>", html, re.S | re.I):
         blk = tm.group(0)
         if "ix:nonFraction" not in blk: continue
@@ -228,18 +231,30 @@ def prospetti_da_ixbrl(html):
             sc = re.search(r'scale="(-?\d+)"', a); v *= 10 ** int(sc.group(1)) if sc else 1
             if 'sign="-"' in a: v = -v
             els.append((nm.group(1).split(":")[-1].lower(), cr.group(1), v))
+        if els: tutte.append((tm.start(), tm.end(), els))
         if len(els) >= 8: tabs.append(els)
     def tipo(els):
         n = set(t for t, _, _ in els)
         if "assets" in n and any(t.startswith("liabilitiesand") for t in n): return "b"
         if any(t.startswith("netcashprovidedbyusedinoperatingactivities") for t in n): return "c"
-        if ("netincomeloss" in n or "profitloss" in n) and any(t.startswith("earningspershare") for t in n): return "i"
-        return None
+        return tipo_ce(n)
     sel = {}
     for els in tabs:
         k = tipo(els)
         # tra piu' tabelle dello stesso tipo (es. riepiloghi nel commento della direzione) vale quella con piu' voci diverse: il prospetto vero
         if k and (k not in sel or len(set(t for t, _, _ in els)) > len(set(t for t, _, _ in sel[k]))): sel[k] = els
+    # rendiconto spezzato su piu' tabelle (salto pagina: es. PEP, JNJ con la parte dei finanziamenti nella tabella dopo; META, AMD
+    # con le informazioni supplementari): si uniscono le tabelle che seguono subito (entro 20.000 caratteri), senza un tipo proprio
+    # e con almeno due periodi in comune. Provato sulle 16 aziende campione: stesse voci del lettore XBRL, nessun valore diverso.
+    if "c" in sel:
+        j = next((i for i, t in enumerate(tutte) if t[2] is sel["c"]), None)
+        while j is not None and j + 1 < len(tutte) and len(sel["c"]) < 400:
+            nx = tutte[j + 1]
+            if nx[0] - tutte[j][1] > 20000 or tipo(nx[2]) is not None: break
+            comuni = set(c for _, c, _ in nx[2]) & set(c for _, c, _ in sel["c"])
+            if len({ctx[c][1] for c in comuni if ctx[c][0] == "d"}) < 2: break
+            if sum(1 for t in {t for t, _, _ in nx[2]} if t.startswith(VOCI_RENDICONTO)) < 2: break   # non e' rendiconto (es. prospetto del patrimonio netto)
+            sel["c"] = sel["c"] + nx[2]; j += 1
     per = {}
     for k, els in sel.items():
         kind = "b" if k == "b" else "d"
@@ -513,6 +528,190 @@ def ttm_da_fatti(gaap, storico, fy_end):
     out["voci_nel_10k"] = {k: len(last.get(k, {})) for k in ("i", "c", "b")}
     return out
 
+
+def trimestri_da_fatti(gaap, storico, n=8):
+    """Ultimi n trimestri dai 10-Q (stessi companyfacts, nessun download in piu'), con le voci (tag) degli ultimi due 10-K.
+    Valori come depositati la prima volta (10-Q/10-K originali). Conto economico e rendiconto: fatto di 3 mesi se c'e',
+    altrimenti progressivo da inizio esercizio meno il progressivo precedente (il 4o trimestre = esercizio meno 9 mesi).
+    Bilancio: valore a fine trimestre. Un trimestre con un buco prima (75-125 giorni tra due fine trimestre) non si stima.
+    Le date di fine trimestre vengono solo dai periodi di conto economico e rendiconto (le date del bilancio possono essere
+    altre, es. un test di impairment al 1 luglio). Valori in dollari, stessi nomi-tag di storico."""
+    if not storico: return []
+    D = datetime.date.fromisoformat
+    GLo = {k.lower(): k for k in gaap}
+    last = {"i": {}, "c": {}, "b": {}}
+    for y in sorted(storico)[-2:]:
+        for blk in last: last[blk].update(storico[y].get(blk) or {})
+    def fatti(tg):
+        o = gaap.get(GLo.get(tg)); return o["units"].get("USD", []) if o else []
+    fini = set()
+    for blk in ("i", "c"):
+        for tg in last[blk]:
+            for x in fatti(tg):
+                if x.get("form") not in ("10-Q", "10-K") or "start" not in x: continue
+                d = (D(x["end"]) - D(x["start"])).days
+                if 75 <= d <= 125 or 340 <= d <= 380: fini.add(x["end"])
+    ord_ = sorted(fini, reverse=True); catena = ord_[:1]
+    while ord_ and len(catena) < n + 1:
+        cand = [d for d in ord_ if 75 <= (D(catena[-1]) - D(d)).days <= 125]
+        if not cand: break
+        catena.append(min(cand, key=lambda d: abs((D(catena[-1]) - D(d)).days - 91)))
+    fini = sorted(catena)
+    def orig(c): return min(c, key=lambda x: x["filed"]) if c else None
+    out = []
+    for k in range(1, len(fini)):
+        e, e0 = fini[k], fini[k - 1]
+        if not 75 <= (D(e) - D(e0)).days <= 125: continue
+        q = {"fine": e, "i": {}, "c": {}, "b": {}}
+        for blk in ("i", "c"):
+            for tg in last[blk]:
+                fl = [x for x in fatti(tg) if "start" in x and x.get("form") in ("10-Q", "10-K")]
+                v3 = orig([x for x in fl if x["end"] == e and 75 <= (D(e) - D(x["start"])).days <= 125])
+                if v3: q[blk][tg] = v3["val"]; continue
+                for x in sorted([x for x in fl if x["end"] == e and (D(e) - D(x["start"])).days > 125], key=lambda x: x["filed"]):
+                    p = orig([y for y in fl if y["start"] == x["start"] and y["end"] == e0])
+                    if p: q[blk][tg] = x["val"] - p["val"]; break
+        for tg in last["b"]:
+            v = orig([x for x in fatti(tg) if "start" not in x and x["end"] == e and x.get("form") in ("10-Q", "10-K")])
+            if v: q["b"][tg] = v["val"]
+        if q["i"] or q["c"]: out.append(q)
+    return out[-n:]
+
+
+# ---------- PROSPETTI DAI FILE XBRL (10-K senza iXBRL, depositati prima del 2019 circa) ----------
+# Stesso risultato di prospetti_da_ixbrl. Quali voci stanno in quale prospetto lo dice il file di presentazione (_pre.xml) dello stesso 10-K:
+# nessuna regola per azienda. Provato sulle 16 aziende campione: sui 10-K che hanno anche l'iXBRL i valori coincidono (piano/PROVA_10K_ORIGINALI.md).
+def tipo_ce(n):
+    """Conto economico (stessa regola per i due lettori): un utile netto (anche "disponibile agli azionisti") e un utile per azione
+    (anche "da attivita' in continuita'", es. NKE 2012-2015; ORCL fino al 2011)."""
+    if any(t.startswith("netincomeloss") or t == "profitloss" for t in n) and any(t.startswith("earningspershare") or re.search(r"income.*per(basic|diluted)?share", t) for t in n): return "i"
+    return None
+
+def _contesti(inst):
+    ctx = {}
+    for m in re.finditer(r'<(?:\w+:)?context\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</(?:\w+:)?context>', inst, re.S):
+        body = m.group(2)
+        if "explicitMember" in body or "typedMember" in body: continue
+        a = re.search(r"<(?:\w+:)?startDate>([^<]+)<", body); b = re.search(r"<(?:\w+:)?endDate>([^<]+)<", body); ist = re.search(r"<(?:\w+:)?instant>([^<]+)<", body)
+        try:
+            if ist: ctx[m.group(1)] = ("b", datetime.date.fromisoformat(ist.group(1).strip()[:10]), None)
+            elif a and b:
+                d0 = datetime.date.fromisoformat(a.group(1).strip()[:10]); d1 = datetime.date.fromisoformat(b.group(1).strip()[:10])
+                if 340 <= (d1 - d0).days <= 380: ctx[m.group(1)] = ("d", d1, d0)
+        except ValueError: continue
+    return ctx
+
+def _fatti(inst, ctx):
+    """{tag: [(contesto, valore)]} per i fatti numerici con contesto senza dimensioni."""
+    out = {}
+    for m in re.finditer(r'<([\w-]+):(\w+)\b([^>]*?\bcontextRef="([^"]+)"[^>]*)>([^<]*)</\1:\2>', inst):
+        pref, tag, attrs, cr, txt = m.groups()
+        if cr not in ctx or "unitRef" not in attrs or 'xsi:nil="true"' in attrs: continue
+        try: v = float(txt.strip())
+        except ValueError: continue
+        out.setdefault(tag.lower(), []).append((cr, v))
+    return out
+
+def _ruoli_prospetti(summary):
+    """Ruoli (URI) dei report della categoria 'Statements' nel FilingSummary.xml, nell'ordine del filing."""
+    reps = [r.group(1) for r in re.finditer(r"<Report\b[^>]*>(.*?)</Report>", summary, re.S)]
+    nuovo = any("<MenuCategory>" in b for b in reps)   # i FilingSummary piu' vecchi (fino al 2014 circa) non hanno le categorie: i prospetti sono i primi report
+    ruoli = []
+    for i, b in enumerate(reps):
+        cat = re.search(r"<MenuCategory>([^<]*)<", b); role = re.search(r"<Role>([^<]*)<", b); nome = re.search(r"<ShortName>([^<]*)<", b) or re.search(r"<LongName>([^<]*)<", b)
+        if not role: continue
+        if (cat and cat.group(1).strip().lower() == "statements") if nuovo else i < 12: ruoli.append((role.group(1).strip(), nome.group(1).strip() if nome else ""))
+    return ruoli
+
+def _tipo_nome(nome):
+    """Tipo di un report 'Parenthetical' dal suo nome (le voci tra parentesi del prospetto, es. fondo ammortamento, azioni emesse)."""
+    n = nome.lower()
+    if "parenthetical" not in n: return None
+    if "balance" in n or "financial position" in n or "financial condition" in n: return "b"
+    if "cash flow" in n: return "c"
+    if "comprehensive" in n: return None
+    if "income" in n or "operations" in n or "earnings" in n: return "i"
+    return None
+
+def _voci_ruolo(pre, role):
+    """Tag del ruolo nell'ordine di presentazione (visita in profondita', figli ordinati per 'order')."""
+    m = re.search(r'<(?:\w+:)?presentationLink\b[^>]*xlink:role="%s"[^>]*>(.*?)</(?:\w+:)?presentationLink>' % re.escape(role), pre, re.S)
+    if not m: return []
+    body = m.group(1)
+    loc = {}
+    for l in re.finditer(r'<(?:\w+:)?loc\b([^>]*)/?>', body):
+        a = l.group(1); lab = re.search(r'xlink:label="([^"]+)"', a); href = re.search(r'xlink:href="[^"#]*#([^"]+)"', a)
+        if lab and href: loc[lab.group(1)] = re.sub(r"^[A-Za-z0-9-]+_", "", href.group(1)).lower()
+    figli, padri = {}, set()
+    for a in re.finditer(r'<(?:\w+:)?presentationArc\b([^>]*)/?>', body):
+        s = a.group(1); fr = re.search(r'xlink:from="([^"]+)"', s); to = re.search(r'xlink:to="([^"]+)"', s); od = re.search(r'\border="([^"]+)"', s)
+        if not fr or not to: continue
+        figli.setdefault(fr.group(1), []).append((float(od.group(1)) if od else 0.0, to.group(1))); padri.add(to.group(1))
+    radici = [k for k in loc if k not in padri]
+    seq, visti = [], set()
+    def visita(k):
+        if k in visti: return
+        visti.add(k)
+        if k in loc and loc[k] not in seq: seq.append(loc[k])
+        for _, f in sorted(figli.get(k, [])): visita(f)
+    for r in radici: visita(r)
+    return seq
+
+def _tipo_xbrl(n):
+    if "assets" in n and any(t.startswith("liabilitiesand") for t in n): return "b"
+    if any(t.startswith("netcashprovidedbyusedinoperatingactivities") for t in n): return "c"
+    return tipo_ce(n)
+
+def prospetti_da_xbrl(inst, pre, summary):
+    ctx = _contesti(inst); fatti = _fatti(inst, ctx)
+    fy = re.search(r"<dei:DocumentFiscalYearFocus\b[^>]*>\s*(\d{4})\s*<", inst)
+    fy0 = int(fy.group(1)) if fy else None
+    sel, par = {}, {}
+    for role, nome in _ruoli_prospetti(summary):
+        tutte = _voci_ruolo(pre, role); voci = [t for t in tutte if t in fatti]
+        kp = _tipo_nome(nome)
+        if kp: par.setdefault(kp, []).extend(voci); continue
+        # il tipo si riconosce dalle voci del prospetto anche senza valore consolidato (es. utile per azione solo per classe di azioni)
+        k = _tipo_xbrl(set(tutte))
+        # come per l'iXBRL: tra piu' report dello stesso tipo vale quello con piu' voci (il prospetto vero, non il riepilogo)
+        if k and len(voci) >= 8 and (k not in sel or len(voci) > len(sel[k])): sel[k] = voci
+    # nell'iXBRL le voci tra parentesi stanno nella tabella del prospetto; qui sono in un report a parte: si aggiungono in coda
+    for k, voci in par.items():
+        if k in sel: sel[k] = sel[k] + [t for t in voci if t not in sel[k]]
+    if fy0 is None:
+        ee = [v[1] for v in ctx.values() if v[0] == "b"]; fy0 = max(ee).year if ee else None
+    per = {}
+    for k, voci in sel.items():
+        kind = "b" if k == "b" else "d"
+        ends = sorted(set(ctx[c][1] for t in voci for c, _ in fatti[t] if ctx[c][0] == kind), reverse=True)
+        ends = ends[:2] if k == "b" else ends[:3]
+        for t in voci:
+            for c, v in fatti[t]:
+                e = ctx[c][1]
+                if ctx[c][0] != kind or e not in ends: continue
+                per.setdefault((k, e), {}).setdefault(t, v)
+    if not per or fy0 is None: return {}
+    e0 = max(e for (_, e) in per)
+    out = {}
+    for (k, e), d in per.items():
+        y = fy0 - round((e0 - e).days / 365.25)
+        if abs((e0 - e).days - round((e0 - e).days / 365.25) * 365.25) > 20: continue
+        o = out.setdefault(y, {"date": str(e)})
+        o[k] = {t: round(v, 0) for t, v in d.items()}
+        if k == "c" or "date" not in o: o["date"] = str(e)
+    return out
+
+def xbrl_del_10k(cik, acc):
+    """I tre file XBRL del 10-K (dati, presentazione, riepilogo) o None se il deposito non li ha (prima del 2009)."""
+    base = "https://www.sec.gov/Archives/edgar/data/%d/%s/" % (int(cik), acc.replace("-", ""))
+    nomi = [x["name"] for x in get(base + "index.json")["directory"]["item"]]
+    pre = [n for n in nomi if n.endswith("_pre.xml")]
+    inst = [n for n in nomi if n.endswith(".xml") and not n.startswith("R") and not any(n.endswith(s) for s in ("_pre.xml", "_cal.xml", "_def.xml", "_lab.xml")) and n not in ("FilingSummary.xml", "defnref.xml")]
+    if not pre or not inst or "FilingSummary.xml" not in nomi: return None
+    inst = sorted(inst, key=lambda n: (not n.endswith("_htm.xml"), len(n)))[0]
+    return get(base + inst, True), get(base + pre[0], True), get(base + "FilingSummary.xml", True)
+
+
 def main(TK):
     global MP
     t0 = time.time()
@@ -578,7 +777,7 @@ def main(TK):
                     ks += [(h["filingDate"][i], h["accessionNumber"][i], h["primaryDocument"][i], c) for i, f in enumerate(h["form"]) if f == "10-K"]
                 except Exception as e: print("  %s: file storico dei depositi non letto (%s)" % (fl.get("name"), e))
         except Exception as e: print("  %s: elenco depositi non disponibile (%s)" % (c, e))
-    ks = sorted(ks, reverse=True)[:NK10]
+    ks = [k for k in sorted(ks, reverse=True) if k[0] >= DAL_10K][:NK10]
     acqx, dbgx = {}, []
     storico, stor_src = {}, {}
     fonti = {}
@@ -592,6 +791,11 @@ def main(TK):
         except Exception as e: print("10-K %s non scaricato: %s" % (d, e)); continue
         try:
             pr = prospetti_da_ixbrl(html)
+            if not pr and "ix:nonfraction" not in html.lower():   # 10-K senza iXBRL: i prospetti dai file XBRL dello stesso deposito
+                try:
+                    fx = xbrl_del_10k(cc, acc)
+                    pr = prospetti_da_xbrl(*fx) if fx else {}
+                except Exception as e: print("  prospetti XBRL del 10-K %s: non letti (%s)" % (d, e)); pr = {}
             for y, o in pr.items():
                 versioni.setdefault(y, []).append((d, y == max(pr), o))
                 # ogni anno si prende dal SUO 10-K (come "as reported"). I 10-K arrivano dal piu' recente: un anno preso da un 10-K successivo e' un dato RIESPOSTO (es. MSFT 2025: D&A 29.433 nel 10-K 2026 contro 34.153 nel suo 10-K),
@@ -657,6 +861,10 @@ def main(TK):
         if _t: res["ttm"] = _t
         else: res["avvisi"].append("TTM: nessun 10-Q piu' recente del 10-K")
     except Exception as e: print("  TTM dai 10-Q: non calcolato (%s)" % e)
+    try:
+        _q = trimestri_da_fatti(gaap, storico)
+        if _q: res["trimestri"] = _q
+    except Exception as e: print("  trimestri dai 10-Q: non calcolati (%s)" % e)
     res["avvisi"].append("Prospetti 10-K letti per gli anni: %s" % ", ".join(str(y) for y in sorted(storico))) if storico else None
     # contenuti capitalizzati (film, serie): aggiunte, ammortamento, passivita'. Il motore usa aggiunte - ammortamento come reinvestimento.
     try:
