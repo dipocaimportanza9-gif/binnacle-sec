@@ -60,3 +60,9 @@ Versione 1 — 20/12/2026. Programma di lavoro per la parte dati e calcoli: deve
 
 ## Aziende campione (approvate il 20/12/2026)
 AAPL (esercizio a settembre), MSFT (esercizio a giugno), KO (partecipazioni), COST (52/53 settimane, leasing), HD (leasing), NKE (esercizio a maggio), MCD (affiliati, leasing), ADBE (esercizio a novembre, acquisizioni), GOOGL (R&S), META (R&S), ORCL (debito, acquisizioni, voto basso), PEP (partecipazioni), JNJ (scissione di Kenvue), LOW e SBUX (patrimonio netto negativo), AMD (acquisizione di Xilinx).
+
+## Dicembre 2026: controlli e rendiconto
+- Controlli automatici (binnacle/controlli.py): stato patrimoniale in pareggio, utile netto uguale tra conto economico e rendiconto, ricavi con salti isolati (meno della metà o più del doppio di entrambi gli anni vicini). Ogni anno con un controllo fallito toglie un punto (al massimo 2). Oggi: 0 falliti su tutte le aziende.
+- Pagine R scartate se i valori sono meno della metà o più del doppio degli anni vicini (altro periodo): toglie il 2015 di COST letto da un trimestre.
+- Rendiconto finanziario spezzato in due tabelle nel 10-K (PEP, JNJ, META, AMD): l'estrattore unisce la tabella successiva solo se contiene voci di rendiconto. Prova su 16 aziende × 3 10-K: stesse voci del lettore XBRL, 0 differenze di valore.
+- PEP e PFE 2016 (voto 9): i dati 2015–2016 vengono dai loro 10-K. Il 2016 ora ha l'anno prima da confrontare e il motore segnala il capitale cresciuto oltre il reinvestimento. È un segnale vero, non un errore: nessuna correzione.

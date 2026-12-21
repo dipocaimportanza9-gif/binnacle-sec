@@ -267,6 +267,7 @@ ${inEvidenza(pts)}
     <div class="af-g" role="img" aria-label="${bands.map(b => `${b[0]}: ${b[1]}`).join(', ')}">${bands.map((b, k) => `<i class="m${k}"></i>`.repeat(b[1])).join('')}</div>
     <ul class="af-l">${bands.map((b, k) => `<li><i class="m${k}"></i>${b[0]}<b>${b[1]}</b></li>`).join('')}</ul>
     <a class="mk-m" href="#metodo/punteggio">Come si calcola →</a><button class="btn mk-b" data-el="tutte|p|-1">Vedi l’elenco →</button></article>
+  ${veTile()}
   <article class="mk-t mk-read"><div class="mk-rh"><div><p class="mk-k">Da leggere</p><h3>Notizie e diario di bordo</h3></div><div class="mk-rb"><a class="btn" href="#notizie">Tutte le notizie →</a><a class="btn" href="#diario">Il diario →</a><a class="btn" href="#metodo/fonti">Le fonti del metodo →</a></div></div>
     <div class="mk-rg">${[...ARTICOLI.filter(a => a.sez === 'notizie').slice(0, 2), ...ARTICOLI.filter(a => a.sez === 'diario').slice(0, 2)].map(a => artCard(a, 1)).join('')}</div></article>
   <article class="mk-t mk-all"><p class="mk-k">Tutte le aziende</p><h2><strong>${ROWS.length}</strong> aziende</h2>
@@ -274,6 +275,22 @@ ${inEvidenza(pts)}
     <p class="mk-n"><button class="mk-wl" data-el="wl|pv|1">★ La mia lista: ${WL.length} ${WL.length === 1 ? 'azienda' : 'aziende'}</button></p>
     <button class="btn mk-b" data-el="tutte|pv|1">Apri l’elenco →</button></article>
 </div></section>`;
+}
+// Riquadro Vedetta nel Ponte: la mossa più grande di ogni grande investitore (13F) e gli ultimi comunicati 8-K
+function veTile() {
+  const ve = D.ve || {}, pf = ve.portafogli || [], nt = (ve.notizie || []).slice(0, 4);
+  if (!pf.length && !nt.length) return '';
+  const cogn = s => s.split(' ').slice(-1)[0];
+  const mosse = pf.map(p => {
+    const m = [...p.posizioni.filter(x => !x.opz && x.cambio !== 'invariata').map(x => ({ x, d: x.cambio === 'nuova' || !ok(x.var_azioni) ? x.valore : Math.abs(x.valore * x.var_azioni / (1 + x.var_azioni)) })),
+      ...p.uscite.map(x => ({ x: { ...x, cambio: 'uscita' }, d: x.valore_prima || 0 }))].sort((a, b) => b.d - a.d)[0];
+    return m && { p, ...m };
+  }).filter(Boolean).sort((a, b) => b.p.trimestre.localeCompare(a.p.trimestre) || b.d - a.d).slice(0, 5);
+  const tipo = { nuova: ['Nuova', 've-n'], aumentata: ['Aumentata', 've-up'], ridotta: ['Ridotta', 've-dn'], uscita: ['Venduta', 've-dn'] };
+  return `<article class="mk-t mk-ve"><div class="mk-rh"><div><p class="mk-k">Vedetta</p><h3>Cosa si muove: grandi investitori e comunicati</h3></div><div class="mk-rb"><a class="btn" href="#vedetta">Apri la vedetta →</a></div></div>
+    <div class="mk-vg"><div><p class="mk-vk">La mossa più grande di ognuno, dall’ultimo 13F</p><ul class="mk-vl">${mosse.map(({ p, x }) => { const t = tipo[x.cambio];
+      return `<li><b>${E(cogn(p.investitore))}</b><em class="ve-b ${t[1]}">${t[0]}${(x.cambio === 'aumentata' || x.cambio === 'ridotta') && ok(x.var_azioni) ? ' ' + (x.var_azioni > 0 ? '+' : '') + pc(x.var_azioni, 0) : ''}</em><span>${x.tk ? `<a href="#${E(x.tk.toLowerCase())}">${E(x.nome)}</a>` : E(x.nome)}</span><small>${veIt(p.trimestre)}</small></li>`; }).join('')}</ul></div>
+    <div><p class="mk-vk">Ultimi comunicati 8-K delle nostre aziende</p><ul class="mk-vl">${nt.map(x => `<li><b><a href="#${E(x.tk.toLowerCase())}">${E(x.tk)}</a></b><span>${E(x.titoli.join(' · ') || 'Comunicato')}</span><small>${veIt(x.data)}</small></li>`).join('')}</ul></div></div></article>`;
 }
 // Occasione in evidenza: la più scontata tra le aziende con bilanci affidabili (punteggio 7 o più)
 function inEvidenza(pts) {
@@ -632,6 +649,9 @@ function motore(r) {
 function note(r) {
   const P = { i: 'Conto economico', b: 'Stato patrimoniale', c: 'Rendiconto finanziario' };
   let h = '<h2>Cosa dicono i 10-K</h2>';
+  const cz = r.controlli;
+  if (cz) h += cz.falliti.length ? `<h3>Controlli sui dati: ${cz.falliti.length} da verificare</h3><ul class="sk-check">${cz.falliti.map(c => `<li class="no"><b>${c.anno}</b> · ${E(c.testo)}</li>`).join('')}</ul>`
+    : `<p class="sk-ctl">✓ Controlli sui dati superati negli ultimi ${cz.anni} anni: il bilancio quadra, l’utile netto è lo stesso in conto economico e rendiconto, nessun anno staccato dai vicini.</p>`;
   if (r.segnali_testo?.length) h += `<h3>Possibili voci non ricorrenti, da verificare</h3>${r.segnali_testo.map(s => `<blockquote><b>${s.anno}</b> · ${nf(s.importo)} mln (${pc(s.quota_utile_operativo, 0)} dell'utile operativo) · posizione ${E(s.posizione)}<br>“${E(s.frase)}”</blockquote>`).join('')}`;
   else h += '<p>Nessuna voce non ricorrente trovata nel testo.</p>';
   const rz = r.riesposizioni;

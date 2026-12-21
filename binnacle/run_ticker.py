@@ -313,7 +313,12 @@ def completa_storico(S, imp):
             if len(rat) >= 5:
                 rat.sort(); m = rat[len(rat) // 2]
                 if m > 300:
-                    q = 10 ** (3 * round(math.log10(m) / 3)); d = {t: round(v / q, 0) for t, v in d.items()}
+                    q = 10 ** (3 * round(math.log10(m) / 3)); d = {t: round(v / q, 0) for t, v in d.items()}; m /= q
+                # guardia di periodo: dopo la scala, le stesse voci devono stare tra la meta' e il doppio degli anni vicini.
+                # Fuori (es. COST 2015: ricavi di un trimestre di 12 settimane) le pagine R sono di un altro periodo: non si usano.
+                if not 0.5 <= m <= 2.0:
+                    S['fonti_storico'][f'{y}{k}_scartato'] = 'pagine R scartate: valori a %.2f volte gli anni vicini (altro periodo?)' % m
+                    continue
             st.setdefault(y, {'date': fe})[k] = d
             S['fonti_storico'][f'{y}{k}'] = '10-K proprio (pagine R)'
             agg.append(y + k)

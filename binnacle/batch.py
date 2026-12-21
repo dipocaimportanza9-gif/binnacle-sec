@@ -1,7 +1,7 @@
 """Binnacle - lancio su tutte le aziende: scrive web/dati.json (indice) e web/<TK>.json (dettaglio). uso: python3 batch.py quotes.json"""
 import sys, os, glob, json, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento, periodi, montecarlo
+import run_ticker as rt, motore, autopilota, conv, modelli_extra, rendimento, periodi, montecarlo, controlli
 OUT = os.environ.get('BINNACLE_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
 ESTERE = {'BABA', 'TSM'}
 ANAG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anagrafica.json')) else {}   # anno di quotazione (FMP)
@@ -23,6 +23,14 @@ def main(qf):
             ys = inp['years']; dd = inp['dati']
             p = punteggio.punteggio(S, [dd[y].get(4) for y in ys], [dd[y].get(5) for y in ys], dd[ys[0]].get(26), o)
             rec.update(punteggio=p['score'], penalita=p['penalita'], fuori_perimetro=p['fuori_perimetro'])
+            # controlli automatici sui dati (binnacle/controlli.py): ogni anno con un controllo fallito toglie un punto, al massimo 2
+            try:
+                Su = json.load(open(f'{rt.WORK}/sec_{tk}_unito.json'))   # storico gia' completato dalle pagine R (scritto da carica)
+                cc = controlli.controlli(Su['storico'], dd, ys); rec['controlli'] = {'falliti': cc, 'anni': min(10, len(ys))}
+                na = len({c['anno'] for c in cc})
+                if na and rec['punteggio'] is not None:
+                    rec['punteggio'] = max(0, rec['punteggio'] - min(2, na)); rec['penalita'] = rec['penalita'] + ['-%d controlli sui dati falliti in %d anni (vedi Note dai 10-K)' % (min(2, na), na)]
+            except Exception as e: print(tk, 'controlli non eseguiti:', repr(e)[:80])
             ag = motore.aggregati(o)
             rec['roic10'] = r2(ag[112][0]); rec['anni'] = len(o[27])
             rec['serie'] = [{'anno': ys[i], 'nopat': r2(o[29][i], 1), 'capitale': r2(o[110][i], 1), 'reinvestimento': r2(o[111][i], 1), 'roic': r2(o[112][i]), 'anomalia': o[79][i]} for i in range(len(o[27]))]

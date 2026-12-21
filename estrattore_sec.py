@@ -192,6 +192,8 @@ def custom_da_ixbrl(html):
     return out
 
 
+VOCI_RENDICONTO = ("netcashprovidedbyusedin", "proceedsfrom", "paymentsfor", "paymentsof", "paymentstoacquire", "repaymentsof", "incometaxespaid",
+                   "interestpaid", "cashcashequivalentsrestrictedcash", "cashandcashequivalentsperiodincrease", "effectofexchangerate")
 def prospetti_da_ixbrl(html):
     """I tre prospetti (conto economico i, stato patrimoniale b, rendiconto c) del 10-K, NELL'ORDINE delle righe del documento (come "as reported").
     Ritorna {anno_fiscale: {"date": fine_esercizio, "i": {tag: dollari}, "b": {...}, "c": {...}}}. Tag in minuscolo senza prefisso (come FMP).
@@ -213,7 +215,7 @@ def prospetti_da_ixbrl(html):
     if fy0 is None:   # ripiego: anno della data di chiusura piu' recente del documento
         ee = [v[1] for v in ctx.values() if v[0] == "b"]
         fy0 = max(ee).year if ee else None
-    tabs = []
+    tabs = []; tutte = []   # tutte: (inizio, fine, voci) di ogni tabella con fatti, anche piccola: servono per le continuazioni
     for tm in re.finditer(r"<table\b.*?</table>", html, re.S | re.I):
         blk = tm.group(0)
         if "ix:nonFraction" not in blk: continue
@@ -229,6 +231,7 @@ def prospetti_da_ixbrl(html):
             sc = re.search(r'scale="(-?\d+)"', a); v *= 10 ** int(sc.group(1)) if sc else 1
             if 'sign="-"' in a: v = -v
             els.append((nm.group(1).split(":")[-1].lower(), cr.group(1), v))
+        if els: tutte.append((tm.start(), tm.end(), els))
         if len(els) >= 8: tabs.append(els)
     def tipo(els):
         n = set(t for t, _, _ in els)
@@ -240,6 +243,18 @@ def prospetti_da_ixbrl(html):
         k = tipo(els)
         # tra piu' tabelle dello stesso tipo (es. riepiloghi nel commento della direzione) vale quella con piu' voci diverse: il prospetto vero
         if k and (k not in sel or len(set(t for t, _, _ in els)) > len(set(t for t, _, _ in sel[k]))): sel[k] = els
+    # rendiconto spezzato su piu' tabelle (salto pagina: es. PEP, JNJ con la parte dei finanziamenti nella tabella dopo; META, AMD
+    # con le informazioni supplementari): si uniscono le tabelle che seguono subito (entro 20.000 caratteri), senza un tipo proprio
+    # e con almeno due periodi in comune. Provato sulle 16 aziende campione: stesse voci del lettore XBRL, nessun valore diverso.
+    if "c" in sel:
+        j = next((i for i, t in enumerate(tutte) if t[2] is sel["c"]), None)
+        while j is not None and j + 1 < len(tutte) and len(sel["c"]) < 400:
+            nx = tutte[j + 1]
+            if nx[0] - tutte[j][1] > 20000 or tipo(nx[2]) is not None: break
+            comuni = set(c for _, c, _ in nx[2]) & set(c for _, c, _ in sel["c"])
+            if len({ctx[c][1] for c in comuni if ctx[c][0] == "d"}) < 2: break
+            if sum(1 for t in {t for t, _, _ in nx[2]} if t.startswith(VOCI_RENDICONTO)) < 2: break   # non e' rendiconto (es. prospetto del patrimonio netto)
+            sel["c"] = sel["c"] + nx[2]; j += 1
     per = {}
     for k, els in sel.items():
         kind = "b" if k == "b" else "d"

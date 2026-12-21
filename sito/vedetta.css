@@ -31,3 +31,16 @@
 .ve-go{font-size:14px;white-space:nowrap}
 @media(max-width:700px){.ve-bars .ve-r{grid-template-columns:minmax(0,1fr) 3.6em;row-gap:4px}.ve-bars .ve-nm{grid-column:1/-1}.ve-ph dl{gap:14px}
 .ve-nl li{grid-template-columns:auto minmax(0,1fr);row-gap:4px}.ve-nl .ve-tt{grid-column:1/-1}.ve-nl .ve-go{grid-column:1/-1}}
+
+/* riquadro Vedetta nel Ponte */
+.mk-ve{grid-column:1/-1}
+.mk-vg{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.mk-vk{margin:2px 0 4px;font-size:13px;color:var(--soft)}
+.mk-vl{list-style:none;margin:0;padding:0}
+.mk-vl li{display:grid;grid-template-columns:5.5em auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.mk-vl li>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-vl b{font:600 15px var(--h)}.mk-vl small{color:var(--soft);font-size:12.5px}
+.mk-vl li:not(:has(em)){grid-template-columns:5.5em minmax(0,1fr) auto}
+@media(max-width:800px){.mk-vg{grid-template-columns:1fr}}
+@media(max-width:620px){.mk-vl li{grid-template-columns:4.6em minmax(0,1fr) auto;gap:4px 10px}.mk-vl li>em{grid-column:2;grid-row:1;justify-self:start;margin:0}.mk-vl li>small{grid-column:3;grid-row:1}.mk-vl li>span{grid-column:2/4;grid-row:2;white-space:normal}
+.mk-vl li:not(:has(em))>span{grid-column:2;grid-row:1;white-space:nowrap}}

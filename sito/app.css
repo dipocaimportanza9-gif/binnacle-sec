@@ -1009,3 +1009,5 @@ body.skd .fl-seg,.fl-seg{fill:#8a8272}.fl-x a{color:var(--brick)}
 .mc-sens small{color:var(--soft)}
 .mc-ip td,.mc-ip th{padding:8px 10px;text-align:end}.mc-ip .l{text-align:start}
 @media(max-width:700px){.mc-top{grid-template-columns:minmax(0,1fr)}.mc-dl dd{font-size:18px}.mc-sens>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mc-sens small{grid-column:1/-1;margin-top:-4px}}
+
+.sk-ctl{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent);border-radius:0 8px 8px 0}
