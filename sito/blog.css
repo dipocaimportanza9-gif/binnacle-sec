@@ -1,0 +1,13 @@
+/* Blog: articoli della Biblioteca */
+.bl-hero{padding-bottom:8px}
+.bl-f button small{opacity:.6;margin-left:4px;font-size:11px}
+.bl-l{list-style:none;margin:18px 0 0;padding:0;display:grid}
+.bl-v{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.bl-m{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
+.bl-m time{font:600 14px var(--h);color:var(--ink);text-transform:capitalize}
+.bl-c h3{margin:0 0 4px;font-size:21px;line-height:1.25}
+.bl-a{margin:0 0 8px;font-size:14px;font-weight:600}.bl-a em{font-weight:400;color:var(--soft)}
+.bl-d{margin:0 0 10px;max-width:72ch;line-height:1.55;color:var(--ink)}
+.bl-k{margin:0;display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.bl-k a{font-weight:600}
+@media(max-width:700px){.bl-v{grid-template-columns:1fr;gap:6px}.bl-m{flex-direction:row;gap:12px}}

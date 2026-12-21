@@ -1,0 +1,279 @@
+{
+ "aggiornato": "2026-12-21",
+ "voci": [
+  {
+   "titolo": "Quanto vale un CEO? Nvidia e il test di Jensen Huang",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-11",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://aswathdamodaran.blogspot.com/2026/11/the-cost-of-human-frailty-nvidias.html"
+    }
+   ],
+   "descrizione": "Come si misura quanto vale un CEO: l'azienda con lui meno l'azienda senza di lui. La valutazione di Nvidia spiegata passo per passo (4.851 miliardi con Huang, 4.634 senza), la tabella del pareggio letta al contrario e la lezione sul CEO imperatore.",
+   "id": "quanto-vale-un-ceo-nvidia-e-il-test-di-jensen-huang"
+  },
+  {
+   "titolo": "Perché Damodaran non compra Anthropic… per ora",
+   "autore": "Aswath Damodaran",
+   "tipo": "Intervista",
+   "data": "2026-11",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.youtube.com/watch?v=IgvDUUn3uuE"
+    }
+   ],
+   "descrizione": "A Prof G Markets la sera prima dell'IPO: quanto vale un CEO come Jensen Huang, perché Nvidia a 11 volte gli utili non è per forza un affare, Anthropic a 77 $ contro gli 83 $ dei banchieri, la golden share dei fondatori e cosa aspettarsi dal 2027.",
+   "id": "perch-damodaran-non-compra-anthropic-per-ora"
+  },
+  {
+   "titolo": "Un profano pensa all'AI: le undici domande",
+   "autore": "Howard Marks",
+   "tipo": "Riflessione",
+   "data": "2026-11",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [],
+   "descrizione": "Undici domande per chi investe nell'AI: chi guadagnerà davvero, il test del ±50% sugli utili, i data center come picconi e pale, debito e transazioni circolari, la bolla e perché alla fine conta il prezzo.",
+   "id": "un-profano-pensa-all-ai-le-undici-domande"
+  },
+  {
+   "titolo": "Smontare l'AI trade: chi costruisce, chi fornisce, chi vende",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-11",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.youtube.com/watch?v=gyMFGRFfaKw"
+    },
+    {
+     "testo": "Post del blog",
+     "url": "https://aswathdamodaran.substack.com/p/deconstructing-the-ai-trade-ai-builders"
+    }
+   ],
+   "descrizione": "Dopo il crollo del 5 novembre, l'ecosistema AI diviso in fornitori, costruttori, aziende di prodotti e clienti: interessi sempre più divergenti, il \"big market delusion\" e cosa significa per l'IPO di Anthropic.",
+   "id": "smontare-l-ai-trade-chi-costruisce-chi-fornisce-chi-vende"
+  },
+  {
+   "titolo": "Il prospetto di Anthropic: quanto vale davvero",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-10",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://aswathdamodaran.blogspot.com/2026/10/the-anthropic-prospectus-arrives-ipo.html"
+    }
+   ],
+   "descrizione": "Il prospetto di 416 pagine letto da valutatore: crescita che rallenta, perdite gonfiate da voci non monetarie, impegni di calcolo enormi. Tre scenari, una stima di 1.475 miliardi e una governance che lascia il controllo ai fondatori.",
+   "id": "il-prospetto-di-anthropic-quanto-vale-davvero"
+  },
+  {
+   "titolo": "Tassi su, borsa su: l'effetto dell'AI su utili e flussi di cassa",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-10",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://aswathdamodaran.blogspot.com/2026/10/stock-prices-earnings-and-cashflows-ai.html"
+    }
+   ],
+   "descrizione": "Settembre 2026: Treasury al 5,29% eppure la borsa sale. Il premio per il rischio scende sotto il 4%, il capex AI sposta utili e cassa tra hyperscaler e fornitori, e i dividendi toccano il minimo dal 2004. Quattro strategie per l'investitore.",
+   "id": "tassi-su-borsa-su-l-effetto-dell-ai-su-utili-e-flussi-di-cas"
+  },
+  {
+   "titolo": "Il rendimento \"sicuro\" supera il 5%: gli Stati Uniti stanno cadendo?",
+   "autore": "Howard Marks",
+   "tipo": "Riflessione",
+   "data": "2026-09",
+   "argomento": "Debito, inflazione e tassi",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.youtube.com/watch?v=Tgoh3IDGink"
+    }
+   ],
+   "descrizione": "Dall'intervista a Prof G Markets: perché i Treasury a 10 e 30 anni rendono più del 5% e cosa il mercato obbligazionario sta cercando di dirci sui conti americani.",
+   "id": "il-rendimento-sicuro-supera-il-5-gli-stati-uniti-stanno-cade"
+  },
+  {
+   "titolo": "L'età teen dell'AI: dalla promessa alle domande di business",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-08",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://aswathdamodaran.substack.com/p/ais-bar-mitzvah-moment-from-hope"
+    }
+   ],
+   "descrizione": "Dal blog \"AI's Bar Mitzvah Moment\": finita la fase di hype, contano modello di business, margini e chi catturerà davvero il valore dell'intelligenza artificiale.",
+   "id": "l-et-teen-dell-ai-dalla-promessa-alle-domande-di-business"
+  },
+  {
+   "titolo": "Big Tech e AI: gallina dalle uova d'oro o zavorra?",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-08",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.profgmedia.com/p/aswath-damodaran-big-tech-has-no"
+    }
+   ],
+   "descrizione": "Dall'intervista a Prof G: crescita ancora forte, ma rendimenti marginali del capitale in calo, free cash flow compresso e ricavi AI concentrati su OpenAI e Anthropic. Quanto capitale servirà per ogni dollaro di ricavi?",
+   "id": "big-tech-e-ai-gallina-dalle-uova-d-oro-o-zavorra"
+  },
+  {
+   "titolo": "Siamo a un momento critico per l'AI",
+   "autore": "Bridgewater · Greg Jensen",
+   "tipo": "Riflessione",
+   "data": "2026-08",
+   "argomento": "Intelligenza artificiale ed economia",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.youtube.com/watch?v=eUSkS9erlOg"
+    }
+   ],
+   "descrizione": "Greg Jensen sui fattori che rendono critica la fase attuale dell'AI, visti sia da investitore macro sia da utilizzatore sul campo nei laboratori di Bridgewater.",
+   "id": "siamo-a-un-momento-critico-per-l-ai"
+  },
+  {
+   "titolo": "Come le nazioni falliscono: il ciclo del debito",
+   "autore": "Ray Dalio",
+   "tipo": "Riflessione",
+   "data": "2026-08",
+   "argomento": "Debito, inflazione e tassi",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.linkedin.com/pulse/how-countries-go-broke-dynamic-behind-what-happening-now-ray-dalio-rvl6c/"
+    }
+   ],
+   "descrizione": "Dal post di Dalio su LinkedIn: quando il debito pubblico diventa insostenibile, la teoria del ciclo del debito e i casi di Giappone e Stati Uniti, con i dati attuali.",
+   "id": "come-le-nazioni-falliscono-il-ciclo-del-debito"
+  },
+  {
+   "titolo": "Lezioni dall'hedge fund più breve degli ultimi anni",
+   "autore": "Aswath Damodaran",
+   "tipo": "Riflessione",
+   "data": "2026-08",
+   "argomento": "Strategie d'investimento",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://aswathdamodaran.blogspot.com/2026/08/the-situational-awareness-blow-up.html"
+    }
+   ],
+   "descrizione": "La parabola di Situational Awareness, il fondo di Leopold Aschenbrenner: una tesi fortissima sull'AI, troppa convinzione e i danni collaterali della certezza negli investimenti.",
+   "id": "lezioni-dall-hedge-fund-pi-breve-degli-ultimi-anni"
+  },
+  {
+   "titolo": "L'AI secondo Buffett: non tecnologia, ma ritorno sul capitale",
+   "autore": "Warren Buffett",
+   "tipo": "Riflessione",
+   "data": "2026-07",
+   "argomento": "Intelligenza artificiale e mercati",
+   "link": [],
+   "descrizione": "Dall'intervista alla CNBC sulla quota in Alphabet: un'ottima azienda genera alti rendimenti sul capitale per molto tempo; perché le big tech sono costrette a investire nell'AI e perché Alphabet ha più probabilità di uscirne vincitrice.",
+   "id": "l-ai-secondo-buffett-non-tecnologia-ma-ritorno-sul-capitale"
+  },
+  {
+   "titolo": "Perché gli Stati Uniti sono ossessionati da Cuba",
+   "autore": "George Friedman",
+   "tipo": "Riflessione",
+   "data": "2026-05",
+   "argomento": "Geopolitica",
+   "link": [
+    {
+     "testo": "Fonte originale",
+     "url": "https://www.youtube.com/watch?v=28l9gnTCohA"
+    }
+   ],
+   "descrizione": "Dal podcast di Geopolitical Futures: Cuba conta per dove si trova, non per ciò che è. Lo stretto della Florida, due secoli di storia dalla Dottrina Monroe ai missili sovietici, un regime retto dall'esercito e le opzioni di Trump.",
+   "id": "perch-gli-stati-uniti-sono-ossessionati-da-cuba"
+  },
+  {
+   "titolo": "L'enorme scommessa sull'AI può cambiare l'economia prima del previsto",
+   "autore": "Bridgewater",
+   "tipo": "Riflessione",
+   "data": "2026-01",
+   "argomento": "Intelligenza artificiale ed economia",
+   "link": [],
+   "descrizione": "Gli investimenti in data center, chip e infrastrutture potrebbero aggiungere oltre un punto di crescita al PIL americano tra il 2026 e il 2027: l'AI come motore macro, prima ancora che come prodotto.",
+   "id": "l-enorme-scommessa-sull-ai-pu-cambiare-l-economia-prima-del-"
+  },
+  {
+   "titolo": "Forse ci stiamo abituando all'idea sbagliata di inflazione",
+   "autore": "Bridgewater",
+   "tipo": "Riflessione",
+   "data": "2025-09",
+   "argomento": "Debito, inflazione e tassi",
+   "link": [],
+   "descrizione": "E se l'inflazione bassa prima della pandemia fosse stata l'eccezione? Globalizzazione, energia a basso costo e politiche favorevoli stanno cambiando: un mondo strutturalmente più inflazionistico.",
+   "id": "forse-ci-stiamo-abituando-all-idea-sbagliata-di-inflazione"
+  },
+  {
+   "titolo": "L'inflazione inganna ancora l'investitore azionario?",
+   "autore": "Warren Buffett",
+   "tipo": "Riflessione",
+   "data": "2025",
+   "argomento": "Debito, inflazione e tassi",
+   "link": [],
+   "descrizione": "Ricerche sull'articolo di Buffett su Fortune del 1977: con i dati aggiornati del BEA, i rendimenti del capitale delle aziende si adeguano davvero all'inflazione? Il privilegio del reinvestimento e il legame con i tassi.",
+   "id": "l-inflazione-inganna-ancora-l-investitore-azionario"
+  },
+  {
+   "titolo": "L'epicità delle azioni americane continua se…",
+   "autore": "Bridgewater",
+   "tipo": "Riflessione",
+   "data": "2024-09",
+   "argomento": "Strategie d'investimento",
+   "link": [],
+   "descrizione": "Perché lo S&P 500 ha battuto il resto del mondo dal 2010 (ricavi, margini, multipli e dollaro forte) e cosa dovrebbe succedere perché accada ancora.",
+   "id": "l-epicit-delle-azioni-americane-continua-se"
+  },
+  {
+   "titolo": "Attività cognitive a costo zero: un miracolo della produttività?",
+   "autore": "Bridgewater",
+   "tipo": "Riflessione",
+   "data": "2023-11",
+   "argomento": "Intelligenza artificiale ed economia",
+   "link": [],
+   "descrizione": "Se l'AI riuscisse ad azzerare il costo marginale di attività cognitive economicamente importanti, cosa cambierebbe per crescita, lavoro e mercati.",
+   "id": "attivit-cognitive-a-costo-zero-un-miracolo-della-produttivit"
+  },
+  {
+   "titolo": "I possibili impatti dell'AI sull'economia",
+   "autore": "Bridgewater",
+   "tipo": "Riflessione",
+   "data": "2023-10",
+   "argomento": "Intelligenza artificiale ed economia",
+   "link": [],
+   "descrizione": "Il report di fine 2023: l'impatto macro dell'AI dipenderà da velocità ed efficienza di adozione; effetti su produttività, lavoro e inflazione ancora concentrati in pochi settori.",
+   "id": "i-possibili-impatti-dell-ai-sull-economia"
+  },
+  {
+   "titolo": "Portafoglio All Weather: la strategia per ogni stagione",
+   "autore": "Ray Dalio",
+   "tipo": "Riflessione",
+   "data": null,
+   "argomento": "Strategie d'investimento",
+   "link": [],
+   "descrizione": "Nascita e funzionamento del portafoglio All Weather di Dalio e Bridgewater: dalla fine della convertibilità del dollaro alla risk parity, attraverso tre paper originali.",
+   "id": "portafoglio-all-weather-la-strategia-per-ogni-stagione"
+  }
+ ]
+}

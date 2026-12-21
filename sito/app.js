@@ -179,7 +179,7 @@ function boot() {
 function route() {
   const h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
   if (!h || h === 'mappa' || h === 'mercato' || h === 'ponte') return ['mappa'];
-  if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco', 'vedetta'].includes(h)) return [h];
+  if (['metodo', 'diario', 'notizie', 'spese', 'occasioni', 'elenco', 'vedetta', 'blog'].includes(h)) return [h];
   const sl = h.match(/^(metodo|diario|notizie)\/(.+)$/); if (sl) return [sl[1], null, sl[2]];
   const t = h.toUpperCase();
   if (R[t]) return ['scheda', t];
@@ -195,6 +195,7 @@ function render() {
   else if (p === 'metodo') { m.innerHTML = foc ? metodo() : metodoHub(); document.title = 'Metodo · Binnacle'; }
   else if (p === 'diario' || p === 'notizie') { m.innerHTML = foc ? blog(p, foc) : p === 'diario' ? diarioHub() : notizieHub(); document.title = (p === 'diario' ? 'Diario' : 'Notizie') + ' · Binnacle'; }
   else if (p === 'vedetta') { m.innerHTML = vedetta(); vedettaInit(); document.title = 'Vedetta · Binnacle'; }
+  else if (p === 'blog') { m.innerHTML = blogPagina(); blogInit(); document.title = 'Blog · Binnacle'; }
   else if (p === 'spese') { m.innerHTML = SPESE_HTML; speseInit(); document.title = 'Finanze · Binnacle'; }
   else if (p === 'occasioni') { m.innerHTML = occasioni(); document.title = 'Occasioni · Binnacle'; }
   else if (p === 'elenco') { m.innerHTML = elenco(); lista(); document.title = 'Elenco · Binnacle'; }
@@ -791,6 +792,32 @@ function vedettaInit() {
   document.querySelectorAll('[data-vi]').forEach(b => b.addEventListener('click', () => { veSel = +b.dataset.vi; document.querySelectorAll('[data-vi]').forEach(x => x.setAttribute('aria-selected', x === b)); $('ve-pc').innerHTML = vePort(); }));
   document.querySelectorAll('[data-vf]').forEach(b => b.addEventListener('click', () => { veFil = b.dataset.vf; document.querySelectorAll('[data-vf]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('ve-nl').innerHTML = veNews(); }));
   document.querySelectorAll('[data-ve]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.dataset.ve).scrollIntoView({ behavior: 'smooth' }); }));
+}
+
+/* ---------- BLOG: gli articoli della Biblioteca dell'Archivio (binnacle/blog.py -> data/blog.json) ---------- */
+let blArg = 'tutti';
+const BL_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const blData = s => !s ? '' : s.length === 4 ? s : BL_MESI[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);
+function blLista() {
+  const V = ((D.bl && D.bl.voci) || []).filter(v => blArg === 'tutti' || v.argomento === blArg);
+  if (!V.length) return '<p class="soft">Nessun articolo in questo argomento.</p>';
+  return `<ol class="bl-l">${V.map(v => `<li class="bl-v" id="bl-${E(v.id)}"><div class="bl-m"><time>${E(blData(v.data))}</time><span>${E(v.argomento || '')}</span></div>
+    <div class="bl-c"><h3>${E(v.titolo)}</h3><p class="bl-a">${E(v.autore)}${v.tipo ? ` · <em>${E(v.tipo.toLowerCase())}</em>` : ''}</p>${v.descrizione ? `<p class="bl-d">${E(v.descrizione)}</p>` : ''}
+    ${v.link.length ? `<p class="bl-k">${v.link.map(l => `<a href="${E(l.url)}" target="_blank" rel="noopener">${E(l.testo === 'Fonte originale' ? 'Leggi l’originale' : l.testo)} →</a>`).join('')}</p>` : '<p class="bl-k soft sm">Fonte originale non pubblica</p>'}</div></li>`).join('')}</ol>`;
+}
+function blogPagina() {
+  const V = (D.bl && D.bl.voci) || [], args = [...new Set(V.map(v => v.argomento).filter(Boolean))], aut = new Set(V.map(v => v.autore.split(' · ')[0]));
+  return `<section class="band bl-hero"><div class="in">
+  <div class="crumbs"><a href="#mercato">Ponte</a> › Blog</div>
+  <h1>Il <em>blog</em></h1>
+  <p class="lead">Gli articoli che leggiamo e riportiamo in italiano: ${V.length} pezzi di ${aut.size} autori, dai blog e dalle interviste di chi investe sul valore. Per ognuno, di cosa parla e il link all’originale.</p></div></section>
+<section class="band"><div class="in">
+  <div class="ve-chips bl-f">${[['tutti', 'Tutti'], ...args.map(a => [a, a])].map(([k, n]) => `<button type="button" data-ba="${E(k)}" aria-pressed="${k === blArg}">${E(n)} <small>${k === 'tutti' ? V.length : V.filter(v => v.argomento === k).length}</small></button>`).join('')}</div>
+  <div id="bl-l">${blLista()}</div>
+</div></section>`;
+}
+function blogInit() {
+  document.querySelectorAll('[data-ba]').forEach(b => b.addEventListener('click', () => { blArg = b.dataset.ba; document.querySelectorAll('[data-ba]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('bl-l').innerHTML = blLista(); }));
 }
 
 /* ---------- METODO / PRESTO ---------- */
