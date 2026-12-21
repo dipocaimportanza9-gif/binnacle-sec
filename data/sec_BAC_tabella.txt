@@ -1,147 +1,148 @@
 BAC (CIK 0000070858) - valori in milioni di dollari
-concetto                                                          2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
+concetto                                                          2009     2010     2011     2012     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
 
 --- LEASING OPERATIVI (dal 2019) ---
-Leasing operativi: debito totale                                     .        .        .        .   10,093   10,474   10,858   10,359    9,782    9,135    9,086        .
-Leasing operativi: quota corrente                                    .        .        .        .        .        .        .        .        .        .        .        .
-Leasing operativi: quota non corrente                                .        .        .        .        .        .        .        .        .        .        .        .
-Leasing operativi: costo (affitti) dell'anno                         .        .        .        .    2,085    2,149    2,025    2,008    1,981    1,971    1,945        .
+Leasing operativi: debito totale                                     .        .        .        .        .        .        .        .        .        .   10,093   10,474   10,858   10,359    9,782    9,135    9,086        .
+Leasing operativi: quota corrente                                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing operativi: quota non corrente                                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing operativi: costo (affitti) dell'anno                         .        .        .        .        .        .        .        .        .        .    2,085    2,149    2,025    2,008    1,981    1,971    1,945        .
 
 --- LEASING FINANZIARI / CAPITAL LEASE ---
-Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .        .        .
-Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .
-Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .
-Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .        .        .
-Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- IMPEGNI LEASING OPERATIVI (prima del 2019, ASC 840) ---
-Impegni: totale                                                      .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: entro 1 anno                                                .        .    2,300    2,400        .        .        .        .        .        .        .        .
-Impegni: anno 2                                                  2,100    2,100    2,100    2,200        .        .        .        .        .        .        .        .
-Impegni: anno 3                                                  1,700    1,800    1,900    2,000        .        .        .        .        .        .        .        .
-Impegni: anno 4                                                  1,500    1,600    1,700    1,700        .        .        .        .        .        .        .        .
-Impegni: anno 5                                                  1,300    1,300    1,400    1,300        .        .        .        .        .        .        .        .
-Impegni: oltre il quinto anno                                    4,600    4,500    5,100    6,200        .        .        .        .        .        .        .        .
+Impegni: totale                                                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: entro 1 anno                                                .        .    3,000    3,000    2,800        .        .        .    2,300    2,400        .        .        .        .        .        .        .        .
+Impegni: anno 2                                                      .        .    2,600    2,500    2,400    2,300    2,100    2,100    2,100    2,200        .        .        .        .        .        .        .        .
+Impegni: anno 3                                                      .        .    2,000    2,100    2,100    1,900    1,700    1,800    1,900    2,000        .        .        .        .        .        .        .        .
+Impegni: anno 4                                                      .        .    1,600    1,700    1,700    1,500    1,500    1,600    1,700    1,700        .        .        .        .        .        .        .        .
+Impegni: anno 5                                                      .        .    1,300    1,500    1,300    1,200    1,300    1,300    1,400    1,300        .        .        .        .        .        .        .        .
+Impegni: oltre il quinto anno                                        .        .    6,100    6,200    5,700    4,900    4,600    4,500    5,100    6,200        .        .        .        .        .        .        .        .
 
 --- DEBITO FINANZIARIO ---
-Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .        .        .        .
-Debito a lungo termine: totale                                 236,764  216,823  227,402  229,392  240,856  262,934  280,117  275,982  302,204  283,279  317,816        .
-Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .
-Debiti finanziari a breve                                       28,098   23,944   32,666   20,189   24,204   19,321   23,753    9,900   13,100   24,200   20,400        .
+Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: totale                                 522,877  448,431  372,265  275,585  249,674  243,139  236,764  216,823  227,402  229,392  240,856  262,934  280,117  275,982  302,204  283,279  317,816        .
+Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti finanziari a breve                                       91,660   59,962   35,698   30,731   45,999   31,172   28,098   23,944   32,666   20,189   24,204   19,321   23,753    9,900   13,100   24,200   20,400        .
 
 --- INVESTIMENTI NON OPERATIVI e OCI ---
-Equity in societa' non quotate (valore contabile)                    .        .        .        .        .        .        .        .      251      247      253        .
-Partecipazioni a patrimonio netto (equity method)                    .        .        .        .        .        .        .        .        .        .        .        .
-Titoli di debito disponibili per la vendita (valore equo)      305,773        .  302,631  229,366  245,639  234,491  299,178        .        .        .        .        .
-Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .
-Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .
-OCI accumulato (utili/perdite non realizzati)                   -5,358   -7,288   -7,082  -12,211   -6,633   -1,656   -5,104  -21,156  -17,788  -15,285  -10,526        .
-OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .        .        .        .        .        .        .        .        .        .        .
+Equity in societa' non quotate (valore contabile)                    .        .        .        .        .        .        .        .        .        .        .        .        .        .      251      247      253        .
+Partecipazioni a patrimonio netto (equity method)                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Titoli di debito disponibili per la vendita (valore equo)      299,281  337,627  276,151  310,850  235,951  284,274  305,773        .  302,631  229,366  245,639  234,491  299,178        .        .        .        .        .
+Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+OCI accumulato (utili/perdite non realizzati)                   -5,619      -66   -5,437   -2,797   -8,457   -4,320   -5,358   -7,288   -7,082  -12,211   -6,633   -1,656   -5,104  -21,156  -17,788  -15,285  -10,526        .
+OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .    3,100    4,400        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ACQUISIZIONI NON IN CONTANTI ---
-Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        .        .        .        .        .        .        .
-Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .
-Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse per acquisizioni (non in contanti)                29,109        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
-Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
-Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
-Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
-Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
-Svalutazione di avviamento                                           0        0        0        .        .        0        0        .        .        .        .        .
-Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        .        .        .
-Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        .        .        .
+Svalutazione di avviamento                                           0   12,400    3,184        .        0        0        0        0        0        .        .        0        0        .        .        .        .        .
+Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- DERIVATI (regole generali) ---
-Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .
-Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .
+Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- TAG PROPRI DELL'AZIENDA (estensioni, dai 10-K in iXBRL) ---
-bac:DebtSecuritiesAmortizedCost                                      .        .  441,957  446,527  469,633  678,237  979,356        .        .        .        .        .
-bac:DebtSecuritiesAmortizedCostExcludingAccruedInterestBeforeA       .        .        .        .        .        .  979,356  867,334  875,275  920,993  927,362        .
-bac:DebtSecuritiesCarriedAtFairValue                                 .        .  315,117  238,101  256,467  246,601  308,073        .        .        .        .        .
-bac:DebtSecuritiesCarriedAtFairValueAmortizedCost                    .        .  316,944  242,875  253,903  239,958  304,765        .        .        .        .        .
-bac:DebtSecuritiesCarriedAtFairValueAmortizedCostExcludingAccr       .        .        .        .        .        .  304,765  234,471  280,684  362,280  404,677        .
-bac:DebtSecuritiesCarriedAtFairValueExcludingAccruedInterest         .        .        .        .        .        .  308,073  229,994  276,852  358,607  402,975        .
-bac:DebtSecuritiesCarriedAtFairValueGrossUnrealizedGain              .        .    1,330      671    3,031    6,813    4,074      466      206      423      990        .
-bac:DebtSecuritiesCarriedAtFairValueGrossUnrealizedLoss              .        .    3,157    5,445      467      170      766    4,943    4,038    4,096    2,692        .
-bac:DebtSecuritiesFairValue                                          .        .  438,416  438,536  476,288  694,781  973,963        .        .        .        .        .
-bac:DebtSecuritiesFairValueExcludingAccruedInterest                  .        .        .        .        .        .  973,963  754,261  773,449  809,155  845,405        .
-bac:DebtSecuritiesGrossUnrealizedGain                                .        .    1,441    1,418    7,464   16,908    8,330      466      206      424      992        .
-bac:DebtSecuritiesGrossUnrealizedLoss                                .        .    4,982    9,409      809      364   13,723  113,539  102,032  112,262   82,949        .
-bac:DebtSecuritiesHeldToMaturityMinimumPercentageOfPrincipalCo       .        .        .        .        .        .        .        .        0        0        0        .
-bac:DebtSecuritiesHeldToMaturityNetOfAllowanceForCreditLosses        .        .        .        .  215,730  438,249  674,554        .        .        .        .        .
-bac:DeferredTaxAssetsLeaseLiability                                  .        .        .        .    2,321    2,400    2,508    2,443    2,328    2,169    2,025        .
-bac:DeferredTaxAssetsSecurityLoanAndDebtValuations                   .        .        .        .        .        .        .        .    3,991    2,680      559        .
-bac:DeferredTaxAssetsSecurityLoanandDebtValuations                   .        .    2,939    1,818    1,860    2,571    2,746    5,748    3,991        .        .        .
-bac:DisposalGroupIncludingDiscontinuedOperationsLoansAndLeases       .      243        .        .        .        .        .        .        .        .        .        .
-bac:FinancingReceivableAccruingPastDue90DaysorMorePercentPastD       .        .        .        .        0        0        0        .        .        .        .        .
-bac:FinancingReceivableAndOffBalanceSheetCreditLossAllowance         .        .        .   10,398   10,229   20,680   13,843        .        .        .        .        .
-bac:FinancingReceivableCollectivelyEvaluatedForImpairmentAllow       .        .        0        0        0        .        .        .        .        .        .        .
-bac:FinancingReceivableExcludingAccruedInterest90DaysOrMorePas       .        .        .        .        .        .        0        0        0        0        0        .
-bac:FinancingReceivableExcludingAccruedInterestAndOffBalanceSh       .        .        .        .        .   20,680   13,843   14,222   14,551   14,336   14,380        .
-bac:FinancingReceivableHeldForSaleExcludingAccruedInterestNotP       .        .        .        .        .        .   15,635    6,871    6,002    9,545    5,165        .
-bac:FinancingReceivableIndividuallyEvaluatedForImpairmentAllow       .        .        0        0        0        .        .        .        .        .        .        .
-bac:FinancingReceivableNetOfDeferredIncomePercent                    .        .        .        .        .        .        .        .        0        0        0        .
-bac:FinancingReceivableNetofDeferredIncomePercent                    .        .        .        .        0        0        0        0        0        .        .        .
-bac:FinancingReceivableNumberofLoansFundedPaycheckProtectionPr       .        .        .        .        .        0        0        .        .        .        .        .
-bac:FinancingReceivablePurchasedCreditImpairedLoans                  .        .        .        .        .      144        .        .        .        .        .        .
-bac:FinancingReceivableRepurchased                                   .        .        .        .   12,900   14,700   20,100    8,700    8,700   12,300   19,600        .
-bac:HeldToMaturitySecuritiesDebtMaturitiesRollingAfterTenYears       .        .        .        .        .        .        .        .        .  435,726  400,302        .
-bac:HeldToMaturitySecuritiesDebtMaturitiesRollingYearSixThroug       .        .        .    1,475    1,102   17,133  112,336  117,380  117,347   96,582   44,780        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesNextRollingTwelveMon       .        .        .      657    1,025       15       37       38       58      667      504        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesNextRollingTwelveMon       .        .        .        0        0        0        0        0        0        0        0        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesRollingAfterTenYears       .        .        .        0        0        0        0        0        0        0        0        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesRollingYearSixThroug       .        .        .        0        0        0        0        0        0        0        0        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesRollingYearTwoThroug       .        .        .       18       48       66    1,035    5,795    5,803   25,738   77,099        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesRollingYearTwoThroug       .        .        .        0        0        0        0        0        0        0        0        .
-bac:HeldtomaturitySecuritiesDebtMaturitiesRollingafterTenYears       .        .        .  201,502  213,555  421,065  561,183  509,650  471,383        .        .        .
-bac:LoansAndLeasesReceivableAllowanceandDisposalGroupIncluding       .   11,480        .        .        .        .        .        .        .        .        .        .
-bac:LoansAndLeasesReceivableGrossReportedAmountExcludingLoansM       .        .  931,039  942,546  975,091        .        .        .        .        .        .        .
-bac:LoansandLeasesReceivableAllowanceAsPercentageOfCarryingVal       .        .        0        0        0        .        .        .        .        .        .        .
-bac:LoansandLeasesReceivableNetofDeferredIncomePercent               .        .        0        0        0        .        .        .        .        .        .        .
-bac:LoansandLeasesRepurchased                                        .        .   10,200   11,500   12,900        .        .        .        .        .        .        .
-bac:OtherDebtSecuritiesCarriedAtFairValue                            .        .   12,486    8,735   10,828   12,110    8,895        .        .        .        .        .
-bac:OtherDebtSecuritiesCarriedAtFairValueAmortizedCost               .        .   12,273    8,595   10,596   11,720    8,873        .        .        .        .        .
-bac:OtherDebtSecuritiesCarriedAtFairValueAmortizedCostExcludin       .        .        .        .        .        .    8,873    8,986   10,202   12,352   16,066        .
-bac:OtherDebtSecuritiesCarriedAtFairValueExcludingAccruedInter       .        .        .        .        .        .    8,895    9,206   10,203   12,175   16,177        .
-bac:OtherDebtSecuritiesCarriedAtFairValueGrossUnrealizedGain         .        .      252      172      255      429      105      376       56       59      200        .
-bac:OtherDebtSecuritiesCarriedAtFairValueGrossUnrealizedLoss         .        .        .        .        .        .        .        .       55      236       89        .
-bac:OtherDebtSecuritiesCarriedatFairValueGrossUnrealizedLoss         .        .       39       32       23       39       83      156       55        .        .        .
-bac:SalesTypeAndDirectFinancingLeasesUngauranteedResidualAsset       .        .        .        .    2,550    2,303        .        .        .        .        .        .
-bac:SalesTypeAndDirectFinancingLeasesUnguaranteedResidualAsset       .        .        .        .        .    2,303    2,078    2,143    2,485    2,543    3,520        .
-bac:SalestypeLeaseUnguaranteedResidualAssetWithThirdpartyResid       .        .        .        .    5,800    6,900    7,100    6,500    6,800    8,000    9,400        .
-bac:SecuritiesFinancingAgreementsLiability                           .        .  199,568  206,894  180,455  186,533  203,720        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityAmountOffsetAgainstC       .        .   30,652   10,248   23,627   11,456   10,469        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityAsset                      .        .  135,725  106,865  159,660  188,329  276,334        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityCollateralRighttoRec       .        .  168,916  196,646  156,828  175,077  193,251        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityGross                      .        .  335,293  313,759  340,115  374,862  480,054        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityOther                      .        .   22,711   19,906   15,346   16,210   11,391        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityOtherCollateralRight       .        .   22,711   19,906   15,346   16,210   11,391        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityOtherGross                 .        .   22,711   19,906   15,346   16,210   11,391        .        .        .        .        .
-bac:SecuritiesFinancingAgreementsLiabilityOtherSubjectToMaster       .        .        .        .        .        .   11,391    8,427   10,066   10,531    5,290        .
-bac:SecuritiesFinancingAgreementsLiabilityOtherSubjectToMaster       .        .        .        .        .        .   11,391    8,427   10,066   10,531    5,290        .
-bac:SecuritiesFinancingAgreementsLiabilityOtherSubjectToMaster       .        .        .        .        .        .   11,391    8,427   10,066   10,531    5,290        .
-bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .  203,720  204,062  293,953  342,289  350,006        .
-bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .   10,469   12,370   11,602   13,784   12,124        .
-bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .  480,054  534,335  716,970  825,651  969,214        .
-bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .  276,334  330,273  423,017  483,362  619,208        .
-bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .  193,251  191,692  282,351  328,505  337,882        .
-bac:TimeDepositsAndOtherShortTermInvestments                         .        .   11,153    7,494    7,107    6,546    7,144    7,259    8,346    6,372    7,474        .
+bac:DebtSecuritiesAmortizedCost                                      .        .        .        .        .        .        .        .  441,957  446,527  469,633  678,237  979,356        .        .        .        .        .
+bac:DebtSecuritiesAmortizedCostExcludingAccruedInterestBeforeA       .        .        .        .        .        .        .        .        .        .        .        .  979,356  867,334  875,275  920,993  927,362        .
+bac:DebtSecuritiesCarriedAtFairValue                                 .        .        .        .        .        .        .        .  315,117  238,101  256,467  246,601  308,073        .        .        .        .        .
+bac:DebtSecuritiesCarriedAtFairValueAmortizedCost                    .        .        .        .        .        .        .        .  316,944  242,875  253,903  239,958  304,765        .        .        .        .        .
+bac:DebtSecuritiesCarriedAtFairValueAmortizedCostExcludingAccr       .        .        .        .        .        .        .        .        .        .        .        .  304,765  234,471  280,684  362,280  404,677        .
+bac:DebtSecuritiesCarriedAtFairValueExcludingAccruedInterest         .        .        .        .        .        .        .        .        .        .        .        .  308,073  229,994  276,852  358,607  402,975        .
+bac:DebtSecuritiesCarriedAtFairValueGrossUnrealizedGain              .        .        .        .        .        .        .        .    1,330      671    3,031    6,813    4,074      466      206      423      990        .
+bac:DebtSecuritiesCarriedAtFairValueGrossUnrealizedLoss              .        .        .        .        .        .        .        .    3,157    5,445      467      170      766    4,943    4,038    4,096    2,692        .
+bac:DebtSecuritiesFairValue                                          .        .        .        .        .        .        .        .  438,416  438,536  476,288  694,781  973,963        .        .        .        .        .
+bac:DebtSecuritiesFairValueExcludingAccruedInterest                  .        .        .        .        .        .        .        .        .        .        .        .  973,963  754,261  773,449  809,155  845,405        .
+bac:DebtSecuritiesGrossUnrealizedGain                                .        .        .        .        .        .        .        .    1,441    1,418    7,464   16,908    8,330      466      206      424      992        .
+bac:DebtSecuritiesGrossUnrealizedLoss                                .        .        .        .        .        .        .        .    4,982    9,409      809      364   13,723  113,539  102,032  112,262   82,949        .
+bac:DebtSecuritiesHeldToMaturityMinimumPercentageOfPrincipalCo       .        .        .        .        .        .        .        .        .        .        .        .        .        .        0        0        0        .
+bac:DebtSecuritiesHeldToMaturityNetOfAllowanceForCreditLosses        .        .        .        .        .        .        .        .        .        .  215,730  438,249  674,554        .        .        .        .        .
+bac:DeferredTaxAssetsLeaseLiability                                  .        .        .        .        .        .        .        .        .        .    2,321    2,400    2,508    2,443    2,328    2,169    2,025        .
+bac:DeferredTaxAssetsSecurityLoanAndDebtValuations                   .        .        .        .        .        .        .        .        .        .        .        .        .        .    3,991    2,680      559        .
+bac:DeferredTaxAssetsSecurityLoanandDebtValuations                   .        .        .        .        .        .        .        .    2,939    1,818    1,860    2,571    2,746    5,748    3,991        .        .        .
+bac:DisposalGroupIncludingDiscontinuedOperationsLoansAndLeases       .        .        .        .        .        .        .      243        .        .        .        .        .        .        .        .        .        .
+bac:FinancingReceivableAccruingPastDue90DaysorMorePercentPastD       .        .        .        .        .        .        .        .        .        .        0        0        0        .        .        .        .        .
+bac:FinancingReceivableAndOffBalanceSheetCreditLossAllowance         .        .        .        .        .        .        .        .        .   10,398   10,229   20,680   13,843        .        .        .        .        .
+bac:FinancingReceivableCollectivelyEvaluatedForImpairmentAllow       .        .        .        .        .        .        .        .        0        0        0        .        .        .        .        .        .        .
+bac:FinancingReceivableExcludingAccruedInterest90DaysOrMorePas       .        .        .        .        .        .        .        .        .        .        .        .        0        0        0        0        0        .
+bac:FinancingReceivableExcludingAccruedInterestAndOffBalanceSh       .        .        .        .        .        .        .        .        .        .        .   20,680   13,843   14,222   14,551   14,336   14,380        .
+bac:FinancingReceivableHeldForSaleExcludingAccruedInterestNotP       .        .        .        .        .        .        .        .        .        .        .        .   15,635    6,871    6,002    9,545    5,165        .
+bac:FinancingReceivableIndividuallyEvaluatedForImpairmentAllow       .        .        .        .        .        .        .        .        0        0        0        .        .        .        .        .        .        .
+bac:FinancingReceivableNetOfDeferredIncomePercent                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        0        0        0        .
+bac:FinancingReceivableNetofDeferredIncomePercent                    .        .        .        .        .        .        .        .        .        .        0        0        0        0        0        .        .        .
+bac:FinancingReceivableNumberofLoansFundedPaycheckProtectionPr       .        .        .        .        .        .        .        .        .        .        .        0        0        .        .        .        .        .
+bac:FinancingReceivablePurchasedCreditImpairedLoans                  .        .        .        .        .        .        .        .        .        .        .      144        .        .        .        .        .        .
+bac:FinancingReceivableRepurchased                                   .        .        .        .        .        .        .        .        .        .   12,900   14,700   20,100    8,700    8,700   12,300   19,600        .
+bac:HeldToMaturitySecuritiesDebtMaturitiesRollingAfterTenYears       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .  435,726  400,302        .
+bac:HeldToMaturitySecuritiesDebtMaturitiesRollingYearSixThroug       .        .        .        .        .        .        .        .        .    1,475    1,102   17,133  112,336  117,380  117,347   96,582   44,780        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesNextRollingTwelveMon       .        .        .        .        .        .        .        .        .      657    1,025       15       37       38       58      667      504        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesNextRollingTwelveMon       .        .        .        .        .        .        .        .        .        0        0        0        0        0        0        0        0        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesRollingAfterTenYears       .        .        .        .        .        .        .        .        .        0        0        0        0        0        0        0        0        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesRollingYearSixThroug       .        .        .        .        .        .        .        .        .        0        0        0        0        0        0        0        0        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesRollingYearTwoThroug       .        .        .        .        .        .        .        .        .       18       48       66    1,035    5,795    5,803   25,738   77,099        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesRollingYearTwoThroug       .        .        .        .        .        .        .        .        .        0        0        0        0        0        0        0        0        .
+bac:HeldtomaturitySecuritiesDebtMaturitiesRollingafterTenYears       .        .        .        .        .        .        .        .        .  201,502  213,555  421,065  561,183  509,650  471,383        .        .        .
+bac:LoansAndLeasesReceivableAllowanceandDisposalGroupIncluding       .        .        .        .        .        .        .   11,480        .        .        .        .        .        .        .        .        .        .
+bac:LoansAndLeasesReceivableGrossReportedAmountExcludingLoansM       .        .        .        .        .        .        .        .  931,039  942,546  975,091        .        .        .        .        .        .        .
+bac:LoansandLeasesReceivableAllowanceAsPercentageOfCarryingVal       .        .        .        .        .        .        .        .        0        0        0        .        .        .        .        .        .        .
+bac:LoansandLeasesReceivableNetofDeferredIncomePercent               .        .        .        .        .        .        .        .        0        0        0        .        .        .        .        .        .        .
+bac:LoansandLeasesRepurchased                                        .        .        .        .        .        .        .        .   10,200   11,500   12,900        .        .        .        .        .        .        .
+bac:OtherDebtSecuritiesCarriedAtFairValue                            .        .        .        .        .        .        .        .   12,486    8,735   10,828   12,110    8,895        .        .        .        .        .
+bac:OtherDebtSecuritiesCarriedAtFairValueAmortizedCost               .        .        .        .        .        .        .        .   12,273    8,595   10,596   11,720    8,873        .        .        .        .        .
+bac:OtherDebtSecuritiesCarriedAtFairValueAmortizedCostExcludin       .        .        .        .        .        .        .        .        .        .        .        .    8,873    8,986   10,202   12,352   16,066        .
+bac:OtherDebtSecuritiesCarriedAtFairValueExcludingAccruedInter       .        .        .        .        .        .        .        .        .        .        .        .    8,895    9,206   10,203   12,175   16,177        .
+bac:OtherDebtSecuritiesCarriedAtFairValueGrossUnrealizedGain         .        .        .        .        .        .        .        .      252      172      255      429      105      376       56       59      200        .
+bac:OtherDebtSecuritiesCarriedAtFairValueGrossUnrealizedLoss         .        .        .        .        .        .        .        .        .        .        .        .        .        .       55      236       89        .
+bac:OtherDebtSecuritiesCarriedatFairValueGrossUnrealizedLoss         .        .        .        .        .        .        .        .       39       32       23       39       83      156       55        .        .        .
+bac:SalesTypeAndDirectFinancingLeasesUngauranteedResidualAsset       .        .        .        .        .        .        .        .        .        .    2,550    2,303        .        .        .        .        .        .
+bac:SalesTypeAndDirectFinancingLeasesUnguaranteedResidualAsset       .        .        .        .        .        .        .        .        .        .        .    2,303    2,078    2,143    2,485    2,543    3,520        .
+bac:SalestypeLeaseUnguaranteedResidualAssetWithThirdpartyResid       .        .        .        .        .        .        .        .        .        .    5,800    6,900    7,100    6,500    6,800    8,000    9,400        .
+bac:SecuritiesFinancingAgreementsLiability                           .        .        .        .        .        .        .        .  199,568  206,894  180,455  186,533  203,720        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityAmountOffsetAgainstC       .        .        .        .        .        .        .        .   30,652   10,248   23,627   11,456   10,469        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityAsset                      .        .        .        .        .        .        .        .  135,725  106,865  159,660  188,329  276,334        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityCollateralRighttoRec       .        .        .        .        .        .        .        .  168,916  196,646  156,828  175,077  193,251        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityGross                      .        .        .        .        .        .        .        .  335,293  313,759  340,115  374,862  480,054        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityOther                      .        .        .        .        .        .        .        .   22,711   19,906   15,346   16,210   11,391        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityOtherCollateralRight       .        .        .        .        .        .        .        .   22,711   19,906   15,346   16,210   11,391        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityOtherGross                 .        .        .        .        .        .        .        .   22,711   19,906   15,346   16,210   11,391        .        .        .        .        .
+bac:SecuritiesFinancingAgreementsLiabilityOtherSubjectToMaster       .        .        .        .        .        .        .        .        .        .        .        .   11,391    8,427   10,066   10,531    5,290        .
+bac:SecuritiesFinancingAgreementsLiabilityOtherSubjectToMaster       .        .        .        .        .        .        .        .        .        .        .        .   11,391    8,427   10,066   10,531    5,290        .
+bac:SecuritiesFinancingAgreementsLiabilityOtherSubjectToMaster       .        .        .        .        .        .        .        .        .        .        .        .   11,391    8,427   10,066   10,531    5,290        .
+bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .        .        .        .        .        .        .  203,720  204,062  293,953  342,289  350,006        .
+bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .        .        .        .        .        .        .   10,469   12,370   11,602   13,784   12,124        .
+bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .        .        .        .        .        .        .  480,054  534,335  716,970  825,651  969,214        .
+bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .        .        .        .        .        .        .  276,334  330,273  423,017  483,362  619,208        .
+bac:SecuritiesFinancingAgreementsLiabilitySubjectToMasterNetti       .        .        .        .        .        .        .        .        .        .        .        .  193,251  191,692  282,351  328,505  337,882        .
+bac:TimeDepositsAndOtherShortTermInvestments                         .        .        .        .        .        .        .        .   11,153    7,494    7,107    6,546    7,144    7,259    8,346    6,372    7,474        .
 
 --- AVVISI ---
-2017 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2017 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2017 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2016 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-2016 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
-Prospetti 10-K letti per gli anni: 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
+2009 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2009 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2008 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2008 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+2009 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto
+Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 12 voci in 5 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
+Prospetti 10-K letti per gli anni: 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 FUORI PORTATA (SIC 6021 National Commercial Banks)
 
 --- TAG CANDIDATI (non in catalogo, con valori 2023+) ---
@@ -172,4 +173,4 @@ ltInv: DebtSecuritiesTradingRestricted {2023: 130815, 2024: 170328, 2025: 185869
 ltInv: SecuritiesLoanedIncludingNotSubjectToMasterNettingArrangementAndAssetsOtherThanSecuritiesTransferred {2023: 83107, 2024: 98891, 2025: 129743}
 ltInv: NetInvestmentInLease {2023: 19050, 2024: 21102, 2025: 22718}
 
-Tempo: 34 s. File scritto: sec_BAC.json
+Tempo: 54 s. File scritto: sec_BAC.json

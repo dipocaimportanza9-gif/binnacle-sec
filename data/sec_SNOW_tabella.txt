@@ -1,92 +1,92 @@
 SNOW (CIK 0001640147) - valori in milioni di dollari
-concetto                                                          2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
+concetto                                                          2009     2010     2011     2012     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
 
 --- LEASING OPERATIVI (dal 2019) ---
-Leasing operativi: debito totale                                     .        .        .        .        .        .      204      206      252      288      414      461
-Leasing operativi: quota corrente                                    .        .        .        .        .       18       20       25       27       34       36       50
-Leasing operativi: quota non corrente                                .        .        .        .        .      193      185      181      224      254      378      412
-Leasing operativi: costo (affitti) dell'anno                         .        .        .        .        3       28       34       36       46       53       60       66
+Leasing operativi: debito totale                                     .        .        .        .        .        .        .        .        .        .        .        .      204      206      252      288      414      461
+Leasing operativi: quota corrente                                    .        .        .        .        .        .        .        .        .        .        .       18       20       25       27       34       36       50
+Leasing operativi: quota non corrente                                .        .        .        .        .        .        .        .        .        .        .      193      185      181      224      254      378      412
+Leasing operativi: costo (affitti) dell'anno                         .        .        .        .        .        .        .        .        .        .        3       28       34       36       46       53       60       66
 
 --- LEASING FINANZIARI / CAPITAL LEASE ---
-Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .        .        .
-Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .
-Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .
-Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .
-Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .        .        .
-Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: debito totale                                    .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: quota corrente                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Leasing finanziari: quota non corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): quota corrente                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): non corrente                         .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Capital lease (prima del 2019): totale                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Rimborsi capitale leasing finanziari                                 .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Beni acquisiti con capital lease (non cash)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- IMPEGNI LEASING OPERATIVI (prima del 2019, ASC 840) ---
-Impegni: totale                                                      .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: entro 1 anno                                                .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: anno 2                                                      .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: anno 3                                                      .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: anno 4                                                      .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: anno 5                                                      .        .        .        .        .        .        .        .        .        .        .        .
-Impegni: oltre il quinto anno                                        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: totale                                                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: entro 1 anno                                                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: anno 2                                                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: anno 3                                                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: anno 4                                                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: anno 5                                                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Impegni: oltre il quinto anno                                        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- DEBITO FINANZIARIO ---
-Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .
-Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .        0    2,272    2,280
-Debito a lungo termine: totale                                       .        .        .        .        .        .        .        .        .        .        .        .
-Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .
-Debiti finanziari a breve                                            .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: quota corrente                               .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito a lungo termine: non corrente                                 .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        0    2,272    2,280
+Debito a lungo termine: totale                                       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debito corrente totale (con debiti a breve)                          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti finanziari a breve                                            .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- INVESTIMENTI NON OPERATIVI e OCI ---
-Equity in societa' non quotate (valore contabile)                    .        .        .        .        .        0       41      171      174      190      281      359
-Partecipazioni a patrimonio netto (equity method)                    .        .        .        .        .        .        .        0        5        5        6        5
-Titoli di debito disponibili per la vendita (valore equo)            .        .        .        .        .       24    1,165    1,256    1,073      916      656      755
-Titoli di mercato non correnti                                       .        .        .        .        .        .       42      208      203      234      301      381
-Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .
-OCI accumulato (utili/perdite non realizzati)                        .        .        .        .        .        0        0      -16      -38       -8       -2        3
-OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .        .        .        .        .        .        .        .        .        .        .
+Equity in societa' non quotate (valore contabile)                    .        .        .        .        .        .        .        .        .        .        .        0       41      171      174      190      281      359
+Partecipazioni a patrimonio netto (equity method)                    .        .        .        .        .        .        .        .        .        .        .        .        .        0        5        5        6        5
+Titoli di debito disponibili per la vendita (valore equo)            .        .        .        .        .        .        .        .        .        .        .       24    1,165    1,256    1,073      916      656      755
+Titoli di mercato non correnti                                       .        .        .        .        .        .        .        .        .        .        .        .       42      208      203      234      301      381
+Investimenti a lungo termine (voce di bilancio)                      .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+OCI accumulato (utili/perdite non realizzati)                        .        .        .        .        .        .        .        .        .        .        .        0        0      -16      -38       -8       -2        3
+OCI accumulato dei soli titoli disponibili per la vendita (cam       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ACQUISIZIONI NON IN CONTANTI ---
-Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        5        .        .      439      174       88       13
-Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        0        5        0        0        .        .        .        .
-Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .
+Azioni emesse per acquisizioni (non in contanti)                     .        .        .        .        .        .        .        .        .        .        .        5        .        .      439      174       88       13
+Azioni emesse non in contanti (rendiconto, voce supplementare;       .        .        .        .        .        .        .        .        .        .        0        5        0        0        .        .        .        .
+Corrispettivo totale delle acquisizioni (informativo)                .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- CIRCOLANTE ACQUISITO (nota acquisizioni, alla data di acquisto) ---
-Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .
-Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .
-Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .
-Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .
+Crediti commerciali acquisiti                                        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Magazzino acquisito                                                  .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Altre attivita' correnti acquisite                                   .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Passivita' correnti rilevate (acquisite)                             .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- ONERI NON RICORRENTI (da riaggiungere all'utile operativo se isolati) ---
-Svalutazione di avviamento                                           .        .        .        .        .        .        .        .        .        .        .        .
-Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        0        0      109
-Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        .        .        .
+Svalutazione di avviamento                                           .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Svalutazione di immobilizzazioni                                     .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        0        0      109
+Costi di ristrutturazione                                            .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- DERIVATI (regole generali) ---
-Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .
-Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .
+Debito totale = quota corrente + non corrente (se manca il tot       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+Debiti a breve = debito corrente totale - quota corrente LT          .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
 
 --- TAG PROPRI DELL'AZIENDA (estensioni, dai 10-K in iXBRL) ---
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleAccumulat       .        .        .        .        .        0        1        0        3        3        3        6
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleAccumulat       .        .        .        .        .        0        1       16       39        8        2        0
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleAmortized       .        .        .        .        .      384    4,936    4,883    4,716    4,337    4,916    3,950
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .        9      969      514        .        .
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .        0       24        6        .        .
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .    3,517    2,117    1,734        .        .
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .       16       15        3        .        .
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleFairValue       .        .        .        .        .      385    4,936    4,868    4,680    4,332    4,916    3,956
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleUnrealize       .        .        .        .        .        .        .    3,526    3,087    2,248        .        .
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleUnrealize       .        .        .        .        .        .        .       16       39        8        .        .
-snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleUnrealize       .        .        .        .        .        .        .        .        .        8        .        .
-snow:DebtSecuritiesAvailableForSaleFairValueMaturityAllocatedA       .        .        .        .        .        .    1,165    1,256    1,073      916      656      755
-snow:DebtSecuritiesAvailableForSaleWithoutReadilyDeterminableF       .        .        .        .        .        .        0        2        2        2        1        .
-snow:DebtSecuritiesWithoutReadilyDeterminableFairValueAmount         .        .        .        .        .        .        .        .        .        .        1       10
-snow:DeferredTaxAssetsLeaseLiability                                 .        .        .        .        .       51       51       49       55       54      104      113
-snow:DeferredTaxLiabilitiesOperatingLeaseRightOfUseAsset             .        .        .        .        .       47       50       48       54       49       95       73
-snow:LesseeLeaseLeaseNotYetCommencedUndiscountedAmount               .        .        .        .        .        .        .       25        .        .        .        .
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncome        .        .        .        .        .        .      202      206      290      330      530      564
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeA       .        .        .        .        .        .      107       91      142      133      261      216
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .       18       21       30       37       66       72
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .       18       21       32       39       55       74
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .       19       24       20       39       16       67
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .       20       22       32       41       67       62
-snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .       20       26       34       42       64       74
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleAccumulat       .        .        .        .        .        .        .        .        .        .        .        0        1        0        3        3        3        6
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleAccumulat       .        .        .        .        .        .        .        .        .        .        .        0        1       16       39        8        2        0
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleAmortized       .        .        .        .        .        .        .        .        .        .        .      384    4,936    4,883    4,716    4,337    4,916    3,950
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .        .        .        .        .        .        .        9      969      514        .        .
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .        .        .        .        .        .        .        0       24        6        .        .
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .        .        .        .        .        .        .    3,517    2,117    1,734        .        .
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleContinuou       .        .        .        .        .        .        .        .        .        .        .        .        .       16       15        3        .        .
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleFairValue       .        .        .        .        .        .        .        .        .        .        .      385    4,936    4,868    4,680    4,332    4,916    3,956
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleUnrealize       .        .        .        .        .        .        .        .        .        .        .        .        .    3,526    3,087    2,248        .        .
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleUnrealize       .        .        .        .        .        .        .        .        .        .        .        .        .       16       39        8        .        .
+snow:CashEquivalentsAndDebtSecuritiesAvailableForSaleUnrealize       .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        8        .        .
+snow:DebtSecuritiesAvailableForSaleFairValueMaturityAllocatedA       .        .        .        .        .        .        .        .        .        .        .        .    1,165    1,256    1,073      916      656      755
+snow:DebtSecuritiesAvailableForSaleWithoutReadilyDeterminableF       .        .        .        .        .        .        .        .        .        .        .        .        0        2        2        2        1        .
+snow:DebtSecuritiesWithoutReadilyDeterminableFairValueAmount         .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .        1       10
+snow:DeferredTaxAssetsLeaseLiability                                 .        .        .        .        .        .        .        .        .        .        .       51       51       49       55       54      104      113
+snow:DeferredTaxLiabilitiesOperatingLeaseRightOfUseAsset             .        .        .        .        .        .        .        .        .        .        .       47       50       48       54       49       95       73
+snow:LesseeLeaseLeaseNotYetCommencedUndiscountedAmount               .        .        .        .        .        .        .        .        .        .        .        .        .       25        .        .        .        .
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncome        .        .        .        .        .        .        .        .        .        .        .        .      202      206      290      330      530      564
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeA       .        .        .        .        .        .        .        .        .        .        .        .      107       91      142      133      261      216
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .        .        .        .        .        .        .       18       21       30       37       66       72
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .        .        .        .        .        .        .       18       21       32       39       55       74
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .        .        .        .        .        .        .       19       24       20       39       16       67
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .        .        .        .        .        .        .       20       22       32       41       67       62
+snow:LesseeOperatingLeaseLiabilityPaymentsNetOfSubleaseIncomeY       .        .        .        .        .        .        .        .        .        .        .        .       20       26       34       42       64       74
 
 --- AVVISI ---
 Azioni emesse non in contanti (rendiconto, voce supplementare; riserva per acquisizioni): ultimo anno 2022 (mancano anni recenti)
@@ -102,4 +102,4 @@ finLiab: OperatingLeaseRightOfUseAsset {2023: 231, 2024: 252, 2025: 359, 2026: 2
 finLiab: RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability {2023: 72, 2024: 56, 2025: 148, 2026: 44}
 finLiab: LesseeOperatingLeaseLiabilityUndiscountedExcessAmount {2023: 85, 2024: 77, 2025: 144, 2026: 129}
 
-Tempo: 8 s. File scritto: sec_SNOW.json
+Tempo: 7 s. File scritto: sec_SNOW.json
