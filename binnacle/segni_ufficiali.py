@@ -76,15 +76,28 @@ def _somma(R, T):
     if not any(CONT_SPESA.search(f) for f, _ in R): L += [('contenuti', -v) for f, v in R if CONT_AMM.search(f)]
     return sum(v for f, v in L if 'noncurrent' not in f and not ESC.search(f)), sum(v for f, v in L if 'noncurrent' in f and not ESC.search(f))
 
-def circolante(A, c, P=None):
+def _corretta(R, T, stampa):
+    """due errori frequenti dei file di calcolo, corretti solo se poi il totale torna: utile netto elencato due volte (del gruppo e dei soci);
+    segno opposto a quello stampato nel 10-K."""
+    k = {f for f, _ in R}
+    if 'netincomeloss' in k and 'profitloss' in k:
+        r = _somma([x for x in R if x[0] != 'netincomeloss'], T)
+        if r: return r
+    if stampa:
+        gira = {f for f, v in R if f and abs(v) > 1 and f in stampa and abs(stampa[f] + v) <= 0.6}
+        if gira: return _somma([(f, -v if f in gira else v) for f, v in R], T)
+    return None
+
+def circolante(A, c, P=None, stampa=None):
     """(corrente, non corrente) in milioni, positivo = assorbe cassa; None se coi segni ufficiali il flusso operativo non torna.
     Prima il file dell'anno; se e' incompleto, i segni che la stessa azienda dichiara negli altri 10-K."""
-    r = _somma(_righe(A, A['totale'], c), c[A['totale']] / 1e6) if A and num(c.get(A['totale'])) else None
+    r = None
+    if A and num(c.get(A['totale'])): R, T = _righe(A, A['totale'], c), c[A['totale']] / 1e6; r = _somma(R, T) or _corretta(R, T, stampa)
     if r is None and P:
         x = _da_altri_anni(P, c); r = x and _somma(*x)
     return r or None
 
-def applica(S, tk, dati, years):
+def applica(S, tk, dati, years, imp=None):
     """mette nel circolante i segni ufficiali dove il conto torna. Restituisce gli anni letti cosi'."""
     import partecipazioni
     f = f'{DIR}/{tk}.json'; ok = []
@@ -94,7 +107,11 @@ def applica(S, tk, dati, years):
         st = S['storico'].get(str(y)) or {}
         if not st.get('date') or not st.get('c'): continue
         A = next((a for d, a in J.items() if abs((D(d) - D(st['date'])).days) < 8), None)
-        r = circolante(A, st['c'], P)
+        e = next((e for e in ((imp or {}).get('anni') or {}).values() if e.get('fine_esercizio') and e.get('cf') and abs((D(e['fine_esercizio'][:10]) - D(st['date'])).days) < 8), None)
+        stampa = {}
+        for x in (e or {}).get('cf') or []:
+            if x[1] and '_' in x[1] and x[2] is not None: stampa.setdefault(x[1].split('_', 1)[1].lower(), x[2] / 1e6)
+        r = circolante(A, st['c'], P, stampa)
         if r: dati[y][31], dati[y][32], dati[y][36] = r[0], r[1], 1; ok.append(y)
     return ok
 

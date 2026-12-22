@@ -470,5 +470,304 @@
    "frase": "Depreciation and impairment of Equipment on operating leases, net 7,604 6,805 4,804 Depreciation, amortization and impairment charges on Property, net 6,065 5,456 5,015",
    "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785819000033/gm201810k.htm"
   }
+ ],
+ "debito_industriale": [
+  {
+   "ticker": "CAT",
+   "anno": 2015,
+   "corrente": 526.0,
+   "non_corrente": 9004.0,
+   "finanziaria": 28563.0,
+   "frase": "Machinery, Energy & Transportation: shorttermborrowingsmachineryenergyandtransportation 9; longtermdebtduewithinoneyearmachineryenergyandtransportation 517; longtermdebtdueafteroneyearmachineryenergytransnoncurrent 9,004",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823017000041/cat_10-kx12312016.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2016,
+   "corrente": 716.0,
+   "non_corrente": 8436.0,
+   "finanziaria": 27631.0,
+   "frase": "Machinery, Energy & Transportation: shorttermborrowingsmachineryenergyandtransportation 209; longtermdebtduewithinoneyearmachineryenergyandtransportation 507; longtermdebtdueafteroneyearmachineryenergytransnoncurrent 8,436",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823017000041/cat_10-kx12312016.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2017,
+   "corrente": 7.0,
+   "non_corrente": 7929.0,
+   "finanziaria": 26942.0,
+   "frase": "Machinery, Energy & Transportation: shorttermborrowingsmachineryenergyandtransportation 1; longtermdebtduewithinoneyearmachineryenergyandtransportation 6; longtermdebtdueafteroneyearmachineryenergytransnoncurrent 7,929",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823018000042/cat_10-kx12312017.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2018,
+   "corrente": 10.0,
+   "non_corrente": 8005.0,
+   "finanziaria": 28538.0,
+   "frase": "Machinery, Energy & Transportation: shorttermborrowingsmachineryenergyandtransportation 0; longtermdebtduewithinoneyearmachineryenergyandtransportation 10; longtermdebtdueafteroneyearmachineryenergytransnoncurrent 8,005",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823019000034/cat_10-kx12312018.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2019,
+   "corrente": 21.0,
+   "non_corrente": 9141.0,
+   "finanziaria": 28495.0,
+   "frase": "Machinery, Energy & Transportation: shorttermborrowingsmachineryenergyandtransportation 5; longtermdebtduewithinoneyearmachineryenergyandtransportation 16; longtermdebtdueafteroneyearmachineryenergytransnoncurrent 9,141",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823020000056/cat10-k12312019.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2020,
+   "corrente": 1430.0,
+   "non_corrente": 9749.0,
+   "finanziaria": 25984.0,
+   "frase": "Machinery, Energy & Transportation: Short-term borrowings 10; Machinery, Energy & Transportation: Long-term Debt and Lease Obligation, Current 1,420; Machinery, Energy & Transportation: Long-term Debt and Lease Obligation 9,749",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823021000063/cat-20201231.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2021,
+   "corrente": 54.0,
+   "non_corrente": 9746.0,
+   "finanziaria": 27989.0,
+   "frase": "Machinery, Energy & Transportation: Short-term borrowings 9; Machinery, Energy & Transportation: Long-term Debt and Lease Obligation, Current 45; Machinery, Energy & Transportation: Long-term Debt and Lease Obligation 9,746",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823022000050/cat-20211231.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2022,
+   "corrente": 123.0,
+   "non_corrente": 9498.0,
+   "finanziaria": 27372.0,
+   "frase": "Machinery, Energy & Transportation: Short-term borrowings 3; Machinery, Energy & Transportation: Long-term Debt and Lease Obligation, Current 120; Machinery, Energy & Transportation: Long-term Debt and Lease Obligation 9,498",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823023000011/cat-20221231.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2023,
+   "corrente": 1044.0,
+   "non_corrente": 8579.0,
+   "finanziaria": 28255.0,
+   "frase": "Machinery, Energy & Transportation: Short-term borrowings 0; Machinery, Energy & Transportation: Long-term debt due within one year 1,044; Machinery, Energy & Transportation: Long-term debt due after one year 8,579",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823024000009/cat-20231231.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2024,
+   "corrente": 46.0,
+   "non_corrente": 8564.0,
+   "finanziaria": 29799.0,
+   "frase": "Machinery, Energy & Transportation: Short-term borrowings 0; Machinery, Energy & Transportation: Long-term debt due within one year 46; Machinery, Energy & Transportation: Long-term debt due after one year 8,564",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm"
+  },
+  {
+   "ticker": "CAT",
+   "anno": 2025,
+   "corrente": 35.0,
+   "non_corrente": 10678.0,
+   "finanziaria": 32617.0,
+   "frase": "Machinery, Power & Energy: Short-term borrowings 0; Machinery, Power & Energy: Long-term debt due within one year 35; Machinery, Power & Energy: Long-term debt due after one year 10,678",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2015,
+   "corrente": 1779.0,
+   "non_corrente": 11060.0,
+   "finanziaria": 120015.0,
+   "frase": "Automotive: Debt payable within one year 1,779; Automotive: Long-term debt 11,060",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799617000013/f1231201610-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2016,
+   "corrente": 2685.0,
+   "non_corrente": 13222.0,
+   "finanziaria": 127063.0,
+   "frase": "Automotive: Debt payable within one year 2,685; Automotive: Long-term debt 13,222",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799617000013/f1231201610-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2017,
+   "corrente": 3356.0,
+   "non_corrente": 12575.0,
+   "finanziaria": 138356.0,
+   "frase": "Automotive: Total debt payable within one year 3,356; Automotive: Long-term debt 12,575",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799618000015/f1231201710-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2018,
+   "corrente": 2314.0,
+   "non_corrente": 11833.0,
+   "finanziaria": 140066.0,
+   "frase": "Automotive: Total debt payable within one year 2,314; Automotive: Long-term debt 11,233; Other Segments [Memb: Long-term debt 600",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799619000012/f1231201810-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2019,
+   "corrente": 1575.0,
+   "non_corrente": 13703.0,
+   "finanziaria": 140029.0,
+   "frase": "Other: Long-term Debt, Excluding Current Maturities 470; Automotive: Total debt payable within one year 1,445; Automotive: Long-term Debt, Excluding Current Maturities 13,233; Other Segments: Total debt payable within one year 130",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799620000010/f1231201910-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2020,
+   "corrente": 1374.0,
+   "non_corrente": 22633.0,
+   "finanziaria": 137677.0,
+   "frase": "Other: Long-term debt 291; Automotive: Total debt payable within one year 1,194; Automotive: Long-term debt 22,342; Other Segments: Total debt payable within one year 180",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799621000012/f-20201231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2021,
+   "corrente": 3175.0,
+   "non_corrente": 17200.0,
+   "finanziaria": 117717.0,
+   "frase": "Company excluding Ford Credit: Total debt payable within one year 3,175; Company excluding Ford Credit: Long-term Debt and Lease Obligation 17,200",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799622000013/f-20211231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2022,
+   "corrente": 730.0,
+   "non_corrente": 19200.0,
+   "finanziaria": 119039.0,
+   "frase": "Company excluding Ford Credit: Total debt payable within one year 730; Company excluding Ford Credit: Long-term Debt and Lease Obligation 19,200",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799623000012/f-20221231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2023,
+   "corrente": 477.0,
+   "non_corrente": 19467.0,
+   "finanziaria": 129287.0,
+   "frase": "Company excluding Ford Credit: Total debt payable within one year 477; Company excluding Ford Credit: Long-term Debt and Lease Obligation 19,467",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799624000009/f-20231231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2024,
+   "corrente": 1756.0,
+   "non_corrente": 18898.0,
+   "finanziaria": 137868.0,
+   "frase": "Company excluding Ford Credit: Total debt payable within one year 1,756; Company excluding Ford Credit: Long-term Debt and Lease Obligation 18,898",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2025,
+   "corrente": 5550.0,
+   "non_corrente": 16369.0,
+   "finanziaria": 141417.0,
+   "frase": "Company excluding Ford Credit: Debt payable within one year (Note 18) 5,550; Company excluding Ford Credit: Long-term debt (Note 18) 16,369",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2015,
+   "corrente": 817.0,
+   "non_corrente": 7948.0,
+   "finanziaria": 54346.0,
+   "frase": "Automotive [Member]: Short-term debt and current portion of long-term debt 817; Automotive [Member]: Long-term debt 7,948",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785817000028/gm201610k.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2016,
+   "corrente": 1167.0,
+   "non_corrente": 9585.0,
+   "finanziaria": 73876.0,
+   "frase": "Automotive [Member]: Short-term debt and current portion of long-term debt 1,167; Automotive [Member]: Long-term debt 9,585",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785817000028/gm201610k.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2017,
+   "corrente": 2515.0,
+   "non_corrente": 10987.0,
+   "finanziaria": 80717.0,
+   "frase": "Automotive [Member]: Short-term debt and current portion of long-term debt (Note 14) 2,515; Automotive [Member]: Long-term debt (Note 14) 10,987",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785818000022/gm201710k.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2018,
+   "corrente": 935.0,
+   "non_corrente": 13028.0,
+   "finanziaria": 90988.0,
+   "frase": "Automotive [Member]: Short-term debt and current portion of long-term debt (Note 13) 935; Automotive [Member]: Long-term debt (Note 13) 13,028",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785819000033/gm201810k.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2019,
+   "corrente": 1897.0,
+   "non_corrente": 12489.0,
+   "finanziaria": 88938.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 1,897; Automotive: Long-term debt (Note 13) 12,489",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785820000028/gm201910k.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2020,
+   "corrente": 1276.0,
+   "non_corrente": 16193.0,
+   "finanziaria": 92425.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 1,276; Automotive: Long-term debt (Note 13) 16,193",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785821000037/gm-20201231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2021,
+   "corrente": 463.0,
+   "non_corrente": 16355.0,
+   "finanziaria": 92561.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 463; Automotive: Long-term debt (Note 13) 16,355",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785822000034/gm-20211231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2022,
+   "corrente": 1959.0,
+   "non_corrente": 15885.0,
+   "finanziaria": 96855.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 1,959; Automotive: Long-term debt (Note 13) 15,885",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785823000029/gm-20221231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2023,
+   "corrente": 428.0,
+   "non_corrente": 15985.0,
+   "finanziaria": 105328.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 428; Automotive: Long-term debt (Note 13) 15,985",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785824000031/gm-20231231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2024,
+   "corrente": 2141.0,
+   "non_corrente": 13327.0,
+   "finanziaria": 114264.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 2,141; Automotive: Long-term debt (Note 13) 13,327",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000032/gm-20241231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2025,
+   "corrente": 656.0,
+   "non_corrente": 15591.0,
+   "finanziaria": 114030.0,
+   "frase": "Automotive: Short-term debt and current portion of long-term debt (Note 13) 656; Automotive: Long-term debt (Note 13) 15,591",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
+  }
  ]
 }

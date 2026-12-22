@@ -25,9 +25,15 @@
 | Rendiconto che non si ricompone, circolante col segno sbagliato | segno indovinato dal nome della riga | segni dichiarati dall'azienda nel file di calcolo del 10-K (`binnacle/segni_ufficiali.py`), validi solo se il flusso operativo torna; se il file di un anno è incompleto, quelli degli altri 10-K della stessa azienda |
 | Reinvestimento gonfio in chi produce film o programmi | spesa per contenuti nel circolante, ammortamento in un'altra riga | si conta il netto (`binnacle/segni_ufficiali.py`) |
 | Titoli o cassa vincolata nel circolante | la riga si chiama "variazione di…" ma è finanziaria | esclusi dal circolante operativo |
+| Debito troppo basso, ROIC e valore troppo alti | nome della riga di debito non riconosciuto | la riga si riconosce dal tipo, totali e parti contati una volta (`binnacle/debito.py`); confronto col debito dichiarato alla SEC in `diagnosi.py` |
+| Gruppi con una società finanziaria propria (auto, macchine) | debito industriale e finanziario divisi nel bilancio | conta solo il debito industriale: gli interessi della finanziaria sono già nei costi operativi. Importi in `letture_10k.json`, chiave `debito_industriale` |
+| Bilancio quasi vuoto | letta la pagina sbagliata del 10-K | senza totale attivo non è un bilancio: si usa quello stampato (`completa_storico`) |
+| Patrimonio senza quote di terzi | riga separata nel 10-K | si sommano solo se attivo meno passivo conferma (`minoranze_nel_patrimonio`) |
+| Utile netto contato due volte, o segno opposto allo stampato | errore nel file di calcolo dell'azienda | si corregge solo se poi il flusso operativo torna (`segni_ufficiali.py`) |
 
 ## Errori da non ripetere
 - Non chiamare "segnale vero" un'anomalia prima di aver riaperto il 10-K.
 - Il segno o il significato di una riga non si indovina dal nome se esiste una fonte ufficiale che lo dichiara.
 - Un totale che torna non basta: confrontare anche con una seconda fonte.
 - Banche e assicurazioni: ricavi, capex e investimenti hanno un altro significato, le regole industriali non si applicano.
+- Un ROIC molto alto o un capitale negativo non è un pregio dell'azienda finché non si è controllato che debito e patrimonio siano stati letti.
