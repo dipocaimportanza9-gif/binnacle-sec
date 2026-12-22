@@ -22,6 +22,10 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python binnacle/trimestri_10q.py || echo "Trimestri dai 10-Q non aggiornati"
+      - name: Segni ufficiali del rendiconto (file di calcolo dei 10-K nuovi)
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python binnacle/segni_ufficiali.py || echo "Segni ufficiali non aggiornati"
       - name: Vedetta (portafogli 13F, comunicati 8-K)
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
