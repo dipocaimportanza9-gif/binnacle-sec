@@ -25,6 +25,9 @@ def diagnosi(tk):
         x = debito.debito(tk, y, B[y]) or (0, 0); g = lambda k: (C.get(k) or {}).get(str(y)) or 0
         u = [z for z in (g('dTot'), g('dCur') + g('dNon'), g('dNon')) if z]
         if u and not debito._industriale(tk, y) and sum(x) < 0.8 * min(u) - 50: r.append('%d: debito letto %d, dichiarato alla SEC almeno %d' % (y, sum(x), min(u)))
+    dove = debito.leasing_nel_debito(tk, {y: (U['storico'].get(str(y)) or {}).get('date') for y in ys})
+    m = [y for y in ys if dove[y] is None and ((C.get('finLiab') or {}).get(str(y)) or 0) > 0 and any('leaseobligation' in k for k, _, _ in debito.righe(B[y]))]
+    if m: r.append('leasing finanziario forse contato due volte, il 10-K non dichiara chiaramente in quale riga sta: ' + ', '.join(map(str, m)))
     P = periodi.periodi(S, tk)
     if P: r += ['trimestri, %s: %s contro anno %s (%s)' % q for q in periodi.quadratura(P['trimestri'], P['anni'])]
     else: r.append('nessun trimestre')
