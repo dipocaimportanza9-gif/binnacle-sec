@@ -1,0 +1,8 @@
+{
+ "_nota": "Regole GENERALI, uguali per tutte le aziende. Impianti e software = capex; azienda controllata e consolidata = acquisizione; quota senza controllo = partecipazione (fuori da capex, acquisizioni e capitale operativo). Applicate da binnacle/partecipazioni.py.",
+ "bilancio_non_correnti": "^(equitymethodinvestments|equityinvestments|equitysecuritiesandequitymethodinvestments|longterminvestments|otherlongterminvestments|marketablesecuritiesnoncurrent|availableforsalesecurities(debtsecurities|equitysecurities)?noncurrent|availableforsalesecuritiesandcostmethodinvestments|otherinvestments|marketableandnonmarketableinvestments|investmentsinaffiliatessubsidiariesassociatesandjointventures(fairvaluedisclosure)?|realestateinvestmentsunconsolidatedrealestateandotherjointventures)$",
+ "bilancio_totale": "^longterminvestments$",
+ "acquisizioni_in_piu": "^(acquisitionof\\w+netofcash\\w*|paymentstoacquirebusinesstwonetofcashacquired|paymentstoacquirecommonstockduringacquisition)$",
+ "acquisizioni_cassa_ricevuta": "^cashacquiredfromacquisition$",
+ "voci_miste": "(interestinaffiliates|equitymethodinvestments|nonmarketablesecurities|cashacquiredandother$)"
+}

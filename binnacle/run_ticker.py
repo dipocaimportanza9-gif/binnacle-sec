@@ -1,7 +1,7 @@
 """Binnacle - una azienda dai soli file SEC al motore. uso: python3 run_ticker.py TK [dgs10.csv]"""
 import collections, json, math, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-import motore, conv, circolante as circ
+import motore, conv, partecipazioni, circolante as circ
 H0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get('BINNACLE_DATA', os.path.join(H0, 'data'))
 WORK = os.environ.get('BINNACLE_WORK', '/tmp/work')
@@ -405,6 +405,16 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
         if (S.get('tag_usato', {}).get('mktNon') or {}).get(str(y)) in ('OtherLongTermInvestments', 'LongTermInvestments') and invv[2] is not None: invv = [None, None, invv[2]]
         cv[y] = {'ebit': x['ebit'], 'capTot': x['capTot'], 'dcn': g('dCur', y),
                  'inv': sum(v for v in invv if v is not None) if any(v is not None for v in invv) else None}
+    # acquisizioni (aziende controllate) e partecipazioni (quote senza controllo): regola unica in partecipazioni.py
+    av_p = []
+    for y in years:
+        st_ = S['storico'].get(str(y)) or {}
+        cv.setdefault(y, {'ebit': None, 'capTot': None, 'dcn': None, 'inv': None})
+        cv[y]['inv'] = partecipazioni.investimenti(tk, y, st_.get('b'), cv[y].get('inv'), S.get('sic'))
+        dati[y][18], a_ = partecipazioni.acquisizioni(tk, y, st_.get('c'), dati[y].get(18))
+        if a_: av_p.append(a_)
+    av_p = [a for a in av_p if isinstance(a, str)] + partecipazioni.avviso_miste([a for a in av_p if not isinstance(a, str)])
+    partecipazioni.oci_senza_titoli(tk, dati, years)
     # Valutazione automatica: NESSUNA rettifica scritta a mano per singola azienda. Il registro del foglio si passa solo esplicitamente (confronti col foglio).
     registro = registro or []
     reg = {}
@@ -419,7 +429,7 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
     wc = {y: o['usata'] for y, o in cc.items() if o.get('usata') is not None}
     azioni = {y: g('acqStock', y) or 0.0 for y in years}
     inp = dict(years=years, dati=dati, conv=cv, reg=reg, wc=wc, contenuti={}, azioni=azioni, nonric={})
-    avvisi = av_x + [a for x in R.values() for a in x['avvisi']]
+    avvisi = av_x + [a for x in R.values() for a in x['avvisi']] + av_p
     st = segnali_testo(imp, dati, years)
     for c_ in segnali_catalogo(S, dati, years):
         if not any(x['anno'] == c_['anno'] and abs(x['importo'] - c_['importo']) <= 0.1 * c_['importo'] for x in st): st.append(c_)
