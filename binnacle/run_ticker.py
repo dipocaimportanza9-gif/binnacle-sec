@@ -1,7 +1,7 @@
 """Binnacle - una azienda dai soli file SEC al motore. uso: python3 run_ticker.py TK [dgs10.csv]"""
 import collections, json, math, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-import motore, conv, partecipazioni, circolante as circ
+import motore, conv, partecipazioni, voci_annuali, circolante as circ
 H0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get('BINNACLE_DATA', os.path.join(H0, 'data'))
 WORK = os.environ.get('BINNACLE_WORK', '/tmp/work')
@@ -412,6 +412,11 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
         cv.setdefault(y, {'ebit': None, 'capTot': None, 'dcn': None, 'inv': None})
         cv[y]['inv'] = partecipazioni.investimenti(tk, y, st_.get('b'), cv[y].get('inv'), S.get('sic'))
         dati[y][18], a_ = partecipazioni.acquisizioni(tk, y, st_.get('c'), dati[y].get(18))
+        if a_: av_p.append(a_)
+        if dati[y].get(8) is None:
+            pti_ = voci_annuali.ante_imposte(st_.get('i'))
+            if pti_ is not None: dati[y][8] = pti_ / 1e6
+        dati[y][16], a_ = voci_annuali.ammortamenti(tk, y, st_.get('c'), dati[y].get(16), partecipazioni.finanziaria(S.get('sic')))
         if a_: av_p.append(a_)
     av_p = [a for a in av_p if isinstance(a, str)] + partecipazioni.avviso_miste([a for a in av_p if not isinstance(a, str)])
     partecipazioni.oci_senza_titoli(tk, dati, years)
