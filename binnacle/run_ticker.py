@@ -1,7 +1,7 @@
 """Binnacle - una azienda dai soli file SEC al motore. uso: python3 run_ticker.py TK [dgs10.csv]"""
 import collections, json, math, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-import motore, conv, partecipazioni, segni_ufficiali, voci_annuali, circolante as circ
+import motore, conv, debito, partecipazioni, segni_ufficiali, voci_annuali, circolante as circ
 H0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get('BINNACLE_DATA', os.path.join(H0, 'data'))
 WORK = os.environ.get('BINNACLE_WORK', '/tmp/work')
@@ -296,7 +296,8 @@ def completa_storico(S, imp):
         for k, campo in (('i', 'is'), ('b', 'bs'), ('c', 'cf')):
             righe = e.get(campo)
             da_successivo = str((S.get('fonti_storico') or {}).get(f'{y}{k}', '')).startswith('10-K SUCCESSIVO')   # dato riesposto: meglio le pagine R del 10-K proprio
-            if not righe or ((st.get(y) or {}).get(k) and not PREFERISCI_LAB and not da_successivo): continue
+            vuoto = k == 'b' and 'assets' not in ((st.get(y) or {}).get('b') or {})   # un bilancio senza totale attivo non e' un bilancio (letta la pagina sbagliata)
+            if not righe or ((st.get(y) or {}).get(k) and not vuoto and not PREFERISCI_LAB and not da_successivo): continue
             d = {}
             for r in righe:
                 t, v = r[1], r[2]
@@ -377,12 +378,29 @@ def segnali_testo(imp, dati, years, soglia_pct=0.03, soglia_mln=50.0, max_per_an
     out.sort(key=lambda r: (-r['anno'], -r['importo']))
     return out
 
+def quadra_patrimonio(b):
+    """attivo - passivo - quote riscattabili = patrimonio con minoranze? (scarto in milioni, None se mancano i totali)"""
+    n = lambda k: b.get(k) if isinstance(b.get(k), (int, float)) else None
+    A, L, E = n('liabilitiesandstockholdersequity') or n('assets'), n('liabilities'), n('stockholdersequityincludingportionattributabletononcontrollinginterest') or n('stockholdersequity')
+    if A is None or L is None or E is None: return None
+    mz = sum(v for k, v in b.items() if k.startswith(('redeemablenoncontrolling', 'temporaryequitycarryingamount', 'temporaryequityvalue', 'debtinstrumentconvertiblecarryingamountoftheequitycomponent', 'convertibledebtconversionobligation')) and isinstance(v, (int, float)))
+    return min((A - L - E - x) / 1e6 for x in (0, mz)) if min(abs(A - L - E - x) for x in (0, mz)) > 5e6 else 0.0
+
+def minoranze_nel_patrimonio(S):
+    """Il patrimonio comprende le quote di terzi. Se il 10-K le scrive solo in una riga a parte si sommano, ma solo se attivo - passivo conferma il totale."""
+    T = 'stockholdersequityincludingportionattributabletononcontrollinginterest'
+    for y, s in S['storico'].items():
+        b = s.get('b') or {}; e, m = b.get('stockholdersequity'), b.get('minorityinterest')
+        if T in b or not e or not m or not b.get('assets') or not b.get('liabilities'): continue
+        if quadra_patrimonio({**b, T: e + m}) == 0.0: b[T] = e + m; S.setdefault('fonti_storico', {})[y + 'minoranze'] = 'patrimonio + quote di terzi, confermato da attivo - passivo'
+
 def carica(tk, dgs10=None, registro=None, tb_override=None):
     S = json.load(open(f'{DATA}/sec_{tk}.json'))
     imp = json.load(open(f'{DATA}/../impronte/{tk}.json')) if os.path.exists(f'{DATA}/../impronte/{tk}.json') else None
     normalizza_anni(S, imp)
     agg_st = completa_storico(S, imp)
     if imp: segni_corr = corregge_segni_cf(S, imp, _segni_ticker(S, imp))
+    minoranze_nel_patrimonio(S)
     da_rip = completa_da(S)
     completa_ricavi(S, imp)
     os.makedirs(WORK, exist_ok=True); json.dump(S, open(f'{WORK}/sec_{tk}_unito.json', 'w'))
@@ -405,6 +423,7 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
         if (S.get('tag_usato', {}).get('mktNon') or {}).get(str(y)) in ('OtherLongTermInvestments', 'LongTermInvestments') and invv[2] is not None: invv = [None, None, invv[2]]
         cv[y] = {'ebit': x['ebit'], 'capTot': x['capTot'], 'dcn': g('dCur', y),
                  'inv': sum(v for v in invv if v is not None) if any(v is not None for v in invv) else None}
+    debito.applica(tk, S, dati, cv, years)   # debito riconosciuto dal tipo di riga, non dal nome
     # acquisizioni (aziende controllate) e partecipazioni (quote senza controllo): regola unica in partecipazioni.py
     av_p = []
     for y in years:
@@ -430,7 +449,7 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
         if (y, 'WC_ACQUISITO') in reg: continue
         a = sum(g(k, y) or 0.0 for k in ('wcaAR', 'wcaInv', 'wcaOA')) - (g('wcaCL', y) or 0.0)
         if a: reg[(y, 'WC_ACQUISITO')] = a
-    segni_ufficiali.applica(S, tk, dati, years)   # segno delle righe del rendiconto dichiarato nei 10-K
+    segni_ufficiali.applica(S, tk, dati, years, imp)   # segno delle righe del rendiconto dichiarato nei 10-K
     cc = circ.circolante(S['storico'] and {y: v.get('b') for y, v in S['storico'].items()}, years, dati, reg)
     wc = {y: o['usata'] for y, o in cc.items() if o.get('usata') is not None}
     azioni = {y: g('acqStock', y) or 0.0 for y in years}

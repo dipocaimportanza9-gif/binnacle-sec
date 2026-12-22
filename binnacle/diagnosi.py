@@ -2,7 +2,7 @@
 uso: python3 binnacle/diagnosi.py [TK ...]"""
 import glob, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-import partecipazioni, periodi, run_ticker as rt
+import debito, partecipazioni, periodi, run_ticker as rt
 VOCI = {4: 'ricavi', 5: 'utile operativo', 8: 'utile ante imposte', 9: 'imposte', 13: 'flusso operativo', 14: 'capex', 16: 'ammortamenti', 26: 'patrimonio netto'}
 
 def diagnosi(tk):
@@ -16,6 +16,15 @@ def diagnosi(tk):
     m = [y for y in ys if d[y].get(36) != 1]
     if m: r.append('rendiconto che non torna coi segni ufficiali o coi nomi (circolante preso dal bilancio): ' + ', '.join(map(str, m)))
     r += [a for a in av if 'unica riga' in a or 'ammortamenti' in a or 'non usata' in a]
+    U = json.load(open(f'{rt.WORK}/sec_{tk}_unito.json')); B = {y: (U['storico'].get(str(y)) or {}).get('b') or {} for y in ys}; C = U['concetti']
+    m = [y for y in ys if 'assets' not in B[y]]
+    if m: r.append('bilancio senza totale attivo: ' + ', '.join(map(str, m)))
+    m = ['%d (%d)' % (y, q) for y in ys for q in [rt.quadra_patrimonio(B[y])] if q]
+    if m: r.append('patrimonio diverso da attivo meno passivo, scarto in milioni: ' + ', '.join(m))
+    for y in ys:
+        x = debito.debito(tk, y, B[y]) or (0, 0); g = lambda k: (C.get(k) or {}).get(str(y)) or 0
+        u = [z for z in (g('dTot'), g('dCur') + g('dNon'), g('dNon')) if z]
+        if u and not debito._industriale(tk, y) and sum(x) < 0.8 * min(u) - 50: r.append('%d: debito letto %d, dichiarato alla SEC almeno %d' % (y, sum(x), min(u)))
     P = periodi.periodi(S, tk)
     if P: r += ['trimestri, %s: %s contro anno %s (%s)' % q for q in periodi.quadratura(P['trimestri'], P['anni'])]
     else: r.append('nessun trimestre')
