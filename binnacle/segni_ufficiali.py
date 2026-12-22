@@ -3,10 +3,11 @@ Con ogni 10-K e' depositato un file di calcolo (XBRL calculation) che dice come 
 Se le righe del rendiconto, coi pesi ufficiali, danno il flusso operativo (scarto massimo 0,1%, minimo 2 milioni) quei segni valgono per il
 circolante; altrimenti resta la lettura per nome. Banche e assicurazioni escluse.
 uso: python3 binnacle/segni_ufficiali.py [TK ...]   aggiorna data/segni10k/TK.json (solo i 10-K nuovi)"""
-import datetime, glob, json, os, re, sys
+import datetime, glob, json, os, re, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); R0 = os.path.dirname(H)
 DATA = os.environ.get('BINNACLE_DATA', os.path.join(R0, 'data')); DIR = os.path.join(DATA, 'segni10k'); DAL = '2015-06-01'
 D = datetime.date.fromisoformat
+LEAS_DAL = '2019-06-01'   # dai bilanci con le nuove regole sul leasing
 TOT = 'netcashprovidedbyusedinoperatingactivities'
 ESC = re.compile(r'pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring|securities|restrictedcash')
 CONT = r'(film|television|programming|content)'; CONT_AMM = re.compile(r'^amortizationof.*' + CONT); CONT_SPESA = re.compile(r'^(additionsto|paymentsfor|paymentsto).*' + CONT)
@@ -35,6 +36,18 @@ def albero(x):
     return {'totale': p, 'figli': tieni}
 
 def _tol(v): return max(2, 0.001 * abs(v))
+
+def leasing_dove(h):
+    """righe di bilancio in cui il 10-K dichiara che sta il leasing finanziario: {'corrente': [...], 'non_corrente': [...], 'totale': [...]}"""
+    o = {}
+    for m in re.finditer(r'<ix:nonNumeric\b([^>]*)>(.*?)</ix:nonNumeric>', h, re.S):
+        n = re.search(r'name="us-gaap:FinanceLeaseLiability(\w*?)StatementOfFinancialPositionExtensible\w*"', m[1])
+        if not n: continue
+        k = {'Current': 'corrente', 'Noncurrent': 'non_corrente'}.get(n[1], 'totale')
+        for u in re.sub(r'<[^>]+>', ' ', m[2]).split():
+            r = re.split(r'[#/:]', u)[-1].lower()
+            if len(r) > 5 and r not in o.setdefault(k, []): o[k].append(r)
+    return o
 
 def _righe(A, p, c, w=1, vis=()):
     """[(riga, importo col segno di cassa)] in milioni. Un subtotale si apre solo se le sue righe ne danno l'importo;
@@ -118,7 +131,14 @@ def applica(S, tk, dati, years, imp=None):
 def main(tks):
     sys.path[:0] = [H, R0]
     import estrattore_sec as E, partecipazioni
-    os.makedirs(DIR, exist_ok=True)
+    os.makedirs(DIR, exist_ok=True); get0 = E.get
+    def piano(u, **k):                       # la SEC limita la velocita': pausa tra le richieste, attesa piu' lunga dopo un rifiuto
+        for t in range(4):
+            time.sleep(0.15)
+            try: return get0(u, **k)
+            except Exception as e:
+                if '429' not in str(e) or t == 3: raise
+                time.sleep(15 * (t + 1))
     for tk in tks:
         try:
             S = json.load(open(f'{DATA}/sec_{tk}.json')); f = f'{DIR}/{tk}.json'
@@ -126,16 +146,18 @@ def main(tks):
             J = json.load(open(f)) if os.path.exists(f) else {'_nota': 'Segno delle righe del flusso operativo dichiarato nei file di calcolo dei 10-K.', 'anni': {}}
             nuovi = 0
             for cik in dict.fromkeys([S['cik']] + list(S.get('cik_usati') or [])):
-                s = E.get('https://data.sec.gov/submissions/CIK%s.json' % str(cik).zfill(10)); R = [s['filings']['recent']]
-                if cik not in J.setdefault('cik_letti', []): J['cik_letti'].append(cik); nuovi += 1; R += [E.get('https://data.sec.gov/submissions/' + x['name']) for x in s['filings']['files'] if x['filingTo'] >= DAL]
+                s = piano('https://data.sec.gov/submissions/CIK%s.json' % str(cik).zfill(10)); R = [s['filings']['recent']]
+                if cik not in J.setdefault('cik_letti', []): J['cik_letti'].append(cik); nuovi += 1; R += [piano('https://data.sec.gov/submissions/' + x['name']) for x in s['filings']['files'] if x['filingTo'] >= DAL]
                 for r in R:
                     for i, form in enumerate(r['form']):
                         d = r['reportDate'][i]
-                        if form != '10-K' or d < DAL or d in J['anni']: continue
+                        if form != '10-K' or d < DAL: continue
                         b = 'https://www.sec.gov/Archives/edgar/data/%d/%s/' % (int(cik), r['accessionNumber'][i].replace('-', ''))
-                        n = [z['name'] for z in E.get(b + 'index.json')['directory']['item']]
+                        if d >= LEAS_DAL and d not in J.setdefault('leasing', {}): J['leasing'][d] = leasing_dove(piano(b + r['primaryDocument'][i], testo=True)); nuovi += 1
+                        if d in J['anni']: continue
+                        n = [z['name'] for z in piano(b + 'index.json')['directory']['item']]
                         k = next((z for z in n if z.endswith('_cal.xml')), None) or next((z for z in n if z.endswith('.xsd')), None)
-                        J['anni'][d] = (albero(E.get(b + k, testo=True)) if k else None); nuovi += 1
+                        J['anni'][d] = (albero(piano(b + k, testo=True)) if k else None); nuovi += 1
             if nuovi: json.dump(J, open(f, 'w'), separators=(',', ':')); print(tk, 'aggiornata,', len(J['anni']), '10-K')
         except Exception as e: print(f'  {tk}: segni ufficiali non aggiornati ({type(e).__name__}: {e})')
 

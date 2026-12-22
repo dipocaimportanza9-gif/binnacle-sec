@@ -30,10 +30,12 @@
 | Bilancio quasi vuoto | letta la pagina sbagliata del 10-K | senza totale attivo non è un bilancio: si usa quello stampato (`completa_storico`) |
 | Patrimonio senza quote di terzi | riga separata nel 10-K | si sommano solo se attivo meno passivo conferma (`minoranze_nel_patrimonio`) |
 | Utile netto contato due volte, o segno opposto allo stampato | errore nel file di calcolo dell'azienda | si corregge solo se poi il flusso operativo torna (`segni_ufficiali.py`) |
+| Leasing finanziario contato due volte | sta già dentro la riga del debito e il convertitore lo aggiunge | la riga la dichiara il 10-K (etichetta «FinanceLeaseLiability…StatementOfFinancialPosition», letta da `segni_ufficiali.py`); se sta nel debito non si aggiunge (`debito.py`); se la dichiarazione manca o è divisa, avviso in `diagnosi.py` |
 
 ## Errori da non ripetere
 - Non chiamare "segnale vero" un'anomalia prima di aver riaperto il 10-K.
 - Il segno o il significato di una riga non si indovina dal nome se esiste una fonte ufficiale che lo dichiara.
 - Un totale che torna non basta: confrontare anche con una seconda fonte.
 - Banche e assicurazioni: ricavi, capex e investimenti hanno un altro significato, le regole industriali non si applicano.
+- Verso la SEC una richiesta alla volta: troppe insieme vengono rifiutate (errore 429) e la lettura resta incompleta.
 - Un ROIC molto alto o un capitale negativo non è un pregio dell'azienda finché non si è controllato che debito e patrimonio siano stati letti.
