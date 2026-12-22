@@ -1,7 +1,7 @@
 """Binnacle - una azienda dai soli file SEC al motore. uso: python3 run_ticker.py TK [dgs10.csv]"""
 import collections, json, math, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-import motore, conv, partecipazioni, voci_annuali, circolante as circ
+import motore, conv, partecipazioni, segni_ufficiali, voci_annuali, circolante as circ
 H0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get('BINNACLE_DATA', os.path.join(H0, 'data'))
 WORK = os.environ.get('BINNACLE_WORK', '/tmp/work')
@@ -430,6 +430,7 @@ def carica(tk, dgs10=None, registro=None, tb_override=None):
         if (y, 'WC_ACQUISITO') in reg: continue
         a = sum(g(k, y) or 0.0 for k in ('wcaAR', 'wcaInv', 'wcaOA')) - (g('wcaCL', y) or 0.0)
         if a: reg[(y, 'WC_ACQUISITO')] = a
+    segni_ufficiali.applica(S, tk, dati, years)   # segno delle righe del rendiconto dichiarato nei 10-K
     cc = circ.circolante(S['storico'] and {y: v.get('b') for y, v in S['storico'].items()}, years, dati, reg)
     wc = {y: o['usata'] for y, o in cc.items() if o.get('usata') is not None}
     azioni = {y: g('acqStock', y) or 0.0 for y in years}

@@ -14,7 +14,7 @@ def diagnosi(tk):
         m = [y for y in ys if d[y].get(k) is None]
         if m: r.append('%s: manca in %s' % (n, ', '.join(map(str, m))))
     m = [y for y in ys if d[y].get(36) != 1]
-    if m: r.append('rendiconto che non si ricompone (segno di una riga?): ' + ', '.join(map(str, m)))
+    if m: r.append('rendiconto che non torna coi segni ufficiali o coi nomi (circolante preso dal bilancio): ' + ', '.join(map(str, m)))
     r += [a for a in av if 'unica riga' in a or 'ammortamenti' in a or 'non usata' in a]
     P = periodi.periodi(S, tk)
     if P: r += ['trimestri, %s: %s contro anno %s (%s)' % q for q in periodi.quadratura(P['trimestri'], P['anni'])]

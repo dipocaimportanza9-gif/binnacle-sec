@@ -136,9 +136,9 @@ function fg2Estrai_(serie) {
     // circolante dal rendiconto as-reported: solo voci operative CORRENTI (fuori: non correnti, imposte, pensioni, leasing, derivati, interessi, dividendi)
     var rc = anni[y].dc ? fg2CfLinee_(anni[y].dc) : null;
     if (rc && rc.lines.length) {
-      var ESC = /noncurrent|pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring/, somma = 0;
+      var ESC = /noncurrent|pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring|securities|restrictedcash/, somma = 0;
       rc.lines.forEach(function (x) { if (!ESC.test(x.tag)) somma += x.d; });
-      var ESCNC = /pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring/, nc = 0;
+      var ESCNC = /pension|postretirement|postemployment|incometax|taxespayable|taxesreceivable|deferredtax|lease|derivative|hedg|interest|dividend|restructuring|securities|restrictedcash/, nc = 0;
       rc.lines.forEach(function (x) { if (/noncurrent/.test(x.tag) && !ESCNC.test(x.tag)) nc += x.d; });
       anni[y].v.wcnc = { v: nc, tag: 'RENDICONTO as-reported (calcolato, voci operative non correnti: altre attivita\'/passivita\' a lungo termine)' };
       anni[y].v.wcf = { v: somma, tag: 'RENDICONTO as-reported (calcolato, voci operative correnti)' };

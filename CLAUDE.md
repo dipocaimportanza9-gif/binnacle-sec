@@ -22,6 +22,9 @@
 | Utile ante imposte vuoto | nome della voce insolito | riga che, meno le imposte, dà l'utile netto (`binnacle/voci_annuali.py`) |
 | Ammortamenti vuoti o troppo alti | nome insolito, o beni dati in leasing inclusi | stessi beni del capex: la quota leasing si toglie |
 | Trimestri che non fanno l'anno, vuoti o vecchi | l'archivio SEC non ha le voci proprie dell'azienda | 10-Q originali (`binnacle/trimestri_10q.py`); 4° trimestre = anno meno nove mesi |
+| Rendiconto che non si ricompone, circolante col segno sbagliato | segno indovinato dal nome della riga | segni dichiarati dall'azienda nel file di calcolo del 10-K (`binnacle/segni_ufficiali.py`), validi solo se il flusso operativo torna; se il file di un anno è incompleto, quelli degli altri 10-K della stessa azienda |
+| Reinvestimento gonfio in chi produce film o programmi | spesa per contenuti nel circolante, ammortamento in un'altra riga | si conta il netto (`binnacle/segni_ufficiali.py`) |
+| Titoli o cassa vincolata nel circolante | la riga si chiama "variazione di…" ma è finanziaria | esclusi dal circolante operativo |
 
 ## Errori da non ripetere
 - Non chiamare "segnale vero" un'anomalia prima di aver riaperto il 10-K.
