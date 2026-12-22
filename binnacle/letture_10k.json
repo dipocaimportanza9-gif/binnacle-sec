@@ -1,0 +1,375 @@
+{
+ "_nota": "Letture dalle note dei 10-K (milioni di dollari), non correzioni: servono solo dove una riga ufficiale unisce acquisizioni e partecipazioni, o dove le partecipazioni stanno dentro 'altre attivita''. Ogni lettura ha frase e link. 'quota' = parte della riga del rendiconto che NON e' acquisto di aziende controllate, solo se il 10-K ne da' l'importo. 'arrotondato' = il 10-K scrive l'importo arrotondato (0,1 miliardi). Senza importo nel 10-K non si divide e resta un avviso. 'utili_non_realizzati' = variazione dell'anno, al netto delle imposte, sui titoli disponibili per la vendita: quei titoli sono gia' fuori dal capitale operativo, quindi anche la loro rivalutazione.",
+ "rendiconto": [
+  {
+   "ticker": "AMZN",
+   "anno": 2017,
+   "totale": 13972,
+   "quota": 113,
+   "frase": "Cash paid, net of cash acquired $ 599 $ 81 $ 13,176 $ 683 $ 13,859",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000005/amzn-20171231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2018,
+   "totale": 2186,
+   "quota": 568,
+   "frase": "Cash paid, net of cash acquired $ 81 $ 13,859 $ 1,618",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000004/amzn-20181231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2019,
+   "totale": 2461,
+   "quota": 2185,
+   "frase": "Cash paid, net of cash acquired $ 13,859 $ 1,618 $ 276",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/amzn-20191231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2020,
+   "totale": 2325,
+   "quota": 1125,
+   "arrotondato": true,
+   "frase": "During 2020, we acquired certain companies for an aggregate purchase price of $ 1.2 billion, net of cash acquired",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/amzn-20201231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2021,
+   "totale": 1985,
+   "quota": 1489,
+   "frase": "During 2021, we acquired certain companies for an aggregate purchase price of $ 496 million, net of cash acquired",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/amzn-20211231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2022,
+   "totale": 8316,
+   "quota": 2075,
+   "arrotondato": true,
+   "frase": "we acquired MGM Holdings Inc., for cash consideration of approximately $ 6.1 billion, net of cash acquired [...] an aggregate purchase price of $ 141 million, net of cash acquired",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2023,
+   "totale": 5839,
+   "quota": 1250,
+   "frase": " In 2023, we invested $1.25 billion in a note from Anthropic, PBC, which is convertible into equity",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2024,
+   "totale": 7082,
+   "quota": 6302,
+   "frase": "During 2024, we completed acquisition activity for aggregate cash consideration of $ 780 million, net of cash acquired",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2025,
+   "totale": 3841,
+   "quota": 2700,
+   "arrotondato": true,
+   "frase": "investments in convertible notes from Anthropic, PBC (“Anthropic”), including $2.7 billion we invested in 2025",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+  },
+  {
+   "ticker": "COST",
+   "anno": 2020,
+   "totale": 1163,
+   "quota": 140,
+   "frase": "On March 17, 2020, the Company acquired Innovel Solutions for $ 998 [...] in the fourth quarter of 2020, a payment of $ 25 was made relating to certain holdbacks [...] we acquired Innovel and a minority interest in Navitus",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/909832/000090983220000017/cost-20200830.htm"
+  },
+  {
+   "ticker": "DIS",
+   "anno": 2016,
+   "totale": 850,
+   "quota": 850,
+   "frase": "During fiscal 2016, acquisitions totaled $850 million due to the acquisition of a 15% interest in BAMTech and an 11% interest in Vice",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1001039/000100103916000516/fy2016_q4x10k.htm"
+  },
+  {
+   "ticker": "DIS",
+   "anno": 2017,
+   "totale": 417,
+   "quota": 0,
+   "frase": "the January 2017 acquisition of an additional 18% interest in BAMTech for $557 million, partially offset by $140 million of cash assumed upon the consolidation of BAMTech following the September 2017 acquisition of an additional 42% interest",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1001039/000100103917000198/fy2017_q4x10k.htm",
+   "nota": "tutta acquisizione: azienda controllata"
+  },
+  {
+   "ticker": "DIS",
+   "anno": 2018,
+   "totale": 1581,
+   "quota": 0,
+   "frase": "The fiscal 2018 spending of $1.6 billion on acquisitions was for the September 2017 acquisition of an additional 42% of BAMTech",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1744489/000174448919000225/fy2019q410k.htm",
+   "nota": "tutta acquisizione: azienda controllata"
+  },
+  {
+   "ticker": "DIS",
+   "anno": 2019,
+   "totale": 9901,
+   "quota": 0,
+   "frase": "The fiscal 2019 spending of $9.9 billion on acquisitions reflects $35.7 billion of cash paid to acquire TFCF less $25.7 billion of cash acquired in the transaction",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1744489/000174448919000225/fy2019q410k.htm",
+   "nota": "tutta acquisizione: azienda controllata"
+  },
+  {
+   "ticker": "KO",
+   "anno": 2024,
+   "totale": 315,
+   "quota": 226,
+   "frase": "In 2024, we invested $ 226 million in alternative energy limited partnerships",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm"
+  },
+  {
+   "ticker": "KO",
+   "anno": 2025,
+   "totale": 461,
+   "quota": 426,
+   "frase": "additional investments of $ 120 million in an equity method investee in Japan [...] $ 306 million and $ 226 million, respectively, of investments in alternative energy limited partnerships",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2022,
+   "totale": 873,
+   "quota": 550,
+   "frase": "invested $ 550 million in Series A convertible preferred shares issued by Celsius",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747623000007/pep-20221231.htm"
+  },
+  {
+   "ticker": "PLD",
+   "anno": 2017,
+   "totale": 375,
+   "quota": 0,
+   "frase": "We paid net cash of $375 million to acquire a controlling interest in certain joint ventures in Brazil in 2017",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1045609/000156459018002228/pld-10k_20171231.htm",
+   "nota": "tutta acquisizione: azienda controllata"
+  }
+ ],
+ "bilancio": [
+  {
+   "ticker": "AMZN",
+   "anno": 2015,
+   "modo": "totale",
+   "importo": 280,
+   "arrotondato": false,
+   "frase": "our recorded basis in equity investments was $280 million. These investments primarily relate to equity-method and cost-method investments in private companies",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872416000172/amzn-20151231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2016,
+   "modo": "totale",
+   "importo": 225,
+   "arrotondato": false,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $467 million [...] We record our equity and equity warrant investments in publicly traded companies at fair value, which is subject to market price volatility, and represents $242 million",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/amzn-20161231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2017,
+   "modo": "totale",
+   "importo": 322,
+   "arrotondato": false,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $737 million [...] We record our equity and equity warrant investments in publicly traded companies at fair value, which is subject to market price volatility, and represents $415 million",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000005/amzn-20171231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2018,
+   "modo": "totale",
+   "importo": 424,
+   "arrotondato": false,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $942 million [...] Our equity and equity warrant investments in publicly traded companies represent $518 million",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000004/amzn-20181231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2019,
+   "modo": "totale",
+   "importo": 2621,
+   "arrotondato": true,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $3.3 billion [...] Our equity and equity warrant investments in publicly traded companies represent $679 million",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/amzn-20191231x10k.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2020,
+   "modo": "totale",
+   "importo": 3700,
+   "arrotondato": true,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $6.9 billion [...] Our equity and equity warrant investments in publicly traded companies represent $3.2 billion",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/amzn-20201231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2021,
+   "modo": "totale",
+   "importo": 2000,
+   "arrotondato": true,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $22.3 billion [...] Our equity and equity warrant investments in publicly traded companies, which primarily relate to Rivian Automotive, Inc., represent $20.3 billion",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/amzn-20211231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2022,
+   "modo": "totale",
+   "importo": 2200,
+   "arrotondato": true,
+   "frase": "our recorded value in equity and equity warrant investments in public and private companies was $7.2 billion [...] Our equity and equity warrant investments in publicly traded companies, which primarily relate to Rivian, represent $5.0 billion",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2023,
+   "modo": "totale",
+   "importo": 3900,
+   "arrotondato": true,
+   "frase": "our recorded value in equity, equity warrant, and convertible debt investments in public and private companies was $9.6 billion [...] Our equity and equity warrant investments in publicly traded companies, which include our equity investment in Rivian, represent $5.7 billion",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2024,
+   "modo": "totale",
+   "importo": 17500,
+   "arrotondato": true,
+   "frase": "our recorded value in equity, equity warrant, and convertible debt investments in public and private companies was $22.1 billion [...] Our equity and equity warrant investments in publicly traded companies, which include our equity investment in Rivian, represent $4.6 billion",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2025,
+   "modo": "totale",
+   "importo": 64100,
+   "arrotondato": true,
+   "frase": "our recorded value in equity, equity warrant, and convertible debt investments in public and private companies was $69.1 billion [...] Our equity and equity warrant investments in publicly traded companies, which include our equity investment in Rivian, represent $5.0 billion",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2022,
+   "modo": "in_piu",
+   "importo": 553,
+   "frase": "$ 104 million and $ 553 million were classified as cash equivalents, short-term investments and other assets",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747623000007/pep-20221231.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2023,
+   "modo": "in_piu",
+   "importo": 1334,
+   "frase": "As of December 30, 2023, $ 1,334 million was classified as other assets",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747624000008/pep-20231230.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2024,
+   "modo": "in_piu",
+   "importo": 1041,
+   "frase": "Classified as other assets. Includes Level 3 assets of $ 1,041 million",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2025,
+   "modo": "in_piu",
+   "importo": 2127,
+   "frase": "Total Level 3 available-for-sale balance, end of year $ 2,127",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+  }
+ ],
+ "utili_non_realizzati": [
+  {
+   "ticker": "AMZN",
+   "anno": 2021,
+   "variazione": -377,
+   "frase": "reclassification adjustment for losses (gains) included in “Other income (expense), net,” net of tax of $ 13 , $ 0 , and $( 15 ) ( 34 ) 298 50 Net change ( 377 ) ( 525 ) 416",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2022,
+   "variazione": -525,
+   "frase": "reclassification adjustment for losses (gains) included in “Other income (expense), net,” net of tax of $ 13 , $ 0 , and $( 15 ) ( 34 ) 298 50 Net change ( 377 ) ( 525 ) 416",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2023,
+   "variazione": 416,
+   "frase": "reclassification adjustment for losses (gains) included in “Other income (expense), net,” net of tax of $ 13 , $ 0 , and $( 15 ) ( 34 ) 298 50 Net change ( 377 ) ( 525 ) 416",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2024,
+   "variazione": 6344,
+   "frase": "reclassification adjustment for net losses (gains) included in “Other income (expense), net,” net of tax of $( 15 ), $( 2 ), and $ 1,327 50 5 ( 4,273 ) Net change 416 6,344 24,031",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+  },
+  {
+   "ticker": "AMZN",
+   "anno": 2025,
+   "variazione": 24031,
+   "frase": "reclassification adjustment for net losses (gains) included in “Other income (expense), net,” net of tax of $( 15 ), $( 2 ), and $ 1,327 50 5 ( 4,273 ) Net change 416 6,344 24,031",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2022,
+   "variazione": 4,
+   "frase": "Balance as of December 31, 2022 (b) ( 12,948 ) 1 ( 2,361 ) 6 ",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747624000008/pep-20231230.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2023,
+   "variazione": 465,
+   "frase": "Balance as of December 30, 2023 (b) $ ( 13,255 ) $ ( 31 ) $ ( 2,719 ) $ 471 ",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747624000008/pep-20231230.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2024,
+   "variazione": -234,
+   "frase": "Balance as of December 28, 2024 (b) $ ( 15,217 ) $ 82 $ ( 2,714 ) $ 237 ",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm"
+  },
+  {
+   "ticker": "PEP",
+   "anno": 2025,
+   "variazione": 369,
+   "frase": "Balance as of December 27, 2025 (b) $ ( 13,494 ) $ 126 $ ( 2,262 ) $ 606 ",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+  },
+  {
+   "ticker": "INTC",
+   "anno": 2016,
+   "variazione": 415,
+   "frase": "available-for-sale equity investments — (434 ) 415",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000007/a12292018q4-10kdocument.htm"
+  },
+  {
+   "ticker": "INTC",
+   "anno": 2017,
+   "variazione": -434,
+   "frase": "available-for-sale equity investments — (434 ) 415",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000007/a12292018q4-10kdocument.htm"
+  },
+  {
+   "ticker": "INTC",
+   "anno": 2018,
+   "variazione": -1745,
+   "frase": "Impact of change in accounting standards (1,745 )",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000007/a12292018q4-10kdocument.htm"
+  }
+ ]
+}
