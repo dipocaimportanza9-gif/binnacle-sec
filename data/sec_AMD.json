@@ -1249,7 +1249,14 @@
     "paymentforcontingentconsiderationliabilityfinancingactivities": 284000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": 0.0,
     "netcashprovidedbyusedinfinancingactivities": -431000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1745000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1745000000.0,
+    "interestpaidnet": 91000000.0,
+    "incometaxespaidnet": 884000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 129000000.0,
+    "stockissuedduringperiodvaluetreasurystockreissued": 860000000.0,
+    "noncashorpartnoncashacquisitionnoncashfinancialorequityinstrumentconsiderationsharesissued1": 188000000.0,
+    "noncashorpartnoncashdivestitureamountofconsiderationreceived1": 486000000.0,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 285000000.0
    }
   },
   "2024": {
@@ -1349,7 +1356,13 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 728000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": -1000000.0,
     "netcashprovidedbyusedinfinancingactivities": -2062000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -122000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -122000000.0,
+    "interestpaidnet": 72000000.0,
+    "incometaxespaidnet": 1386000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 144000000.0,
+    "stockissued1": 0.0,
+    "othersignificantnoncashtransactionvalueofconsiderationgiven1": 0.0,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 102000000.0
    }
   },
   "2023": {
@@ -1449,7 +1462,11 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 427000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": -2000000.0,
     "netcashprovidedbyusedinfinancingactivities": -1146000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -902000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -902000000.0,
+    "interestpaidnet": 84000000.0,
+    "incometaxespaidnet": 523000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 106000000.0,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 273000000.0
    }
   },
   "2022": {
@@ -1546,7 +1563,13 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 406000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": -2000000.0,
     "netcashprovidedbyusedinfinancingactivities": -3264000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2300000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2300000000.0,
+    "interestpaidnet": 85000000.0,
+    "incometaxespaidnet": 685000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 157000000.0,
+    "stockissuedduringperiodvalueconversionofconvertiblesecuritiesnetofadjustments": 0.0,
+    "noncashorpartnoncashacquisitionfixedassetsacquired1": 13000000.0,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 115000000.0
    }
   },
   "2021": {
@@ -1640,7 +1663,14 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 237000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": 0.0,
     "netcashprovidedbyusedinfinancingactivities": -1895000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 940000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 940000000.0,
+    "interestpaidnet": 25000000.0,
+    "incometaxespaidnet": 35000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 72000000.0,
+    "stockissuedduringperiodvalueconversionofconvertiblesecuritiesnetofadjustments": 25000000.0,
+    "noncashorpartnoncashacquisitionfixedassetsacquired1": 37000000.0,
+    "issuanceoftreasurystocktopartiallysettledebt": 0.0,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 227000000.0
    }
   },
   "2020": {
@@ -1733,7 +1763,15 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 78000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": -1000000.0,
     "netcashprovidedbyusedinfinancingactivities": 6000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 125000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 125000000.0,
+    "interestpaidnet": 31000000.0,
+    "incometaxespaidnet": 8000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 31000000.0,
+    "stockissuedduringperiodvalueconversionofconvertiblesecuritiesnetofadjustments": 217000000.0,
+    "noncashorpartnoncashacquisitionfixedassetsacquired1": 111000000.0,
+    "issuanceoftreasurystocktopartiallysettledebt": 0.0,
+    "deferredproceedsonsaleofreceivable": 0.0,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 45000000.0
    }
   },
   "2019": {
@@ -1819,7 +1857,15 @@
     "repaymentsoflongtermdebt": 403000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": -7000000.0,
     "netcashprovidedbyusedinfinancingactivities": 43000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 387000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 387000000.0,
+    "interestpaidnet": 67000000.0,
+    "incometaxespaidnet": -4000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 65000000.0,
+    "conversionofstockamountconverted1": 377000000.0,
+    "stockissued1": 7000000.0,
+    "deferredcashonsoldreceivables": 0.0,
+    "noncashorpartnoncashacquisitionfixedassetsacquired1": 115000000.0,
+    "noncashactivitiesother": 9000000.0
    }
   },
   "2018": {
@@ -2260,7 +2306,10 @@
    "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 1996000000,
    "proceedsfrompaymentsforotherfinancingactivities": -21000000,
    "netcashprovidedbyusedinfinancingactivities": 1655000000,
-   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2579000000
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2579000000,
+   "incometaxespaidnet": 899000000,
+   "capitalexpendituresincurredbutnotyetpaid": 481000000,
+   "rightofuseassetobtainedinexchangeforoperatingleaseliability": 1508000000
   },
   "b": {
    "cashandcashequivalentsatcarryingvalue": 7404000000,
@@ -2297,12 +2346,12 @@
   "anno_base": 2025,
   "voci_lette": {
    "i": 16,
-   "c": 29,
+   "c": 32,
    "b": 27
   },
   "voci_nel_10k": {
    "i": 27,
-   "c": 39,
+   "c": 46,
    "b": 34
   }
  },
@@ -2356,6 +2405,9 @@
     "proceedsfrompaymentsforotherfinancingactivities": 0,
     "netcashprovidedbyusedinfinancingactivities": -171000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -86000000,
+    "incometaxespaidnet": 375000000,
+    "capitalexpendituresincurredbutnotyetpaid": 45000000,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 7000000,
     "otheradjustmentstoincomediscontinuedoperations": 0,
     "netcashprovidedbyusedinoperatingactivitiescontinuingoperations": 1299000000,
     "cashprovidedbyusedinoperatingactivitiesdiscontinuedoperations": 0,
@@ -2442,7 +2494,9 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 30000000,
     "proceedsfrompaymentsforotherfinancingactivities": 0,
     "netcashprovidedbyusedinfinancingactivities": 1666000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2248000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2248000000,
+    "incometaxespaidnet": 128000000,
+    "capitalexpendituresincurredbutnotyetpaid": 147000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 6049000000,
@@ -2521,7 +2575,9 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 46000000,
     "proceedsfrompaymentsforotherfinancingactivities": 0,
     "netcashprovidedbyusedinfinancingactivities": -1319000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1606000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1606000000,
+    "incometaxespaidnet": 632000000,
+    "capitalexpendituresincurredbutnotyetpaid": 186000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 4442000000,
@@ -2600,11 +2656,15 @@
     "proceedsfrompaymentsforotherfinancingactivities": 0,
     "netcashprovidedbyusedinfinancingactivities": -450000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 372000000,
+    "incometaxespaidnet": 58000000,
+    "capitalexpendituresincurredbutnotyetpaid": -180000000,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 44000000,
     "otheradjustmentstoincomediscontinuedoperations": 71000000,
     "netcashprovidedbyusedinoperatingactivitiescontinuingoperations": 1788000000,
     "cashprovidedbyusedinoperatingactivitiesdiscontinuedoperations": 371000000,
     "netcashprovidedbyusedininvestingactivitiescontinuingoperations": -1329000000,
-    "cashprovidedbyusedininvestingactivitiesdiscontinuedoperations": -8000000
+    "cashprovidedbyusedininvestingactivitiesdiscontinuedoperations": -8000000,
+    "stockissuedduringperiodvaluetreasurystockreissued": 0
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 4808000000,
@@ -2682,11 +2742,15 @@
     "proceedsfrompaymentsforotherfinancingactivities": 0,
     "netcashprovidedbyusedinfinancingactivities": -328000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 731000000,
+    "incometaxespaidnet": 66000000,
+    "capitalexpendituresincurredbutnotyetpaid": -24000000,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 10000000,
     "otheradjustmentstoincomediscontinuedoperations": -109000000,
     "netcashprovidedbyusedinoperatingactivitiescontinuingoperations": 2304000000,
     "cashprovidedbyusedinoperatingactivitiesdiscontinuedoperations": 296000000,
     "netcashprovidedbyusedininvestingactivitiescontinuingoperations": -2889000000,
-    "cashprovidedbyusedininvestingactivitiesdiscontinuedoperations": 1348000000
+    "cashprovidedbyusedininvestingactivitiesdiscontinuedoperations": 1348000000,
+    "stockissuedduringperiodvaluetreasurystockreissued": 0
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 5539000000,
@@ -2764,6 +2828,8 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 134000000,
     "netcashprovidedbyusedinfinancingactivities": -350000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 40000000,
+    "incometaxespaidnet": 30000000,
+    "capitalexpendituresincurredbutnotyetpaid": 329000000,
     "otheradjustmentstoincomediscontinuedoperations": 11000000,
     "proceedsfromdivestitureofbusinessesnetofcashdivested": 1400000000
    },
@@ -2841,6 +2907,8 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 207000000,
     "netcashprovidedbyusedinfinancingactivities": -15000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -499000000,
+    "incometaxespaidnet": 747000000,
+    "capitalexpendituresincurredbutnotyetpaid": 92000000,
     "otheradjustmentstoincomediscontinuedoperations": -8000000,
     "proceedsfromdivestitureofbusinessesnetofcashdivested": 0
    },
@@ -2919,6 +2987,9 @@
     "proceedsfrompaymentsforotherfinancingactivities": -13000000,
     "netcashprovidedbyusedinfinancingactivities": 2348000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2307000000,
+    "incometaxespaidnet": 56000000,
+    "capitalexpendituresincurredbutnotyetpaid": 84000000,
+    "rightofuseassetobtainedinexchangeforoperatingleaseliability": 984000000,
     "otheradjustmentstoincomediscontinuedoperations": 0,
     "netcashprovidedbyusedinoperatingactivitiescontinuingoperations": 1202000000,
     "cashprovidedbyusedinoperatingactivitiesdiscontinuedoperations": 0,

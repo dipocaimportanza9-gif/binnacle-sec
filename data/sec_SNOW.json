@@ -828,7 +828,17 @@
     "proceedsfromstockplans": 88123000.0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 672867000.0,
     "paymentsforrepurchaseofcommonstock": 873537000.0,
-    "paymentstominorityshareholders": 9295000.0
+    "paymentstominorityshareholders": 9295000.0,
+    "paymentsfordeferredconsiderationrelatedtobusinesscombinations": 1944000.0,
+    "proceedsfromconvertibledebt": 0.0,
+    "paymentsofdebtissuancecosts": 0.0,
+    "paymentforcappedcallsrelatedtoconvertibleseniornotes": 0.0,
+    "netcashprovidedbyusedinfinancingactivities": -1385390000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 16832000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 165625000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 17206000.0,
+    "sharebasedpaymentarrangementamountcapitalizedinsoftwaredevelopmentcosts": 0.0,
+    "businesscombinationconsiderationtransferredequityinterestsissuedandissuable": 13074000.0
    }
   },
   "2025": {
@@ -923,7 +933,20 @@
     "proceedsfromstockoptionsexercised": 44886000.0,
     "proceedsfromstockplans": 77053000.0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 489149000.0,
-    "paymentsforrepurchaseofcommonstock": 1932333000.0
+    "paymentsforrepurchaseofcommonstock": 1932333000.0,
+    "paymentsfordeferredconsiderationrelatedtobusinesscombinations": 250000.0,
+    "proceedsfromconvertibledebt": 2300000000.0,
+    "paymentsofdebtissuancecosts": 31230000.0,
+    "paymentforcappedcallsrelatedtoconvertibleseniornotes": 195500000.0,
+    "proceedsfromminorityshareholders": 0.0,
+    "netcashprovidedbyusedinfinancingactivities": -226523000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -6186000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 917701000.0,
+    "incometaxespaidnet": 15675000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 36061000.0,
+    "sharebasedpaymentarrangementamountcapitalizedinsoftwaredevelopmentcosts": 38493000.0,
+    "businesscombinationconsiderationtransferredequityinterestsissuedandissuable": 87706000.0,
+    "liabilityrelatedtounpaidtaxestaxwithholdingsharebasedpaymentarrangement": 7273000.0
    }
   },
   "2024": {
@@ -1015,7 +1038,16 @@
     "proceedsfromstockplans": 61234000.0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 380799000.0,
     "paymentsforrepurchaseofcommonstock": 591732000.0,
-    "proceedsfromminorityshareholders": 0.0
+    "proceedsfromminorityshareholders": 0.0,
+    "paymentsfordeferredconsiderationrelatedtobusinesscombinations": 0.0,
+    "netcashprovidedbyusedinfinancingactivities": -854103000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -2031000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 824246000.0,
+    "incometaxespaidnet": 12452000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 17463000.0,
+    "sharebasedpaymentarrangementamountcapitalizedinsoftwaredevelopmentcosts": 48181000.0,
+    "businesscombinationconsiderationtransferredequityinterestsissuedandissuable": 174284000.0,
+    "liabilityrelatedtounpaidtaxestaxwithholdingsharebasedpaymentarrangement": 6850000.0
    }
   },
   "2023": {
@@ -1108,7 +1140,20 @@
     "proceedsfromstockoptionsexercisedearly": 0.0,
     "proceedsfromstockoptionsexercised": 39893000.0,
     "proceedsfromstockplans": 40931000.0,
-    "proceedsfromrepaymentofloanstopurchasecommonstock": 0.0
+    "proceedsfromrepaymentofloanstopurchasecommonstock": 0.0,
+    "paymentsforrepurchaseofearlyexercisedstockoptions": 0.0,
+    "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 184648000.0,
+    "proceedsfromminorityshareholders": 13000000.0,
+    "paymentsfordeferredconsiderationrelatedtobusinesscombinations": 1800000.0,
+    "netcashprovidedbyusedinfinancingactivities": -92624000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -933000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -145803000.0,
+    "incometaxespaidnet": 6550000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 6317000.0,
+    "sharebasedpaymentarrangementamountcapitalizedinsoftwaredevelopmentcosts": 28467000.0,
+    "sharebasedpaymentarrangementvestingofearlyexercisedstockoptions": 244000.0,
+    "businesscombinationconsiderationtransferredequityinterestsissuedandissuable": 438916000.0,
+    "noncashorpartnoncashacquisitionintangibleassetsacquired1": 0.0
    }
   },
   "2022": {
@@ -1197,7 +1242,16 @@
     "proceedsfromrepaymentofloanstopurchasecommonstock": 0.0,
     "paymentsforrepurchaseofearlyexercisedstockoptionsandrestrictedcommonstock": 0.0,
     "paymentforcontingentconsiderationliabilityfinancingactivities": 1065000.0,
-    "netcashprovidedbyusedinfinancingactivities": 178198000.0
+    "netcashprovidedbyusedinfinancingactivities": 178198000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -236000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 267341000.0,
+    "incometaxespaidnet": 1482000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 5115000.0,
+    "sharebasedpaymentarrangementamountcapitalizedinsoftwaredevelopmentcosts": 23620000.0,
+    "sharebasedpaymentarrangementvestingofearlyexercisedstockoptionsandrestrictedcommonstock": 750000.0,
+    "stockissued1": 0.0,
+    "noncashorpartnoncashacquisitionintangibleassetsacquired1": 4544000.0,
+    "netchangeinunrealizedgainsorlossesonavailableforsaledebtsecurities": 15807000.0
    }
   },
   "2021": {
@@ -1284,7 +1338,15 @@
     "paymentsforrepurchaseofcommonstock": 0.0,
     "paymentsforrepurchaseofearlyexercisedstockoptionsandrestrictedcommonstock": 30000.0,
     "paymentforcontingentconsiderationliabilityfinancingactivities": 1164000.0,
-    "netcashprovidedbyusedinfinancingactivities": 4775290000.0
+    "netcashprovidedbyusedinfinancingactivities": 4775290000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -11000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 693217000.0,
+    "incometaxespaidnet": 1195000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 6941000.0,
+    "employeeservicesharebasedcompensationallocationofrecognizedperiodcostscapitalizedamount": 2072000.0,
+    "sharebasedpaymentarrangementvestingofearlyexercisedstockoptionsandrestrictedcommonstock": 3502000.0,
+    "deferredpurchaseconsiderationforacquisitions": 1065000.0,
+    "stockissued1": 0.0
    }
   },
   "2020": {
@@ -1339,7 +1401,16 @@
     "proceedsfromrepaymentofloanstopurchasecommonstock": 0.0,
     "paymentsforrepurchaseofearlyexercisedstockoptionsandrestrictedcommonstock": 391000.0,
     "paymentforcontingentconsiderationliabilityfinancingactivities": 0.0,
-    "netcashprovidedbyusedinfinancingactivities": 57469000.0
+    "netcashprovidedbyusedinfinancingactivities": 57469000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 0.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 19406000.0,
+    "incometaxespaidnet": 1428000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 589000.0,
+    "sharebasedpaymentarrangementamountcapitalizedinsoftwaredevelopmentcosts": 1080000.0,
+    "sharebasedpaymentarrangementvestingofearlyexercisedstockoptionsandrestrictedcommonstock": 5791000.0,
+    "stockissued1": 4749000.0,
+    "noncashorpartnoncashacquisitionintangibleassetsacquired1": 0.0,
+    "netchangeinunrealizedgainsorlossesonavailableforsaledebtsecurities": 200000.0
    }
   },
   "2019": {
@@ -1393,7 +1464,15 @@
     "paymentsforrepurchaseofcommonstock": 29644000.0,
     "paymentsforrepurchaseofearlyexercisedstockoptionsandrestrictedcommonstock": 0.0,
     "paymentforcontingentconsiderationliabilityfinancingactivities": 0.0,
-    "netcashprovidedbyusedinfinancingactivities": 413601000.0
+    "netcashprovidedbyusedinfinancingactivities": 413601000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 0.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -93023000.0,
+    "incometaxespaidnet": 235000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 1072000.0,
+    "employeeservicesharebasedcompensationallocationofrecognizedperiodcostscapitalizedamount": 577000.0,
+    "sharebasedpaymentarrangementvestingofearlyexercisedstockoptionsandrestrictedcommonstock": 1807000.0,
+    "deferredpurchaseconsiderationforacquisitions": 0.0,
+    "stockissued1": 0.0
    }
   }
  },
@@ -1441,7 +1520,12 @@
    "proceedsfromstockplans": 108809000,
    "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 791141000,
    "paymentsforrepurchaseofcommonstock": 450006000,
-   "paymentstominorityshareholders": 7150000
+   "paymentstominorityshareholders": 7150000,
+   "proceedsfromconvertibledebt": 4300000000,
+   "paymentsofdebtissuancecosts": 55200000,
+   "netcashprovidedbyusedinfinancingactivities": 2221105000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -2932000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2881515000
   },
   "b": {
    "cashandcashequivalentsatcarryingvalue": 4850102000,
@@ -1483,12 +1567,12 @@
   "anno_base": 2026,
   "voci_lette": {
    "i": 16,
-   "c": 25,
+   "c": 30,
    "b": 32
   },
   "voci_nel_10k": {
    "i": 18,
-   "c": 34,
+   "c": 44,
    "b": 37
   }
  },
@@ -1541,6 +1625,12 @@
     "proceedsfromstockplans": 0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 129542000,
     "paymentsforrepurchaseofcommonstock": 0,
+    "proceedsfromconvertibledebt": 0,
+    "paymentsofdebtissuancecosts": 0,
+    "netcashprovidedbyusedinfinancingactivities": -120118000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -5055000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 532440000,
+    "capitalexpendituresincurredbutnotyetpaid": 14863000,
     "assetimpairmentcharges": 0,
     "paymentstominorityshareholders": 0
    },
@@ -1628,6 +1718,10 @@
     "proceedsfromstockplans": 53193000,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 132498000,
     "paymentsforrepurchaseofcommonstock": 490638000,
+    "netcashprovidedbyusedinfinancingactivities": -564057000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 12397000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -379270000,
+    "capitalexpendituresincurredbutnotyetpaid": 32184000,
     "assetimpairmentcharges": 106488000
    },
    "b": {
@@ -1714,6 +1808,10 @@
     "proceedsfromstockplans": 0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 161999000,
     "paymentsforrepurchaseofcommonstock": 0,
+    "netcashprovidedbyusedinfinancingactivities": -134039000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -175000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -358570000,
+    "capitalexpendituresincurredbutnotyetpaid": 3208000,
     "assetimpairmentcharges": 2131000
    },
    "b": {
@@ -1801,6 +1899,10 @@
     "proceedsfromstockplans": 34930000,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 190724000,
     "paymentsforrepurchaseofcommonstock": 232896000,
+    "netcashprovidedbyusedinfinancingactivities": -361986000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 21000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 23793000,
+    "capitalexpendituresincurredbutnotyetpaid": -12117000,
     "assetimpairmentcharges": 96000
    },
    "b": {
@@ -1888,6 +1990,12 @@
     "proceedsfromstockplans": 0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 187646000,
     "paymentsforrepurchaseofcommonstock": 150003000,
+    "proceedsfromconvertibledebt": 0,
+    "paymentsofdebtissuancecosts": 0,
+    "netcashprovidedbyusedinfinancingactivities": -325308000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 4589000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 879672000,
+    "capitalexpendituresincurredbutnotyetpaid": -6069000,
     "assetimpairmentcharges": 0,
     "paymentstominorityshareholders": 7150000
    },
@@ -1972,6 +2080,10 @@
     "proceedsfromstockplans": 66987000,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 142846000,
     "paymentsforrepurchaseofcommonstock": 300003000,
+    "netcashprovidedbyusedinfinancingactivities": -371533000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -2824000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -735625000,
+    "capitalexpendituresincurredbutnotyetpaid": 14914000,
     "assetimpairmentcharges": 17724000
    },
    "b": {
@@ -2052,6 +2164,10 @@
     "proceedsfromstockplans": 0,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 184896000,
     "paymentsforrepurchaseofcommonstock": 0,
+    "netcashprovidedbyusedinfinancingactivities": -117051000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -1860000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -376991000,
+    "capitalexpendituresincurredbutnotyetpaid": -5369000,
     "assetimpairmentcharges": 112000
    },
    "b": {
@@ -2133,6 +2249,9 @@
     "proceedsfromstockplans": 41822000,
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 275753000,
     "paymentsforrepurchaseofcommonstock": 0,
+    "netcashprovidedbyusedinfinancingactivities": 3034997000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -2837000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 3114459000,
     "assetimpairmentcharges": 66000
    },
    "b": {

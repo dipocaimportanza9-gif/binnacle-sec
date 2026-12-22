@@ -1679,7 +1679,10 @@
     "paymentsrelatedtotaxwithholdingforsharebasedcompensation": 551000000.0,
     "proceedsfrompaymentsforotherfinancingactivities": 0.0,
     "netcashprovidedbyusedinfinancingactivities": -792000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 10114000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 10114000000.0,
+    "incometaxespaidnet": 176000000.0,
+    "interestpaidnet": 54000000.0,
+    "liabilitiesassumed1": 212000000.0
    }
   },
   "2019": {

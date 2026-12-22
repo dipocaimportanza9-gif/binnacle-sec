@@ -857,7 +857,11 @@
     "proceedsfrompaymentsforotherfinancingactivities": 2220000000.0,
     "netcashprovidedbyusedinfinancingactivities": -20370000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 235000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -6338000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -6338000000.0,
+    "incometaxespaidnet": 7578000000.0,
+    "interestpaidnet": 696000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 9331000000.0,
+    "acquisitionofbusinessandintangibleassets": 2659000000.0
    }
   },
   "2024": {
@@ -936,7 +940,12 @@
     "proceedsfrompaymentsforotherfinancingactivities": -277000000.0,
     "netcashprovidedbyusedinfinancingactivities": -40781000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -786000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2611000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2611000000.0,
+    "incometaxespaidnet": 10554000000.0,
+    "interestpaidnet": 486000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 7127000000.0,
+    "acquisitionofbusinessandintangibleassets": 172000000.0,
+    "repurchaseofcommonstockinaccruedexpensesandothercurrentliabilities": 0.0
    }
   },
   "2023": {
@@ -1018,7 +1027,13 @@
     "proceedsfrompaymentsforotherfinancingactivities": -111000000.0,
     "netcashprovidedbyusedinfinancingactivities": -19500000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 113000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 27231000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 27231000000.0,
+    "incometaxespaidnet": 6607000000.0,
+    "interestpaidnet": 448000000.0,
+    "capitalexpendituresincurredbutnotyetpaid": 4105000000.0,
+    "acquisitionincurredbutnotyetpaid": 119000000.0,
+    "othersignificantnoncashtransaction": 15000000.0,
+    "repurchaseofcommonstockinaccruedexpensesandothercurrentliabilities": 474000000.0
    }
   },
   "2022": {
@@ -1750,7 +1765,10 @@
    "proceedsfrompaymentsforotherfinancingactivities": -1024000000,
    "netcashprovidedbyusedinfinancingactivities": 27831000000,
    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -9000000,
-   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 12413000000
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 12413000000,
+   "incometaxespaidnet": 4211000000,
+   "interestpaidnet": 1461000000,
+   "capitalexpendituresincurredbutnotyetpaid": 21304000000
   },
   "b": {
    "cashandcashequivalentsatcarryingvalue": 11222000000,
@@ -1782,12 +1800,12 @@
   "anno_base": 2025,
   "voci_lette": {
    "i": 11,
-   "c": 23,
+   "c": 26,
    "b": 22
   },
   "voci_nel_10k": {
    "i": 15,
-   "c": 32,
+   "c": 36,
    "b": 27
   }
  },
@@ -1831,7 +1849,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": 73000000,
     "netcashprovidedbyusedinfinancingactivities": -5465000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -714000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 311000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 311000000,
+    "incometaxespaidnet": 2228000000,
+    "interestpaidnet": 130000000,
+    "capitalexpendituresincurredbutnotyetpaid": -90000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 43889000000,
@@ -1898,7 +1919,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": 222000000,
     "netcashprovidedbyusedinfinancingactivities": -19495000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 112000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -15367000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -15367000000,
+    "incometaxespaidnet": 448000000,
+    "interestpaidnet": 352000000,
+    "capitalexpendituresincurredbutnotyetpaid": 9338000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 28750000000,
@@ -1965,7 +1989,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": 101000000,
     "netcashprovidedbyusedinfinancingactivities": -15977000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 131000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -16243000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -16243000000,
+    "incometaxespaidnet": 5096000000,
+    "interestpaidnet": 126000000,
+    "capitalexpendituresincurredbutnotyetpaid": 1280000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 12005000000,
@@ -2033,7 +2060,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": 290000000,
     "netcashprovidedbyusedinfinancingactivities": -10047000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 9000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1887000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1887000000,
+    "incometaxespaidnet": 749000000,
+    "interestpaidnet": 125000000,
+    "capitalexpendituresincurredbutnotyetpaid": -1482000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 10187000000,
@@ -2101,7 +2131,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": 1607000000,
     "netcashprovidedbyusedinfinancingactivities": 25149000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -17000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 27159000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 27159000000,
+    "incometaxespaidnet": 1285000000,
+    "interestpaidnet": 93000000,
+    "capitalexpendituresincurredbutnotyetpaid": 195000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 35873000000,
@@ -2168,7 +2201,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": 59000000,
     "netcashprovidedbyusedinfinancingactivities": -6553000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 7000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -7998000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -7998000000,
+    "incometaxespaidnet": 541000000,
+    "interestpaidnet": 284000000,
+    "capitalexpendituresincurredbutnotyetpaid": 16040000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 23426000000,
@@ -2233,7 +2269,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": -2347000000,
     "netcashprovidedbyusedinfinancingactivities": 15967000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -7000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1831000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1831000000,
+    "incometaxespaidnet": 1458000000,
+    "interestpaidnet": 813000000,
+    "capitalexpendituresincurredbutnotyetpaid": 3462000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 15462000000,
@@ -2298,7 +2337,10 @@
     "proceedsfrompaymentsforotherfinancingactivities": -343000000,
     "netcashprovidedbyusedinfinancingactivities": -6732000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 8000000,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -4917000000
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -4917000000,
+    "incometaxespaidnet": 927000000,
+    "interestpaidnet": 271000000,
+    "capitalexpendituresincurredbutnotyetpaid": 1607000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 11222000000,

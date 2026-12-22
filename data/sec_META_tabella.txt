@@ -82,4 +82,4 @@ meta:LesseeOperatingLeaseLeaseNotYetCommencedAmount                  .        . 
 Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 11 voci in 5 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)
 Prospetti 10-K letti per gli anni: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025
 
-Tempo: 32 s. File scritto: sec_META.json
+Tempo: 16 s. File scritto: sec_META.json

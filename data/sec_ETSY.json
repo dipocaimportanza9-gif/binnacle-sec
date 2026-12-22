@@ -875,7 +875,13 @@
     "proceedsfrompaymentsforotherfinancingactivities": 503000.0,
     "netcashprovidedbyusedinfinancingactivities": -787168000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -15345000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -103145000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -103145000.0,
+    "interestpaidnet": 9052000.0,
+    "incometaxespaid": 89579000.0,
+    "sharebasedcompensationcapitalizedinwebsiteandappdevelopmentandassetadditionsinexchangeforliabilities": 19214000.0,
+    "excisetaxpayable": 6041000.0,
+    "rightofuseassetobtainedinexchangeforleaseliability": 5472000.0,
+    "sharebasedpaymentawardsissuedinconjunctionwithacquisition": 1413000.0
    }
   },
   "2023": {
@@ -980,7 +986,14 @@
     "proceedsfrompaymentsforotherfinancingactivities": -1769000.0,
     "netcashprovidedbyusedinfinancingactivities": -656533000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 12031000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -12296000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -12296000.0,
+    "interestpaidnet": 9315000.0,
+    "incometaxespaid": 42676000.0,
+    "sharebasedcompensationcapitalizedindevelopmentofcapitalizedsoftwareandassetadditionsinexchangeforliabilities": 19437000.0,
+    "rightofuseassetobtainedinexchangeforleaseliability": 7751000.0,
+    "excisetaxpayable": 5507000.0,
+    "sharebasedpaymentawardsissuedinconjunctionwithacquisition": 4611000.0,
+    "sharebasedpaymentawardsreplacementawardsissuedinconjunctionwithacquisition": 0.0
    }
   },
   "2022": {
@@ -1088,7 +1101,13 @@
     "proceedsfrompaymentsforotherfinancingactivities": -10242000.0,
     "netcashprovidedbyusedinfinancingactivities": -506484000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -6022000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 141082000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 141082000.0,
+    "interestpaidnet": 9534000.0,
+    "incometaxespaid": 41679000.0,
+    "sharebasedpaymentawardsreplacementawardsissuedinconjunctionwithacquisition": 0.0,
+    "sharebasedcompensationcapitalizedindevelopmentofcapitalizedsoftwareandassetadditionsinexchangeforliabilities": 9799000.0,
+    "sharebasedpaymentawardsissuedinconjunctionwithacquisition": 17197000.0,
+    "rightofuseassetobtainedinexchangeforleaseliability": 1727000.0
    }
   },
   "2021": {
@@ -1194,7 +1213,12 @@
     "proceedsfrompaymentsforotherfinancingactivities": 2048000.0,
     "netcashprovidedbyusedinfinancingactivities": 452749000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -10234000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -463903000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -463903000.0,
+    "interestpaidnet": 6054000.0,
+    "incometaxespaid": 94160000.0,
+    "sharebasedpaymentawardsreplacementawardsissuedinconjunctionwithacquisition": 5686000.0,
+    "sharebasedcompensationcapitalizedindevelopmentofcapitalizedsoftwareandassetadditionsinexchangeforliabilities": 7297000.0,
+    "rightofuseassetobtainedinexchangeforleaseliability": 68023000.0
    }
   },
   "2020": {
@@ -1301,7 +1325,11 @@
     "proceedsfrompaymentsforotherfinancingactivities": -8073000.0,
     "netcashprovidedbyusedinfinancingactivities": 119282000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 13947000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 800806000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 800806000.0,
+    "interestpaidnet": 3405000.0,
+    "incometaxespaid": 8535000.0,
+    "sharebasedcompensationcapitalizedindevelopmentofcapitalizedsoftwareandassetadditionsinexchangeforliabilities": 2852000.0,
+    "rightofuseassetobtainedinexchangeforleaseliability": 3183000.0
    }
   },
   "2019": {
@@ -1405,7 +1433,12 @@
     "proceedsfrompaymentsforotherfinancingactivities": 8265000.0,
     "netcashprovidedbyusedinfinancingactivities": 359607000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -1846000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 76308000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 76308000.0,
+    "interestpaidnet": 3206000.0,
+    "incometaxespaid": 2084000.0,
+    "sharebasedcompensationcapitalizedindevelopmentofsoftware": 1302000.0,
+    "developmentofinternalsoftwareandpropertyandequipment": 1148000.0,
+    "rightofuseassetobtainedinexchangeforfinanceleaseliability": 849000.0
    }
   },
   "2018": {
@@ -2012,6 +2045,7 @@
     "netcashprovidedbyusedinfinancingactivities": -282375000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -24003000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -7761000,
+    "incometaxespaid": 30741000,
     "proceedsfromdivestitureofbusinessesnetofcashdivested": 0,
     "proceedsfromconvertibledebt": 0,
     "paymentsofdebtissuancecosts": 0
@@ -2248,6 +2282,7 @@
     "netcashprovidedbyusedinfinancingactivities": -126654000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -754000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 67545000,
+    "incometaxespaid": 5575000,
     "proceedsfromdivestitureofbusinessesnetofcashdivested": 0,
     "proceedsfromconvertibledebt": 0,
     "paymentsofdebtissuancecosts": 839000

@@ -821,7 +821,9 @@
     "proceedsfrompaymentsforotherfinancingactivities": -93000.0,
     "netcashprovidedbyusedinfinancingactivities": 85996000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -3885000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 260421000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 260421000.0,
+    "incometaxespaidnet": 2904000.0,
+    "interestpaidnet": 5000.0
    }
   },
   "2021": {

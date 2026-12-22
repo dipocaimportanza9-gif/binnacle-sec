@@ -959,7 +959,19 @@
     "proceedsfromissuanceoflongtermdebt": 9138000000.0,
     "repaymentsoflongtermdebt": 1757000000.0,
     "proceedsfromexerciseofstockoptionsandexcesstaxbenefits": 3418000000.0,
-    "proceedspaymentsfromtocreditsupportagreementsfinancingactivities": -226000000.0
+    "proceedspaymentsfromtocreditsupportagreementsfinancingactivities": -226000000.0,
+    "settlementofconvertibledebtacquiredfromshockwave": 0.0,
+    "proceedsfromissuanceoflongtermdebttransferredinbusinessseparation": 0.0,
+    "proceedsfromissuanceinitialpublicoffering": 0.0,
+    "paymentsmadeinbusinessseparation": 0.0,
+    "proceedsfrompaymentsforotherfinancingactivities": -34000000.0,
+    "netcashprovidedbyusedinfinancingactivities": -5539000000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 201000000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -4396000000.0,
+    "interestpaid": 1977000000.0,
+    "interestpaidnet": 1863000000.0,
+    "incometaxespaid": 6539000000.0,
+    "treasurystockissuedforemployeecompensationandstockoptionplansnetofcashproceeds": 2591000000.0
    }
   },
   "2024": {
@@ -1059,7 +1071,22 @@
     "proceedsfromissuanceoflongtermdebt": 6660000000.0,
     "repaymentsoflongtermdebt": 1453000000.0,
     "proceedsfromexerciseofstockoptionsandexcesstaxbenefits": 838000000.0,
-    "proceedspaymentsfromtocreditsupportagreementsfinancingactivities": 272000000.0
+    "proceedspaymentsfromtocreditsupportagreementsfinancingactivities": 272000000.0,
+    "settlementofconvertibledebtacquiredfromshockwave": 970000000.0,
+    "proceedsfromissuanceoflongtermdebttransferredinbusinessseparation": 0.0,
+    "proceedsfromissuanceinitialpublicoffering": 0.0,
+    "paymentsmadeinbusinessseparation": 0.0,
+    "proceedsfrompaymentsforotherfinancingactivities": -38000000.0,
+    "netcashprovidedbyusedinfinancingactivities": -3132000000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -289000000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2246000000.0,
+    "interestpaid": 1990000000.0,
+    "interestpaidnet": 1911000000.0,
+    "incometaxespaid": 6714000000.0,
+    "treasurystockissuedforemployeecompensationandstockoptionplansnetofcashproceeds": 1551000000.0,
+    "noncashorpartnoncashacquisitionvalueofassetsacquired1": 16091000000.0,
+    "noncashorpartnoncashacquisitionvalueofliabilitiesassumed1": 1632000000.0,
+    "noncashorpartnoncashacquisitionnetnonmonetaryassetsacquiredliabilitiesassumed1": 14459000000.0
    }
   },
   "2023": {
@@ -1163,7 +1190,21 @@
     "proceedsfromissuanceoflongtermdebt": 0.0,
     "repaymentsoflongtermdebt": 1551000000.0,
     "proceedsfromexerciseofstockoptionsandexcesstaxbenefits": 1094000000.0,
-    "proceedspaymentsfromtocreditsupportagreementsfinancingactivities": -219000000.0
+    "proceedspaymentsfromtocreditsupportagreementsfinancingactivities": -219000000.0,
+    "proceedsfromissuanceoflongtermdebttransferredinbusinessseparation": 8047000000.0,
+    "proceedsfromissuanceinitialpublicoffering": 4241000000.0,
+    "paymentsmadeinbusinessseparation": 1114000000.0,
+    "proceedsfrompaymentsforotherfinancingactivities": -269000000.0,
+    "netcashprovidedbyusedinfinancingactivities": -15825000000.0,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -112000000.0,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 7732000000.0,
+    "interestpaid": 1836000000.0,
+    "interestpaidnet": 1766000000.0,
+    "incometaxespaid": 8574000000.0,
+    "treasurystockissuedforemployeecompensationandstockoptionplansnetofcashproceeds": 1435000000.0,
+    "noncashorpartnoncashacquisitionvalueofassetsacquired1": 0.0,
+    "noncashorpartnoncashacquisitionvalueofliabilitiesassumed1": 0.0,
+    "noncashorpartnoncashacquisitionnetnonmonetaryassetsacquiredliabilitiesassumed1": 0.0
    }
   },
   "2022": {
@@ -2036,7 +2077,11 @@
    "paymentsforrepurchaseofcommonstock": 7882000000,
    "proceedsfromshorttermdebt": 19335000000,
    "repaymentsofshorttermdebt": 18116000000,
-   "proceedsfromissuanceoflongtermdebt": 0
+   "proceedsfromissuanceoflongtermdebt": 0,
+   "proceedsfrompaymentsforotherfinancingactivities": -613000000,
+   "netcashprovidedbyusedinfinancingactivities": -18149000000,
+   "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 13000000,
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1321000000
   },
   "b": {
    "cashandcashequivalentsatcarryingvalue": 16910000000,
@@ -2075,12 +2120,12 @@
   "anno_base": 2025,
   "voci_lette": {
    "i": 12,
-   "c": 25,
+   "c": 29,
    "b": 29
   },
   "voci_nel_10k": {
    "i": 23,
-   "c": 32,
+   "c": 44,
    "b": 38
   }
  },
@@ -2129,7 +2174,15 @@
     "paymentsforrepurchaseofcommonstock": 282000000,
     "proceedsfromshorttermdebt": 3293000000,
     "repaymentsofshorttermdebt": 1109000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfromissuanceinitialpublicoffering": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": 0,
+    "netcashprovidedbyusedinfinancingactivities": -1340000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -198000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 4125000000,
+    "noncashorpartnoncashacquisitionvalueofassetsacquired1": -1000000,
+    "noncashorpartnoncashacquisitionvalueofliabilitiesassumed1": -2000000,
+    "noncashorpartnoncashacquisitionnetnonmonetaryassetsacquiredliabilitiesassumed1": 1000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 24105000000,
@@ -2207,7 +2260,14 @@
     "paymentsforrepurchaseofcommonstock": 2127000000,
     "proceedsfromshorttermdebt": 8784000000,
     "repaymentsofshorttermdebt": 2120000000,
-    "proceedsfromissuanceoflongtermdebt": 9138000000
+    "proceedsfromissuanceoflongtermdebt": 9138000000,
+    "proceedsfrompaymentsforotherfinancingactivities": 40000000,
+    "netcashprovidedbyusedinfinancingactivities": 10422000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 70000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 14369000000,
+    "noncashorpartnoncashacquisitionvalueofassetsacquired1": 0,
+    "noncashorpartnoncashacquisitionvalueofliabilitiesassumed1": 0,
+    "noncashorpartnoncashacquisitionnetnonmonetaryassetsacquiredliabilitiesassumed1": 0
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 38474000000,
@@ -2282,7 +2342,11 @@
     "paymentsforrepurchaseofcommonstock": 0,
     "proceedsfromshorttermdebt": 565000000,
     "repaymentsofshorttermdebt": 2938000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": 1000000,
+    "netcashprovidedbyusedinfinancingactivities": -5665000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 154000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -19897000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 18577000000,
@@ -2357,7 +2421,11 @@
     "paymentsforrepurchaseofcommonstock": 1902000000,
     "proceedsfromshorttermdebt": 1324000000,
     "repaymentsofshorttermdebt": 5466000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": -49000000,
+    "netcashprovidedbyusedinfinancingactivities": -8927000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -46000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -346000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 18231000000,
@@ -2432,7 +2500,11 @@
     "paymentsforrepurchaseofcommonstock": 1924000000,
     "proceedsfromshorttermdebt": 3913000000,
     "repaymentsofshorttermdebt": 1806000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": -26000000,
+    "netcashprovidedbyusedinfinancingactivities": -1369000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 23000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1478000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 19709000000,
@@ -2510,7 +2582,11 @@
     "paymentsforrepurchaseofcommonstock": 4028000000,
     "proceedsfromshorttermdebt": 12439000000,
     "repaymentsofshorttermdebt": 3223000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": -588000000,
+    "netcashprovidedbyusedinfinancingactivities": 530000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -25000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1979000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 21688000000,
@@ -2585,7 +2661,11 @@
     "paymentsforrepurchaseofcommonstock": 221000000,
     "proceedsfromshorttermdebt": 707000000,
     "repaymentsofshorttermdebt": 6454000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": 0,
+    "netcashprovidedbyusedinfinancingactivities": -8777000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 5000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1266000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 20422000000,
@@ -2660,7 +2740,11 @@
     "paymentsforrepurchaseofcommonstock": 1709000000,
     "proceedsfromshorttermdebt": 2276000000,
     "repaymentsofshorttermdebt": 6633000000,
-    "proceedsfromissuanceoflongtermdebt": 0
+    "proceedsfromissuanceoflongtermdebt": 0,
+    "proceedsfrompaymentsforotherfinancingactivities": 1000000,
+    "netcashprovidedbyusedinfinancingactivities": -8533000000,
+    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 10000000,
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -3512000000
    },
    "b": {
     "cashandcashequivalentsatcarryingvalue": 16910000000,

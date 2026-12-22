@@ -814,7 +814,7 @@
   "2009 stato patrimoniale: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto",
   "2008 conto economico: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto",
   "2008 rendiconto: prospetto preso dal 10-K successivo (riesposto) perche' il 10-K proprio non e' stato letto",
-  "Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 84 voci in 12 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)",
+  "Riesposizioni oltre soglia (>=2% e >=0,5% del totale attivo): 86 voci in 12 anni; il calcolo usa il dato del 10-K proprio (vedi riesposizioni)",
   "Prospetti 10-K letti per gli anni: 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025"
  ],
  "candidati": {},
@@ -1417,6 +1417,14 @@
    "nel_10k_del": "2011-03-23"
   },
   {
+   "anno": 2024,
+   "prospetto": "c",
+   "voce": "incometaxespaidnet",
+   "originale": 1027.0,
+   "riesposto": 2061.0,
+   "nel_10k_del": "2026-03-02"
+  },
+  {
    "anno": 2023,
    "prospetto": "c",
    "voce": "paymentstoacquireavailableforsalesecuritiesdebt",
@@ -1527,14 +1535,6 @@
    "originale": 5722.0,
    "riesposto": 5184.0,
    "nel_10k_del": "2026-03-02"
-  },
-  {
-   "anno": 2024,
-   "prospetto": "b",
-   "voce": "accountsreceivablenetcurrent",
-   "originale": 11414.0,
-   "riesposto": 11945.0,
-   "nel_10k_del": "2026-03-02"
   }
  ],
  "storico": {
@@ -1627,7 +1627,9 @@
     "paymentsofdividends": 1537000000.0,
     "netcashprovidedbyusedinfinancingactivities": -9429000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -124000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 376000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 376000000.0,
+    "interestpaidnet": 233000000.0,
+    "incometaxespaidnet": 2061000000.0
    }
   },
   "2024": {
@@ -1721,7 +1723,11 @@
     "repaymentsoflongtermlinesofcredit": 1182000000.0,
     "netcashprovidedbyusedinfinancingactivities": -7477000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 26000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1456000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1456000000.0,
+    "interestpaidnet": 254000000.0,
+    "incometaxespaidnet": 1027000000.0,
+    "businesscombinationconsiderationtransferredfairvalueofequityawardsassumed": 0.0,
+    "noncashorpartnoncashacquisitionnoncashfinancialorequityinstrumentconsideration": 0.0
    }
   },
   "2023": {
@@ -1813,7 +1819,11 @@
     "repaymentsoflongtermlinesofcredit": 4000000.0,
     "netcashprovidedbyusedinfinancingactivities": -3562000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -8000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1552000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1552000000.0,
+    "interestpaidnet": 275000000.0,
+    "incometaxespaidnet": 510000000.0,
+    "businesscombinationconsiderationtransferredfairvalueofequityawardsassumed": 7000000.0,
+    "noncashorpartnoncashacquisitionnoncashfinancialorequityinstrumentconsideration": 0.0
    }
   },
   "2022": {
@@ -1903,7 +1913,11 @@
     "repaymentsoflongtermlinesofcredit": 4000000.0,
     "netcashprovidedbyusedinfinancingactivities": 7838000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -33000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -731000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -731000000.0,
+    "interestpaidnet": 187000000.0,
+    "incometaxespaidnet": 196000000.0,
+    "businesscombinationconsiderationtransferredfairvalueofequityawardsassumed": 205000000.0,
+    "noncashorpartnoncashacquisitionnoncashfinancialorequityinstrumentconsideration": 11064000000.0
    }
   },
   "2021": {
@@ -1991,7 +2005,11 @@
     "repaymentsoflongtermlinesofcredit": 4000000.0,
     "netcashprovidedbyusedinfinancingactivities": 1194000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 26000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2050000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2050000000.0,
+    "interestpaidnet": 96000000.0,
+    "incometaxespaidnet": 216000000.0,
+    "businesscombinationconsiderationtransferredfairvalueofequityawardsassumed": 6000000.0,
+    "noncashorpartnoncashacquisitionnoncashfinancialorequityinstrumentconsideration": 0.0
    }
   },
   "2020": {
@@ -2078,7 +2096,11 @@
     "repaymentsoflongtermlinesofcredit": 503000000.0,
     "netcashprovidedbyusedinfinancingactivities": 164000000.0,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -39000000.0,
-    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1476000000.0
+    "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1476000000.0,
+    "interestpaidnet": 106000000.0,
+    "incometaxespaidnet": 129000000.0,
+    "equityawardsassumed": 373000000.0,
+    "noncashorpartnoncashacquisitionnoncashfinancialorequityinstrumentconsideration": 15215000000.0
    }
   },
   "2019": {
@@ -2699,7 +2721,9 @@
    "paymentsofdividends": 1486000000,
    "netcashprovidedbyusedinfinancingactivities": -2225000000,
    "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -115000000,
-   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -2354000000
+   "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -2354000000,
+   "interestpaidnet": 1145000000,
+   "incometaxespaidnet": 807000000
   },
   "b": {
    "cashandcashequivalentsatcarryingvalue": 6624000000,
@@ -2739,12 +2763,12 @@
   "anno_base": 2025,
   "voci_lette": {
    "i": 14,
-   "c": 26,
+   "c": 28,
    "b": 30
   },
   "voci_nel_10k": {
    "i": 18,
-   "c": 28,
+   "c": 30,
    "b": 37
   }
  },
@@ -2794,6 +2818,8 @@
     "netcashprovidedbyusedinfinancingactivities": -73000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -110000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 851000000,
+    "interestpaidnet": 87000000,
+    "incometaxespaidnet": 673000000,
     "paymentsofdividends": 383000000
    },
    "b": {
@@ -2875,6 +2901,8 @@
     "netcashprovidedbyusedinfinancingactivities": -2920000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 91000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 2080000000,
+    "interestpaidnet": 28000000,
+    "incometaxespaidnet": 99000000,
     "paymentsofdividends": 402000000
    },
    "b": {
@@ -2955,6 +2983,8 @@
     "netcashprovidedbyusedinfinancingactivities": -2503000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 35000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -563000000,
+    "interestpaidnet": 87000000,
+    "incometaxespaidnet": 891000000,
     "paymentsofdividends": 399000000
    },
    "b": {
@@ -3035,6 +3065,8 @@
     "netcashprovidedbyusedinfinancingactivities": -4244000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 22000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1387000000,
+    "interestpaidnet": 28000000,
+    "incometaxespaidnet": 133000000,
     "paymentsofdividends": 395000000
    },
    "b": {
@@ -3115,6 +3147,8 @@
     "netcashprovidedbyusedinfinancingactivities": 1588000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 4000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1651000000,
+    "interestpaidnet": 133000000,
+    "incometaxespaidnet": 159000000,
     "paymentsofdividends": 391000000
    },
    "b": {
@@ -3196,6 +3230,8 @@
     "netcashprovidedbyusedinfinancingactivities": -2921000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": 11000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": 1608000000,
+    "interestpaidnet": 87000000,
+    "incometaxespaidnet": 239000000,
     "paymentsofdividends": 365000000
    },
    "b": {
@@ -3276,6 +3312,8 @@
     "netcashprovidedbyusedinfinancingactivities": -622000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -75000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -625000000,
+    "interestpaidnet": 153000000,
+    "incometaxespaidnet": 222000000,
     "paymentsofdividends": 364000000
    },
    "b": {
@@ -3356,6 +3394,8 @@
     "netcashprovidedbyusedinfinancingactivities": -270000000,
     "effectofexchangerateoncashcashequivalentsrestrictedcashandrestrictedcashequivalents": -55000000,
     "cashcashequivalentsrestrictedcashandrestrictedcashequivalentsperiodincreasedecreaseincludingexchangerateeffect": -1686000000,
+    "interestpaidnet": 772000000,
+    "incometaxespaidnet": 187000000,
     "paymentsofdividends": 366000000
    },
    "b": {
