@@ -39,6 +39,11 @@ def _leggi(S, tk, agg):
     M = json.load(open(f'{WORK}/dati_{tk}_periodi.json'))['out']
     for y, v in da.items():
         if M.get(str(y), {}).get('da') is None and str(y) in M: M[str(y)]['da'] = v / 1e6   # stesso ripiego degli anni
+    import voci_annuali
+    for y, st in S2['storico'].items():
+        if str(y) in M and M[str(y)].get('pti') is None:
+            v = voci_annuali.ante_imposte(st.get('i'))
+            if v is not None: M[str(y)]['pti'] = v / 1e6
     return M
 
 def _anni(S, M):

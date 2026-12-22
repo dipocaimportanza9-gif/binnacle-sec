@@ -1,5 +1,5 @@
 {
- "_nota": "Letture dalle note dei 10-K (milioni di dollari), non correzioni: servono solo dove una riga ufficiale unisce acquisizioni e partecipazioni, o dove le partecipazioni stanno dentro 'altre attivita''. Ogni lettura ha frase e link. 'quota' = parte della riga del rendiconto che NON e' acquisto di aziende controllate, solo se il 10-K ne da' l'importo. 'arrotondato' = il 10-K scrive l'importo arrotondato (0,1 miliardi). Senza importo nel 10-K non si divide e resta un avviso. 'utili_non_realizzati' = variazione dell'anno, al netto delle imposte, sui titoli disponibili per la vendita: quei titoli sono gia' fuori dal capitale operativo, quindi anche la loro rivalutazione.",
+ "_nota": "Letture dalle note dei 10-K (milioni di dollari), non correzioni: servono solo dove una riga ufficiale unisce acquisizioni e partecipazioni, o dove le partecipazioni stanno dentro 'altre attivita''. Ogni lettura ha frase e link. 'quota' = parte della riga del rendiconto che NON e' acquisto di aziende controllate, solo se il 10-K ne da' l'importo. 'arrotondato' = il 10-K scrive l'importo arrotondato (0,1 miliardi). Senza importo nel 10-K non si divide e resta un avviso. 'utili_non_realizzati' = variazione dell'anno, al netto delle imposte, sui titoli disponibili per la vendita: quei titoli sono gia' fuori dal capitale operativo, quindi anche la loro rivalutazione. 'ammortamenti' = quota dei beni dati in leasing dentro la riga unica degli ammortamenti ('totale').",
  "rendiconto": [
   {
    "ticker": "AMZN",
@@ -370,6 +370,105 @@
    "variazione": -1745,
    "frase": "Impact of change in accounting standards (1,745 )",
    "fonte": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000007/a12292018q4-10kdocument.htm"
+  }
+ ],
+ "ammortamenti": [
+  {
+   "ticker": "F",
+   "anno": 2016,
+   "totale": 9023,
+   "leasing": 4330,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2016 2017 2018 Operating lease depreciation expense $ 4,330 $ 4,135 $ 3,867",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799619000012/f1231201810-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2017,
+   "totale": 9122,
+   "leasing": 4135,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2016 2017 2018 Operating lease depreciation expense $ 4,330 $ 4,135 $ 3,867",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799619000012/f1231201810-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2018,
+   "totale": 9280,
+   "leasing": 3867,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2016 2017 2018 Operating lease depreciation expense $ 4,330 $ 4,135 $ 3,867",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799619000012/f1231201810-k.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2019,
+   "totale": 9689,
+   "leasing": 3635,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2019 2020 2021 Operating lease depreciation expense $ 3,635 $ 3,235 $ 1,626",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799622000013/f-20211231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2020,
+   "totale": 8751,
+   "leasing": 3235,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2019 2020 2021 Operating lease depreciation expense $ 3,635 $ 3,235 $ 1,626",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799622000013/f-20211231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2021,
+   "totale": 7318,
+   "leasing": 1626,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2019 2020 2021 Operating lease depreciation expense $ 3,635 $ 3,235 $ 1,626",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799622000013/f-20211231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2022,
+   "totale": 7642,
+   "leasing": 2240,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2022 2023 2024 Operating lease depreciation expense $ 2,240 $ 2,309 $ 2,482",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2023,
+   "totale": 7690,
+   "leasing": 2309,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2022 2023 2024 Operating lease depreciation expense $ 2,240 $ 2,309 $ 2,482",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2024,
+   "totale": 7567,
+   "leasing": 2482,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2022 2023 2024 Operating lease depreciation expense $ 2,240 $ 2,309 $ 2,482",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm"
+  },
+  {
+   "ticker": "F",
+   "anno": 2025,
+   "totale": 7834,
+   "leasing": 2522,
+   "frase": "Operating lease depreciation expense for the years ended December 31 was as follows (in millions): 2023 2024 2025 Operating lease depreciation expense $ 2,309 $ 2,482 $ 2,522",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2016,
+   "totale": 10408,
+   "leasing": 5393,
+   "frase": "Depreciation and impairment of Equipment on operating leases, net 7,604 6,805 4,804 Depreciation, amortization and impairment charges on Property, net 6,065 5,456 5,015",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785819000033/gm201810k.htm",
+   "nota": "il 10-K 2018 riespone gli anni prima senza le attivita' cedute: vale la riga degli impianti 5015"
+  },
+  {
+   "ticker": "GM",
+   "anno": 2017,
+   "totale": 12261,
+   "leasing": 6805,
+   "frase": "Depreciation and impairment of Equipment on operating leases, net 7,604 6,805 4,804 Depreciation, amortization and impairment charges on Property, net 6,065 5,456 5,015",
+   "fonte": "https://www.sec.gov/Archives/edgar/data/1467858/000146785819000033/gm201810k.htm"
   }
  ]
 }
