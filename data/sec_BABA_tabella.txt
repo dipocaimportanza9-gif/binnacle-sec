@@ -68,4 +68,4 @@ Debiti a breve = debito corrente totale - quota corrente LT          .        . 
 TTM: nessun 10-Q piu' recente del 10-K
 NESSUN DATO: possibile cambio di CIK (aggiungere l'alias in cik_alias.json)
 
-Tempo: 1 s. File scritto: sec_BABA.json
+Tempo: 0 s. File scritto: sec_BABA.json
