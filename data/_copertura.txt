@@ -15,7 +15,7 @@ AMD     SIC 3674   debito:si  leasing:si  invest:si  avvisi:13
 WMT     SIC 5331   debito:si  leasing:si  invest:si  avvisi:9  
 COST    SIC 5331   debito:si  leasing:si  invest:si  avvisi:9  
 TGT     SIC 5331   debito:si  leasing:si  invest:NO  avvisi:8  
-LOW     SIC 5211   debito:si  leasing:si  invest:si  avvisi:13  
+LOW     SIC 5211   debito:si  leasing:si  invest:si  avvisi:10  
 PG      SIC 2840   debito:si  leasing:si  invest:NO  avvisi:8  
 PEP     SIC 2080   debito:si  leasing:si  invest:si  avvisi:8  
 MCD     SIC 5812   debito:si  leasing:si  invest:si  avvisi:12  
@@ -23,7 +23,7 @@ NKE     SIC 3021   debito:si  leasing:si  invest:NO  avvisi:8
 SBUX    SIC 5810   debito:si  leasing:si  invest:si  avvisi:9  
 JNJ     SIC 2834   debito:si  leasing:si  invest:si  avvisi:9  
 PFE     SIC 2834   debito:si  leasing:si  invest:si  avvisi:11  
-UNH     SIC 6324   debito:si  leasing:si  invest:si  avvisi:11  [finanziario/immobiliare: le regole su de]
+UNH     SIC 6324   debito:si  leasing:si  invest:si  avvisi:8  [finanziario/immobiliare: le regole su de]
 LLY     SIC 2834   debito:si  leasing:si  invest:si  avvisi:13  
 ABT     SIC 2834   debito:si  leasing:si  invest:si  avvisi:9  
 JPM     SIC 6021   debito:si  leasing:si  invest:si  avvisi:9  [finanziario/immobiliare: le regole su de]
